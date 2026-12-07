@@ -282,9 +282,13 @@ html.qd-open,html.qd-open body{overflow:hidden}
 .qd-dot{fill:var(--surface-solid);stroke:var(--lav);stroke-width:4}
 .qd-ctr{position:absolute;inset:16%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px}
 .qd-ctr b{font-family:var(--mono);font-weight:500;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
-.qd-ctr .dec,.qd-box h3 .dec{opacity:.45;font-size:.55em;letter-spacing:0}
+.qd .dec{color:var(--muted);font-size:.6em;font-weight:500;letter-spacing:0;margin-left:1px}
+.qd-ctr b .dec{font-size:.52em}
+.qd .frac{color:var(--muted)}
+.qd-box h3 b .dec{font-size:.65em}
 .qd-ctr small{font-size:12px;color:var(--muted)}
-.qd-ctr span{font-family:var(--mono);font-size:15px;color:var(--muted);margin-top:8px;white-space:nowrap}
+#qdPctL{font-family:var(--mono);font-size:19px;font-weight:500;color:var(--ink);margin-top:10px;white-space:nowrap;letter-spacing:-.02em}
+#qdPctL .dec{font-size:.68em}
 .qd-side{min-width:0;display:flex;flex-direction:column;gap:14px}
 .qd-lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
 .qd-cd{margin-top:0}
@@ -1931,7 +1935,8 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#in
 
 
 /* ================= quest detail ================= */
-const QD_UNITS=[['mo','Months',30.436875*DAY],['w','Weeks',7*DAY],['d','Days',DAY],['h','Hours',36e5],['mi','Minutes',6e4],['s','Seconds',1e3]];
+const QD_UNITS=[['mo','Months',30.436875*DAY,4],['w','Weeks',7*DAY,4],['d','Days',DAY,4],['h','Hours',36e5,4],['mi','Minutes',6e4,2],['s','Seconds',1e3,2]];
+const qdNum=(v,dp)=>{const [i,f]=fNum(v,dp).split('.');return f?`${i}<span class="frac">.${f}</span>`:i;};
 const qBadge=q=>q.kind==='pay'?'Payday':q.kind==='emi'?'EMI':q.kind==='due'?'Payment':q.kind==='nw'?'Goal':q.done?'Cleared':'Quest';
 const fDT=t=>new Date(t).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 let qdId=null,qdQ=null,qdQAt=0,qdRaf=0,qdSec=-1,qdMoneyAt=0,qdRet=null,qdNwEnd=0;
@@ -1997,7 +2002,7 @@ function qdTick(){
   const ang=p*2*Math.PI-Math.PI/2;qdEl.qdDot.setAttribute('cx',(120+96*Math.cos(ang)).toFixed(2));qdEl.qdDot.setAttribute('cy',(120+96*Math.sin(ang)).toFixed(2));
   if(!reduced)qdEl.qdSweep.setAttribute('transform',`rotate(${((now%60000)/60000*360).toFixed(2)} 120 120)`);
   // units with two decimals
-  QD_UNITS.forEach(([k,,u])=>{qdEl['P'+k].textContent=fNum(passed/u,2);qdEl['L'+k].textContent=fNum(left/u,2);});
+  QD_UNITS.forEach(([k,,u,dp])=>{qdEl['P'+k].innerHTML=qdNum(passed/u,dp);qdEl['L'+k].innerHTML=qdNum(left/u,dp);});
   // timeline
   qdEl.qdTlFill.style.width=(p*100).toFixed(3)+'%';qdEl.qdTlNow.style.left=(p*100).toFixed(3)+'%';
   const sec=Math.floor(now/1000);
