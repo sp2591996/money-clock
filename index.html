@@ -248,10 +248,106 @@ html.privacy .pop{display:none}
 .today-t p{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
 .fxline{margin-top:14px;font-size:12px;color:var(--faint)}
 
+
+/* ---------- quest detail ---------- */
+.quest{cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
+@media (hover:hover){.quest:hover{border-color:var(--line-2);box-shadow:0 8px 22px -16px rgba(40,30,60,.45)}}
+.q-open{text-align:left;color:inherit;font:inherit;padding:0;border-radius:6px}
+.q-more{display:flex;align-items:center;justify-content:flex-end;gap:2px;font-size:12px;font-weight:700;color:var(--lav);margin-top:6px}
+.q-more .i{width:14px;height:14px}
+html.qd-open,html.qd-open body{overflow:hidden}
+.qd{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.qd:not([hidden]){animation:qdIn .28s ease-out}
+@keyframes qdIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.qd-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:10px max(16px,calc((100% - 920px)/2 + 16px));background:var(--top-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.qd-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:6px 14px 6px 8px;border-radius:13px;font-family:var(--head);font-weight:800;font-size:15px;color:var(--ink);background:var(--tint);transition:background .2s}
+.qd-back:hover{background:var(--lav-soft);color:var(--lav)}
+.qd-top .q-badge{margin-left:auto}
+.qd-top .btn.mini{margin-left:0}
+.qd-wrap{max-width:920px;margin:0 auto;padding:22px 16px calc(48px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.qd-head h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(28px,4.4vw,42px);line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
+.qd-head p{color:var(--muted);font-size:14px;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.qd-head p .i{width:14px;height:14px;color:var(--faint)}
+.qd h3{font-family:var(--head);font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qd-hero{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:28px;align-items:center}
+.qd-ring{position:relative;width:100%;max-width:290px;margin:0 auto;aspect-ratio:1}
+.qd-ring svg{width:100%;height:100%;display:block;overflow:visible}
+.qd-trk{fill:none;stroke:var(--tint-2);stroke-width:16}
+.qd-arc{fill:none;stroke:url(#qdGrad);stroke-width:16;stroke-linecap:round}
+.qd-tick{stroke:var(--line-2);stroke-width:2;stroke-linecap:round;transition:stroke .3s}
+.qd-tick.on{stroke:var(--lav)}
+.qd-tick.big{stroke-width:3}
+.qd-sweep{fill:none;stroke:var(--lav);stroke-width:3;stroke-linecap:round;opacity:.35}
+.qd-sweep-dot{fill:var(--lav)}
+.qd-dot{fill:var(--surface-solid);stroke:var(--lav);stroke-width:4}
+.qd-ctr{position:absolute;inset:16%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px}
+.qd-ctr b{font-family:var(--mono);font-weight:500;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.qd-ctr .dec,.qd-box h3 .dec{opacity:.45;font-size:.55em;letter-spacing:0}
+.qd-ctr small{font-size:12px;color:var(--muted)}
+.qd-ctr span{font-family:var(--mono);font-size:15px;color:var(--muted);margin-top:8px;white-space:nowrap}
+.qd-side{min-width:0;display:flex;flex-direction:column;gap:14px}
+.qd-lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.qd-cd{margin-top:0}
+.qd-cd .seg{max-width:none;padding:10px 2px}
+.qd-cd .seg b{font-size:clamp(20px,2.6vw,28px)}
+.qd-tl-bar{position:relative;height:12px;border-radius:99px;background:var(--tint-2);margin:10px 0 0}
+.qd-tl-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#C9B8EA,var(--lav))}
+.qd-now{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--surface-solid);border:4px solid var(--lav);box-shadow:0 0 0 0 rgba(116,103,184,.45);animation:qdPulse 2s ease-out infinite}
+@keyframes qdPulse{0%{box-shadow:0 0 0 0 rgba(116,103,184,.45)}80%,100%{box-shadow:0 0 0 12px rgba(116,103,184,0)}}
+.qd-tl-lab{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:var(--muted)}
+.qd-tl-lab b{display:block;font-family:var(--head);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.qd-tl-lab span:last-child{text-align:right}
+.qd-note{font-size:14px;color:var(--muted);line-height:1.5}
+.qd-note b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.qd-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.qd-box h3 b{margin-left:auto;font-family:var(--mono);font-weight:500;font-size:20px;letter-spacing:-.02em}
+.qd-box.p h3 b{color:var(--lav)} .qd-box.l h3 b{color:var(--sage)}
+.qd-sw{width:10px;height:10px;border-radius:3px;flex:none}
+.qd-box.p .qd-sw{background:var(--lav)} .qd-box.l .qd-sw{background:var(--sage)}
+.qd-units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.qd-u{padding:10px 12px;border-radius:14px;background:var(--raise);border:1px solid var(--line);min-width:0}
+.qd-u b{display:block;font-family:var(--mono);font-weight:500;font-size:18px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qd-u small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.qd-money{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:28px;align-items:center}
+.qd-jar{width:100%;max-width:200px;margin:0 auto}
+.qd-jar svg{width:100%;height:auto;display:block;overflow:visible}
+.qd-jar-bg{fill:var(--tint)}
+.qd-jar-line{fill:none;stroke:var(--line-2);stroke-width:3}
+.qd-lid{fill:var(--gold-soft);stroke:var(--gold);stroke-width:2}
+.qd-wave{animation:qdWave 3.2s linear infinite}
+@keyframes qdWave{from{transform:translateX(0)}to{transform:translateX(80px)}}
+.qd-coin{fill:#E9C46A;stroke:#B98A2C;stroke-width:1.5}
+.qd-jar-pct{font-family:var(--mono);font-size:15px;fill:var(--ink)}
+.qd-rate{font-size:14px;color:var(--muted);margin-top:4px}
+.qd-rate b{font-family:var(--mono);font-weight:500;color:var(--sage)}
+.qd-mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.qd-m{padding:12px 14px;border-radius:14px;background:var(--raise);border:1px solid var(--line);min-width:0}
+.qd-m small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.qd-m .pair{justify-content:flex-start;flex-direction:column;align-items:flex-start}
+.qd-m .pair b{font-size:18px;letter-spacing:-.02em}
+.qd-m .pair .alt{margin:2px 0 0;padding:0;border:0;font-size:13px}
+.qd-m.so{border-left:3px solid var(--lav)} .qd-m.to{border-left:3px solid var(--sage)}
+.qd-extra .kv:first-of-type{border-top:0}
+html.privacy :is(.qd-m .pair,.qd-rate b,.qd-extra .pair){filter:blur(7px)}
+@media (max-width:760px){
+  .qd-hero,.qd-money{grid-template-columns:1fr;gap:18px}
+  .qd-cols{grid-template-columns:1fr}
+  .qd-ring{max-width:250px}
+  .qd-jar{max-width:150px}
+}
+@media (max-width:420px){
+  .qd-mgrid{grid-template-columns:1fr}
+  .qd-units{gap:6px}
+  .qd-u{padding:9px 10px}
+  .qd-u b{font-size:15.5px;letter-spacing:-.03em}
+  .qd-wrap{padding-top:16px}
+}
+@media (prefers-reduced-motion:reduce){.qd:not([hidden]),.qd-wave,.qd-now{animation:none}}
+
 /* ---------- quests ---------- */
 .qform{display:grid;grid-template-columns:1.3fr 1fr auto;gap:8px}
 .qform #qName,.qform .qhelp{grid-column:1/-1}
-.qform{grid-template-columns:1fr 1fr .8fr}
+.qform{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
 .qf{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
 .qhelp{font-size:12px;color:var(--faint);line-height:1.4;margin:-2px 0 0}
 .qform>.qbtns{grid-column:1/-1;display:flex;gap:8px}
@@ -538,7 +634,6 @@ body.settings .drawer{transform:none}
   .kv{flex-wrap:wrap}
   .kv .pair{margin-left:auto}
   .qform{grid-template-columns:1fr 1fr}
-  .qform .qf:first-of-type{grid-column:span 2}
   .qform .qbtns{grid-column:span 2}
   .card h2 .tag{display:none}
   .btn.mini{margin-left:auto}
@@ -716,9 +811,10 @@ body.settings .drawer{transform:none}
       <input type="hidden" id="qId">
       <input class="inp" id="qName" maxlength="48" placeholder="What are you waiting for?" aria-label="Quest name" autocomplete="off">
       <label class="qf">Started on<input class="inp" id="qStart" type="date"></label>
+      <label class="qf">At<input class="inp" id="qStartTime" type="time"></label>
       <label class="qf">Ends on<input class="inp" id="qDate" type="date"></label>
       <label class="qf">At<input class="inp" id="qTime" type="time"></label>
-      <p class="qhelp">Re-adding a quest you began earlier? Set its start date so the progress carries on.</p>
+      <p class="qhelp">Re-adding a quest you began earlier? Set its start date and time so the progress carries on.</p>
       <label class="qpin"><input type="checkbox" id="qPin">Pin to top of the list</label>
       <div class="qbtns"><button class="btn" type="submit" id="qSubmit"><svg class="i"><use href="#i-plus"/></svg>Add</button><button class="btn ghost" type="button" id="qCancel" hidden>Cancel</button></div>
     </form>
@@ -837,6 +933,71 @@ body.settings .drawer{transform:none}
   <button data-go="secNet"><svg class="i"><use href="#i-up"/></svg>Assets</button>
   <button data-go="secTrend"><svg class="i"><use href="#i-chart"/></svg>Trend</button>
 </nav>
+
+<!-- QUEST DETAIL -->
+<div class="qd" id="qd" role="dialog" aria-modal="true" aria-labelledby="qdName" hidden>
+  <div class="qd-top">
+    <button class="qd-back" id="qdBack"><svg class="i"><use href="#i-left"/></svg>Back</button>
+    <span class="q-badge" id="qdBadge"></span>
+    <button class="btn mini ghost" id="qdEdit" hidden><svg class="i"><use href="#i-pencil"/></svg>Edit</button>
+  </div>
+  <div class="qd-wrap">
+    <div class="qd-head"><h1 id="qdName"></h1><p id="qdRange"></p></div>
+    <section class="card qd-hero" aria-label="Progress">
+      <div class="qd-ring">
+        <svg viewBox="0 0 240 240" aria-hidden="true">
+          <defs><linearGradient id="qdGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#C9B8EA"/><stop offset="1" style="stop-color:var(--lav)"/></linearGradient></defs>
+          <g id="qdTicks"></g>
+          <circle class="qd-trk" cx="120" cy="120" r="96"/>
+          <circle class="qd-arc" id="qdArc" cx="120" cy="120" r="96" transform="rotate(-90 120 120)" stroke-dasharray="603.19" stroke-dashoffset="603.19"/>
+          <g id="qdSweep"><path class="qd-sweep" d="M49.81 30.17 A114 114 0 0 1 120.00 6.00"/><circle class="qd-sweep-dot" cx="120" cy="6" r="3.5"/></g>
+          <circle class="qd-dot" id="qdDot" r="8" cx="120" cy="24"/>
+        </svg>
+        <div class="qd-ctr"><b id="qdPct">0%</b><small>of the time has passed</small><span id="qdPctL"></span><small>still to go</small></div>
+      </div>
+      <div class="qd-side">
+        <small class="qd-lbl" id="qdCdL">Time left</small>
+        <div class="q-cd qd-cd" id="qdCd"></div>
+        <div class="qd-tl">
+          <div class="qd-tl-bar"><i id="qdTlFill"></i><span class="qd-now" id="qdTlNow"></span></div>
+          <div class="qd-tl-lab"><span><b>Start</b><span id="qdTlA"></span></span><span><b>End</b><span id="qdTlB"></span></span></div>
+        </div>
+        <p class="qd-note" id="qdNote"></p>
+      </div>
+    </section>
+    <div class="qd-cols">
+      <section class="card qd-box p"><h3><span class="qd-sw"></span>Time passed<b id="qdP2"></b></h3><div class="qd-units" id="qdUP"></div></section>
+      <section class="card qd-box l"><h3><span class="qd-sw"></span>Time remaining<b id="qdL2"></b></h3><div class="qd-units" id="qdUL"></div></section>
+    </div>
+    <section class="card qd-money" aria-label="Money">
+      <div class="qd-jar">
+        <svg viewBox="0 0 160 214" aria-hidden="true">
+          <defs><clipPath id="qdJarClip"><path d="M48 36 h64 v10 q0 6 8 11 q20 12 20 36 v86 q0 24 -24 24 h-72 q-24 0 -24 -24 v-86 q0 -24 20 -36 q8 -5 8 -11 z"/></clipPath>
+            <linearGradient id="qdLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#B4DABD"/><stop offset="1" style="stop-color:var(--sage)"/></linearGradient></defs>
+          <g clip-path="url(#qdJarClip)"><rect class="qd-jar-bg" x="0" y="0" width="160" height="214"/>
+            <g id="qdLiqG" transform="translate(0,200)"><g class="qd-wave"><path d="M-160 0 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 v230 h-480 z" fill="url(#qdLiq)"/></g></g></g>
+          <path class="qd-jar-line" d="M48 36 h64 v10 q0 6 8 11 q20 12 20 36 v86 q0 24 -24 24 h-72 q-24 0 -24 -24 v-86 q0 -24 20 -36 q8 -5 8 -11 z"/>
+          <rect class="qd-lid" x="40" y="22" width="80" height="16" rx="6"/>
+          <text class="qd-jar-pct" id="qdJarPct" x="80" y="150" text-anchor="middle"></text>
+          <g id="qdCoins"></g>
+        </svg>
+      </div>
+      <div>
+        <h3>Money across this quest</h3>
+        <p class="qd-rate" id="qdRate"></p>
+        <div class="qd-mgrid">
+          <div class="qd-m so"><small>Salary earned so far</small><div id="qdSalSo"></div></div>
+          <div class="qd-m to"><small>Salary still to come</small><div id="qdSalTo"></div></div>
+          <div class="qd-m so"><small>Saved so far, after EMIs &amp; expenses</small><div id="qdSavSo"></div></div>
+          <div class="qd-m to"><small>Still to save by the end</small><div id="qdSavTo"></div></div>
+          <div class="qd-m"><small>Net worth now</small><div id="qdNwNow"></div></div>
+          <div class="qd-m"><small>Net worth at the end</small><div id="qdNwEnd"></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="card qd-extra" id="qdExtraBox" hidden><h3>Details</h3><div id="qdExtra"></div></section>
+  </div>
+</div>
 
 <!-- SETTINGS -->
 <div class="scrim" id="scrim"></div>
@@ -1305,7 +1466,7 @@ function renderQuests(){
   const qs=questView();
   $('#qList').innerHTML=qs.map(q=>`
     <div class="quest ${q.kind||''} ${q.done?'done':''} ${S.pins.includes(q.id)?'pinned':''}" data-q="${q.id}" data-t="${q.t}">
-      <div class="q-top"><span class="q-name">${esc(q.name)}</span>
+      <div class="q-top"><button class="q-name q-open" data-openq="${q.id}" aria-label="Open details: ${esc(q.name)}">${esc(q.name)}</button>
         <span class="q-badge">${q.kind==='pay'?'Payday':q.kind==='emi'?'EMI':q.kind==='due'?'Payment':q.kind==='nw'?'Goal':q.done?'Cleared':'Quest'}</span>
         <button class="pin" data-pinq="${q.id}" aria-pressed="${S.pins.includes(q.id)}" aria-label="${S.pins.includes(q.id)?'Unpin':'Pin to top'}: ${esc(q.name)}" title="${S.pins.includes(q.id)?'Unpin':'Pin to top'}">${icon('pin')}</button>
         ${q.kind?'':`<button class="del edit" data-editq="${q.id}" aria-label="Edit quest: ${esc(q.name)}" title="Edit">${icon('pencil')}</button><button class="del" data-delq="${q.id}" aria-label="Delete quest: ${esc(q.name)}" title="Delete">${icon('trash')}</button>`}</div>
@@ -1313,6 +1474,7 @@ function renderQuests(){
       <div class="q-abs" aria-label="Total time"></div>
       <div class="bar"><i style="width:0"></i></div>
       <div class="q-prog"><span class="q-from"></span><span class="q-pct"></span></div>
+      <div class="q-more" aria-hidden="true">Tap for details ${icon('right')}</div>
       <div class="q-sub"><span class="q-when"></span><div class="q-earn"></div></div>
     </div>`).join('');
   $('#qCount').textContent=`${qs.filter(q=>!q.done).length} active`;
@@ -1342,7 +1504,7 @@ function tickQuests(full){
     el.querySelector('.bar i').style.width=(p*100).toFixed(2)+'%';
     const pc=v=>(v*100).toFixed(v>0&&v<.1?1:0)+'%';
     el.querySelector('.q-pct').innerHTML=q.done||up?'Done':`<b>${pc(p)}</b> passed · <b>${pc(1-p)}</b> to go`;
-    if(full)el.querySelector('.q-from').textContent='From '+new Date(q.created).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    if(full){const cd=new Date(q.created);el.querySelector('.q-from').textContent='From '+cd.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+(cd.getHours()||cd.getMinutes()?', '+hm(cd):'');}
     if(full)el.querySelector('.q-when').textContent=(up?'Since ':'')+target.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
     const earn=el.querySelector('.q-earn');
     const nwThen=()=>kv(up?'Net worth then':'Your net worth then',pairCur(netAt(target),'AED',0));
@@ -1364,33 +1526,37 @@ $('#qForm').addEventListener('submit',e=>{
   e.preventDefault();const d=$('#qDate').value,t=$('#qTime').value||'00:00';
   const target=d?new Date(`${d}T${t.length===5?t+':00':t}`):null;
   if(!target||target<=new Date()){$('#qErr').textContent='Pick an end date in the future.';$('#qErr').hidden=false;return;}
-  const sv=$('#qStart').value;let from=Date.now();
+  const sv=$('#qStart').value,stv=$('#qStartTime').value;let from=Date.now();
   const eq=$('#qId').value&&S.quests.find(x=>x.id===$('#qId').value);
-  if(eq&&sv===iso(new Date(eq.created)))from=eq.created;
-  else if(sv&&sv!==todayStr())from=new Date(sv+'T00:00:00').getTime();
-  if(from>=target.getTime()){$('#qErr').textContent='The start date has to be before the end date.';$('#qErr').hidden=false;return;}
+  if(eq&&sv===iso(new Date(eq.created))&&stv===hm(new Date(eq.created)))from=eq.created;   // unchanged: keep the exact start
+  else if(sv&&!(sv===todayStr()&&stv===qStartDefault))from=new Date(`${sv}T${stv||'00:00'}:00`).getTime();
+  if(!isFinite(from))from=Date.now();
+  if(from>=target.getTime()){$('#qErr').textContent='The start has to be before the end.';$('#qErr').hidden=false;return;}
   $('#qErr').hidden=true;const eid=$('#qId').value,old=eid&&S.quests.find(x=>x.id===eid),nid=old?eid:uid();
   const rec={id:nid,name:$('#qName').value.trim()||'Something nice',t:target.getTime(),created:from,done:false};
   if(old)Object.assign(old,rec);else S.quests.push(rec);
   S.pins=S.pins.filter(x=>x!==nid);if($('#qPin').checked)S.pins.unshift(nid);$('#qPin').checked=false;$('#qId').value='';
-  save();$('#qName').value='';$('#qStart').value='';showQAdd(false);renderQuests();chime([523,784]);
+  save();$('#qName').value='';$('#qStart').value='';$('#qStartTime').value='';showQAdd(false);renderQuests();chime([523,784]);
 });
+const hm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+let qStartDefault='';
 function showQAdd(o){$('#qAdd').hidden=!o;$('#qToggle').setAttribute('aria-expanded',o);
   if(!o){$('#qId').value='';$('#qSubmit').innerHTML=icon('plus')+'Add';$('#qCancel').hidden=true;$('#qErr').hidden=true;}
-  if(o){if(!$('#qStart').value)$('#qStart').value=todayStr();$('#qName').focus();}}
+  if(o){if(!$('#qStart').value){$('#qStart').value=todayStr();qStartDefault=hm(new Date());$('#qStartTime').value=qStartDefault;}$('#qName').focus();}}
 function editQuest(id){const q=S.quests.find(x=>x.id===id);if(!q)return;
-  const d=new Date(q.t);$('#qId').value=id;$('#qName').value=q.name;$('#qStart').value=iso(new Date(q.created));
+  const d=new Date(q.t);$('#qId').value=id;$('#qName').value=q.name;$('#qStart').value=iso(new Date(q.created));$('#qStartTime').value=hm(new Date(q.created));qStartDefault='';
   $('#qDate').value=iso(d);$('#qTime').value=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   $('#qPin').checked=S.pins.includes(id);$('#qSubmit').innerHTML=icon('check')+'Save changes';$('#qCancel').hidden=false;
   showQAdd(true);$('#qAdd').scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'});}
-$('#qCancel').onclick=()=>{$('#qName').value='';$('#qStart').value='';$('#qPin').checked=false;showQAdd(false);};
+$('#qCancel').onclick=()=>{$('#qName').value='';$('#qStart').value='';$('#qStartTime').value='';$('#qPin').checked=false;showQAdd(false);};
 $('#qToggle').onclick=()=>showQAdd($('#qAdd').hidden);
 $('#qList').addEventListener('click',e=>{
   const p=e.target.closest('[data-pinq]');
   if(p){const id=p.dataset.pinq;S.pins=S.pins.includes(id)?S.pins.filter(x=>x!==id):[id].concat(S.pins);save();renderQuests();
     const nb=$('#qList').querySelector(`[data-pinq="${id}"]`);if(nb)nb.focus();return;}
   const ed=e.target.closest('[data-editq]');if(ed){editQuest(ed.dataset.editq);return;}
-  const b=e.target.closest('[data-delq]');if(!b)return;const id=b.dataset.delq;S.quests=S.quests.filter(q=>q.id!==id);S.pins=S.pins.filter(x=>x!==id);save();renderQuests();});
+  const b=e.target.closest('[data-delq]');
+  if(!b){const c=e.target.closest('.quest');if(c&&!e.target.closest('button:not(.q-open),a,input'))openQD(c.dataset.q);return;}const id=b.dataset.delq;S.quests=S.quests.filter(q=>q.id!==id);S.pins=S.pins.filter(x=>x!==id);save();renderQuests();});
 document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
   const now=new Date();let d,name;
   switch(b.dataset.preset){
@@ -1763,8 +1929,118 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
 $('#installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('#installBtn').hidden=true;};
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#installHelp').textContent='Installed. Money Quest is on your home screen and works offline.';
 
+
+/* ================= quest detail ================= */
+const QD_UNITS=[['mo','Months',30.436875*DAY],['w','Weeks',7*DAY],['d','Days',DAY],['h','Hours',36e5],['mi','Minutes',6e4],['s','Seconds',1e3]];
+const qBadge=q=>q.kind==='pay'?'Payday':q.kind==='emi'?'EMI':q.kind==='due'?'Payment':q.kind==='nw'?'Goal':q.done?'Cleared':'Quest';
+const fDT=t=>new Date(t).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+let qdId=null,qdQ=null,qdQAt=0,qdRaf=0,qdSec=-1,qdMoneyAt=0,qdRet=null,qdNwEnd=0;
+const qdEl={};
+(function(){let g='';for(let i=0;i<60;i++){const a=(i*6-90)*Math.PI/180,r1=i%5?110:107,r2=116;
+  g+=`<line class="qd-tick${i%5?'':' big'}" x1="${(120+r1*Math.cos(a)).toFixed(2)}" y1="${(120+r1*Math.sin(a)).toFixed(2)}" x2="${(120+r2*Math.cos(a)).toFixed(2)}" y2="${(120+r2*Math.sin(a)).toFixed(2)}"/>`;}
+  $('#qdTicks').innerHTML=g;
+  $('#qdCd').innerHTML=SEGS.map(([k,l])=>`<div class="seg" data-seg="${k}"><b>0</b><small>${l}</small></div>`).join('');
+  const u=p=>QD_UNITS.map(([k,l])=>`<div class="qd-u"><b id="qd${p}-${k}">0.00</b><small>${l}</small></div>`).join('');
+  $('#qdUP').innerHTML=u('P');$('#qdUL').innerHTML=u('L');
+  ['qdPct','qdPctL','qdP2','qdL2','qdArc','qdDot','qdSweep','qdTlFill','qdTlNow','qdNote','qdCdL','qdLiqG','qdJarPct','qdCoins','qdRate','qdSalSo','qdSalTo','qdSavSo','qdSavTo','qdNwNow','qdNwEnd','qdExtra','qdExtraBox']
+    .forEach(id=>qdEl[id]=document.getElementById(id));
+  qdEl.ticks=[...document.querySelectorAll('#qdTicks line')];
+  QD_UNITS.forEach(([k])=>{qdEl['P'+k]=document.getElementById('qdP-'+k);qdEl['L'+k]=document.getElementById('qdL-'+k);});
+})();
+const qdFind=id=>questView().find(x=>x.id===id);
+function qdBuild(q){
+  $('#qdName').textContent=q.name;
+  const b=$('#qdBadge');b.textContent=qBadge(q);b.className='q-badge qd-badge-'+(q.kind||'quest');
+  const k=q.kind;b.style.cssText=k==='pay'?'background:var(--gold-soft);color:var(--gold)':k==='emi'?'background:var(--rose-soft);color:var(--rose)':k==='due'?'background:var(--peach-soft);color:var(--peach)':k==='nw'?'background:var(--sky-soft);color:var(--sky)':'';
+  $('#qdRange').innerHTML=`<span>${fDT(q.created)}</span>${icon('right')}<span>${fDT(q.t)}</span>`;
+  $('#qdTlA').textContent=new Date(q.created).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  $('#qdTlB').textContent=new Date(q.t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  $('#qdEdit').hidden=!!q.kind;
+  qdEl.qdExtraBox.hidden=!(k==='emi'||k==='due'||k==='nw');
+  document.title=q.name+' · Money Quest';
+  qdSec=-1;qdMoneyAt=0;
+}
+function openQD(id,push=true){
+  const q=qdFind(id);if(!q)return;
+  if(!qdId)qdRet=document.activeElement;
+  qdId=id;qdQ=q;qdQAt=Date.now();qdBuild(q);
+  $('#qd').hidden=false;$('#qd').scrollTop=0;document.documentElement.classList.add('qd-open');
+  if(push)history.pushState({qd:id},'','#q-'+id);
+  $('#qdBack').focus({preventScroll:true});
+  cancelAnimationFrame(qdRaf);qdRaf=requestAnimationFrame(qdTick);
+}
+function closeQD(){
+  if(!qdId)return;qdId=null;cancelAnimationFrame(qdRaf);$('#qd').hidden=true;
+  document.documentElement.classList.remove('qd-open');document.title='Money Quest';qdEl.qdCoins.innerHTML='';
+  if(qdRet&&document.contains(qdRet))qdRet.focus({preventScroll:true});
+  else{const c=$('#qList').querySelector('.q-open');if(c)c.focus({preventScroll:true});}
+}
+function qdLeave(){
+  if(history.state&&history.state.qd)history.back();
+  else{closeQD();if(location.hash.startsWith('#q-'))history.replaceState(null,'',location.pathname+location.search);}
+}
+$('#qdBack').onclick=qdLeave;
+$('#qdEdit').onclick=()=>{const id=qdId;qdLeave();setTimeout(()=>editQuest(id),60);};
+addEventListener('popstate',e=>{const id=e.state&&e.state.qd;if(id&&qdFind(id))openQD(id,false);else closeQD();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&qdId){e.preventDefault();qdLeave();}});
+const qdPct=v=>{const s=(Math.min(1,Math.max(0,v))*100).toFixed(6),[i,d]=s.split('.');return `${i}.${d.slice(0,2)}<span class="dec">${d.slice(2)}</span>%`;};
+function qdTick(){
+  if(!qdId)return;qdRaf=requestAnimationFrame(qdTick);
+  const now=Date.now();
+  if(now-qdQAt>=1000){const f=qdFind(qdId);qdQAt=now;
+    if(!f){closeQD();if(location.hash.startsWith('#q-'))history.replaceState(null,'',location.pathname+location.search);return;}
+    if(f.t!==qdQ.t||f.created!==qdQ.created||f.name!==qdQ.name||!!f.done!==!!qdQ.done){qdQ=f;qdBuild(f);}else qdQ=f;}
+  const q=qdQ,a=q.created,b=q.t,total=Math.max(1,b-a),n=Math.min(b,Math.max(a,now)),passed=n-a,left=b-n,p=passed/total,done=now>=b,future=now<a;
+  // ring
+  qdEl.qdPct.innerHTML=qdPct(p);qdEl.qdPctL.innerHTML=qdPct(1-p);qdEl.qdP2.innerHTML=qdPct(p);qdEl.qdL2.innerHTML=qdPct(1-p);
+  qdEl.qdArc.style.strokeDashoffset=(603.19*(1-p)).toFixed(2);
+  const ang=p*2*Math.PI-Math.PI/2;qdEl.qdDot.setAttribute('cx',(120+96*Math.cos(ang)).toFixed(2));qdEl.qdDot.setAttribute('cy',(120+96*Math.sin(ang)).toFixed(2));
+  if(!reduced)qdEl.qdSweep.setAttribute('transform',`rotate(${((now%60000)/60000*360).toFixed(2)} 120 120)`);
+  // units with two decimals
+  QD_UNITS.forEach(([k,,u])=>{qdEl['P'+k].textContent=fNum(passed/u,2);qdEl['L'+k].textContent=fNum(left/u,2);});
+  // timeline
+  qdEl.qdTlFill.style.width=(p*100).toFixed(3)+'%';qdEl.qdTlNow.style.left=(p*100).toFixed(3)+'%';
+  const sec=Math.floor(now/1000);
+  if(sec!==qdSec){qdSec=sec;
+    const s60=new Date(now).getSeconds();qdEl.ticks.forEach((t,i)=>t.classList.toggle('on',i<=s60));
+    if(reduced)qdEl.qdSweep.setAttribute('transform',`rotate(${s60*6} 120 120)`);
+    const dec=done?{y:0,mo:0,d:0,h:0,mi:0,s:0}:decompose(new Date(now),new Date(b));let lead=true;
+    SEGS.forEach(([k])=>{const el=$('#qdCd').querySelector(`[data-seg="${k}"]`),v=dec[k];
+      if((k==='y'||k==='mo')&&lead&&v===0){el.hidden=true;return;}lead=false;el.hidden=false;
+      el.firstChild.textContent=(k==='y'||k==='mo'||k==='d')?v:String(v).padStart(2,'0');});
+    qdEl.qdCdL.textContent=done?'Completed':future?'Starts in '+dur(a-now)+' · time left after that':'Time left';
+    qdEl.qdNote.innerHTML=done?'This quest has reached its moment.':
+      `Every second moves this quest <b>${fNum(100000/total,6)}%</b> closer. Today alone covers <b>${fNum(Math.min(1,DAY/total)*100,2)}%</b> of the whole wait.`;
+    if(qdEl.qdExtraBox&&!qdEl.qdExtraBox.hidden){const c=$('#qList').querySelector(`[data-q="${CSS.escape(q.id)}"] .q-earn`);qdEl.qdExtra.innerHTML=c?c.innerHTML:'';}
+    qdNwEnd=netAt(new Date(b));qdEl.qdNwEnd.innerHTML=dual(qdNwEnd,2);
+    if(!done&&!future&&!reduced&&document.visibilityState==='visible'&&salAED()>0)qdCoin();
+  }
+  if(now-qdMoneyAt>=100){qdMoneyAt=now;qdMoney(q,a,b,n,p);}
+}
+function qdMoney(q,a,b,n,p){
+  const A=new Date(a),B=new Date(b),N=new Date(n),st=parseDate(S.start);
+  const sv=t=>t<=st?0:savings(t);
+  const salSo=earnedBetween(A,N),salTo=earnedBetween(N,B),savSo=sv(N)-sv(A),savTo=sv(B)-sv(N);
+  qdEl.qdSalSo.innerHTML=dual(salSo,2);qdEl.qdSalTo.innerHTML=dual(salTo,2);
+  qdEl.qdSavSo.innerHTML=dual(savSo,2);qdEl.qdSavTo.innerHTML=dual(savTo,2);
+  qdEl.qdNwNow.innerHTML=dual(netAt(new Date()),2);
+  const ps=salAED()/dim(N.getFullYear(),N.getMonth())/86400;
+  qdEl.qdRate.innerHTML=ps>0?`Your salary adds <b>${one(ps,4)}</b> every second, <b>${one(ps*3600,2)}</b> every hour.`:'Add your salary in Settings to see money build up here.';
+  const tot=savSo+savTo,f=tot>0&&savSo>=0?Math.min(1,savSo/tot):p;
+  const ly=200-f*140;qdEl.qdLiqG.setAttribute('transform',`translate(0,${ly.toFixed(2)})`);qdEl.qdLiqG.dataset.y=ly;
+  qdEl.qdJarPct.textContent=(f*100).toFixed(2)+'%';qdEl.qdJarPct.setAttribute('y',Math.min(196,Math.max(80,ly+24)).toFixed(0));
+}
+function qdCoin(){
+  const ns='http://www.w3.org/2000/svg',c=document.createElementNS(ns,'circle'),ly=Number(qdEl.qdLiqG.dataset.y||200);
+  c.setAttribute('class','qd-coin');c.setAttribute('r','6');c.setAttribute('cx',(62+Math.random()*36).toFixed(1));c.setAttribute('cy','8');
+  qdEl.qdCoins.appendChild(c);const d=Math.max(20,ly-8);
+  const an=c.animate([{transform:'translateY(0)',opacity:0},{transform:'translateY(6px)',opacity:1,offset:.12},{transform:`translateY(${d}px)`,opacity:1,offset:.85},{transform:`translateY(${d+8}px)`,opacity:0}],{duration:1100,easing:'cubic-bezier(.45,0,.85,.55)'});
+  an.onfinish=()=>c.remove();
+}
+
 applyTheme();renderFx();renderAssets();renderLiabs();renderQuests();setCur(S.cur,true);setHide(!!S.hide);update();renderTrend();renderReminders();autoRecap();
 setInterval(update,100);
+if(location.hash.startsWith('#q-')){const id=decodeURIComponent(location.hash.slice(3));history.replaceState(null,'',location.pathname+location.search);if(qdFind(id))openQD(id);}
 fetchFx();setInterval(fetchFx,3600e3);
 })();
 </script>
