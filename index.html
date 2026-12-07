@@ -403,6 +403,10 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .pin[aria-pressed="true"] .i{fill:currentColor}
 .quest.pinned{border-color:color-mix(in srgb,var(--lav) 45%,transparent)}
 .quest.nw .q-badge{background:var(--sky-soft);color:var(--sky)}
+.quest.work .q-badge{background:var(--sage-soft);color:var(--sage)}
+.quest.work .bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--sage) 45%,#fff),var(--sage))}
+.quest.work.off .q-badge{background:var(--tint);color:var(--muted)}
+.quest.work.off .bar i{background:var(--faint)}
 .qpin{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);min-height:32px;cursor:pointer}
 .qpin input{width:18px;height:18px;accent-color:var(--lav)}
 .del:hover{color:var(--rose);background:var(--rose-soft)}
@@ -1453,6 +1457,19 @@ const levelOf=x=>Math.floor(Math.log(x*(G-1)/B+1)/Math.log(G))+1;
 /* ================= quests (from Chronos) + payday + EMIs ================= */
 function nextPayday(now){const mk=(y,m)=>emiDate(y,m,S.payday);let d=mk(now.getFullYear(),now.getMonth());if(d<=now)d=mk(now.getFullYear(),now.getMonth()+1);return d;}
 function prevMonthSame(next,day){const y=next.getFullYear(),m=next.getMonth()-1,yy=m<0?y-1:y,mm=(m+12)%12;return emiDate(yy,mm,day);}
+const WK_S=[9,30],WK_E=[18,30];
+function at(d,[h,m],add=0){const x=new Date(d);x.setDate(x.getDate()+add);x.setHours(h,m,0,0);return x;}
+function workView(now){
+  const s=at(now,WK_S),e=at(now,WK_E);let day;
+  if(now<s)day={name:'Workday starts',created:+at(now,WK_E,-1),t:+s,on:false};
+  else if(now<e)day={name:'Workday',created:+s,t:+e,on:true};
+  else day={name:'Workday starts',created:+e,t:+at(now,WK_S,1),on:false};
+  const dow=(now.getDay()+6)%7,ms=at(now,WK_S,-dow),fe=at(now,WK_E,4-dow);let wk;
+  if(now<ms)wk={name:'Workweek starts',created:+at(now,WK_E,-dow-3),t:+ms,on:false};
+  else if(now<fe)wk={name:'Workweek',created:+ms,t:+fe,on:true};
+  else wk={name:'Workweek starts',created:+fe,t:+at(now,WK_S,7-dow),on:false};
+  return [Object.assign(day,{id:'workday',kind:'work',unit:'Workday'}),Object.assign(wk,{id:'workweek',kind:'work',unit:'Workweek'})];
+}
 function questView(){
   const now=new Date(),np=nextPayday(now);
   const rec=[{id:'pay',name:'Payday',t:np.getTime(),created:prevMonthSame(np,S.payday).getTime(),kind:'pay'}];
@@ -1463,16 +1480,16 @@ function questView(){
   const be=breakEven(now);
   if(be.state==='red')rec.push({id:'nw',name:'Net worth balanced',t:be.t,created:S.beFrom||+now,kind:'nw'});
   const pin=q=>{const i=S.pins.indexOf(q.id);return i<0?1e9:i;};
-  return rec.concat(S.quests).sort((a,b)=>(pin(a)-pin(b))||(!!a.done-!!b.done)||(a.done?b.t-a.t:a.t-b.t));
+  return workView(now).concat(rec.concat(S.quests).sort((a,b)=>(pin(a)-pin(b))||(!!a.done-!!b.done)||(a.done?b.t-a.t:a.t-b.t)));
 }
 const SEGS=[['y','yrs'],['mo','mos'],['d','days'],['h','hrs'],['mi','min'],['s','sec']];
 function renderQuests(){
   const qs=questView();
   $('#qList').innerHTML=qs.map(q=>`
-    <div class="quest ${q.kind||''} ${q.done?'done':''} ${S.pins.includes(q.id)?'pinned':''}" data-q="${q.id}" data-t="${q.t}">
+    <div class="quest ${q.kind||''} ${q.kind==='work'&&!q.on?'off':''} ${q.done?'done':''} ${S.pins.includes(q.id)?'pinned':''}" data-q="${q.id}" data-t="${q.t}">
       <div class="q-top"><button class="q-name q-open" data-openq="${q.id}" aria-label="Open details: ${esc(q.name)}">${esc(q.name)}</button>
-        <span class="q-badge">${q.kind==='pay'?'Payday':q.kind==='emi'?'EMI':q.kind==='due'?'Payment':q.kind==='nw'?'Goal':q.done?'Cleared':'Quest'}</span>
-        <button class="pin" data-pinq="${q.id}" aria-pressed="${S.pins.includes(q.id)}" aria-label="${S.pins.includes(q.id)?'Unpin':'Pin to top'}: ${esc(q.name)}" title="${S.pins.includes(q.id)?'Unpin':'Pin to top'}">${icon('pin')}</button>
+        <span class="q-badge">${qBadge(q)}</span>
+        ${q.kind==='work'?'':`<button class="pin" data-pinq="${q.id}" aria-pressed="${S.pins.includes(q.id)}" aria-label="${S.pins.includes(q.id)?'Unpin':'Pin to top'}: ${esc(q.name)}" title="${S.pins.includes(q.id)?'Unpin':'Pin to top'}">${icon('pin')}</button>`}
         ${q.kind?'':`<button class="del edit" data-editq="${q.id}" aria-label="Edit quest: ${esc(q.name)}" title="Edit">${icon('pencil')}</button><button class="del" data-delq="${q.id}" aria-label="Delete quest: ${esc(q.name)}" title="Delete">${icon('trash')}</button>`}</div>
       <div class="q-cd">${SEGS.map(([k,l])=>`<div class="seg" data-seg="${k}"><b>0</b><small>${l}</small></div>`).join('')}</div>
       <div class="q-abs" aria-label="Total time"></div>
@@ -1492,7 +1509,7 @@ function tickQuests(full){
     if(!el){renderQuests();return;}
     if(q.kind==='due'&&q.t<=now){q.l.ack=true;save();onDue(q.l);projDirty=true;renderLiabs();renderQuests();return;}
     if(q.kind&&q.kind!=='due'&&Number(el.dataset.t)!==q.t){
-      if(Number(el.dataset.t)<=now)q.kind==='pay'?onPayday():onEmi(q.l);
+      if(Number(el.dataset.t)<=now)q.kind==='pay'?onPayday():q.kind==='work'?onWork(q):onEmi(q.l);
       projDirty=true;renderLiabs();renderQuests();return;
     }
     const target=new Date(q.t);
@@ -1518,10 +1535,12 @@ function tickQuests(full){
       earn.innerHTML=kv('Gap to close',dual(Math.max(0,gap),0))+kv('You’ll save by then',dual(earnedBetween(now,target)-earnedBetween(now,target,expAED()),0));}
     else if(q.kind==='emi'){const l=q.l,after=Math.max(0,liabAt(l,new Date(q.t+1000)));
       earn.innerHTML=kv('EMI',pairCur(l.emi,l.cur))+kv('Balance after',pairCur(after,l.cur))+nwThen();}
+    else if(q.kind==='work'&&q.on)earn.innerHTML=kv('Earned so far',dual(earnedBetween(new Date(q.created),now),0))+kv('Still to earn',dual(earnedBetween(now,target),0));
     else earn.innerHTML=nwThen();
   }
 }
 function finishQuest(q){toast('check','Quest complete: '+q.name,'The moment has arrived');chime([523,659,784,1046]);if(!reduced)burst(innerWidth/2,innerHeight*.45,90,850);}
+function onWork(q){if(q.on){toast('sun',q.unit+' started','Clocked in. Money is flowing');chime([523,659]);}else{toast('check',q.unit+' done','Time to clock out');chime([659,523]);}}
 function onPayday(){toast('gift','Payday','A new salary cycle begins');chime([659,784,1046]);if(!reduced)coinRain();}
 function onDue(l){toast('receipt','Payment day: '+l.name,'Marked as paid and cleared from liabilities');chime([523,659,784]);if(!reduced)burst(innerWidth/2,innerHeight*.5,50,650);}
 function onEmi(l){if(!l)return;toast(liabIcon(l),'EMI paid: '+l.name,'One step lighter');chime([440,554,659]);if(!reduced)burst(innerWidth/2,innerHeight*.5,40,600);}
@@ -1937,7 +1956,7 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#in
 /* ================= quest detail ================= */
 const QD_UNITS=[['mo','Months',30.436875*DAY,4],['w','Weeks',7*DAY,4],['d','Days',DAY,4],['h','Hours',36e5,4],['mi','Minutes',6e4,2],['s','Seconds',1e3,2]];
 const qdNum=(v,dp)=>{const [i,f]=fNum(v,dp).split('.');return f?`${i}<span class="frac">.${f}</span>`:i;};
-const qBadge=q=>q.kind==='pay'?'Payday':q.kind==='emi'?'EMI':q.kind==='due'?'Payment':q.kind==='nw'?'Goal':q.done?'Cleared':'Quest';
+function qBadge(q){return q.kind==='work'?(q.on?q.unit:'Off'):q.kind==='pay'?'Payday':q.kind==='emi'?'EMI':q.kind==='due'?'Payment':q.kind==='nw'?'Goal':q.done?'Cleared':'Quest';}
 const fDT=t=>new Date(t).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 let qdId=null,qdQ=null,qdQAt=0,qdRaf=0,qdSec=-1,qdMoneyAt=0,qdRet=null,qdNwEnd=0;
 const qdEl={};
@@ -1956,7 +1975,7 @@ const qdFind=id=>questView().find(x=>x.id===id);
 function qdBuild(q){
   $('#qdName').textContent=q.name;
   const b=$('#qdBadge');b.textContent=qBadge(q);b.className='q-badge qd-badge-'+(q.kind||'quest');
-  const k=q.kind;b.style.cssText=k==='pay'?'background:var(--gold-soft);color:var(--gold)':k==='emi'?'background:var(--rose-soft);color:var(--rose)':k==='due'?'background:var(--peach-soft);color:var(--peach)':k==='nw'?'background:var(--sky-soft);color:var(--sky)':'';
+  const k=q.kind;b.style.cssText=k==='pay'?'background:var(--gold-soft);color:var(--gold)':k==='emi'?'background:var(--rose-soft);color:var(--rose)':k==='due'?'background:var(--peach-soft);color:var(--peach)':k==='nw'?'background:var(--sky-soft);color:var(--sky)':k==='work'?(q.on?'background:var(--sage-soft);color:var(--sage)':'background:var(--tint);color:var(--muted)'):'';
   $('#qdRange').innerHTML=`<span>${fDT(q.created)}</span>${icon('right')}<span>${fDT(q.t)}</span>`;
   $('#qdTlA').textContent=new Date(q.created).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
   $('#qdTlB').textContent=new Date(q.t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
@@ -2014,7 +2033,7 @@ function qdTick(){
       if((k==='y'||k==='mo')&&lead&&v===0){el.hidden=true;return;}lead=false;el.hidden=false;
       el.firstChild.textContent=(k==='y'||k==='mo'||k==='d')?v:String(v).padStart(2,'0');});
     qdEl.qdCdL.textContent=done?'Completed':future?'Starts in '+dur(a-now)+' · time left after that':'Time left';
-    qdEl.qdNote.innerHTML=done?'This quest has reached its moment.':
+    qdEl.qdNote.innerHTML=done?'This quest has reached its moment.':q.kind==='work'&&!q.on?`You’re off the clock. ${esc(q.unit)} starts again at <b>${fDT(q.t)}</b>.`:
       `Every second moves this quest <b>${fNum(100000/total,6)}%</b> closer. Today alone covers <b>${fNum(Math.min(1,DAY/total)*100,2)}%</b> of the whole wait.`;
     if(qdEl.qdExtraBox&&!qdEl.qdExtraBox.hidden){const c=$('#qList').querySelector(`[data-q="${CSS.escape(q.id)}"] .q-earn`);qdEl.qdExtra.innerHTML=c?c.innerHTML:'';}
     qdNwEnd=netAt(new Date(b));qdEl.qdNwEnd.innerHTML=dual(qdNwEnd,2);
