@@ -1460,10 +1460,11 @@ function prevMonthSame(next,day){const y=next.getFullYear(),m=next.getMonth()-1,
 const WK_S=[9,30],WK_E=[18,30];
 function at(d,[h,m],add=0){const x=new Date(d);x.setDate(x.getDate()+add);x.setHours(h,m,0,0);return x;}
 function workView(now){
+  const wd=d=>{const x=d.getDay();return x>0&&x<6;};   // Mon–Fri only
   const s=at(now,WK_S),e=at(now,WK_E);let day;
-  if(now<s)day={name:'Workday starts',created:+at(now,WK_E,-1),t:+s,on:false};
-  else if(now<e)day={name:'Workday',created:+s,t:+e,on:true};
-  else day={name:'Workday starts',created:+e,t:+at(now,WK_S,1),on:false};
+  if(wd(now)&&now>=s&&now<e)day={name:'Workday',created:+s,t:+e,on:true};
+  else{let i=0,j=0;while(!(wd(at(now,WK_S,i))&&at(now,WK_S,i)>now))i++;while(!(wd(at(now,WK_E,-j))&&at(now,WK_E,-j)<=now))j++;
+    day={name:'Workday starts',created:+at(now,WK_E,-j),t:+at(now,WK_S,i),on:false};}
   const dow=(now.getDay()+6)%7,ms=at(now,WK_S,-dow),fe=at(now,WK_E,4-dow);let wk;
   if(now<ms)wk={name:'Workweek starts',created:+at(now,WK_E,-dow-3),t:+ms,on:false};
   else if(now<fe)wk={name:'Workweek',created:+ms,t:+fe,on:true};
