@@ -1380,6 +1380,13 @@ html.privacy .hspark-l b{filter:blur(6px)}
 @media (prefers-reduced-motion:reduce){
   #qd .star,#qd .shoot,#qd .cloud,#qd .wd-orb.sun::before,#qd .ww-col.is-today .ww-cap i::after,#qd .pay .tk.now,#qd .coin,#qd .coin::after,#qd .pay.glow .coin,#qd .emi .b,#qd .cal,#qd .dueb.urgent .cal,#qd .qp .halo,#qd .nwc .nwr,#qd .nw-dot,.qd-stage.pulse,.qd.opening .st-fg>*,.qd.opening .qd-wrap>section,#qd .od-s{animation:none!important;transition:none!important}
 }
+#qd .st-prog{grid-template-columns:minmax(0,1fr)}
+#qd .st-pcts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+#qd .st-pcts>div{padding:0 12px;border-left:1px solid rgba(255,255,255,.16);min-width:0}
+#qd .st-pcts>div:first-child{padding-left:0;border-left:0}
+#qd .st-pcts dt{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qd .st-pcts dd{margin:4px 0 0;font-size:16px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:380px){#qd .st-pcts dd{font-size:14px}#qd .st-pcts>div{padding:0 8px}}
 </style>
 </head>
 <body>
@@ -1641,8 +1648,9 @@ html.privacy .hspark-l b{filter:blur(6px)}
       <div class="st-fg">
         <small class="st-lbl" id="stLbl"></small>
         <div class="st-cd" id="stCd" role="timer"></div>
-        <div class="st-prog"><div class="st-bar"><i id="stFill"></i></div><b id="stPct"></b>
-          <div class="st-ends"><span id="stA"></span><span id="stB"></span></div></div>
+        <div class="st-prog"><div class="st-bar"><i id="stFill"></i></div>
+          <div class="st-ends"><span id="stA"></span><span id="stB"></span></div>
+          <dl class="st-pcts"><div><dt>Time spent</dt><dd id="pT"></dd></div><div><dt>Time left</dt><dd id="pL"></dd></div><div><dt id="pEl">Earned</dt><dd id="pE"></dd></div></dl></div>
       </div>
       <div class="st-scene" id="stScene" aria-hidden="true"></div>
     </section>
@@ -2772,6 +2780,14 @@ function stSecond(q,p,now,ik){
     const bx=$('#payBox');if(bx)bx.classList.toggle('glow',q.t-now<DAY);}
 }
 /* three facts that the countdown does not already say */
+/* third stage figure: how much of the quest's cost (or earnings) is already earned */
+let qdNw0=null;
+function qdCostPct(q,now){const k=qKey(q),A=new Date(q.created),n=new Date(Math.min(q.t,Math.max(q.created,now))),got=earnedBetween(A,n);
+  if(k==='emi'){const v=toAED(q.l.emi||0,q.l.cur);return ['EMI earned',v>0?got/v:null];}
+  if(k==='due'){const v=toAED(q.l.val||0,q.l.cur);return ['Bill earned',v>0?got/v:null];}
+  if(k==='nw'){if(!qdNw0||qdNw0.id!==q.id||qdNw0.a!==q.created)qdNw0={id:q.id,a:q.created,v:netAt(A)};
+    if(!qdNw0.t||now-qdNw0.t>=1000){qdNw0.t=now;qdNw0.c=netAt(new Date(now));}const s0=qdNw0.v;return ['Gap covered',s0<0?(qdNw0.c-s0)/(-s0):null];}
+  const tot=earnedBetween(A,new Date(q.t));return ['Earned',tot>0?got/tot:null];}
 function qdFacts(q,now){
   const k=qKey(q),N=new Date(now),dimN=dim(N.getFullYear(),N.getMonth()),perDay=salAED()/dimN,dl=d=>d.toLocaleDateString('en-GB',{weekday:'long'});
   const dow=(N.getDay()+6)%7,left=dow>4?0:4-dow+(N<at(N,WK_E)?1:0);
@@ -2839,7 +2855,8 @@ function qdTick(){
   stFrame(q,pe,ik);
   const sec=Math.floor(now/1000);
   if(sec!==qdSec||ik<1){
-    const pt=(pe*100).toFixed(1)+'%';if($('#stPct').textContent!==pt)$('#stPct').textContent=pt;
+    const f4=x=>(Math.max(0,x)*100).toFixed(4)+'%',ee=1-Math.pow(1-ik,3);qdSet('pT',f4(pe));qdSet('pL',f4(done?0:1-pe));
+    const ce=qdCostPct(q,now);qdSet('pEl',ce[0]);qdSet('pE',ce[1]==null?'—':f4(ce[1]*ee));
     stSecond(q,done?1:p,now,ik);
   }
   if(sec!==qdSec){qdSec=sec;
