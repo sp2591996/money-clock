@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15131C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F3F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0E10" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,63 +16,63 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23E9C46A' stroke='%23B8892B' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&family=Lora:ital,wght@1,500;1,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <script>
 /* apply the saved theme before first paint */
 try{const s=JSON.parse(localStorage.getItem('moneyQuest:v1')||'{}');if(s.theme)document.documentElement.dataset.theme=s.theme;if(s.hide)document.documentElement.classList.add('privacy');}catch(e){}
 </script>
 <style>
 :root{
-  --bg:#F6F2EA; --surface:rgba(255,255,255,.72); --surface-solid:#FFFDF9; --raise:rgba(255,255,255,.78); --field:#FFFFFF;
-  --tint:rgba(60,50,80,.055); --tint-2:rgba(60,50,80,.08); --line:rgba(60,50,80,.09); --line-2:rgba(60,50,80,.16); --edge:rgba(255,255,255,.85);
-  --ink:#2F2B3A; --muted:#686274; --faint:#857F92;
-  --sage:#4F7F5C; --sage-soft:#E3EEE2; --sage-deep:#3A6145;
-  --lav:#7467B8;  --lav-soft:#ECE8F8;  --lav-deep:#5A4E9C;
-  --peach:#C0694A;--peach-soft:#FBE7DD;
-  --sky:#4F84AE;  --sky-soft:#E2EEF7;
-  --gold:#A87C22; --gold-soft:#F7EDD3;
-  --rose:#B65863; --rose-soft:#F7E2E4; --rose-deep:#8F404A;
+  --bg:#F2F3F5; --surface:#FFFFFF; --surface-solid:#FFFFFF; --raise:#F6F7F9; --field:#FFFFFF;
+  --tint:rgba(17,19,24,.045); --tint-2:rgba(17,19,24,.08); --line:#E4E6EA; --line-2:#D3D6DC; --edge:#E4E6EA;
+  --ink:#111318; --muted:#565C68; --faint:#737985;
+  --sage:#0F7A55; --sage-soft:#E6F3ED; --sage-deep:#0A5C40;
+  --lav:#3150D4;  --lav-soft:#ECEFFC;  --lav-deep:#2340B5;
+  --peach:#B45309;--peach-soft:#FCF0E3;
+  --sky:#0E7490;  --sky-soft:#E4F2F6;
+  --gold:#946500; --gold-soft:#FAF1DA;
+  --rose:#C0362C; --rose-soft:#FBEAE8; --rose-deep:#962A22;
   --on-accent:#FFFFFF;
-  --top-bg:rgba(246,242,234,.8);
-  --blob1:#DCD3F2; --blob2:#D6E8D6; --blob3:#F6DCCB; --blob-o:.55;
-  --shadow:0 1px 2px rgba(60,50,80,.04),0 12px 32px -14px rgba(60,50,80,.16);
-  --head:"Nunito",system-ui,sans-serif; --body:"Nunito Sans",system-ui,sans-serif; --serif:"Lora",Georgia,serif; --mono:"DM Mono",ui-monospace,monospace;
-  --r:26px;
+  --top-bg:rgba(242,243,245,.86);
+  --blob1:transparent; --blob2:transparent; --blob3:transparent; --blob-o:0;
+  --shadow:0 1px 2px rgba(17,19,24,.04);
+  --head:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --serif:var(--head); --mono:var(--body);
+  --r:14px;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#15131C; --surface:rgba(33,30,44,.74); --surface-solid:#1D1A27; --raise:rgba(255,255,255,.035); --field:#211E2C;
-    --tint:rgba(255,255,255,.06); --tint-2:rgba(255,255,255,.085); --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.15); --edge:rgba(255,255,255,.06);
-    --ink:#ECE8F3; --muted:#AEA8BC; --faint:#8F89A0;
-    --sage:#8CC29B; --sage-soft:rgba(140,194,155,.14); --sage-deep:#5C8F6A;
-    --lav:#ABA0EE;  --lav-soft:rgba(171,160,238,.15);  --lav-deep:#6E62B8;
-    --peach:#E9A383;--peach-soft:rgba(233,163,131,.14);
-    --sky:#8DB8DB;  --sky-soft:rgba(141,184,219,.14);
-    --gold:#E2B85C; --gold-soft:rgba(226,184,92,.13);
-    --rose:#E58F98; --rose-soft:rgba(229,143,152,.14); --rose-deep:#A65C66;
-    --on-accent:#15131C;
-    --top-bg:rgba(21,19,28,.8);
-    --blob1:#3B3266; --blob2:#1F3D2B; --blob3:#4A3026; --blob-o:.5;
-    --shadow:0 1px 2px rgba(0,0,0,.2),0 16px 40px -18px rgba(0,0,0,.6);
+    --bg:#0D0E10; --surface:#15171A; --surface-solid:#15171A; --raise:#1B1D21; --field:#1B1D21;
+    --tint:rgba(255,255,255,.05); --tint-2:rgba(255,255,255,.085); --line:#25282D; --line-2:#363A41; --edge:#25282D;
+    --ink:#ECEDEF; --muted:#A3A8B1; --faint:#80868F;
+    --sage:#3FBF8A; --sage-soft:rgba(63,191,138,.12); --sage-deep:#2E9A6D;
+    --lav:#8C9EF5;  --lav-soft:rgba(140,158,245,.13);  --lav-deep:#6B80E6;
+    --peach:#F0A35E;--peach-soft:rgba(240,163,94,.12);
+    --sky:#56B6CF;  --sky-soft:rgba(86,182,207,.12);
+    --gold:#E0B651; --gold-soft:rgba(224,182,81,.12);
+    --rose:#F07A70; --rose-soft:rgba(240,122,112,.12); --rose-deep:#C65A51;
+    --on-accent:#0D0E10;
+    --top-bg:rgba(13,14,16,.86);
+    --blob1:transparent; --blob2:transparent; --blob3:transparent; --blob-o:0;
+    --shadow:none;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#15131C; --surface:rgba(33,30,44,.74); --surface-solid:#1D1A27; --raise:rgba(255,255,255,.035); --field:#211E2C;
-  --tint:rgba(255,255,255,.06); --tint-2:rgba(255,255,255,.085); --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.15); --edge:rgba(255,255,255,.06);
-  --ink:#ECE8F3; --muted:#AEA8BC; --faint:#8F89A0;
-  --sage:#8CC29B; --sage-soft:rgba(140,194,155,.14); --sage-deep:#5C8F6A;
-  --lav:#ABA0EE;  --lav-soft:rgba(171,160,238,.15);  --lav-deep:#6E62B8;
-  --peach:#E9A383;--peach-soft:rgba(233,163,131,.14);
-  --sky:#8DB8DB;  --sky-soft:rgba(141,184,219,.14);
-  --gold:#E2B85C; --gold-soft:rgba(226,184,92,.13);
-  --rose:#E58F98; --rose-soft:rgba(229,143,152,.14); --rose-deep:#A65C66;
-  --on-accent:#15131C;
-  --top-bg:rgba(21,19,28,.8);
-  --blob1:#3B3266; --blob2:#1F3D2B; --blob3:#4A3026; --blob-o:.5;
-  --shadow:0 1px 2px rgba(0,0,0,.2),0 16px 40px -18px rgba(0,0,0,.6);
-  color-scheme:dark;
+    --bg:#0D0E10; --surface:#15171A; --surface-solid:#15171A; --raise:#1B1D21; --field:#1B1D21;
+    --tint:rgba(255,255,255,.05); --tint-2:rgba(255,255,255,.085); --line:#25282D; --line-2:#363A41; --edge:#25282D;
+    --ink:#ECEDEF; --muted:#A3A8B1; --faint:#80868F;
+    --sage:#3FBF8A; --sage-soft:rgba(63,191,138,.12); --sage-deep:#2E9A6D;
+    --lav:#8C9EF5;  --lav-soft:rgba(140,158,245,.13);  --lav-deep:#6B80E6;
+    --peach:#F0A35E;--peach-soft:rgba(240,163,94,.12);
+    --sky:#56B6CF;  --sky-soft:rgba(86,182,207,.12);
+    --gold:#E0B651; --gold-soft:rgba(224,182,81,.12);
+    --rose:#F07A70; --rose-soft:rgba(240,122,112,.12); --rose-deep:#C65A51;
+    --on-accent:#0D0E10;
+    --top-bg:rgba(13,14,16,.86);
+    --blob1:transparent; --blob2:transparent; --blob3:transparent; --blob-o:0;
+    --shadow:none;
+    color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:90px}
@@ -696,6 +696,226 @@ body.settings .drawer{transform:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* =====================================================================
+   v2 design system: neutral surfaces, ink primary, hairlines, IBM Plex
+   ===================================================================== */
+body{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:-.003em}
+.sky{display:none}
+:focus-visible{outline:2px solid var(--lav);outline-offset:2px;border-radius:8px}
+h1,h2,h3,h4,.q-name,.en,.ritem b,.toast b,.brand{font-weight:600!important;letter-spacing:-.012em}
+
+/* top bar */
+.brand{font-size:16px;gap:9px}
+.mini-coin{width:22px;height:22px;border-radius:7px;background:var(--ink);box-shadow:none;position:relative}
+.mini-coin::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px solid var(--bg)}
+.lvl-badge{width:32px;height:32px;border-radius:8px;background:var(--ink);color:var(--bg);box-shadow:none;font-weight:600;font-size:14px}
+.lvl-title{font-size:12px}
+.lvl-title b{font-weight:600}
+.xpbar{height:4px;background:var(--tint-2);margin-top:7px}
+.xpfill{background:var(--ink)}
+.tools{gap:6px}
+.icon-btn{width:38px;height:38px;border-radius:10px;background:transparent;border:1px solid var(--line)}
+.icon-btn:hover{background:var(--tint);color:var(--ink)}
+.icon-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.streak{height:38px;padding:0 11px;border-radius:10px;background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:14px}
+.streak .i{color:var(--peach);width:16px;height:16px}
+.seg-ctl{padding:3px;border-radius:10px;background:var(--tint)}
+.seg-ctl button{min-height:30px;border-radius:7px;font-weight:500;font-size:13px}
+.seg-ctl.cur-ctl button{min-height:32px}
+.seg-ctl button[aria-pressed="true"]{box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+
+/* page head */
+.greet{padding:30px 2px 6px}
+.greet h1{font-family:var(--head);font-style:normal;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.025em}
+.greet p{font-size:14px;margin-top:2px}
+.greet p b{font-family:var(--body);font-weight:600;color:var(--sage)}
+.daybar small{font-size:12px;color:var(--muted)}
+.daybar .track{height:4px}
+.daybar .track i{background:var(--ink)}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none;padding:22px 24px}
+.card h2{font-size:15px;gap:8px}
+.card h2 .ic{display:none}
+.card .lead{font-size:13px;margin:2px 0 16px}
+.tag{font-size:12px;font-weight:500;background:transparent;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.kv{border-top:1px solid var(--line)}
+
+/* net worth hero */
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;margin-top:4px}
+.live{width:6px;height:6px;margin-right:6px}
+.big{font-family:var(--head);font-weight:500;font-size:clamp(34px,4.3vw,52px);letter-spacing:-.04em;margin-top:18px}
+.big .cur{font-size:.34em;font-weight:500;color:var(--muted);letter-spacing:0;vertical-align:1.05em}
+.big .dec{color:var(--faint);opacity:1}
+.inr{font-family:var(--body);font-size:15px;color:var(--muted);margin-top:4px}
+.coin-wrap,.coin{width:60px;height:60px}
+.coin{background:radial-gradient(circle at 50% 38%,#F2E2B4 0,#D8B661 58%,#B48E40 100%);box-shadow:inset 0 0 0 1px rgba(100,72,18,.4),0 1px 2px rgba(0,0,0,.1);animation:none}
+.coin::before{inset:6px;border:1px solid rgba(100,72,18,.35)}
+.coin span{font-family:var(--head);font-weight:600;font-size:11px;letter-spacing:.08em;color:#5E4410}
+.combo{background:var(--ink);color:var(--bg);font-weight:600;font-size:12px;top:-6px;right:-10px}
+.pop{font-family:var(--body);font-weight:500}
+.stats{gap:0;margin-top:20px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stat{padding:12px 14px;border:0;border-radius:0;background:none}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat small{font-size:12px;color:var(--muted)}
+.stat b{font-weight:500;font-size:15px;margin-top:2px}
+.stat em{font-size:12px;color:var(--faint)}
+.ring circle{stroke-width:6}
+.ring .prg{stroke:var(--ink)}
+.ring .lbl{font-family:var(--head);font-weight:600;font-size:16px}
+.today-t small{font-size:12px;color:var(--muted)}
+.today-t b{font-family:var(--head);font-weight:500;color:var(--ink);font-size:21px;letter-spacing:-.02em}
+.today-t p{color:var(--faint)}
+.fxline{color:var(--faint)}
+
+/* quests */
+.qlist{gap:8px}
+.quest{border-radius:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--line)}
+@media (hover:hover){.quest:hover{border-color:var(--line-2);box-shadow:0 2px 6px -2px rgba(17,19,24,.08)}}
+.quest.pinned{border-color:var(--line-2)}
+.q-name{font-size:15px}
+.q-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;padding:2px 8px 2px 7px;border-radius:6px;background:transparent!important;color:var(--muted)!important;border:1px solid var(--line);white-space:nowrap}
+.q-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lav);flex:none}
+.quest.pay .q-badge::before,.qd-badge-pay::before{background:var(--gold)}
+.quest.emi .q-badge::before,.qd-badge-emi::before{background:var(--rose)}
+.quest.due .q-badge::before,.qd-badge-due::before{background:var(--peach)}
+.quest.nw .q-badge::before,.qd-badge-nw::before{background:var(--sky)}
+.quest.work .q-badge::before,.qd-badge-work::before,.quest.done .q-badge::before{background:var(--sage)}
+.quest.work.off .q-badge::before{background:var(--faint)}
+.seg{border-radius:8px;background:var(--raise);padding:7px 2px}
+.seg b{font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em}
+.seg small{font-size:10px;letter-spacing:.05em;color:var(--faint)}
+.q-abs span{background:transparent;border:1px solid var(--line);border-radius:6px}
+.q-abs b{font-weight:500}
+.bar{height:4px;background:var(--tint-2)}
+.bar i,.quest.pay .bar i,.quest.emi .bar i,.quest.due .bar i,.quest.work .bar i{background:var(--ink)}
+.quest.work.off .bar i{background:var(--faint)}
+.quest.done .bar i,.ebar .bar i,.payoff .bar i{background:var(--sage)}
+.q-prog b{font-weight:600}
+.q-more{color:var(--muted);font-weight:500}
+@media (hover:hover){.quest:hover .q-more{color:var(--ink)}}
+.del,.pin{border-radius:8px}
+.pin:hover,.pin[aria-pressed="true"],.edit:hover{background:var(--tint);color:var(--ink)}
+.qadd,.eform{background:var(--raise);border:1px solid var(--line);border-radius:12px}
+.presets button{border-radius:6px;background:transparent;border:1px solid var(--line);color:var(--ink);font-size:12px;min-height:30px}
+.presets button:hover{background:var(--tint);color:var(--ink)}
+.qpin input{accent-color:var(--ink)}
+
+/* buttons + fields */
+.btn{min-height:40px;padding:8px 14px;border-radius:9px;font-family:var(--head);font-weight:500;font-size:14px;background:var(--ink);color:var(--bg);box-shadow:none;transition:background .15s,transform .1s}
+.btn:hover{filter:none;background:color-mix(in srgb,var(--ink) 84%,var(--bg))}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn .i{width:16px;height:16px}
+.btn.sage,.btn.rose,.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line-2);box-shadow:none}
+.btn.sage:hover,.btn.rose:hover,.btn.ghost:hover{background:var(--tint);color:var(--ink);border-color:var(--line-2)}
+.btn.sage .i{color:var(--sage)} .btn.rose .i{color:var(--rose)}
+.eform .acts .btn.sage,.eform .acts .btn.rose{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.mini{min-height:34px;padding:5px 11px;font-size:13px}
+.inp{min-height:42px;border-radius:9px;border:1px solid var(--line-2);background:var(--field)}
+.inp:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--tint-2)}
+.toggle[aria-pressed="true"]{color:var(--ink);background:var(--tint-2)}
+.toggle[aria-pressed="true"] .knob{background:var(--ink)}
+
+/* payment cards */
+.tile{border-radius:16px;min-height:184px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.12),0 14px 28px -18px rgba(0,0,0,.55)}
+@media (hover:hover){.tile:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(0,0,0,.12),0 18px 32px -18px rgba(0,0,0,.6)}}
+.tile::before{inset:0;width:auto;height:auto;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 38%),repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 1px,transparent 1px 6px)}
+.tile::after{display:none}
+.tile.n{background:linear-gradient(150deg,#30333B 0%,#16181C 100%)}
+.tile.a{background:linear-gradient(150deg,#1E6049 0%,#0E372A 100%)}
+.tile.l{background:linear-gradient(150deg,#7C302B 0%,#4A1916 100%)}
+.tile.g{background:linear-gradient(150deg,#A68848 0%,#6A5124 100%)}
+.tile .chip{width:32px;height:24px;border-radius:5px;background:linear-gradient(135deg,#ECDDAE,#BE9E58);box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}
+.tile .brandmark{font-family:var(--head);font-weight:600;font-size:12px;letter-spacing:.02em;opacity:.65}
+.tile .t-l,.tile.a .t-l,.tile.l .t-l,.tile.n .t-l,.tile.g .t-l{font-size:11.5px;font-weight:500;letter-spacing:.07em;color:rgba(255,255,255,.75)}
+.tile .t-l .i{width:15px;height:15px}
+.tile .t-v{font-family:var(--head);font-weight:500;letter-spacing:-.03em}
+.tile .t-v .dec{opacity:.5}
+.tile .t-s{color:rgba(255,255,255,.7)}
+.tile .t-d{border-top-color:rgba(255,255,255,.14);color:rgba(255,255,255,.78)}
+.tile .t-d b{font-weight:600}
+.cbtn{border-radius:9px;background:transparent;border:1px solid var(--line)}
+.dots button[aria-selected="true"]::before{background:var(--ink)}
+
+/* assets + liabilities */
+.col h3{font-size:15px}
+.entry{border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.erow{border-radius:12px}
+.entry .en{font-size:14.5px}
+.entry .ev{font-family:var(--head);font-weight:500;letter-spacing:-.015em}
+.entry .ev .dec{opacity:1;color:var(--faint)}
+.eic{border-radius:10px}
+.pill{border-radius:6px;background:transparent;border:1px solid var(--line)}
+.pill.good,.pill.warn{border-color:transparent}
+.alloc{background:var(--raise);border:0;border-radius:12px}
+.alloc h4{font-size:14px}
+.mix{height:8px;border-radius:4px}
+.lg .dot{border-radius:50%;width:8px;height:8px}
+.ratio{border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.ratio b{font-weight:500}
+.empty{border-radius:12px}
+
+/* trend, reminders, recap */
+.chart .rec,.chart .proj{stroke:var(--ink)}
+.chart .area{fill:var(--tint);opacity:1}
+.chart .dot{fill:var(--ink)}
+.chart .bar-p,.chart .bar-n{rx:3px}
+.trend-keys i{border-top-color:var(--ink)}
+.ctip{border-radius:10px;box-shadow:0 8px 24px -12px rgba(0,0,0,.3)}
+.ctip b{font-weight:500}
+.ritem{border-radius:10px;background:var(--surface)}
+.ritem.soon{border-color:color-mix(in srgb,var(--peach) 50%,var(--line))}
+.recap-big{font-family:var(--head);font-weight:500;letter-spacing:-.03em}
+.mtable table{font-size:12.5px}
+
+/* settings, toasts, tab bar */
+.drawer{box-shadow:-1px 0 0 var(--line),-24px 0 48px -24px rgba(0,0,0,.25)}
+.drawer h3{font-size:18px}
+.bitem{border-radius:10px}
+.toast{border-radius:12px;box-shadow:0 14px 36px -14px rgba(0,0,0,.28)}
+.toast .medal{width:36px;height:36px;border-radius:9px;background:var(--ink);color:var(--bg)}
+.toast .medal .i{width:18px;height:18px}
+
+/* quest detail */
+.qd-back{min-height:38px;border-radius:9px;font-family:var(--head);font-weight:500;font-size:14px;background:transparent;border:1px solid var(--line)}
+.qd-back:hover{background:var(--tint);color:var(--ink)}
+.qd-head h1{font-family:var(--head);font-style:normal;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.03em}
+.qd-trk{stroke-width:10}
+.qd-arc{stroke:var(--ink);stroke-width:10}
+.qd-tick.on{stroke:var(--ink)}
+.qd-sweep{stroke:var(--ink);opacity:.2}
+.qd-sweep-dot{fill:var(--ink)}
+.qd-dot{stroke:var(--ink);stroke-width:3}
+.qd-ctr b,#qdPctL{font-family:var(--head);font-weight:500}
+.qd-lbl,.qd-u small,.qd-tl-lab b{font-family:var(--body);font-weight:500;letter-spacing:.05em}
+.qd-tl-bar{height:6px}
+.qd-tl-bar i{background:var(--ink)}
+.qd-now{width:16px;height:16px;margin:-8px 0 0 -8px;border:3px solid var(--ink);animation:none}
+.qd-box.p h3 b{color:var(--ink)}
+.qd-box.p .qd-sw{background:var(--ink)}
+.qd-u,.qd-m{border-radius:10px;background:var(--raise);border:0}
+.qd-u b,.qd-m .pair b{font-family:var(--head);font-weight:500}
+.qd-m.so{border-left:2px solid var(--ink)} .qd-m.to{border-left:2px solid var(--sage)}
+.qd-lid{fill:var(--raise);stroke:var(--line-2)}
+
+@media (max-width:640px){
+  .card{padding:18px 16px;border-radius:14px}
+  .icon-btn{width:40px;height:40px;border-radius:10px}
+  .streak{height:40px;border-radius:10px}
+  .lvl-badge{width:30px;height:30px;border-radius:8px;font-size:13px}
+  .stats{border-radius:10px;background:var(--surface)}
+  .stat+.stat{border-left:0}
+  .big{font-size:clamp(30px,9.4vw,40px)}
+  .coin-wrap,.coin{width:50px;height:50px}
+  .coin span{font-size:10px}
+  .coin::before{inset:5px}
+  .greet{padding-top:18px}
+  .tabbar{border-radius:16px;box-shadow:0 10px 28px -14px rgba(0,0,0,.3)}
+  .tabbar button{font-family:var(--body);font-weight:500;font-size:11px;border-radius:11px}
+  .tabbar button[aria-current="true"]{background:var(--tint-2);color:var(--ink)}
+  .seg{border-radius:7px}
+}
 </style>
 </head>
 <body>
@@ -703,8 +923,8 @@ body.settings .drawer{transform:none}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="gradDay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2C6A6"/><stop offset="1" stop-color="#9B8FD8"/></linearGradient>
-    <linearGradient id="gradDebt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C96A75" stop-opacity=".25"/><stop offset="1" stop-color="#C96A75" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gradDay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ink)"/><stop offset="1" style="stop-color:var(--ink)"/></linearGradient>
+    <linearGradient id="gradDebt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rose)" stop-opacity=".18"/><stop offset="1" style="stop-color:var(--rose)" stop-opacity="0"/></linearGradient>
   </defs>
   <!-- Lucide icons (ISC license) -->
   <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
@@ -772,8 +992,8 @@ body.settings .drawer{transform:none}
 <main>
   <section class="greet">
     <div>
-      <h1 id="greetH">Good evening.</h1>
-      <p id="greetP">Your money keeps working while you rest.</p>
+      <h1 id="greetH">Today</h1>
+      <p id="greetP"></p>
     </div>
     <div class="daybar" aria-hidden="true"><small><span>Today</span><span id="dayPctTxt">0%</span></small><div class="track"><i id="dayBar"></i></div></div>
   </section>
@@ -813,7 +1033,7 @@ body.settings .drawer{transform:none}
   <!-- QUESTS -->
   <section class="card c-quests" id="secQuests" aria-labelledby="qH">
     <h2 id="qH"><span class="ic" style="background:var(--lav-soft);color:var(--lav)"><svg class="i"><use href="#i-target"/></svg></span>Quests<span class="tag" id="qCount">0 active</span><button class="btn mini" id="qToggle" aria-expanded="false" aria-controls="qAdd"><svg class="i"><use href="#i-plus"/></svg>New quest</button></h2>
-    <p class="lead">Countdowns to what matters, plus payday and every EMI.</p>
+    <p class="lead">Countdowns, paydays and EMIs.</p>
     <div id="qAdd" class="qadd" hidden>
     <form class="qform" id="qForm" novalidate>
       <input type="hidden" id="qId">
@@ -842,7 +1062,7 @@ body.settings .drawer{transform:none}
     <div class="nw-head">
       <h2 id="nwH"><span class="ic" style="background:var(--sky-soft);color:var(--sky)"><svg class="i"><use href="#i-scale"/></svg></span>Assets &amp; liabilities</h2>
     </div>
-    <p class="lead">What you own, what you owe, and everything you have earned. Everything ticks live.</p>
+    <p class="lead">What you own and owe, updated live.</p>
     <div class="tiles" id="tiles">
       <div class="tile n"><span class="chip" aria-hidden="true"></span><span class="brandmark" aria-hidden="true">Money Quest</span><div class="t-l"><svg class="i"><use href="#i-scale"/></svg>Net worth</div><div class="t-v" id="tN">0</div><div class="t-s" id="tNi"></div><div class="t-d" id="tNd"></div></div>
       <div class="tile a"><span class="chip" aria-hidden="true"></span><span class="brandmark" aria-hidden="true">Money Quest</span><div class="t-l"><svg class="i"><use href="#i-up"/></svg>Assets</div><div class="t-v" id="tA">0</div><div class="t-s" id="tAi"></div><div class="t-d" id="tAd"></div></div>
@@ -904,7 +1124,7 @@ body.settings .drawer{transform:none}
       <h2 id="trH"><span class="ic" style="background:var(--sky-soft);color:var(--sky)"><svg class="i"><use href="#i-chart"/></svg></span>Trend</h2>
       <span class="tag" id="trTag">Next 12 months</span>
     </div>
-    <p class="lead">Net worth over time. The solid line is what the app recorded each day you opened it; the dashed line is the projection.</p>
+    <p class="lead">Recorded each day you open the app, projected 12 months ahead.</p>
     <div class="trend-wrap">
       <div class="chart" id="trChart" role="img" aria-label="Net worth trend"></div>
       <div class="ctip" id="trTip" hidden></div>
@@ -954,7 +1174,7 @@ body.settings .drawer{transform:none}
     <section class="card qd-hero" aria-label="Progress">
       <div class="qd-ring">
         <svg viewBox="0 0 240 240" aria-hidden="true">
-          <defs><linearGradient id="qdGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#C9B8EA"/><stop offset="1" style="stop-color:var(--lav)"/></linearGradient></defs>
+          <defs><linearGradient id="qdGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ink)"/><stop offset="1" style="stop-color:var(--ink)"/></linearGradient></defs>
           <g id="qdTicks"></g>
           <circle class="qd-trk" cx="120" cy="120" r="96"/>
           <circle class="qd-arc" id="qdArc" cx="120" cy="120" r="96" transform="rotate(-90 120 120)" stroke-dasharray="603.19" stroke-dashoffset="603.19"/>
@@ -981,7 +1201,7 @@ body.settings .drawer{transform:none}
       <div class="qd-jar">
         <svg viewBox="0 0 160 214" aria-hidden="true">
           <defs><clipPath id="qdJarClip"><path d="M48 36 h64 v10 q0 6 8 11 q20 12 20 36 v86 q0 24 -24 24 h-72 q-24 0 -24 -24 v-86 q0 -24 20 -36 q8 -5 8 -11 z"/></clipPath>
-            <linearGradient id="qdLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#B4DABD"/><stop offset="1" style="stop-color:var(--sage)"/></linearGradient></defs>
+            <linearGradient id="qdLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sage) 55%,var(--surface))"/><stop offset="1" style="stop-color:var(--sage)"/></linearGradient></defs>
           <g clip-path="url(#qdJarClip)"><rect class="qd-jar-bg" x="0" y="0" width="160" height="214"/>
             <g id="qdLiqG" transform="translate(0,200)"><g class="qd-wave"><path d="M-160 0 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 v230 h-480 z" fill="url(#qdLiq)"/></g></g></g>
           <path class="qd-jar-line" d="M48 36 h64 v10 q0 6 8 11 q20 12 20 36 v86 q0 24 -24 24 h-72 q-24 0 -24 -24 v-86 q0 -24 20 -36 q8 -5 8 -11 z"/>
@@ -1602,9 +1822,8 @@ function greetSky(now){
 }
 function greet(now,today){
   const i=greetSky(now);
-  $('#greetH').textContent=['Still up?','Good morning.','Good afternoon.','Good evening.','Good night.'][i];
-  const line=i===0||i>=3?'Clock out. Your money keeps working while you rest.':i===1?'A fresh day, already adding up.':'Steady progress, one second at a time.';
-  $('#greetP').innerHTML=`You've added <b>${one(today)}</b> today. ${line}`;
+  $('#greetH').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  $('#greetP').innerHTML=`${['Working late','Good morning','Good afternoon','Good evening','Good night'][i]}. You’ve added <b>${one(today)}</b> today.`;
 }
 
 /* ================= main loop ================= */
@@ -1745,7 +1964,7 @@ function toast(ic,title,sub){
 
 /* ================= gentle particles ================= */
 const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],running=false,lastT=0;
-const COLS=['#E9C46A','#C9B8EA','#BFD9C3','#F2C6A6','#A9C8E2','#EFC2C7'];
+const COLS=['#D8B661','#3150D4','#0F7A55','#111318','#B45309','#9AA1AD'];
 function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);}
 size();addEventListener('resize',size);
 function burst(x,y,n,pow,coins){
