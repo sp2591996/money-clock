@@ -1164,6 +1164,222 @@ html.privacy .hspark-l b{filter:blur(6px)}
 @media (prefers-reduced-motion:reduce){
   .sc-sun-g,.sc-day.today i,.sc-dot.now,.qd-scene.glow .sc-dot.coin,.sc-pill.next,.sc-walk-halo,.qd.opening .qd-wrap>*,.qd-ring.pulse svg,.sc-shake{animation:none}
 }
+
+/* ===== v6: quest page — one hero stage, no repeats ===== */
+.qd{background:var(--bg)}
+.qd-top{background:var(--top-bg);gap:10px;padding:8px max(12px,calc((100% - 980px)/2 + 12px));min-height:60px}
+.qd-back{flex:none}
+.qd-title{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.qd-title h1{font-family:var(--head);font-style:normal;font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.qd-title .q-badge{flex:none}
+.qd-nav{margin-left:0;flex:none}
+#qdEdit:not([hidden])+.qd-nav{margin-left:0}
+.qd-wrap{max-width:980px;padding:16px 16px calc(40px + env(safe-area-inset-bottom));display:grid;gap:14px}
+
+/* stage */
+.qd-stage{--stg:linear-gradient(135deg,#052A33 0%,#0E6E86 100%);position:relative;isolation:isolate;overflow:hidden;border-radius:22px;min-height:320px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);color:#fff;background:var(--stg);
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 60px -36px rgba(8,10,40,.7);transition:background 1.2s linear}
+.qd-stage::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 80% at 0% 0%,rgba(255,255,255,.16),transparent 55%),radial-gradient(80% 60% at 100% 100%,rgba(0,0,0,.28),transparent 60%)}
+.qd-stage::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.qd-stage[data-k=week]{--stg:linear-gradient(135deg,#14123F 0%,#2C2790 55%,#4A44C8 100%)}
+.qd-stage[data-k=pay]{--stg:linear-gradient(135deg,#1E1503 0%,#5A3F07 55%,#8C6512 100%)}
+.qd-stage[data-k=emi]{--stg:linear-gradient(135deg,#2A070C 0%,#7A1820 55%,#B0302F 100%)}
+.qd-stage[data-k=due]{--stg:linear-gradient(135deg,#2A0620 0%,#7C0F4C 55%,#B3196F 100%)}
+.qd-stage[data-k=nw]{--stg:linear-gradient(135deg,#06121F 0%,#0E2C47 55%,#18506F 100%)}
+.qd-stage.is-done{--stg:linear-gradient(135deg,#052619 0%,#0A5A3D 55%,#12855A 100%)}
+.st-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.st-fg{position:relative;z-index:2;padding:30px 0 28px 30px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-width:0}
+.st-lbl{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.74)}
+.st-cd{display:flex;align-items:baseline;font-size:clamp(42px,5.6vw,64px);font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 2px 24px rgba(0,0,0,.18)}
+.od{display:inline-block;height:1em;overflow:hidden;line-height:1}
+.od-s{display:block;transition:transform .75s var(--spring,cubic-bezier(.2,.8,.2,1));will-change:transform}
+.od-s span{display:block;height:1em;line-height:1}
+.od-x{display:inline-block;line-height:1}
+.od-x.u{font-size:.5em;font-weight:500;opacity:.72;margin:0 .08em 0 .04em;align-self:baseline}
+.st-prog{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:8px;max-width:400px;margin-top:6px}
+.st-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.st-bar i{display:block;height:100%;width:0;border-radius:2px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.6)}
+.st-prog b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+.st-ends{grid-column:1;display:flex;justify-content:space-between;gap:10px;font-size:12px;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+.st-scene{position:relative;min-height:320px}
+.qd-stage.pulse{animation:stPulse 1s var(--spring,ease-out)}
+@keyframes stPulse{35%{transform:scale(1.012);box-shadow:0 0 0 3px rgba(255,255,255,.35),0 30px 70px -30px color-mix(in srgb,var(--qc) 80%,transparent)}}
+.qd.opening .st-fg>*{animation:stIn .9s var(--spring,ease-out) both}
+.qd.opening .st-fg>*:nth-child(2){animation-delay:.06s}
+.qd.opening .st-fg>*:nth-child(3){animation-delay:.12s}
+.qd.opening .qd-wrap>section:not(.qd-stage),.qd.opening .qd-more{animation:stIn .9s var(--spring,ease-out) .14s both}
+@keyframes stIn{from{opacity:0;transform:translateY(16px)}}
+
+/* workday sky */
+.star{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8);animation:tw var(--d) ease-in-out var(--dl) infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.shoot{position:absolute;top:12%;left:70%;width:120px;height:1.5px;background:linear-gradient(90deg,rgba(255,255,255,.95),transparent);transform:rotate(-24deg);opacity:0;animation:shoot 11s ease-in 3s infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-24deg)}2%{opacity:1}7%{opacity:0;transform:translate(-260px,116px) rotate(-24deg)}100%{opacity:0}}
+.cloud{position:absolute;height:34px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(10px);animation:drift linear infinite}
+.cloud.c1{top:16%;width:180px;left:-20%;animation-duration:95s}
+.cloud.c2{top:34%;width:120px;left:-30%;animation-duration:130s;animation-delay:-60s;opacity:.7}
+.cloud.c3{top:8%;width:240px;left:-40%;animation-duration:160s;animation-delay:-110s;opacity:.5}
+@keyframes drift{to{transform:translateX(170vw)}}
+.wd-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wd-arc path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.wd-arc .a0{stroke:rgba(255,255,255,.28);stroke-width:1.25}
+.wd-arc .a1{stroke:rgba(255,255,255,.95);stroke-width:2;filter:drop-shadow(0 0 4px rgba(255,255,255,.7))}
+.wd-orb{position:absolute;left:6%;top:86%;transform:translate(-50%,-50%);border-radius:50%;z-index:1}
+.wd-orb.sun{width:42px;height:42px;background:radial-gradient(circle,#FFFDF0 0,#FFEFB8 40%,#FFD36B 100%);
+  box-shadow:0 0 0 8px rgba(255,236,170,.22),0 0 46px 16px rgba(255,214,120,.55),0 0 150px 60px rgba(255,190,100,.28)}
+.wd-orb.sun::before{content:'';position:absolute;inset:-34px;border-radius:50%;opacity:.5;
+  background:repeating-conic-gradient(rgba(255,240,200,.55) 0 4deg,transparent 4deg 18deg);
+  -webkit-mask:radial-gradient(circle,transparent 34%,#000 36%,transparent 72%);mask:radial-gradient(circle,transparent 34%,#000 36%,transparent 72%);animation:rays 40s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+.wd-orb.moon{width:40px;height:40px;box-shadow:inset -11px 5px 0 0 #F3F0DE;filter:drop-shadow(0 0 16px rgba(243,240,222,.55))}
+.hills{position:absolute;left:-95%;width:195%;bottom:0;height:24%;z-index:2}
+.hills .h1{fill:rgba(10,14,40,.28)}
+.hills .h2{fill:rgba(8,10,30,.42)}
+.wd-hr{position:absolute;top:89.5%;transform:translateX(-50%);font-size:11px;font-weight:500;color:rgba(255,255,255,.7);z-index:3;font-variant-numeric:tabular-nums}
+
+/* workweek */
+.ww{position:absolute;inset:30px 30px 28px 10px;display:flex;gap:12px}
+.ww-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ww-cap{position:relative;flex:1;width:100%;max-width:48px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+.ww-cap i{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:inherit;background:linear-gradient(180deg,#FFFFFF 0%,#C9CCFF 60%,#9AA0FF 100%);box-shadow:0 0 20px rgba(180,186,255,.6)}
+.ww-col.is-today .ww-cap{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.65),0 0 30px rgba(165,172,250,.55)}
+.ww-col.is-today .ww-cap i::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(255,255,255,.85) 50%,transparent 100%);background-size:100% 240%;animation:shim 2.4s linear infinite;mix-blend-mode:overlay}
+@keyframes shim{from{background-position:0 120%}to{background-position:0 -120%}}
+.ww-col small{display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.25;color:rgba(255,255,255,.62)}
+.ww-col small b{font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
+.ww-col.is-today small,.ww-col.is-today small b{color:#fff}
+.ww-col.wkend{flex:.8}
+.ww-col.wkend .ww-cap{background:transparent;box-shadow:none;outline:1.5px dashed rgba(255,255,255,.28);outline-offset:-2px}
+.ww-col.wkend.on .ww-cap{outline-color:rgba(110,231,183,.8);background:radial-gradient(circle at 50% 70%,rgba(110,231,183,.45),rgba(110,231,183,.08));box-shadow:0 0 30px rgba(110,231,183,.35)}
+
+/* payday */
+.pay{position:absolute;inset:0;display:grid;place-items:center;perspective:700px}
+.pay svg{position:absolute;width:min(260px,82%);aspect-ratio:1;height:auto}
+.pay .tk{stroke:rgba(255,255,255,.2);stroke-width:3.2;stroke-linecap:round;transition:stroke .5s}
+.pay .tk.on{stroke:#FFE39A}
+.pay .tk.now{stroke:#fff;animation:tkp 1.4s ease-in-out infinite}
+@keyframes tkp{50%{opacity:.35}}
+.coin{position:relative;width:min(124px,38%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transform-style:preserve-3d;
+  background:radial-gradient(circle at 32% 28%,#FFF8D9 0,#F6D27A 30%,#D9A233 62%,#9A6A0C 100%);
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.22),inset 0 0 0 9px rgba(140,95,10,.35),inset 0 -12px 20px rgba(70,40,0,.45),0 28px 44px -16px rgba(0,0,0,.65);
+  animation:coinIn 1s var(--spring,ease-out) both,coinSpin 9s cubic-bezier(.45,0,.55,1) 1.2s infinite}
+.coin span{font-size:clamp(16px,2.4vw,22px);font-weight:700;letter-spacing:.06em;color:rgba(96,62,0,.78);text-shadow:0 1px 0 rgba(255,240,200,.7)}
+.coin::after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.65) 50%,transparent 62%);background-size:260% 100%;animation:shine 4.5s ease-in-out infinite}
+@keyframes coinIn{from{transform:scale(.4) rotateY(-120deg);opacity:0}}
+@keyframes coinSpin{0%,72%{transform:rotateY(0)}86%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+@keyframes shine{0%,40%{background-position:120% 0}70%,100%{background-position:-20% 0}}
+.pay.glow .coin{animation:coinIn 1s var(--spring,ease-out) both,coinSpin 9s cubic-bezier(.45,0,.55,1) 1.2s infinite,coinGlow 1.8s ease-in-out infinite}
+@keyframes coinGlow{50%{filter:drop-shadow(0 0 26px rgba(255,214,110,.9))}}
+
+/* emi */
+.emi{position:absolute;inset:30px 30px 28px 10px;display:flex;flex-direction:column;gap:10px}
+.emi svg{flex:1;width:100%;height:100%;min-height:0}
+.emi .b{fill:rgba(255,255,255,.16);transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s var(--spring,ease-out) both}
+.emi .b.paid{fill:rgba(255,255,255,.88)}
+.emi .b.next{fill:#fff;animation:grow .9s var(--spring,ease-out) both,tkp 1.4s ease-in-out 1s infinite}
+@keyframes grow{from{transform:scaleY(0)}}
+.emi-l{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.65)}
+
+/* one-time payment */
+.dueb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.cal{width:136px;border-radius:18px;overflow:hidden;text-align:center;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),0 26px 44px -20px rgba(0,0,0,.7);animation:coinIn .9s var(--spring,ease-out) both}
+.cal b{display:block;padding:8px 0;background:rgba(255,255,255,.94);color:#9C1460;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.cal strong{display:block;font-size:60px;font-weight:600;line-height:1;letter-spacing:-.03em;padding:14px 0 6px;font-variant-numeric:tabular-nums}
+.cal small{display:block;font-size:12px;color:rgba(255,255,255,.75);padding-bottom:14px}
+.dstrip{display:flex;gap:6px}
+.dc{display:flex;flex-direction:column;align-items:center;gap:5px;width:20px;font-size:10px;font-weight:600;color:rgba(255,255,255,.5)}
+.dc i{display:block;width:100%;height:5px;border-radius:3px;background:rgba(255,255,255,.22)}
+.dc.is-today{color:#fff}.dc.is-today i{background:#fff}
+.dc.is-due{color:#FFC2E1}.dc.is-due i{background:#FF8CC8;box-shadow:0 0 12px #FF8CC8}
+.dc.gap{justify-content:flex-start}
+.dueb.urgent .cal{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 0 0 0 rgba(255,140,200,.6),0 26px 44px -20px rgba(0,0,0,.7);animation:coinIn .9s var(--spring,ease-out) both,calPulse 2.2s ease-out 1s infinite}
+@keyframes calPulse{0%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 0 0 0 rgba(255,140,200,.55),0 26px 44px -20px rgba(0,0,0,.7)}100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 0 0 22px rgba(255,140,200,0),0 26px 44px -20px rgba(0,0,0,.7)}}
+.sc-shake{animation:scShake .6s ease-in-out 2!important}
+
+/* own quest */
+.qp{position:absolute;inset:22px 26px 22px 8px}
+.qp svg{width:100%;height:100%;overflow:visible}
+.qp .base{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2;stroke-linecap:round;stroke-dasharray:.5 7}
+.qp .tr{fill:none;stroke:url(#qpg);stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+.qp .pole{stroke:rgba(255,255,255,.8);stroke-width:1.5}
+.qp .fl{fill:#fff;opacity:.9}
+.qp .head{fill:#fff;filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px rgba(160,230,255,.9))}
+.qp .halo{fill:#fff;opacity:.2;transform-box:fill-box;transform-origin:center;animation:halo 2s ease-out infinite}
+@keyframes halo{from{transform:scale(.5);opacity:.45}to{transform:scale(2.1);opacity:0}}
+
+/* net worth */
+.nwc{position:absolute;inset:30px 30px 28px 10px}
+.nwc svg{width:100%;height:100%}
+.nwc .z{stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
+.nwc .ar{fill:url(#nwg)}
+.nwc .ps{fill:none;stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.nwc .fu{fill:none;stroke:rgba(255,255,255,.7);stroke-width:2;stroke-dasharray:4 6;vector-effect:non-scaling-stroke}
+.nwc .nwr{transform-box:fill-box;transform-origin:0 50%;animation:wipe 1.4s cubic-bezier(.3,.7,.2,1) both}
+@keyframes wipe{from{transform:scaleX(0)}}
+.nw-z{position:absolute;right:0;transform:translateY(-130%);font-size:11px;color:rgba(255,255,255,.6)}
+.nw-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:dotP 2s ease-out infinite}
+@keyframes dotP{to{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+
+/* facts + money */
+.qd-facts,.qd-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.qd-facts{padding:0;overflow:hidden}
+.qx{padding:18px 22px;min-width:0;border-left:1px solid var(--line)}
+.qx:first-child{border-left:0}
+.qx small{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.qx b{display:block;color:var(--ink);font-size:20px;font-weight:600;letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qd-cash{padding:18px 0 0}
+.qd-cash h3{font-size:13px;font-weight:600;color:var(--muted);padding:0 22px 4px}
+.qd-kv{grid-template-columns:repeat(4,minmax(0,1fr))}
+.qd-kv .qx b{font-size:17px}
+.qd-more{padding:0;overflow:hidden}
+.qd-more summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;font-size:13px;font-weight:600;color:var(--muted);min-height:48px}
+.qd-more summary::-webkit-details-marker{display:none}
+.qd-more summary::after{content:'';width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .3s var(--spring,ease)}
+.qd-more[open] summary::after{transform:rotate(-135deg)}
+.qd-ut{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.qd-ut th,.qd-ut td{padding:10px 22px;border-top:1px solid var(--line);text-align:right;font-size:14px}
+.qd-ut thead th{font-size:12px;font-weight:600;color:var(--muted)}
+.qd-ut th:first-child{text-align:left;font-weight:500;color:var(--muted)}
+.qd-ut td{font-weight:600}
+
+@media (max-width:760px){
+  .qd-kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qd-kv .qx:nth-child(3){border-left:0}
+  .qd-kv .qx:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .qd-back span,.qd-nav small{display:none}
+  .qd-back{padding:6px 10px;min-width:44px;justify-content:center}
+  .qd-nav .icon-btn{width:44px;height:44px}
+  .qd-title h1{font-size:16px}
+  .qd-wrap{padding:12px 12px calc(32px + env(safe-area-inset-bottom));gap:12px}
+  .qd-stage{grid-template-columns:1fr;grid-template-rows:200px auto;min-height:0;border-radius:20px}
+  .st-scene{order:-1;min-height:200px}
+  .st-fg{padding:6px 20px 22px}
+  .st-prog{max-width:none}
+  .hills{left:0;width:100%;height:26%}
+  .ww,.emi,.nwc{inset:22px 20px 14px}
+  .qp{inset:18px 20px 10px}
+  .pay svg{width:min(190px,80%)}
+  .coin{width:min(92px,36%)}
+  .cal{width:112px}.cal strong{font-size:46px;padding:10px 0 4px}
+  .dueb{gap:12px}
+  .qd-facts,.qd-kv{grid-template-columns:1fr}
+  .qx,.qd-kv .qx:nth-child(3){display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 18px;border-left:0;border-top:1px solid var(--line)}
+  .qx:first-child{border-top:0}
+  .qx small{margin:0}
+  .qx b,.qd-kv .qx b{font-size:16px}
+  .qd-cash h3{padding:0 18px 6px}
+  .qd-more summary{padding:14px 18px}
+  .qd-ut th,.qd-ut td{padding:10px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .star,.shoot,.cloud,.wd-orb.sun::before,.ww-col.is-today .ww-cap i::after,.pay .tk.now,.coin,.coin::after,.pay.glow .coin,.emi .b,.cal,.dueb.urgent .cal,.qp .halo,.nwc .nwr,.nw-dot,.qd-stage.pulse,.qd.opening .st-fg>*,.qd.opening .qd-wrap>section,.od-s{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -1414,67 +1630,26 @@ html.privacy .hspark-l b{filter:blur(6px)}
 <!-- QUEST DETAIL -->
 <div class="qd" id="qd" role="dialog" aria-modal="true" aria-labelledby="qdName" hidden>
   <div class="qd-top">
-    <button class="qd-back" id="qdBack"><svg class="i"><use href="#i-left"/></svg>Back</button>
-    <span class="q-badge" id="qdBadge"></span>
+    <button class="qd-back" id="qdBack" aria-label="Back"><svg class="i"><use href="#i-left"/></svg><span>Back</span></button>
+    <div class="qd-title"><h1 id="qdName"></h1><span class="q-badge" id="qdBadge"></span></div>
     <button class="btn mini ghost" id="qdEdit" hidden><svg class="i"><use href="#i-pencil"/></svg>Edit</button>
     <div class="qd-nav"><button class="icon-btn" id="qdPrev" aria-label="Previous quest"><svg class="i"><use href="#i-left"/></svg></button><small id="qdPos"></small><button class="icon-btn" id="qdNext" aria-label="Next quest"><svg class="i"><use href="#i-right"/></svg></button></div>
   </div>
   <div class="qd-wrap">
-    <div class="qd-head"><h1 id="qdName"></h1><p id="qdRange"></p></div>
-    <section class="card qd-scene" id="qdScene" aria-label="Overview"></section>
-    <section class="card qd-hero" aria-label="Progress">
-      <div class="qd-ring">
-        <svg viewBox="0 0 240 240" aria-hidden="true">
-          <defs><linearGradient id="qdGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ink)"/><stop offset="1" style="stop-color:var(--ink)"/></linearGradient></defs>
-          <g id="qdTicks"></g>
-          <circle class="qd-trk" cx="120" cy="120" r="96"/>
-          <circle class="qd-arc" id="qdArc" cx="120" cy="120" r="96" transform="rotate(-90 120 120)" stroke-dasharray="603.19" stroke-dashoffset="603.19"/>
-          <g id="qdSweep"><path class="qd-sweep" d="M49.81 30.17 A114 114 0 0 1 120.00 6.00"/><circle class="qd-sweep-dot" cx="120" cy="6" r="3.5"/></g>
-          <circle class="qd-dot" id="qdDot" r="8" cx="120" cy="24"/>
-        </svg>
-        <div class="qd-ctr"><b id="qdPct">0%</b><small>of the time has passed</small><span id="qdPctL"></span><small>still to go</small></div>
+    <section class="qd-stage" id="qdStage" aria-label="Progress">
+      <div class="st-bg" id="stBg" aria-hidden="true"></div>
+      <div class="st-fg">
+        <small class="st-lbl" id="stLbl"></small>
+        <div class="st-cd" id="stCd" role="timer"></div>
+        <div class="st-prog"><div class="st-bar"><i id="stFill"></i></div><b id="stPct"></b>
+          <div class="st-ends"><span id="stA"></span><span id="stB"></span></div></div>
       </div>
-      <div class="qd-side">
-        <small class="qd-lbl" id="qdCdL">Time left</small>
-        <div class="q-cd qd-cd" id="qdCd"></div>
-        <div class="qd-tl">
-          <div class="qd-tl-bar"><i id="qdTlFill"></i><span class="qd-now" id="qdTlNow"></span></div>
-          <div class="qd-tl-lab"><span><b>Start</b><span id="qdTlA"></span></span><span><b>End</b><span id="qdTlB"></span></span></div>
-        </div>
-        <p class="qd-note" id="qdNote"></p>
-      </div>
+      <div class="st-scene" id="stScene" aria-hidden="true"></div>
     </section>
-    <div class="qd-cols">
-      <section class="card qd-box p"><h3><span class="qd-sw"></span>Time passed<b id="qdP2"></b></h3><div class="qd-units" id="qdUP"></div></section>
-      <section class="card qd-box l"><h3><span class="qd-sw"></span>Time remaining<b id="qdL2"></b></h3><div class="qd-units" id="qdUL"></div></section>
-    </div>
-    <section class="card qd-money" aria-label="Money">
-      <div class="qd-jar">
-        <svg viewBox="0 0 160 214" aria-hidden="true">
-          <defs><clipPath id="qdJarClip"><path d="M48 36 h64 v10 q0 6 8 11 q20 12 20 36 v86 q0 24 -24 24 h-72 q-24 0 -24 -24 v-86 q0 -24 20 -36 q8 -5 8 -11 z"/></clipPath>
-            <linearGradient id="qdLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--sage) 55%,var(--surface))"/><stop offset="1" style="stop-color:var(--sage)"/></linearGradient></defs>
-          <g clip-path="url(#qdJarClip)"><rect class="qd-jar-bg" x="0" y="0" width="160" height="214"/>
-            <g id="qdLiqG" transform="translate(0,200)"><g class="qd-wave"><path d="M-160 0 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 v230 h-480 z" fill="url(#qdLiq)"/></g></g></g>
-          <path class="qd-jar-line" d="M48 36 h64 v10 q0 6 8 11 q20 12 20 36 v86 q0 24 -24 24 h-72 q-24 0 -24 -24 v-86 q0 -24 20 -36 q8 -5 8 -11 z"/>
-          <rect class="qd-lid" x="40" y="22" width="80" height="16" rx="6"/>
-          <text class="qd-jar-pct" id="qdJarPct" x="80" y="150" text-anchor="middle"></text>
-          <g id="qdCoins"></g>
-        </svg>
-      </div>
-      <div>
-        <h3>Money across this quest</h3>
-        <p class="qd-rate" id="qdRate"></p>
-        <div class="qd-mgrid">
-          <div class="qd-m so"><small>Salary earned so far</small><div id="qdSalSo"></div></div>
-          <div class="qd-m to"><small>Salary still to come</small><div id="qdSalTo"></div></div>
-          <div class="qd-m so"><small>Saved so far, after EMIs &amp; expenses</small><div id="qdSavSo"></div></div>
-          <div class="qd-m to"><small>Still to save by the end</small><div id="qdSavTo"></div></div>
-          <div class="qd-m"><small>Net worth now</small><div id="qdNwNow"></div></div>
-          <div class="qd-m"><small>Net worth at the end</small><div id="qdNwEnd"></div></div>
-        </div>
-      </div>
-    </section>
-    <section class="card qd-extra" id="qdExtraBox" hidden><h3>Details</h3><div id="qdExtra"></div></section>
+    <section class="card qd-facts" id="qdFacts" aria-label="Key facts"></section>
+    <section class="card qd-cash" aria-label="Money across this quest"><h3>Money across this quest</h3><div class="qd-kv" id="qdCash"></div></section>
+    <details class="card qd-more" id="qdMore"><summary>Time in other units</summary>
+      <table class="qd-ut"><thead><tr><th scope="col">Unit</th><th scope="col">Passed</th><th scope="col">Remaining</th></tr></thead><tbody id="qdUnits"></tbody></table></details>
   </div>
 </div>
 
@@ -2481,37 +2656,150 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#in
 
 
 /* ================= quest detail ================= */
-const QD_UNITS=[['mo','Months',30.436875*DAY,4],['w','Weeks',7*DAY,4],['d','Days',DAY,4],['h','Hours',36e5,4],['mi','Minutes',6e4,2],['s','Seconds',1e3,2]];
-const qdNum=(v,dp)=>{const [i,f]=fNum(v,dp).split('.');return f?`${i}<span class="frac">.${f}</span>`:i;};
+const QD_UNITS=[['mo','Months',30.436875*DAY,4],['w','Weeks',7*DAY,4],['d','Days',DAY,4],['h','Hours',36e5,2],['mi','Minutes',6e4,1],['s','Seconds',1e3,0]];
 function qBadge(q){return q.kind==='work'?(q.on?q.unit:'Off'):q.kind==='pay'?'Payday':q.kind==='emi'?'EMI':q.kind==='due'?'Payment':q.kind==='nw'?'Goal':q.done?'Cleared':'Quest';}
 const fDT=t=>new Date(t).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-let qdIntro=0,qdMile=null,qdSrc=null,qdCloseAn=null,qdId=null,qdQ=null,qdQAt=0,qdRaf=0,qdSec=-1,qdMoneyAt=0,qdRet=null,qdNwEnd=0;
-const qdEl={};
-(function(){let g='';for(let i=0;i<60;i++){const a=(i*6-90)*Math.PI/180,r1=i%5?110:107,r2=116;
-  g+=`<line class="qd-tick${i%5?'':' big'}" x1="${(120+r1*Math.cos(a)).toFixed(2)}" y1="${(120+r1*Math.sin(a)).toFixed(2)}" x2="${(120+r2*Math.cos(a)).toFixed(2)}" y2="${(120+r2*Math.sin(a)).toFixed(2)}"/>`;}
-  $('#qdTicks').innerHTML=g;
-  $('#qdCd').innerHTML=SEGS.map(([k,l])=>`<div class="seg" data-seg="${k}"><b>0</b><small>${l}</small></div>`).join('');
-  const u=p=>QD_UNITS.map(([k,l])=>`<div class="qd-u"><b id="qd${p}-${k}">0.00</b><small>${l}</small></div>`).join('');
-  $('#qdUP').innerHTML=u('P');$('#qdUL').innerHTML=u('L');
-  ['qdPct','qdPctL','qdP2','qdL2','qdArc','qdDot','qdSweep','qdTlFill','qdTlNow','qdNote','qdCdL','qdLiqG','qdJarPct','qdCoins','qdRate','qdSalSo','qdSalTo','qdSavSo','qdSavTo','qdNwNow','qdNwEnd','qdExtra','qdExtraBox']
-    .forEach(id=>qdEl[id]=document.getElementById(id));
-  qdEl.ticks=[...document.querySelectorAll('#qdTicks line')];
-  QD_UNITS.forEach(([k])=>{qdEl['P'+k]=document.getElementById('qdP-'+k);qdEl['L'+k]=document.getElementById('qdL-'+k);});
-})();
+let qdIntro=0,qdMile=null,qdSrc=null,qdCloseAn=null,qdId=null,qdQ=null,qdQAt=0,qdRaf=0,qdSec=-1,qdRet=null,qdK='',qdUAt=0;
 const qdFind=id=>questView().find(x=>x.id===id);
+const qdSet=(id,h)=>{const e=document.getElementById(id);if(e&&e.innerHTML!==String(h))e.innerHTML=h;};
+const SPRING=window.CSS&&CSS.supports&&CSS.supports('transition-timing-function','linear(0, 1)')
+  ?'linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.2%, 1)'
+  :'cubic-bezier(.2,.8,.2,1)';
+document.documentElement.style.setProperty('--spring',SPRING);
+$('#qdUnits').innerHTML=QD_UNITS.map(([k,l])=>`<tr><th scope="row">${l}</th><td id="uP-${k}"></td><td id="uL-${k}"></td></tr>`).join('');
+/* short moment: weekday + time when close, else a date */
+const fE=t=>Math.abs(t-Date.now())<6*DAY?new Date(t).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'}).replace(',',''):new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const qKey=q=>q.kind==='work'?(q.unit==='Workday'?'day':'week'):q.kind||'quest';
+
+/* odometer: each digit is a rolling strip */
+function odo(el,str){
+  if(el.dataset.s===str)return;const old=el.dataset.s||'',shape=x=>x.replace(/\d/g,'0');
+  if(shape(old)!==shape(str)){
+    el.innerHTML=[...str].map(c=>/\d/.test(c)?`<span class="od"><span class="od-s">${'0123456789'.split('').map(d=>`<span>${d}</span>`).join('')}</span></span>`:`<span class="od-x${/[a-z]/.test(c)?' u':''}">${c===' '?'&nbsp;':c}</span>`).join('');
+    el.querySelectorAll('.od-s').forEach(x=>x.style.transition='none');}
+  [...str].forEach((c,i)=>{if(/\d/.test(c))el.children[i].firstChild.style.transform=`translateY(${-c*10}%)`;});
+  if(shape(old)!==shape(str)){void el.offsetWidth;el.querySelectorAll('.od-s').forEach(x=>x.style.transition='');}
+  el.dataset.s=str;el.setAttribute('aria-label',str);
+}
+const cdStr=ms=>{const t=Math.max(0,Math.floor(ms/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),x=t%60,p=v=>String(v).padStart(2,'0');
+  return (d?d+'d ':'')+p(h)+':'+p(m)+':'+p(x);};
+
+/* ---------- colour helpers ---------- */
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mixH=(a,b,t)=>'#'+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+function ramp(keys,p){for(let i=1;i<keys.length;i++)if(p<=keys[i][0]){const [p0,a0,b0]=keys[i-1],[p1,a1,b1]=keys[i],t=(p-p0)/((p1-p0)||1);return [mixH(a0,a1,t),mixH(b0,b1,t)];}const k=keys[keys.length-1];return [k[1],k[2]];}
+const SKY_DAY=[[0,'#A24A78','#F09A6A'],[.22,'#3F79C8','#A9CBEE'],[.5,'#2B6FC4','#8FC2F0'],[.8,'#3D62B0','#E9B08A'],[1,'#3A2F86','#E0745A']];
+const SKY_NIGHT=[[0,'#3A2F86','#C96A6A'],[.1,'#141A45','#2C2E66'],[.5,'#0A0F2E','#1E2250'],[.9,'#141A45','#2C2E66'],[1,'#2E4F9C','#E89A7A']];
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const arcPt=f=>[50-44*Math.cos(Math.PI*f),86-70*Math.sin(Math.PI*f)];
+
+/* ---------- scenes ---------- */
+function stBuild(q){
+  const k=qKey(q),bg=$('#stBg'),sc=$('#stScene'),now=Date.now();let b='',h='';
+  if(k==='day'){
+    if(!q.on){sd=11;for(let i=0;i<54;i++)b+=`<i class="star" style="left:${(rnd()*100).toFixed(1)}%;top:${(rnd()*70).toFixed(1)}%;--s:${(1+rnd()*1.8).toFixed(1)}px;--d:${(2.4+rnd()*4).toFixed(1)}s;--dl:${(-rnd()*6).toFixed(1)}s"></i>`;b+='<i class="shoot"></i>';}
+    else b='<i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>';
+    let hrs='';if(q.on)for(let t=Math.ceil(q.created/36e5)*36e5;t<q.t;t+=36e5){const hr=new Date(t).getHours();if(hr%2||t-q.created<45*6e4||q.t-t<45*6e4)continue;
+      hrs+=`<span class="wd-hr" style="left:${arcPt((t-q.created)/(q.t-q.created))[0].toFixed(2)}%">${hr}:00</span>`;}
+    h=`<svg class="wd-arc" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="a0" d="M6 86 A44 70 0 0 1 94 86"/><path class="a1" id="wdA1" d="M6 86"/></svg>
+      <div class="wd-orb ${q.on?'sun':'moon'}" id="wdOrb"></div>
+      <svg class="hills" viewBox="0 0 400 60" preserveAspectRatio="none"><path class="h1" d="M0 34 C50 18 100 30 150 24 S260 6 320 20 S380 30 400 22 V60 H0Z"/><path class="h2" d="M0 46 C70 34 130 46 210 38 S330 32 400 42 V60 H0Z"/></svg>${hrs}`;
+  }else if(k==='week'){
+    const mon=new Date(q.on?q.created:q.t);mon.setHours(0,0,0,0);
+    h='<div class="ww">'+[0,1,2,3,4].map(i=>{const d=new Date(mon);d.setDate(d.getDate()+i);
+      return `<div class="ww-col" id="ww${i}"><div class="ww-cap"><i></i></div><small>${d.toLocaleDateString('en-GB',{weekday:'short'})}<b>${d.getDate()}</b></small></div>`;}).join('')
+      +`<div class="ww-col wkend${q.on?'':' on'}"><div class="ww-cap"><i></i></div><small>Sat<b>Sun</b></small></div></div>`;
+  }else if(k==='pay'){
+    const n=Math.max(1,Math.round((q.t-q.created)/DAY));let t='';
+    for(let i=0;i<n;i++){const a=(-90+360*(i+.5)/n)*Math.PI/180;t+=`<line class="tk" id="tk${i}" x1="${(100+84*Math.cos(a)).toFixed(2)}" y1="${(100+84*Math.sin(a)).toFixed(2)}" x2="${(100+96*Math.cos(a)).toFixed(2)}" y2="${(100+96*Math.sin(a)).toFixed(2)}"/>`;}
+    h=`<div class="pay" id="payBox"><svg viewBox="0 0 200 200">${t}</svg><div class="coin"><span>${S.cur==='INR'?'₹':'AED'}</span></div></div>`;
+  }else if(k==='emi'){
+    const e=emiData(q.l),per=Math.max(1,Math.ceil(e.tot/40)),bars=[];
+    for(let g=0;g*per<e.tot;g++){const i0=g*per,i1=Math.min(e.tot,i0+per)-1,v=e.bal[i1]/e.orig,st=i1<e.paid?'paid':i0<=e.paid&&e.paid<=i1?'next':'';bars.push([v,st]);}
+    const W=bars.length*10;
+    h=`<div class="emi"><svg viewBox="0 0 ${W} 100" preserveAspectRatio="none">${bars.map(([v,st],i)=>`<rect class="b ${st}" x="${i*10+2}" width="6" y="${(100-Math.max(.02,v)*98).toFixed(2)}" height="${(Math.max(.02,v)*98).toFixed(2)}" style="animation-delay:${i*18}ms"/>`).join('')}</svg>
+      <div class="emi-l"><span>Balance after each EMI</span><span>${per>1?per+' EMIs per bar':''}</span></div></div>`;
+  }else if(k==='due'){
+    const d=new Date(q.t),t0=new Date();t0.setHours(0,0,0,0);const d0=new Date(d);d0.setHours(0,0,0,0);
+    const n=Math.max(0,Math.round((d0-t0)/DAY)),idx=n<=11?[...Array(n+1).keys()]:[0,1,2,3,4,-1,n-5,n-4,n-3,n-2,n-1,n];
+    const cells=idx.map(i=>{if(i<0)return '<span class="dc gap">…</span>';const x=new Date(t0);x.setDate(x.getDate()+i);
+      return `<span class="dc${i===0?' is-today':''}${i===n?' is-due':''}">${x.toLocaleDateString('en-GB',{weekday:'narrow'})}<i></i></span>`;}).join('');
+    h=`<div class="dueb${q.t-now<3*DAY&&q.t>now?' urgent':''}"><div class="cal" id="scCal"><b>${MON[d.getMonth()]} ${d.getFullYear()}</b><strong>${d.getDate()}</strong><small>${d.toLocaleDateString('en-GB',{weekday:'long'})}</small></div><div class="dstrip">${cells}</div></div>`;
+  }else if(k==='nw'){
+    const a=q.created,e=q.t,N=60,pts=[];for(let i=0;i<=N;i++){const t=a+(e-a)*i/N;pts.push([t,netAt(new Date(t))]);}
+    const lo=Math.min(0,...pts.map(p=>p[1])),hi=Math.max(0,...pts.map(p=>p[1])),X=t=>300*(t-a)/(e-a),Y=v=>14+132*(hi-v)/((hi-lo)||1);
+    const nv=netAt(new Date(now)),past=pts.filter(p=>p[0]<=now).concat([[now,nv]]),fut=[[now,nv]].concat(pts.filter(p=>p[0]>now));
+    const d=ps=>ps.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(2)+' '+Y(p[1]).toFixed(2)).join(' ');
+    h=`<div class="nwc"><svg viewBox="0 0 300 160" preserveAspectRatio="none"><defs><linearGradient id="nwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="nwClip"><rect class="nwr" x="0" y="0" width="300" height="160"/></clipPath></defs>
+      <line class="z" x1="0" x2="300" y1="${Y(0).toFixed(2)}" y2="${Y(0).toFixed(2)}"/>
+      <g clip-path="url(#nwClip)"><path class="ar" d="${d(pts)} L300 160 L0 160 Z"/><path class="ps" d="${d(past)}"/><path class="fu" d="${d(fut)}"/></g></svg>
+      <span class="nw-z" style="top:${(Y(0)/1.6).toFixed(2)}%">0</span><i class="nw-dot" style="left:${(X(now)/3).toFixed(2)}%;top:${(Y(nv)/1.6).toFixed(2)}%"></i></div>`;
+  }else{
+    const D='M14 128 C 70 40, 130 150, 180 84 S 250 22, 286 48';
+    const flag=(x,y)=>`<line class="pole" x1="${x}" y1="${y}" x2="${x}" y2="${y-30}"/><path class="fl" d="M${x} ${y-30} l18 6 l-18 6 z"/>`;
+    h=`<div class="qp"><svg viewBox="0 0 300 160"><defs><linearGradient id="qpg" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="286" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+      <path class="base" id="qpBase" d="${D}"/><path class="tr" id="qpTr" d="${D}"/>${flag(14,128)}${flag(286,48)}
+      <circle class="halo" id="qpHalo" r="11"/><circle class="head" id="qpHead" r="5.5"/></svg></div>`;
+  }
+  bg.innerHTML=b;sc.innerHTML=h;
+  const tr=$('#qpTr');if(tr){const L=tr.getTotalLength();tr.dataset.len=L;tr.style.strokeDasharray=L;tr.style.strokeDashoffset=L;}
+  if(k==='due'&&q.t-now<3*DAY&&q.t>now){const key='mq:shake:'+q.id,td=iso(new Date());
+    if(!reduced&&store.raw(key)!==td){try{localStorage.setItem(key,td);}catch(e){}setTimeout(()=>{const c=$('#scCal');if(c)c.classList.add('sc-shake');},650);}}
+}
+/* instalments paid / to come and balance after each (past ones eased linearly from the original amount) */
+function emiData(l){
+  const now=new Date();let paid=0,hh=nextEmi(new Date(fromOf(l)-1),l.day),g=0;while(hh<=now&&g++<1500){paid++;hh=nextEmi(hh,l.day);}
+  const pr=projections(now)[l.id]||{count:0,pts:[]},left=pr.never?0:pr.count,tot=Math.max(1,paid+left),bal0=liabAt(l,now),orig=Math.max(l.orig||0,l.val||0,bal0);
+  const bal=[];for(let i=0;i<paid;i++)bal.push(orig-(orig-bal0)*(i+1)/paid);for(let j=0;j<left;j++)bal.push((pr.pts[j+1]||[0,0])[1]);
+  return {paid,left,tot,orig,bal,bal0,pr};
+}
+/* per-frame motion (positions); pe already includes the opening ease */
+function stFrame(q,pe,ie){
+  const k=qKey(q);
+  if(k==='day'){const [x,y]=arcPt(pe),o=$('#wdOrb'),a=$('#wdA1');if(o){o.style.left=x+'%';o.style.top=y+'%';}if(a)a.setAttribute('d',`M6 86 A44 70 0 0 1 ${x.toFixed(3)} ${y.toFixed(3)}`);}
+  else if(k==='week'){const mon=new Date(q.on?q.created:q.t),now=Date.now(),ik=1-Math.pow(1-ie,3);mon.setHours(0,0,0,0);
+    for(let i=0;i<5;i++){const s=+at(mon,WK_S,i),e=+at(mon,WK_E,i),f=q.on?Math.min(1,Math.max(0,(now-s)/(e-s))):0,c=document.getElementById('ww'+i);if(!c)continue;
+      c.firstChild.firstChild.style.height=(f*ik*100).toFixed(2)+'%';c.classList.toggle('is-today',q.on&&now>=+at(mon,[0,0],i)&&now<+at(mon,[0,0],i+1));}}
+  else if(k==='quest'){const tr=$('#qpTr');if(!tr)return;const L=+tr.dataset.len,pp=q.done?1:pe,pt=$('#qpBase').getPointAtLength(L*pp);
+    tr.style.strokeDashoffset=(L*(1-pp)).toFixed(2);['qpHead','qpHalo'].forEach(id=>{const c=document.getElementById(id);c.setAttribute('cx',pt.x.toFixed(2));c.setAttribute('cy',pt.y.toFixed(2));});}
+}
+/* per-second scene state */
+function stSecond(q,p,now,ik){
+  const k=qKey(q),st=$('#qdStage');
+  if(k==='day'){const [t,b]=ramp(q.on?SKY_DAY:SKY_NIGHT,p);st.style.background=`linear-gradient(180deg,${t} 0%,${b} 100%)`;}
+  else if(k==='pay'){const n=document.querySelectorAll('#stScene .tk').length,cur=Math.min(n-1,Math.floor((now-q.created)/DAY)),shown=ik<1?Math.floor(cur*ik):cur;
+    for(let i=0;i<n;i++){const t=document.getElementById('tk'+i);t.classList.toggle('on',i<shown);t.classList.toggle('now',i===cur&&ik>=1);}
+    const bx=$('#payBox');if(bx)bx.classList.toggle('glow',q.t-now<DAY);}
+}
+/* three facts that the countdown does not already say */
+function qdFacts(q,now){
+  const k=qKey(q),N=new Date(now),dimN=dim(N.getFullYear(),N.getMonth()),perDay=salAED()/dimN,dl=d=>d.toLocaleDateString('en-GB',{weekday:'long'});
+  const dow=(N.getDay()+6)%7,left=dow>4?0:4-dow+(N<at(N,WK_E)?1:0);
+  if(k==='day')return q.on?[['Hours worked',durC(now-q.created)],['Earning per minute',one(perDay/1440,3)],['Workdays left this week',left]]
+    :[['Next workday',dl(new Date(q.t))],['Workdays left this week',left],['Earning per minute',one(perDay/1440,3)]];
+  if(k==='week'){if(!q.on)return [['Week starts',new Date(q.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})],['Work hours next week','45h 00m'],['Earning per hour',one(perDay/24,2)]];
+    const mon=new Date(q.created);mon.setHours(0,0,0,0);let dh=0;for(let i=0;i<5;i++){const s=+at(mon,WK_S,i),e=+at(mon,WK_E,i);dh+=Math.min(1,Math.max(0,(now-s)/(e-s)))*9;}
+    const m=Math.max(0,Math.round((45-dh)*60));return [['Day',dow<5?`${dow+1} of 5`:'—'],['Work hours left',`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`],['Work hours done',(dh/45*100).toFixed(1)+'%']];}
+  if(k==='pay'){const n=Math.max(1,Math.round((q.t-q.created)/DAY));return [['Day of the cycle',`${Math.min(n,Math.floor((now-q.created)/DAY)+1)} of ${n}`],['Salary per day',one(perDay,2)],['Payday falls on',dl(new Date(q.t))]];}
+  if(k==='emi'){const e=emiData(q.l);return [['Paid',`${e.paid} of ${e.pr.never?'?':e.tot}`],['Balance',one(toAED(e.bal0,q.l.cur),0)],['Debt-free',e.pr.payoff?new Date(e.pr.payoff).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'Not yet']];}
+  if(k==='due'){const v=toAED(q.l.val,q.l.cur);return [['Amount',one(v,0)],['Days of salary',perDay>0?(v/perDay).toFixed(1):'—'],['Net worth after',one(netAt(new Date(q.t+1000)),0)]];}
+  if(k==='nw'){const v=netAt(N);return [['Net worth now',one(v,0)],['Still to cover',one(Math.max(0,-v),0)],['Gaining per day',one(netAt(new Date(now+DAY))-v,2)]];}
+  return [['Started',new Date(q.created).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})],['Quest length',durC(q.t-q.created)],['Time in',durC(Math.max(0,Math.min(now,q.t)-q.created))]];
+}
+const QD_LBL={day:q=>q.on?'Until the workday ends':'Until the workday starts',week:q=>q.on?'Until the weekend':'Until the workweek starts',pay:()=>'Until payday',emi:()=>'Until the next EMI',due:()=>'Until it’s due',nw:()=>'Until net worth is balanced',quest:()=>'Time left'};
+
 function qdBuild(q){
   $('#qdName').textContent=q.name;
   $('#qd').style.setProperty('--qc',q.done?'var(--sage)':qColor(q));
   const b=$('#qdBadge');b.textContent=qBadge(q);b.className='q-badge qd-badge-'+(q.kind||'quest');
-  const k=q.kind;b.style.cssText=k==='pay'?'background:var(--gold-soft);color:var(--gold)':k==='emi'?'background:var(--rose-soft);color:var(--rose)':k==='due'?'background:var(--peach-soft);color:var(--peach)':k==='nw'?'background:var(--sky-soft);color:var(--sky)':k==='work'?(q.on?'background:var(--sage-soft);color:var(--sage)':'background:var(--tint);color:var(--muted)'):'';
-  $('#qdRange').innerHTML=`<span>${fDT(q.created)}</span>${icon('right')}<span>${fDT(q.t)}</span>`;
-  $('#qdTlA').textContent=new Date(q.created).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-  $('#qdTlB').textContent=new Date(q.t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-  $('#qdEdit').hidden=!!q.kind;
-  qdEl.qdExtraBox.hidden=!(k==='emi'||k==='due'||k==='nw');
-  document.title=q.name+' · Money Quest';
-  qdSec=-1;qdMoneyAt=0;qdIntro=Date.now();qdMile=null;qdScBuild(q);
+  $('#qdEdit').hidden=!!q.kind;document.title=q.name+' · Money Quest';
+  const st=$('#qdStage'),k=qKey(q);st.dataset.k=k;st.classList.toggle('is-done',!!q.done);st.style.background='';
+  $('#stA').textContent=fE(q.created);$('#stB').textContent=fE(q.t);$('#stCd').dataset.s='';
+  stBuild(q);
+  const f=qdFacts(q,Date.now());$('#qdFacts').innerHTML=f.map((x,i)=>`<div class="qx"><small id="fL${i}"></small><b id="fV${i}"></b></div>`).join('');
+  $('#qdCash').innerHTML=[['Earned so far','cS'],['Still to earn','cT'],['Kept after costs so far','cK'],['Net worth at the end','cE']].map(([l,id])=>`<div class="qx"><small>${l}</small><b id="${id}"></b></div>`).join('');
   const qs=questView(),i=qs.findIndex(x=>x.id===q.id);$('#qdPos').textContent=(i+1)+' / '+qs.length;
+  qdSec=-1;qdIntro=Date.now();qdMile=null;qdK=k;
 }
 function openQD(id,push=true){
   const q=qdFind(id);if(!q)return;const was=!!qdId;
@@ -2526,7 +2814,7 @@ function openQD(id,push=true){
 function closeQD(){
   if(!qdId)return;qdId=null;cancelAnimationFrame(qdRaf);const el=$('#qd');
   if(reduced)el.hidden=true;else{qdCloseAn=el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:180,easing:'ease-in'});qdCloseAn.onfinish=()=>{qdCloseAn=null;if(!qdId)el.hidden=true;};}
-  document.documentElement.classList.remove('qd-open');document.title='Money Quest';qdEl.qdCoins.innerHTML='';
+  document.documentElement.classList.remove('qd-open');document.title='Money Quest';
   if(qdRet&&document.contains(qdRet))qdRet.focus({preventScroll:true});
   else{const c=$('#qList').querySelector('.q-open');if(c)c.focus({preventScroll:true});}
 }
@@ -2538,203 +2826,62 @@ $('#qdBack').onclick=qdLeave;
 $('#qdEdit').onclick=()=>{const id=qdId;qdLeave();setTimeout(()=>editQuest(id),60);};
 addEventListener('popstate',e=>{const id=e.state&&e.state.qd;if(id&&qdFind(id))openQD(id,false);else closeQD();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&qdId){e.preventDefault();qdLeave();}});
-const qdPct=v=>{const s=(Math.min(1,Math.max(0,v))*100).toFixed(6),[i,d]=s.split('.');return `${i}.${d.slice(0,2)}<span class="dec">${d.slice(2)}</span>%`;};
+
 function qdTick(){
   if(!qdId)return;qdRaf=requestAnimationFrame(qdTick);
   const now=Date.now();
   if(now-qdQAt>=1000){const f=qdFind(qdId);qdQAt=now;
     if(!f){closeQD();if(location.hash.startsWith('#q-'))history.replaceState(null,'',location.pathname+location.search);return;}
-    if(f.t!==qdQ.t||f.created!==qdQ.created||f.name!==qdQ.name||!!f.done!==!!qdQ.done){qdQ=f;qdBuild(f);}else qdQ=f;}
-  const q=qdQ,a=q.created,b=q.t,total=Math.max(1,b-a),n=Math.min(b,Math.max(a,now)),passed=n-a,left=b-n,p=passed/total,done=now>=b,future=now<a;
-  const ik=reduced?1:Math.min(1,(now-qdIntro)/900),pd=p*(1-Math.pow(1-ik,3));
-  // ring
-  qdEl.qdPct.innerHTML=qdPct(pd);qdEl.qdPctL.innerHTML=qdPct(1-pd);qdEl.qdP2.innerHTML=qdPct(pd);qdEl.qdL2.innerHTML=qdPct(1-pd);
-  qdEl.qdArc.style.strokeDashoffset=(603.19*(1-pd)).toFixed(2);
-  const ang=pd*2*Math.PI-Math.PI/2;qdEl.qdDot.setAttribute('cx',(120+96*Math.cos(ang)).toFixed(2));qdEl.qdDot.setAttribute('cy',(120+96*Math.sin(ang)).toFixed(2));
-  if(!reduced)qdEl.qdSweep.setAttribute('transform',`rotate(${((now%60000)/60000*360).toFixed(2)} 120 120)`);
-  // units with two decimals
-  QD_UNITS.forEach(([k,,u,dp])=>{qdEl['P'+k].innerHTML=qdNum(passed/u,dp);qdEl['L'+k].innerHTML=qdNum(left/u,dp);});
-  // timeline
-  qdEl.qdTlFill.style.width=(pd*100).toFixed(3)+'%';qdEl.qdTlNow.style.left=(pd*100).toFixed(3)+'%';
+    if(f.t!==qdQ.t||f.created!==qdQ.created||f.name!==qdQ.name||!!f.done!==!!qdQ.done||(f.on!==qdQ.on)){qdQ=f;qdBuild(f);}else qdQ=f;}
+  const q=qdQ,a=q.created,b=q.t,total=Math.max(1,b-a),n=Math.min(b,Math.max(a,now)),passed=n-a,left=b-n,p=passed/total,done=now>=b||!!q.done,future=now<a;
+  const ik=reduced?1:Math.min(1,(now-qdIntro)/1200),pe=(done?1:p)*(1-Math.pow(1-ik,3));
+  $('#stFill').style.width=(pe*100).toFixed(3)+'%';
+  stFrame(q,pe,ik);
   const sec=Math.floor(now/1000);
-  if(sec!==qdSec){qdSec=sec;
-    const s60=new Date(now).getSeconds();qdEl.ticks.forEach((t,i)=>t.classList.toggle('on',i<=s60));
-    if(reduced)qdEl.qdSweep.setAttribute('transform',`rotate(${s60*6} 120 120)`);
-    const dec=done?{y:0,mo:0,d:0,h:0,mi:0,s:0}:decompose(new Date(now),new Date(b));let lead=true;
-    SEGS.forEach(([k])=>{const el=$('#qdCd').querySelector(`[data-seg="${k}"]`),v=dec[k];
-      if((k==='y'||k==='mo')&&lead&&v===0){el.hidden=true;return;}lead=false;el.hidden=false;
-      qdRoll(el.firstChild,(k==='y'||k==='mo'||k==='d')?String(v):String(v).padStart(2,'0'));});
-    qdScTick(q,p,now,done,future);qdMilestone(p,done);
-    qdEl.qdCdL.textContent=done?'Completed':future?'Starts in '+dur(a-now)+' · time left after that':'Time left';
-    qdEl.qdNote.innerHTML=done?'This quest has reached its moment.':q.kind==='work'&&!q.on?`You’re off the clock. ${esc(q.unit)} starts again at <b>${fDT(q.t)}</b>.`:
-      `Every second moves this quest <b>${fNum(100000/total,6)}%</b> closer. Today alone covers <b>${fNum(Math.min(1,DAY/total)*100,2)}%</b> of the whole wait.`;
-    if(qdEl.qdExtraBox&&!qdEl.qdExtraBox.hidden){const c=$('#qList').querySelector(`[data-q="${CSS.escape(q.id)}"] .q-earn`);qdEl.qdExtra.innerHTML=c?c.innerHTML:'';}
-    qdNwEnd=netAt(new Date(b));qdEl.qdNwEnd.innerHTML=dual(qdNwEnd,2);
-    if(!done&&!future&&!reduced&&document.visibilityState==='visible'&&salAED()>0)qdCoin();
+  if(sec!==qdSec||ik<1){
+    const pt=(pe*100).toFixed(1)+'%';if($('#stPct').textContent!==pt)$('#stPct').textContent=pt;
+    stSecond(q,done?1:p,now,ik);
   }
-  if(now-qdMoneyAt>=100){qdMoneyAt=now;qdMoney(q,a,b,n,p);}
-}
-function qdMoney(q,a,b,n,p){
-  const A=new Date(a),B=new Date(b),N=new Date(n),st=parseDate(S.start);
-  const sv=t=>t<=st?0:savings(t);
-  const salSo=earnedBetween(A,N),salTo=earnedBetween(N,B),savSo=sv(N)-sv(A),savTo=sv(B)-sv(N);
-  qdEl.qdSalSo.innerHTML=dual(salSo,2);qdEl.qdSalTo.innerHTML=dual(salTo,2);
-  qdEl.qdSavSo.innerHTML=dual(savSo,2);qdEl.qdSavTo.innerHTML=dual(savTo,2);
-  qdEl.qdNwNow.innerHTML=dual(netAt(new Date()),2);
-  const ps=salAED()/dim(N.getFullYear(),N.getMonth())/86400;
-  qdEl.qdRate.innerHTML=ps>0?`Your salary adds <b>${one(ps,4)}</b> every second, <b>${one(ps*3600,2)}</b> every hour.`:'Add your salary in Settings to see money build up here.';
-  const tot=savSo+savTo,f=tot>0&&savSo>=0?Math.min(1,savSo/tot):p;
-  const ly=200-f*140;qdEl.qdLiqG.setAttribute('transform',`translate(0,${ly.toFixed(2)})`);qdEl.qdLiqG.dataset.y=ly;
-  qdEl.qdJarPct.textContent=(f*100).toFixed(2)+'%';qdEl.qdJarPct.setAttribute('y',Math.min(196,Math.max(80,ly+24)).toFixed(0));
-}
-function qdCoin(){
-  const ns='http://www.w3.org/2000/svg',c=document.createElementNS(ns,'circle'),ly=Number(qdEl.qdLiqG.dataset.y||200);
-  c.setAttribute('class','qd-coin');c.setAttribute('r','6');c.setAttribute('cx',(62+Math.random()*36).toFixed(1));c.setAttribute('cy','8');
-  qdEl.qdCoins.appendChild(c);const d=Math.max(20,ly-8);
-  const an=c.animate([{transform:'translateY(0)',opacity:0},{transform:'translateY(6px)',opacity:1,offset:.12},{transform:`translateY(${d}px)`,opacity:1,offset:.85},{transform:`translateY(${d+8}px)`,opacity:0}],{duration:1100,easing:'cubic-bezier(.45,0,.85,.55)'});
-  an.onfinish=()=>c.remove();
+  if(sec!==qdSec){qdSec=sec;
+    odo($('#stCd'),done?'00:00:00':cdStr(future?a-now:left));
+    qdSet('stLbl',done?'Completed':future?'Starts in':QD_LBL[qKey(q)](q));
+    qdFacts(q,now).forEach(([l,v],i)=>{qdSet('fL'+i,l);qdSet('fV'+i,v);});
+    const A=new Date(a),B=new Date(b),Nn=new Date(n),st=parseDate(S.start),sv=t=>t<=st?0:savings(t);
+    qdSet('cS',one(earnedBetween(A,Nn),2));qdSet('cT',one(earnedBetween(Nn,B),2));qdSet('cK',one(sv(Nn)-sv(A),2));qdSet('cE',one(netAt(B),0));
+    qdMilestone(p,done);
+  }
+  if($('#qdMore').open&&now-qdUAt>=200){qdUAt=now;QD_UNITS.forEach(([k,,u,dp])=>{qdSet('uP-'+k,fNum(passed/u,dp));qdSet('uL-'+k,fNum(left/u,dp));});}
 }
 
-
-/* ================= quest detail: scenes & motion ================= */
-const NS='http://www.w3.org/2000/svg';
-const qdT=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-const qdSt=(id,l)=>`<div class="sc-stat"><small>${l}</small><b id="${id}"></b></div>`;
-const qdSet=(id,h)=>{const e=document.getElementById(id);if(e&&e.innerHTML!==h)e.innerHTML=h;};
+/* ---------- shared motion & navigation ---------- */
 document.addEventListener('click',e=>{const s=e.target.closest('.quest,[data-nu]');if(s)qdSrc=s.getBoundingClientRect();},true);
 function qdOpenAnim(){
   const el=$('#qd'),r=qdSrc;qdSrc=null;if(reduced)return;
-  el.classList.remove('opening');void el.offsetWidth;el.classList.add('opening');setTimeout(()=>el.classList.remove('opening'),900);
+  el.classList.remove('opening');void el.offsetWidth;el.classList.add('opening');setTimeout(()=>el.classList.remove('opening'),1000);
   if(r){const W=innerWidth,H=innerHeight;
-    el.animate([{clipPath:`inset(${r.top}px ${Math.max(0,W-r.right)}px ${Math.max(0,H-r.bottom)}px ${r.left}px round 14px)`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:440,easing:'cubic-bezier(.2,.8,.2,1)'});}
-  else el.animate([{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
+    el.animate([{clipPath:`inset(${r.top}px ${Math.max(0,W-r.right)}px ${Math.max(0,H-r.bottom)}px ${r.left}px round 14px)`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:520,easing:SPRING});}
+  else el.animate([{opacity:0,transform:'scale(.985)'},{opacity:1,transform:'none'}],{duration:320,easing:SPRING});
 }
-function qdRoll(b,v){if(b.textContent===v)return;const first=b.textContent==='0'&&qdSec===-1;b.textContent=v;
-  if(!reduced&&!first)b.animate([{transform:'translateY(-45%)',opacity:0},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});}
 function qdMilestone(p,done){
   const m=done?4:Math.floor(p*4);if(qdMile===null){qdMile=m;return;}if(m<=qdMile)return;qdMile=m;
-  const r=$('.qd-ring');r.classList.remove('pulse');void r.offsetWidth;r.classList.add('pulse');
+  const r=$('#qdStage');r.classList.remove('pulse');void r.offsetWidth;r.classList.add('pulse');
   if(S.sound){chime(m>=4?[523,659,784,1046]:[659,880]);if(navigator.vibrate)navigator.vibrate(m>=4?[30,60,30]:25);}
-  if(m>=4){$('#qd').style.setProperty('--qc','var(--sage)');
+  if(m>=4){$('#qd').style.setProperty('--qc','var(--sage)');r.classList.add('is-done');
     if(!reduced){const w=document.createElement('div');w.className='qd-wash';document.body.appendChild(w);setTimeout(()=>w.remove(),1700);}}
 }
 function qdGo(dir){
   const qs=questView();if(qs.length<2||!qdId)return;const i=qs.findIndex(x=>x.id===qdId),n=qs[(i+dir+qs.length)%qs.length];
   openQD(n.id,false);history.replaceState({qd:n.id},'','#q-'+n.id);
-  if(!reduced)$('.qd-wrap').animate([{transform:`translateX(${dir*48}px)`,opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+  if(!reduced)$('.qd-wrap').animate([{transform:`translateX(${dir*56}px)`,opacity:0},{transform:'none',opacity:1}],{duration:480,easing:SPRING});
 }
 $('#qdPrev').onclick=()=>qdGo(-1);$('#qdNext').onclick=()=>qdGo(1);
-addEventListener('keydown',e=>{if(!qdId||e.target.closest('input,select,textarea'))return;
+addEventListener('keydown',e=>{if(!qdId||e.target.closest('input,select,textarea,summary'))return;
   if(e.key==='ArrowRight'){e.preventDefault();qdGo(1);}else if(e.key==='ArrowLeft'){e.preventDefault();qdGo(-1);}});
 (()=>{let x0=null,y0=0;const el=$('#qd');
   el.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;},{passive:true});
   el.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
     if(Math.abs(dx)>70&&Math.abs(dy)<60)qdGo(dx<0?1:-1);},{passive:true});})();
 
-/* colour of the sky across a day: dawn → noon → dusk, or night */
-const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mixH=(a,b,t)=>'#'+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
-function skyAt(p,on){if(!on)return p<.5?mixH('#3A3F72','#22264A',p*2):mixH('#22264A','#4A4880',(p-.5)*2);
-  return p<.5?mixH('#FCE3C2','#D7E8FF',p*2):mixH('#D7E8FF','#FBC9AE',(p-.5)*2);}
-
-function qdScBuild(q){
-  const el=$('#qdScene'),k=q.kind;el.className='card qd-scene';el.dataset.kind=k||'quest';let h='';
-  if(k==='work'&&q.unit==='Workday'){
-    const a=q.created,b=q.t,hrs=[];
-    if(q.on)for(let t=Math.ceil(a/36e5)*36e5;t<b;t+=36e5){const f=(t-a)/(b-a);hrs.push(`<g data-f="${f.toFixed(4)}"><line class="sc-tick" x1="0" y1="146" x2="0" y2="152"/>`+(new Date(t).getHours()%2===0?`<text class="sc-lab" x="0" y="168" text-anchor="middle">${new Date(t).getHours()}:00</text>`:'')+'</g>');}
-    h=`<div class="sc-h"><h3>${q.on?'Your workday':'Off the clock'}</h3><span>${qdT(a)} → ${q.on?qdT(b):relT(b)}</span></div>
-    <svg class="sc-svg" viewBox="0 0 600 176" role="img" aria-label="${q.on?'Sun moving across the workday':'Moon moving across the time off'}">
-      <rect id="scSky" x="0" y="0" width="600" height="146" rx="12"/>
-      <path class="sc-arc" d="M30 146 A270 120 0 0 1 570 146"/>
-      <path class="sc-arc-on" id="scArcOn" d="M30 146 A270 120 0 0 1 570 146"/>
-      <line class="sc-tick" x1="0" y1="146" x2="600" y2="146"/>${hrs.join('')}
-      <g id="scBody"><g class="sc-sun-g">${q.on?'<circle class="sc-sun" r="15"/>':'<circle class="sc-moon" r="13"/><circle r="11" cx="6" cy="-4" id="scBite"/>'}</g></g>
-    </svg>
-    <div class="sc-row">${q.on?qdSt('scA','Earned since '+qdT(a))+qdSt('scB','Hours left')+qdSt('scC','Day done'):qdSt('scA','Back at')+qdSt('scB','Time off left')+qdSt('scC','Earned while off')}</div>`;
-  }else if(k==='work'){
-    const mon=new Date(q.on?q.created:q.t);mon.setHours(0,0,0,0);
-    const days=[0,1,2,3,4].map(i=>{const d=new Date(mon);d.setDate(d.getDate()+i);return d;});
-    h=`<div class="sc-h"><h3>${q.on?'This week':'Next week'}</h3><span>Mon ${qdT(at(mon,WK_S))} → Fri ${qdT(at(mon,WK_E,4))}</span></div>
-    <div class="sc-week">${days.map((d,i)=>`<div class="sc-day" id="scD${i}"><i></i><span>${d.toLocaleDateString('en-GB',{weekday:'short'})}</span><small>${d.getDate()} ${MON[d.getMonth()]}</small></div>`).join('')}
-      <div class="sc-day wkend${q.on?'':' on'}"><span>Weekend</span></div></div>
-    <div class="sc-row">${q.on?qdSt('scA','Day')+qdSt('scB','Work hours left')+qdSt('scC','Work hours done'):qdSt('scA','Back at')+qdSt('scB','Weekend left')+qdSt('scC','Work hours next week')}</div>`;
-  }else if(k==='pay'){
-    const n=Math.max(1,Math.round((q.t-q.created)/DAY));
-    h=`<div class="sc-h"><h3>Pay cycle</h3><span>${n} days · paid on day ${S.payday}</span></div>
-    <div class="sc-dots">${Array.from({length:n},(_,i)=>`<span class="sc-dot${i===n-1?' coin':''}" data-i="${i}"></span>`).join('')}</div>
-    <div class="sc-row">${qdSt('scA','Day')+qdSt('scB','Earned this cycle')+qdSt('scC','Payday')}</div>`;
-  }else if(k==='emi'){
-    const l=q.l,now=new Date();let paid=0,hh=nextEmi(new Date(fromOf(l)-1),l.day),g=0;while(hh<=now&&g++<1500){paid++;hh=nextEmi(hh,l.day);}
-    const pr=projections(now)[l.id]||{count:0},left=pr.never?0:pr.count,tot=paid+left,cap=60,per=Math.max(1,Math.ceil(tot/cap));
-    const pills=[];for(let i=0;i<tot;i+=per)pills.push(`<span class="sc-pill ${i+per<=paid?'':i<=paid&&paid<i+per?'next':'left'}"></span>`);
-    const bal=liabAt(l,now),base=l.orig||l.val,fr=base>0?Math.min(1,Math.max(0,bal/base)):0;
-    h=`<div class="sc-h"><h3>Instalments</h3><span>${per>1?'Each mark = '+per+' EMIs':'Each mark = 1 EMI'}</span></div>
-    <div class="sc-pills" aria-label="${paid} of ${tot} paid">${pills.join('')}</div>
-    <div class="sc-bal"><i style="width:${(fr*100).toFixed(1)}%"></i></div>
-    <div class="sc-bal-l"><span>Balance left ${(fr*100).toFixed(0)}%</span><span>${pr.payoff?'Paid off '+new Date(pr.payoff).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):pr.never?'EMI does not cover interest':''}</span></div>
-    <div class="sc-row">${qdSt('scA','Paid')+qdSt('scB','Balance')+qdSt('scC','EMI')}</div>`;
-    setTimeout(()=>{qdSet('scA',`${paid} of ${pr.never?'?':tot}`);qdSet('scB',one(toAED(bal,l.cur),0));qdSet('scC',one(toAED(l.emi,l.cur),0));});
-  }else if(k==='due'){
-    const d=new Date(q.t);
-    h=`<div class="sc-due"><div class="sc-cal" id="scCal"><b>${MON[d.getMonth()]} ${d.getFullYear()}</b><strong>${d.getDate()}</strong><small>${d.toLocaleDateString('en-GB',{weekday:'long'})}</small></div>
-      <div class="sc-due-t"><span>Due in</span><p id="scDueL"></p><span>${esc(q.l.name)} · ${one(toAED(q.l.val,q.l.cur),0)}</span></div></div>`;
-  }else if(k==='nw'){
-    const a=q.created,b=q.t,N=48,pts=[];for(let i=0;i<=N;i++){const t=a+(b-a)*i/N;pts.push([t,netAt(new Date(t))]);}
-    const lo=Math.min(0,...pts.map(p=>p[1])),hi=Math.max(0,...pts.map(p=>p[1])),X=t=>20+560*(t-a)/(b-a),Y=v=>12+130*(hi-v)/((hi-lo)||1);
-    const now=Date.now(),past=pts.filter(p=>p[0]<=now).concat([[now,netAt(new Date())]]),fut=[[now,netAt(new Date())]].concat(pts.filter(p=>p[0]>now));
-    const d=ps=>ps.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
-    h=`<div class="sc-h"><h3>Climb to zero</h3><span>Balanced ${new Date(b).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span></div>
-    <svg class="sc-svg" viewBox="0 0 600 160" role="img" aria-label="Net worth rising to zero">
-      <line class="sc-zero" x1="20" x2="580" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}"/><text class="sc-lab" x="580" y="${(Y(0)-6).toFixed(1)}" text-anchor="end">0</text>
-      <path class="sc-area" d="${d(pts)} L${X(b)} ${Y(0)} L${X(a)} ${Y(0)} Z"/>
-      <path class="sc-past" d="${d(past)}"/><path class="sc-fut" d="${d(fut)}"/>
-      <circle class="sc-now" r="6" cx="${X(now).toFixed(1)}" cy="${Y(netAt(new Date())).toFixed(1)}"/></svg>
-    <div class="sc-row">${qdSt('scA','Net worth now')+qdSt('scB','Still to cover')+qdSt('scC','Time left')}</div>`;
-  }else{
-    const flag=(x,y)=>`<line class="sc-pole" x1="${x}" y1="${y}" x2="${x}" y2="${y-38}"/><path class="sc-flag" d="M${x} ${y-38} l22 7 l-22 7 z"/>`;
-    h=`<div class="sc-h"><h3>${q.done?'Quest cleared':'Your path'}</h3><span>${new Date(q.created).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} → ${new Date(q.t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span></div>
-    <svg class="sc-svg" viewBox="0 0 600 130" role="img" aria-label="Walker moving from start flag to finish flag">
-      <path class="sc-path" id="scPath" d="M40 100 C 150 20, 250 120, 330 70 S 480 30, 560 80"/>
-      <path class="sc-trail" id="scTrail" d="M40 100 C 150 20, 250 120, 330 70 S 480 30, 560 80"/>
-      ${flag(40,100)}${flag(560,80)}
-      <g id="scWalk"><circle class="sc-walk-halo" r="16"/><circle class="sc-walker" r="8"/></g></svg>
-    <div class="sc-row">${qdSt('scA','Started')+qdSt('scB','Done')+qdSt('scC','Finish')}</div>`;
-  }
-  el.innerHTML=h;
-  if(k==='due'&&q.t-Date.now()<3*DAY&&q.t>Date.now()){el.classList.add('urgent');
-    const key='mq:shake:'+q.id,td=iso(new Date());if(!reduced&&store.raw(key)!==td){try{localStorage.setItem(key,td);}catch(e){}
-      setTimeout(()=>{const c=$('#scCal');if(c)c.classList.add('sc-shake');},500);}}
-  const arc=$('#scArcOn');if(arc){const L=arc.getTotalLength();el.querySelectorAll('[data-f]').forEach(g=>g.setAttribute('transform',`translate(${arc.getPointAtLength(L*g.dataset.f).x.toFixed(1)},0)`));}
-  const tr=$('#scTrail')||$('#scArcOn');if(tr){const L=tr.getTotalLength();tr.style.strokeDasharray=L;tr.style.strokeDashoffset=L;tr.dataset.len=L;}
-}
-function qdScTick(q,p,now,done,future){
-  const k=q.kind,ik=reduced?1:Math.min(1,(now-qdIntro)/900),pe=p*(1-Math.pow(1-ik,3));
-  if(k==='work'&&q.unit==='Workday'){
-    const sky=$('#scSky');if(sky)sky.style.fill=`color-mix(in srgb,${skyAt(p,q.on)} var(--skym),var(--surface))`;
-    const ar0=$('#scArcOn'),bd=$('#scBody');if(ar0&&bd){const pt=ar0.getPointAtLength(ar0.dataset.len*pe);bd.setAttribute('transform',`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);}
-    const bite=$('#scBite');if(bite)bite.style.fill=`color-mix(in srgb,${skyAt(p,false)} var(--skym),var(--surface))`;
-    const ar=$('#scArcOn');if(ar)ar.style.strokeDashoffset=(ar.dataset.len*(1-pe)).toFixed(1);
-    if(q.on){qdSet('scA',one(earnedBetween(new Date(q.created),new Date(now)),2));qdSet('scB',durC(q.t-now));qdSet('scC',(p*100).toFixed(1)+'%');}
-    else{qdSet('scA',relT(q.t));qdSet('scB',durC(q.t-now));qdSet('scC',one(earnedBetween(new Date(q.created),new Date(now)),2));}
-  }else if(k==='work'){
-    const mon=new Date(q.on?q.created:q.t);mon.setHours(0,0,0,0);let doneH=0,today=-1;
-    for(let i=0;i<5;i++){const s=+at(mon,WK_S,i),e=+at(mon,WK_E,i),f=q.on?Math.min(1,Math.max(0,(now-s)/(e-s))):0;doneH+=f*9;
-      const d=$('#scD'+i);if(!d)continue;const fi=f*ik;d.firstChild.style.height=(fi*100).toFixed(2)+'%';d.classList.toggle('full',fi>.55);
-      const isT=q.on&&now>=+at(mon,[0,0],i)&&now<+at(mon,[0,0],i+1);d.classList.toggle('today',isT);if(isT)today=i;}
-    if(q.on){qdSet('scA',today>=0?`${today+1} of 5`:'—');qdSet('scB',(m=>`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`)(Math.max(0,Math.round((45-doneH)*60))));qdSet('scC',(doneH/45*100).toFixed(1)+'%');}
-    else{qdSet('scA',relT(q.t));qdSet('scB',durC(q.t-now));qdSet('scC','45h');}
-  }else if(k==='pay'){
-    const dots=document.querySelectorAll('#qdScene .sc-dot'),n=dots.length,cur=Math.min(n-1,Math.floor((now-q.created)/DAY)),shown=Math.floor(cur*ik);
-    dots.forEach((d,i)=>{if(i===n-1)return;d.classList.toggle('on',i<shown);d.classList.toggle('now',i===cur&&ik>=1);});
-    $('#qdScene').classList.toggle('glow',q.t-now<DAY);
-    qdSet('scA',`${cur+1} of ${n}`);qdSet('scB',one(earnedBetween(new Date(q.created),new Date(now)),2));qdSet('scC',relT(q.t));
-  }else if(k==='due'){qdSet('scDueL',done?'Today':durC(q.t-now));}
-  else if(k==='nw'){qdSet('scA',one(netAt(new Date(now)),0));qdSet('scB',one(Math.max(0,-netAt(new Date(now))),0));qdSet('scC',durC(q.t-now));}
-  else if(!k){
-    const tr=$('#scTrail'),w=$('#scWalk'),pp=q.done?1:pe;if(tr&&w){const L=+tr.dataset.len;tr.style.strokeDashoffset=(L*(1-pp)).toFixed(1);
-      const pt=$('#scPath').getPointAtLength(L*pp);w.setAttribute('transform',`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);}
-    qdSet('scA',new Date(q.created).toLocaleDateString('en-GB',{day:'numeric',month:'short'}));qdSet('scB',((q.done?1:p)*100).toFixed(1)+'%');qdSet('scC',q.done?'Cleared':relT(q.t));
-  }
-}
 applyTheme();renderFx();renderAssets();renderLiabs();renderQuests();setCur(S.cur,true);setHide(!!S.hide);update();renderTrend();renderReminders();autoRecap();
 setInterval(update,100);
 if(location.hash.startsWith('#q-')){const id=decodeURIComponent(location.hash.slice(3));history.replaceState(null,'',location.pathname+location.search);if(qdFind(id))openQD(id);}
