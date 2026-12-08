@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#111318" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17191D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#151A35" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181B2E" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -959,6 +959,99 @@ html.privacy .hspark-l b{filter:blur(6px)}
   .q-abs{gap:2px 10px}
   .seg{padding:6px 1px}
 }
+
+/* ===================== v4: meaningful colour, next up, compact quests ===================== */
+:root{--lav:#5B54E8;--lav-soft:#EEEDFD;--lav-deep:#4840D0;--rose:#D92D20;--rose-soft:#FDECEA;--gold:#946200;--due:#C11574;--due-soft:#FCE8F3;--band:#151A35}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lav:#8B93F8;--lav-soft:rgba(139,147,248,.14);--lav-deep:#A5ACFA;--rose:#F07A70;--gold:#E0B651;--due:#F06AB0;--due-soft:rgba(240,106,176,.13);--band:#181B2E}}
+:root[data-theme="dark"]{--lav:#8B93F8;--lav-soft:rgba(139,147,248,.14);--lav-deep:#A5ACFA;--rose:#F07A70;--gold:#E0B651;--due:#F06AB0;--due-soft:rgba(240,106,176,.13);--band:#181B2E}
+.top,.greet{--lav:#A5ACFA;--lav-soft:rgba(165,172,250,.16)}
+:focus-visible{outline-color:var(--lav)}
+
+/* brand on interactive things */
+.btn{background:var(--lav);color:var(--on-accent)}
+.btn:hover{background:var(--lav-deep)}
+.inp:focus{border-color:var(--lav);box-shadow:0 0 0 3px var(--lav-soft)}
+.icon-btn[aria-pressed="true"]{background:var(--lav-soft);color:var(--lav);border-color:transparent}
+.lvl-badge{background:var(--lav);color:#151A35}
+.xpfill{background:var(--lav)}
+.ring .prg{stroke:var(--lav)}
+.toggle[aria-pressed="true"]{color:var(--lav);background:var(--lav-soft)}
+.toggle[aria-pressed="true"] .knob{background:var(--lav)}
+.qpin input{accent-color:var(--lav)}
+.dots button[aria-selected="true"]::before{background:var(--lav)}
+.chart .rec,.chart .proj{stroke:var(--lav)}
+.chart .area{fill:var(--lav-soft)}
+.chart .dot{fill:var(--lav)}
+.trend-keys i{border-top-color:var(--lav)}
+.toast .medal{background:var(--lav-soft);color:var(--lav)}
+.greet p b{color:var(--sage)}
+
+/* richer payment cards */
+.tile.n{background:linear-gradient(150deg,#4A46C9 0%,#23216E 100%)}
+.tile.a{background:linear-gradient(150deg,#16936A 0%,#0B4A35 100%)}
+.tile.l{background:linear-gradient(150deg,#C93A30 0%,#621A16 100%)}
+.tile.g{background:linear-gradient(150deg,#C9A048 0%,#76571C 100%)}
+
+/* one colour per quest type */
+.quest{--qc:var(--sky)}
+.quest.pay{--qc:var(--gold)} .quest.emi{--qc:var(--rose)} .quest.due{--qc:var(--due)} .quest.nw{--qc:var(--sky)}
+.quest.work{--qc:var(--lav)} .quest.work.off{--qc:var(--faint)} .quest.done{--qc:var(--sage)}
+.q-badge::before,.quest .q-badge::before{background:var(--qc,var(--lav))}
+.bar i,.quest .bar i,.quest.pay .bar i,.quest.emi .bar i,.quest.due .bar i,.quest.work .bar i,.quest.work.off .bar i,.quest.done .bar i{background:var(--qc,var(--lav))}
+.ebar .bar i,.payoff .bar i{background:var(--sage)}
+
+/* compact quest rows: details live on the detail screen */
+.qlist .quest{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"top top" "cd prog" "bar bar";align-items:center;column-gap:12px;padding:12px 14px 14px 18px;box-shadow:inset 3px 0 0 var(--qc)}
+@media (hover:hover){.qlist .quest:hover{box-shadow:inset 3px 0 0 var(--qc),0 2px 8px -3px rgba(17,19,24,.12)}}
+.qlist .q-top{grid-area:top}
+.qlist .q-cd{grid-area:cd;border:0;border-radius:0;margin:4px 0 0;gap:12px;overflow:visible;flex-wrap:wrap}
+.qlist .seg{flex:none;display:flex;align-items:baseline;gap:3px;padding:0;border:0!important;text-align:left;background:none}
+.qlist .seg b{display:inline;font-size:18px;line-height:1.2}
+.qlist .seg small{display:inline;font-size:11px;letter-spacing:0;text-transform:lowercase;color:var(--muted)}
+.qlist .q-prog{grid-area:prog;margin:4px 0 0;justify-content:flex-end}
+.qlist .q-from,.qlist .q-abs,.qlist .q-more,.qlist .q-sub{display:none}
+.qlist .bar{grid-area:bar;margin-top:10px}
+.qlist .bar i{transform-origin:left;animation:barIn .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes barIn{from{transform:scaleX(0)}}
+.qd-badge-pay::before{background:var(--gold)!important}.qd-badge-emi::before{background:var(--rose)!important}.qd-badge-due::before{background:var(--due)!important}
+.qd-badge-nw::before,.qd-badge-quest::before{background:var(--sky)!important}.qd-badge-work::before{background:var(--lav)!important}
+
+/* detail screen follows the quest's colour */
+.qd{--qc:var(--lav)}
+.qd-arc{stroke:var(--qc)} .qd-tick.on{stroke:var(--qc)} .qd-sweep{stroke:var(--qc);opacity:.3} .qd-sweep-dot{fill:var(--qc)} .qd-dot{stroke:var(--qc)}
+.qd-tl-bar i{background:var(--qc)} .qd-now{border-color:var(--qc)}
+.qd-box.p h3 b{color:var(--qc)} .qd-box.p .qd-sw{background:var(--qc)} .qd-m.so{border-left-color:var(--qc)}
+
+/* next up */
+.nextup{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.nu{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 12px 6px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--ink);font-size:13px;white-space:nowrap;transition:background .15s}
+.nu:hover{background:rgba(255,255,255,.12)}
+.nu i{width:8px;height:8px;border-radius:50%;flex:none}
+.nu span{color:var(--muted)}
+.nu b{font-weight:600}
+.nu small{color:var(--faint);font-size:12px}
+.greet>div:first-child{min-width:0;flex:1 1 420px}
+
+/* less dual currency: second currency only in the hero, cards and detail */
+.stat em,.today-t p,.econv,.kv .pair .alt,.ritem .pair .alt{display:none}
+
+/* settings rows (theme, sound) */
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:14px}
+.setrow+.setrow{border-top:1px solid var(--line)}
+
+@media (max-width:640px){
+  .icon-btn{width:44px;height:44px}
+  .streak{height:44px}
+  .seg-ctl.cur-ctl button{min-height:38px}
+  .del,.pin{width:40px;height:40px}
+  .qlist .quest{grid-template-areas:"top top" "cd cd" "bar bar" "prog prog";padding:12px 12px 12px 16px}
+  .qlist .q-prog{justify-content:flex-start;margin-top:8px}
+  .qlist .seg b{font-size:17px}
+  .nextup{flex-wrap:nowrap;overflow-x:auto;margin:14px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+  .nextup::-webkit-scrollbar{display:none}
+  .lvl{transition:opacity .2s}
+  body.scrolled .top .lvl{display:none}
+}
 </style>
 </head>
 <body>
@@ -1026,8 +1119,6 @@ html.privacy .hspark-l b{filter:blur(6px)}
     </div>
     <button class="icon-btn" id="hideBtn" aria-label="Hide amounts" aria-pressed="false" title="Hide amounts"><svg class="i"><use href="#i-eye" id="hideIc"/></svg></button>
     <div class="streak" title="Daily visit streak"><svg class="i"><use href="#i-flame"/></svg><span id="streak">1</span><span class="sr"> day streak</span></div>
-    <button class="icon-btn" id="themeBtn" aria-label="Switch to dark mode"><svg class="i"><use href="#i-moon" id="themeIc"/></svg></button>
-    <button class="icon-btn" id="soundBtn" aria-label="Toggle soft sounds" aria-pressed="false"><svg class="i"><use href="#i-mute" id="soundIc"/></svg></button>
     <button class="icon-btn" id="openSettings" aria-label="Open settings"><svg class="i"><use href="#i-sliders"/></svg></button>
   </div>
 </header>
@@ -1037,6 +1128,7 @@ html.privacy .hspark-l b{filter:blur(6px)}
     <div>
       <h1 id="greetH">Today</h1>
       <p id="greetP"></p>
+      <div class="nextup" id="nextUp" aria-label="Next up"></div>
     </div>
     <div class="daybar" aria-hidden="true"><small><span>Today</span><span id="dayPctTxt">0%</span></small><div class="track"><i id="dayBar"></i></div></div>
   </section>
@@ -1276,6 +1368,11 @@ html.privacy .hspark-l b{filter:blur(6px)}
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Settings" aria-hidden="true">
   <header><h3>Settings</h3><button class="icon-btn" id="closeSettings" aria-label="Close settings"><svg class="i"><use href="#i-x"/></svg></button></header>
+  <section>
+    <h4>Display</h4>
+    <div class="setrow"><span>Theme</span><button class="icon-btn" id="themeBtn" aria-label="Switch to dark mode"><svg class="i"><use href="#i-moon" id="themeIc"/></svg></button></div>
+    <div class="setrow"><span>Soft sounds</span><button class="icon-btn" id="soundBtn" aria-label="Toggle soft sounds" aria-pressed="false"><svg class="i"><use href="#i-mute" id="soundIc"/></svg></button></div>
+  </section>
   <section>
     <h4>Salary</h4>
     <label class="fld">Start date<input class="inp" id="startDate" type="date"></label>
@@ -1580,7 +1677,7 @@ function renderLiabs(){
     return `
     <details class="entry" data-l="${l.id}" ${open.has(l.id)?'open':''}>
       <summary class="erow">
-        <span class="eic" style="background:${once?'var(--peach-soft)':'var(--rose-soft)'};color:${once?'var(--peach)':'var(--rose)'}">${icon(liabIcon(l))}</span>
+        <span class="eic" style="background:${once?'var(--due-soft)':'var(--rose-soft)'};color:${once?'var(--due)':'var(--rose)'}">${icon(liabIcon(l))}</span>
         <span class="emain"><span class="en">${esc(l.name)}</span><span class="esub">${sub}</span></span>
         <span class="eval"><span class="ev" data-lv></span><span class="econv" data-lconv></span></span>
         <span class="chev" aria-hidden="true">${icon('chev')}</span>
@@ -1768,9 +1865,25 @@ function renderQuests(){
   tickQuests(true);
   if(typeof renderReminders==='function'&&$('#rList'))renderReminders();
 }
+function qColor(q){return q.kind==='work'?(q.on?'var(--lav)':'var(--faint)'):q.kind==='pay'?'var(--gold)':q.kind==='emi'?'var(--rose)':q.kind==='due'?'var(--due)':q.done?'var(--sage)':'var(--sky)';}
+function durC(ms){const m=Math.max(0,Math.round(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;return d?`${d}d ${h}h`:h?`${h}h ${mi}m`:`${mi}m`;}
+function relT(t){const d=new Date(t),a=new Date(d),b=new Date();a.setHours(0,0,0,0);b.setHours(0,0,0,0);const dd=Math.round((a-b)/DAY);
+  return dd===0?hm(d):dd===1?'tomorrow '+hm(d):dd<7?d.toLocaleDateString('en-GB',{weekday:'short'})+' '+hm(d):d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
+let nuLast='';
+function renderNextUp(qs){
+  const el=$('#nextUp');if(!el)return;const now=Date.now(),it=[];
+  const wd=qs.find(q=>q.id==='workday');if(wd)it.push([wd,wd.on?'Workday ends':'Workday starts']);
+  const pay=qs.find(q=>q.kind==='pay');if(pay)it.push([pay,'Payday']);
+  const out=qs.filter(q=>(q.kind==='emi'||q.kind==='due')&&q.t>now).sort((a,b)=>a.t-b.t)[0];if(out)it.push([out,out.name]);
+  const mine=qs.filter(q=>!q.kind&&!q.done&&q.t>now).sort((a,b)=>a.t-b.t)[0];if(mine)it.push([mine,mine.name]);
+  const h=it.map(([q,l])=>`<button type="button" class="nu" data-nu="${esc(q.id)}"><i style="background:${qColor(q)}"></i><span>${esc(l)}</span><b>${relT(q.t)}</b><small>in ${durC(q.t-now)}</small></button>`).join('');
+  if(h!==nuLast){el.innerHTML=h;nuLast=h;}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nu]');if(b)openQD(b.dataset.nu);});
+let scState=false;addEventListener('scroll',()=>{const y=scrollY;if(!scState&&y>90){scState=true;document.body.classList.add('scrolled');}else if(scState&&y<20){scState=false;document.body.classList.remove('scrolled');}},{passive:true});
 function tickQuests(full){
-  const now=new Date();
-  for(const q of questView()){
+  const now=new Date(),qv=questView();renderNextUp(qv);
+  for(const q of qv){
     const el=$('#qList').querySelector(`[data-q="${q.id}"]`);
     if(!el){renderQuests();return;}
     if(q.kind==='due'&&q.t<=now){q.l.ack=true;save();onDue(q.l);projDirty=true;renderLiabs();renderQuests();return;}
@@ -2205,7 +2318,7 @@ function renderReminders(){
   const items=questView().filter(q=>(q.kind==='emi'||q.kind==='due')&&q.t>+now&&q.t<=+now+days*DAY&&!seen[q.id+'@'+q.t]);
   el.hidden=!items.length;
   $('#rList').innerHTML=items.map(q=>{const l=q.l,amt=q.kind==='emi'?l.emi:l.val,soon=q.t-now<=DAY;return `
-    <div class="ritem ${soon?'soon':''}"><div class="eic" style="background:${q.kind==='emi'?'var(--rose-soft);color:var(--rose)':'var(--peach-soft);color:var(--peach)'}">${icon(liabIcon(q.l))}</div>
+    <div class="ritem ${soon?'soon':''}"><div class="eic" style="background:${q.kind==='emi'?'var(--rose-soft);color:var(--rose)':'var(--due-soft);color:var(--due)'}">${icon(liabIcon(q.l))}</div>
       <div style="min-width:0"><b>${esc(q.name)}</b><small>in ${dur(q.t-now)} · ${new Date(q.t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</small></div>
       <div class="amt">${fCur(conv(amt,l.cur,C),C)}</div>
       <button class="del" data-rdis="${q.id}@${q.t}" aria-label="Dismiss reminder for ${esc(q.name)}">${icon('x')}</button></div>`;}).join('');
@@ -2258,6 +2371,7 @@ const qdEl={};
 const qdFind=id=>questView().find(x=>x.id===id);
 function qdBuild(q){
   $('#qdName').textContent=q.name;
+  $('#qd').style.setProperty('--qc',qColor(q));
   const b=$('#qdBadge');b.textContent=qBadge(q);b.className='q-badge qd-badge-'+(q.kind||'quest');
   const k=q.kind;b.style.cssText=k==='pay'?'background:var(--gold-soft);color:var(--gold)':k==='emi'?'background:var(--rose-soft);color:var(--rose)':k==='due'?'background:var(--peach-soft);color:var(--peach)':k==='nw'?'background:var(--sky-soft);color:var(--sky)':k==='work'?(q.on?'background:var(--sage-soft);color:var(--sage)':'background:var(--tint);color:var(--muted)'):'';
   $('#qdRange').innerHTML=`<span>${fDT(q.created)}</span>${icon('right')}<span>${fDT(q.t)}</span>`;
