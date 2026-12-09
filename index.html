@@ -2735,7 +2735,7 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#in
 
 
 /* ================= quest detail ================= */
-const QD_UNITS=[['mo','Months',30.436875*DAY,4],['w','Weeks',7*DAY,4],['d','Days',DAY,4],['h','Hours',36e5,2],['mi','Minutes',6e4,1],['s','Seconds',1e3,0]];
+const QD_UNITS=[['mo','Months',30.436875*DAY,4],['w','Weeks',7*DAY,4],['d','Days',DAY,4],['h','Hours',36e5,2],['mi','Minutes',6e4,2],['s','Seconds',1e3,0]];
 function qBadge(q){return q.kind==='work'?(q.on?q.unit:'Off'):q.kind==='pay'?'Payday':q.kind==='emi'?'EMI':q.kind==='due'?'Payment':q.kind==='nw'?'Goal':q.done?'Cleared':'Quest';}
 const fDT=t=>new Date(t).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 let qdIntro=0,qdMile=null,qdSrc=null,qdCloseAn=null,qdId=null,qdQ=null,qdQAt=0,qdRaf=0,qdSec=-1,qdRet=null,qdK='',qdUAt=0;
