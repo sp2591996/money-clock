@@ -1387,6 +1387,7 @@ html.privacy .hspark-l b{filter:blur(6px)}
 #qd .st-pcts dt{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #qd .st-pcts dd{margin:4px 0 0;font-size:16px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:380px){#qd .st-pcts dd{font-size:14px}#qd .st-pcts>div{padding:0 8px}}
+html.privacy #qd :is(.qd-cash .qx b,.qd-facts .qx b.m){filter:blur(7px);user-select:none}
 </style>
 </head>
 <body>
@@ -1655,9 +1656,9 @@ html.privacy .hspark-l b{filter:blur(6px)}
       <div class="st-scene" id="stScene" aria-hidden="true"></div>
     </section>
     <section class="card qd-facts" id="qdFacts" aria-label="Key facts"></section>
-    <section class="card qd-cash" aria-label="Money across this quest"><h3>Money across this quest</h3><div class="qd-kv" id="qdCash"></div></section>
     <details class="card qd-more" id="qdMore"><summary>Time in other units</summary>
       <table class="qd-ut"><thead><tr><th scope="col">Unit</th><th scope="col">Passed</th><th scope="col">Remaining</th></tr></thead><tbody id="qdUnits"></tbody></table></details>
+    <section class="card qd-cash" aria-label="Money across this quest"><h3>Money across this quest</h3><div class="qd-kv" id="qdCash"></div></section>
   </div>
 </div>
 
@@ -2862,7 +2863,7 @@ function qdTick(){
   if(sec!==qdSec){qdSec=sec;
     odo($('#stCd'),done?'00:00:00':cdStr(future?a-now:left));
     qdSet('stLbl',done?'Completed':future?'Starts in':QD_LBL[qKey(q)](q));
-    qdFacts(q,now).forEach(([l,v],i)=>{qdSet('fL'+i,l);qdSet('fV'+i,v);});
+    qdFacts(q,now).forEach(([l,v],i)=>{qdSet('fL'+i,l);const fv=document.getElementById('fV'+i);if(fv)fv.classList.toggle('m',/AED|₹/.test(v));qdSet('fV'+i,v);});
     const A=new Date(a),B=new Date(b),Nn=new Date(n),st=parseDate(S.start),sv=t=>t<=st?0:savings(t);
     qdSet('cS',one(earnedBetween(A,Nn),2));qdSet('cT',one(earnedBetween(Nn,B),2));qdSet('cK',one(sv(Nn)-sv(A),2));qdSet('cE',one(netAt(B),0));
     qdMilestone(p,done);
