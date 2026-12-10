@@ -1596,6 +1596,48 @@ html.privacy #qd .nw-tip b{filter:blur(6px)}
 #qd .j9-l{margin-top:6px;font-size:11px;line-height:1.3;opacity:.78}
 .j9-x{margin-top:7px;font-size:11.5px;line-height:1.35;color:#FFE7A8}
 #qd .j9-bar{position:relative;height:4px;margin-top:9px;border-radius:9px;background:rgba(255,255,255,.2)}
+#qd .j9-hud{pointer-events:auto;cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease}
+#qd .j9-hud:hover{background:rgba(8,10,26,.62)}
+#qd .j9-hud:focus-visible{outline:2px solid #FFE7A8;outline-offset:2px}
+.j9-tt{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.14);font:600 11px/1.2 inherit;color:#fff;opacity:.9}
+.j9-tt::after{content:"›";font-size:15px;line-height:1}
+#qdStage canvas.j9{cursor:pointer}
+dialog.tt14{width:min(560px,calc(100vw - 24px));max-height:min(86dvh,760px);padding:0;border:0;border-radius:18px;background:var(--surface-solid);color:var(--ink);font-family:var(--body);box-shadow:0 24px 64px rgba(0,0,0,.35);overflow:hidden;font-variant-numeric:tabular-nums}
+dialog.tt14[open]{display:flex;flex-direction:column}
+dialog.tt14::backdrop{background:rgba(8,10,20,.55);backdrop-filter:blur(3px)}
+.tt14 .tt-b{display:flex;flex-direction:column;min-height:0;padding:20px 20px 16px;overflow:hidden}
+.tt14 .tt-x{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:var(--tint);color:var(--ink);cursor:pointer}
+.tt14 .tt-x:hover{background:var(--tint-2)}.tt14 .tt-x:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.tt14 .tt-x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.tt14 .tt-k{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding-right:52px}
+.tt14 h2{margin:2px 52px 2px 0;font:700 20px/1.25 var(--head);overflow-wrap:anywhere}
+.tt14 .tt-rt{font-size:14px;color:var(--muted)}
+.tt14 .tt-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tt14 .tt-sum>div{padding:10px 12px;border-radius:12px;background:var(--raise);display:flex;flex-direction:column;gap:1px;min-width:0}
+.tt14 .tt-sum>div:first-child{background:var(--lav-soft)}
+.tt14 .tt-sum small{font-size:12px;color:var(--muted)}.tt14 .tt-sum b{font-size:19px;line-height:1.25}.tt14 .tt-sum span{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.tt14 .tt-now{margin-top:12px;font-size:14px;line-height:1.45}
+.tt14 .tt-km{display:flex;gap:16px;margin-top:4px;font-size:13px;color:var(--muted)}.tt14 .tt-km b{color:var(--ink)}
+.tt14 .tt-wrap{margin-top:12px;min-height:120px;overflow:auto;border-top:1px solid var(--line);overscroll-behavior:contain}
+.tt14 table{width:100%;border-collapse:collapse;font-size:13.5px}
+.tt14 thead th{position:sticky;top:0;z-index:1;background:var(--surface-solid);text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line)}
+.tt14 td{padding:8px 6px;vertical-align:top;border-bottom:1px solid var(--line)}
+.tt14 .tt-n{text-align:right;white-space:nowrap}
+.tt14 td.tt-n small,.tt14 td.tt-n em{display:block;font-size:11.5px;font-style:normal;color:var(--faint)}
+.tt14 .tt-st{display:flex;gap:9px;padding-left:2px}
+.tt14 .tt-st i{flex:none;width:10px;height:10px;margin-top:5px;border-radius:50%;border:2px solid var(--line-2);background:var(--surface-solid)}
+.tt14 .tt-st span{display:flex;flex-direction:column;min-width:0}.tt14 .tt-st b{font-weight:600;overflow-wrap:break-word}
+.tt14 .tt-st small{font-size:12px;color:var(--faint)}
+.tt14 .tt-st .tt-s{color:var(--muted);font-weight:600}
+.tt14 tr.past td{color:var(--faint)}.tt14 tr.past .tt-st b{font-weight:500}
+.tt14 tr.past .tt-st i{background:var(--line-2);border-color:var(--line-2)}
+.tt14 tr.cur{background:var(--sage-soft)}.tt14 tr.cur .tt-st i{background:var(--sage);border-color:var(--sage)}.tt14 tr.cur .tt-s{color:var(--sage-deep)}
+.tt14 tr.nxt .tt-st i{border-color:var(--lav)}.tt14 tr.nxt .tt-s{color:var(--lav-deep)}
+.tt14 .tt-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.tt14 .tt-dash{color:var(--faint)}
+@media (max-width:640px){.j9-tt{font-size:10px;margin-top:5px;padding-top:5px}dialog.tt14{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0;border-radius:18px 18px 0 0}
+  .tt14 .tt-b{padding:16px 14px 12px}.tt14 h2{font-size:18px}.tt14 table{font-size:12.5px}.tt14 td,.tt14 thead th{padding:7px 4px}.tt14 .tt-sum b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.j9-hud{transition:none}}
 #qd .j9-bar i{position:absolute;top:-2px;width:1px;height:8px;background:rgba(255,255,255,.35)}
 #qd .j9-bar em{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#FF9933,#FFE08A)}
 #qd .j9-bar u{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,153,51,.45)}
@@ -4328,6 +4370,73 @@ Object.assign(TR10.koyna,{amb:['ghat','station'],tx:'whistle'});Object.assign(TR
 Object.assign(TR10.shivneri,{amb:['ac','ghat'],tx:'ticket'});Object.assign(TR10.shivshahi,{amb:['ac','ghat'],tx:'ticket'});Object.assign(TR10.sleeper,{amb:['ac','music'],tx:'ticket'});
 Object.assign(TR10.vb_kkn,{amb:['rain','tunnel'],tx:'chime'});Object.assign(TR10.raj_mum,{amb:['station','bridge'],tx:'chime'});
 
+/* v14: long-distance trains from Mumbai and Pune. On long quests they run several trips, out and back */
+Object.assign(RT10,{
+  l_mas:{st:[['Mumbai CSMT','मुंबई सीएसएमटी',0],['Dadar','दादर',9],['Kalyan','कल्याण',54],['Lonavala','लोणावळा',128],['Pune','पुणे',192],['Daund','दौंड',268],['Kurduvadi','कुर्डुवाडी',374],['Solapur','सोलापूर',455],['Kalaburagi','कलबुर्गी',567],['Wadi','वाडी',604],['Raichur','रायचूर',712],['Adoni','आदोनी',790],['Guntakal','गुंटकल',843],['Gooty','गूटी',874],['Kadapa','कडप्पा',1001],['Renigunta','रेणिगुंटा',1144],['Arakkonam','अरक्कोणम',1210],['Chennai Central','चेन्नई सेंट्रल',1279]],
+    rg:[[0,'city'],[60,'hills'],[140,'deccan'],[700,'south'],[1240,'city']],br:[[268,.6],[690,1],[1020,.6]]},
+  l_jat:{st:[['Pune','पुणे',0],['Daund','दौंड',76],['Ahmednagar','अहमदनगर',160],['Kopargaon','कोपरगाव',240],['Manmad','मनमाड',305],['Jalgaon','जळगाव',465],['Bhusaval','भुसावळ',489],['Khandwa','खंडवा',612],['Itarsi','इटारसी',795],['Bhopal','भोपाळ',887],['Bina','बीना',1025],['Jhansi','झाशी',1178],['Gwalior','ग्वाल्हेर',1276],['Agra Cantt','आग्रा कॅन्ट',1394],['Mathura','मथुरा',1448],['New Delhi','नवी दिल्ली',1589],['Panipat','पानिपत',1678],['Ambala','अंबाला',1788],['Ludhiana','लुधियाना',1903],['Jalandhar','जालंधर',1960],['Pathankot','पठाणकोट',2072],['Jammu Tawi','जम्मू तवी',2175]],
+    rg:[[0,'city'],[20,'deccan'],[600,'plains'],[1560,'city'],[1620,'punjab'],[2050,'kashmir']],br:[[770,1],[1300,.8],[1430,.6],[1895,1.2]]},
+  l_nzm:{st:[['Pune','पुणे',0],['Lonavala','लोणावळा',64],['Kalyan','कल्याण',138],['Vasai Road','वसई रोड',190],['Vapi','वापी',300],['Surat','सुरत',400],['Vadodara','वडोदरा',530],['Ratlam','रतलाम',790],['Kota','कोटा',1055],['Sawai Madhopur','सवाई माधोपूर',1163],['Mathura','मथुरा',1386],['Hazrat Nizamuddin','हजरत निजामुद्दीन',1527]],
+    rg:[[0,'city'],[20,'hills'],[130,'city'],[200,'coast'],[380,'plains'],[1500,'city']],br:[[395,1],[460,1.2],[1060,.8]]},
+  l_kyq:{st:[['Mumbai LTT','मुंबई एलटीटी',0],['Kalyan','कल्याण',29],['Igatpuri','इगतपुरी',112],['Nashik Road','नाशिक रोड',172],['Manmad','मनमाड',245],['Bhusaval','भुसावळ',433],['Khandwa','खंडवा',556],['Itarsi','इटारसी',739],['Jabalpur','जबलपूर',984],['Katni','कटनी',1075],['Satna','सतना',1173],['Prayagraj','प्रयागराज',1352],['Pt. DD Upadhyaya Jn','पं. दीनदयाळ उपाध्याय',1505],['Buxar','बक्सर',1600],['Patna','पाटणा',1718],['Barauni','बरौनी',1830],['Katihar','कटिहार',2020],['Kishanganj','किशनगंज',2112],['New Jalpaiguri','न्यू जलपाईगुडी',2200],['New Bongaigaon','न्यू बोंगाईगाव',2445],['Kamakhya','कामाख्या',2600],['Guwahati','गुवाहाटी',2610]],
+    rg:[[0,'city'],[40,'hills'],[150,'deccan'],[400,'plains'],[2150,'east'],[2580,'city']],br:[[730,1],[1345,1.5],[1815,1.6],[2590,1.3]]},
+  l_dbrg:{st:[['Mumbai LTT','मुंबई एलटीटी',0],['Nashik Road','नाशिक रोड',172],['Bhusaval','भुसावळ',433],['Itarsi','इटारसी',739],['Jabalpur','जबलपूर',984],['Satna','सतना',1173],['Prayagraj','प्रयागराज',1352],['Varanasi','वाराणसी',1480],['Patna','पाटणा',1718],['Katihar','कटिहार',2020],['New Jalpaiguri','न्यू जलपाईगुडी',2200],['New Bongaigaon','न्यू बोंगाईगाव',2445],['Guwahati','गुवाहाटी',2610],['Lumding','लमडिंग',2790],['Dimapur','दिमापूर',2860],['Furkating','फुरकाटिंग',2930],['Mariani','मरियानी',2990],['Dibrugarh','दिब्रुगड',3115]],
+    rg:[[0,'city'],[40,'hills'],[150,'deccan'],[400,'plains'],[2150,'east'],[2600,'hills'],[2880,'east']],br:[[730,1],[1345,1.5],[1475,1],[2590,1.3]]},
+  l_cape:{st:[['Mumbai CSMT','मुंबई सीएसएमटी',0],['Kalyan','कल्याण',54],['Pune','पुणे',192],['Solapur','सोलापूर',455],['Wadi','वाडी',604],['Raichur','रायचूर',712],['Guntakal','गुंटकल',843],['Renigunta','रेणिगुंटा',1144],['Katpadi','काटपाडी',1250],['Salem','सेलम',1450],['Erode','ईरोड',1510],['Dindigul','दिंडीगुल',1660],['Madurai','मदुराई',1720],['Tirunelveli','तिरुनेलवेली',1880],['Nagercoil','नागरकोइल',1955],['Kanniyakumari','कन्याकुमारी',1974]],
+    rg:[[0,'city'],[60,'hills'],[140,'deccan'],[700,'south'],[1940,'cape']],br:[[690,1],[1500,.8]]},
+  l_udyan:{st:[['Mumbai CSMT','मुंबई सीएसएमटी',0],['Kalyan','कल्याण',54],['Lonavala','लोणावळा',128],['Pune','पुणे',192],['Daund','दौंड',268],['Solapur','सोलापूर',455],['Wadi','वाडी',604],['Raichur','रायचूर',712],['Guntakal','गुंटकल',843],['Anantapur','अनंतपूर',926],['Dharmavaram','धर्मावरम',960],['Hindupur','हिंदुपूर',1030],['Yelahanka','येलहंका',1108],['KSR Bengaluru','केएसआर बंगळुरू',1150]],
+    rg:[[0,'city'],[60,'hills'],[140,'deccan'],[700,'south'],[1100,'city']],br:[[690,1]]},
+  l_hwhm:{st:[['Mumbai CSMT','मुंबई सीएसएमटी',0],['Kalyan','कल्याण',54],['Nashik Road','नाशिक रोड',187],['Manmad','मनमाड',260],['Bhusaval','भुसावळ',444],['Khandwa','खंडवा',568],['Itarsi','इटारसी',752],['Jabalpur','जबलपूर',997],['Katni','कटनी',1088],['Satna','सतना',1186],['Prayagraj','प्रयागराज',1362],['Pt. DD Upadhyaya Jn','पं. दीनदयाळ उपाध्याय',1515],['Gaya','गया',1718],['Dhanbad','धनबाद',1916],['Asansol','आसनसोल',1975],['Bardhaman','बर्धमान',2077],['Howrah','हावडा',2183]],
+    rg:[[0,'city'],[60,'hills'],[150,'deccan'],[400,'plains'],[1850,'east'],[2150,'city']],br:[[740,1],[1355,1.5],[1520,1]]},
+  l_gtm:{st:[['Mumbai Central','मुंबई सेंट्रल',0],['Borivali','बोरिवली',30],['Vapi','वापी',168],['Surat','सुरत',263],['Vadodara','वडोदरा',392],['Ratlam','रतलाम',653],['Kota','कोटा',919],['Sawai Madhopur','सवाई माधोपूर',1027],['Mathura','मथुरा',1250],['New Delhi','नवी दिल्ली',1386],['Ambala','अंबाला',1586],['Ludhiana','लुधियाना',1700],['Jalandhar','जालंधर',1757],['Beas','बियास',1797],['Amritsar','अमृतसर',1836]],
+    rg:[[0,'city'],[45,'coast'],[250,'plains'],[1360,'city'],[1420,'punjab']],br:[[258,1],[320,1.2],[925,.8],[1690,1.2],[1795,1]]},
+  l_mng:{st:[['Mumbai CSMT','मुंबई सीएसएमटी',0],['Kalyan','कल्याण',54],['Igatpuri','इगतपुरी',137],['Nashik Road','नाशिक रोड',187],['Manmad','मनमाड',260],['Jalgaon','जळगाव',420],['Bhusaval','भुसावळ',444],['Khandwa','खंडवा',568],['Itarsi','इटारसी',752],['Pipariya','पिपरिया',820],['Jabalpur','जबलपूर',997],['Katni','कटनी',1088],['Satna','सतना',1186],['Manikpur','माणिकपूर',1264],['Prayagraj','प्रयागराज',1362],['Varanasi','वाराणसी',1509]],
+    rg:[[0,'city'],[60,'hills'],[150,'deccan'],[400,'plains'],[1490,'city']],br:[[740,1],[1355,1.5],[1500,1]]},
+  l_ksn:{st:[['Mumbai LTT','मुंबई एलटीटी',0],['Kalyan','कल्याण',29],['Nashik Road','नाशिक रोड',172],['Manmad','मनमाड',245],['Bhusaval','भुसावळ',433],['Khandwa','खंडवा',556],['Itarsi','इटारसी',739],['Bhopal','भोपाळ',831],['Bina','बीना',969],['Jhansi','झाशी',1122],['Orai','उरई',1238],['Kanpur Central','कानपूर सेंट्रल',1342],['Lucknow','लखनऊ',1417],['Gonda','गोंडा',1534],['Basti','बस्ती',1622],['Gorakhpur','गोरखपूर',1686]],
+    rg:[[0,'city'],[40,'hills'],[150,'deccan'],[400,'plains'],[1660,'city']],br:[[730,1],[1335,1.2]]},
+  l_ntr:{st:[['Mumbai LTT','मुंबई एलटीटी',0],['Thane','ठाणे',10],['Panvel','पनवेल',49],['Roha','रोहा',125],['Khed','खेड',225],['Chiplun','चिपळूण',250],['Ratnagiri','रत्नागिरी',340],['Kankavli','कणकवली',437],['Kudal','कुडाळ',470],['Thivim','थिविम',543],['Madgaon','मडगाव',586],['Karwar','कारवार',652],['Kumta','कुमटा',711],['Bhatkal','भटकळ',800],['Udupi','उडुपी',878],['Mangaluru Jn','मंगळुरू',915],['Kasaragod','कासारगोड',960],['Kannur','कन्नूर',1045],['Kozhikode','कोझिकोड',1135],['Shoranur','शोरनूर',1227],['Thrissur','त्रिशूर',1260],['Ernakulam','एर्नाकुलम',1335],['Kottayam','कोट्टायम',1400],['Kollam','कोल्लम',1493],['Thiruvananthapuram','तिरुवनंतपुरम',1555]],
+    rg:[[0,'city'],[55,'coast'],[200,'hills'],[300,'coast'],[930,'kerala'],[1540,'city']],br:[[210,.8],[540,1],[690,1],[1320,.8]]},
+  l_azad:{st:[['Pune','पुणे',0],['Daund','दौंड',76],['Ahmednagar','अहमदनगर',160],['Manmad','मनमाड',305],['Bhusaval','भुसावळ',489],['Akola','अकोला',631],['Badnera','बडनेरा',708],['Wardha','वर्धा',803],['Nagpur','नागपूर',882],['Gondia','गोंदिया',1012],['Raipur','रायपूर',1175],['Bilaspur','बिलासपूर',1285],['Jharsuguda','झारसुगुडा',1491],['Rourkela','राउरकेला',1593],['Tatanagar','टाटानगर',1760],['Kharagpur','खडगपूर',1898],['Howrah','हावडा',2013]],
+    rg:[[0,'city'],[20,'deccan'],[440,'plains'],[930,'east'],[1650,'plains'],[1985,'city']],br:[[485,1],[1465,1.2]]},
+  l_dnr:{st:[['Pune','पुणे',0],['Daund','दौंड',76],['Ahmednagar','अहमदनगर',160],['Manmad','मनमाड',305],['Bhusaval','भुसावळ',489],['Khandwa','खंडवा',612],['Itarsi','इटारसी',795],['Jabalpur','जबलपूर',1040],['Katni','कटनी',1131],['Satna','सतना',1229],['Prayagraj','प्रयागराज',1408],['Pt. DD Upadhyaya Jn','पं. दीनदयाळ उपाध्याय',1561],['Buxar','बक्सर',1656],['Ara','आरा',1724],['Danapur','दानापूर',1764]],
+    rg:[[0,'city'],[20,'deccan'],[440,'plains'],[1740,'city']],br:[[780,1],[1400,1.5],[1745,1]]},
+  l_poorna:{st:[['Pune','पुणे',0],['Satara','सातारा',125],['Karad','कराड',190],['Sangli','सांगली',275],['Miraj','मिरज',280],['Belagavi','बेळगावी',420],['Londa','लोंडा',470],['Madgaon','मडगाव',590],['Karwar','कारवार',656],['Udupi','उडुपी',882],['Mangaluru Jn','मंगळुरू',920],['Kannur','कन्नूर',1050],['Kozhikode','कोझिकोड',1140],['Shoranur','शोरनूर',1232],['Thrissur','त्रिशूर',1265],['Ernakulam','एर्नाकुलम',1340]],
+    rg:[[0,'city'],[20,'deccan'],[440,'hills'],[560,'coast'],[935,'kerala'],[1320,'city']],br:[[185,.6],[285,.8],[700,1],[1330,.8]]},
+  l_bbs:{st:[['Pune','पुणे',0],['Daund','दौंड',76],['Solapur','सोलापूर',263],['Kalaburagi','कलबुर्गी',375],['Wadi','वाडी',412],['Vikarabad','विकाराबाद',520],['Secunderabad','सिकंदराबाद',600],['Kazipet','काझीपेठ',730],['Khammam','खम्मम',840],['Vijayawada','विजयवाडा',950],['Rajahmundry','राजमुंद्री',1100],['Samalkot','सामलकोट',1150],['Visakhapatnam','विशाखापट्टणम',1300],['Vizianagaram','विजयनगरम',1360],['Srikakulam Road','श्रीकाकुलम रोड',1430],['Brahmapur','ब्रह्मपूर',1550],['Khurda Road','खुर्दा रोड',1700],['Bhubaneswar','भुवनेश्वर',1720]],
+    rg:[[0,'city'],[20,'deccan'],[580,'city'],[640,'south'],[1080,'coast'],[1500,'east'],[1700,'city']],br:[[945,1.2],[1095,2.6],[1690,1]]},
+  l_ahimsa:{st:[['Pune','पुणे',0],['Lonavala','लोणावळा',64],['Kalyan','कल्याण',138],['Bhiwandi Road','भिवंडी रोड',160],['Vasai Road','वसई रोड',190],['Palghar','पालघर',240],['Vapi','वापी',300],['Valsad','वलसाड',325],['Surat','सुरत',400],['Bharuch','भरूच',460],['Vadodara','वडोदरा',530],['Anand','आणंद',565],['Nadiad','नडियाद',583],['Ahmedabad','अहमदाबाद',630]],
+    rg:[[0,'city'],[20,'hills'],[130,'city'],[200,'coast'],[380,'plains'],[610,'city']],br:[[195,.8],[395,1],[458,1.4]]},
+  l_konark:{st:[['Mumbai CSMT','मुंबई सीएसएमटी',0],['Kalyan','कल्याण',54],['Pune','पुणे',192],['Daund','दौंड',268],['Solapur','सोलापूर',455],['Wadi','वाडी',604],['Secunderabad','सिकंदराबाद',792],['Kazipet','काझीपेठ',922],['Vijayawada','विजयवाडा',1142],['Rajahmundry','राजमुंद्री',1292],['Visakhapatnam','विशाखापट्टणम',1492],['Brahmapur','ब्रह्मपूर',1742],['Bhubaneswar','भुवनेश्वर',1912]],
+    rg:[[0,'city'],[60,'hills'],[140,'deccan'],[780,'city'],[830,'south'],[1270,'coast'],[1690,'east'],[1890,'city']],br:[[1137,1.2],[1287,2.6]]},
+  l_jdp:{st:[['Bandra Terminus','वांद्रे टर्मिनस',0],['Borivali','बोरिवली',22],['Vapi','वापी',160],['Surat','सुरत',255],['Vadodara','वडोदरा',385],['Ahmedabad','अहमदाबाद',485],['Mahesana','मेहसाणा',553],['Palanpur','पालनपूर',620],['Abu Road','आबू रोड',673],['Falna','फालना',760],['Marwar Jn','मारवाड जंक्शन',828],['Pali Marwar','पाली मारवाड',868],['Jodhpur','जोधपूर',935]],
+    rg:[[0,'city'],[45,'coast'],[240,'plains'],[600,'desert'],[910,'city']],br:[[250,1],[318,1.2]]},
+  l_hatia:{st:[['Mumbai LTT','मुंबई एलटीटी',0],['Kalyan','कल्याण',29],['Nashik Road','नाशिक रोड',172],['Manmad','मनमाड',245],['Bhusaval','भुसावळ',433],['Akola','अकोला',575],['Badnera','बडनेरा',652],['Wardha','वर्धा',747],['Nagpur','नागपूर',826],['Gondia','गोंदिया',956],['Durg','दुर्ग',1082],['Raipur','रायपूर',1119],['Bilaspur','बिलासपूर',1229],['Jharsuguda','झारसुगुडा',1435],['Rourkela','राउरकेला',1537],['Hatia','हटिया',1696]],
+    rg:[[0,'city'],[40,'hills'],[150,'deccan'],[400,'plains'],[870,'east'],[1670,'city']],br:[[430,1],[1410,1.2]]}
+});
+const LT14={
+  l_mas:{name:'Mumbai–Chennai Express',m:'rail',v:'icf',u:'km',r:'l_mas',vr:[40,60],lp:'shuttle',sp:230,amb:['station','crickets'],tx:'whistle',pt:.92},
+  l_jat:{name:'Jhelum Express, Pune to Jammu via Delhi',m:'rail',v:'icf',u:'km',r:'l_jat',vr:[40,58],lp:'shuttle',sp:230,amb:['station','bridge'],tx:'whistle',pt:.86},
+  l_nzm:{name:'Pune–Nizamuddin Duronto',m:'rail',v:'raj',u:'km',r:'l_nzm',vr:[58,82],lp:'shuttle',sp:290,amb:['ac','bridge'],tx:'chime',pt:1.04},
+  l_kyq:{name:'Karmabhoomi Express, Mumbai to Guwahati',m:'rail',v:'mail',u:'km',r:'l_kyq',vr:[40,58],lp:'shuttle',sp:230,amb:['station','crickets','bridge'],tx:'whistle',pt:.9},
+  l_dbrg:{name:'Mumbai–Dibrugarh Express',m:'rail',v:'lhb',u:'km',r:'l_dbrg',vr:[42,62],lp:'shuttle',sp:240,amb:['forest','rain','bridge'],tx:'whistle',pt:.94},
+  l_cape:{name:'Kanyakumari Express from Mumbai',m:'rail',v:'icf',u:'km',r:'l_cape',vr:[40,58],lp:'shuttle',sp:230,amb:['temple','crickets'],tx:'bell',pt:.9},
+  l_udyan:{name:'Udyan Express to Bengaluru',m:'rail',v:'mail',u:'km',r:'l_udyan',vr:[40,58],lp:'shuttle',sp:230,amb:['station','crickets'],tx:'whistle',pt:.96},
+  l_hwhm:{name:'Howrah Mail via Prayagraj',m:'rail',v:'mail',u:'km',r:'l_hwhm',vr:[45,64],lp:'shuttle',sp:240,amb:['station','bridge'],tx:'whistle',pt:.84},
+  l_gtm:{name:'Golden Temple Mail to Amritsar',m:'rail',v:'lhb',u:'km',r:'l_gtm',vr:[45,64],lp:'shuttle',sp:240,amb:['station','dhol'],tx:'whistle',pt:.88},
+  l_mng:{name:'Mahanagari Express to Varanasi',m:'rail',v:'icf',u:'km',r:'l_mng',vr:[42,60],lp:'shuttle',sp:230,amb:['temple','station'],tx:'conch',pt:.9},
+  l_ksn:{name:'Kushinagar Express to Gorakhpur',m:'rail',v:'icf',u:'km',r:'l_ksn',vr:[40,58],lp:'shuttle',sp:220,amb:['station','crickets'],tx:'whistle',pt:.86},
+  l_ntr:{name:'Netravati Express to Thiruvananthapuram',m:'rail',v:'lhb',u:'km',r:'l_ntr',vr:[40,58],lp:'shuttle',sp:240,amb:['rain','tunnel','coast'],tx:'gull',pt:.96},
+  l_azad:{name:'Azad Hind Express, Pune to Howrah',m:'rail',v:'lhb',u:'km',r:'l_azad',vr:[44,62],lp:'shuttle',sp:240,amb:['station','forest'],tx:'whistle',pt:.92},
+  l_dnr:{name:'Pune–Danapur Express',m:'rail',v:'mail',u:'km',r:'l_dnr',vr:[40,58],lp:'shuttle',sp:230,amb:['station','crickets'],tx:'whistle',pt:.88},
+  l_poorna:{name:'Poorna Express, Pune to Ernakulam',m:'rail',v:'icf',u:'km',r:'l_poorna',vr:[38,56],lp:'shuttle',sp:220,amb:['rain','coast'],tx:'whistle',pt:.94,el:false},
+  l_bbs:{name:'Pune–Bhubaneswar Express',m:'rail',v:'lhb',u:'km',r:'l_bbs',vr:[42,60],lp:'shuttle',sp:240,amb:['station','bridge'],tx:'conch',pt:.92},
+  l_ahimsa:{name:'Ahimsa Express, Pune to Ahmedabad',m:'rail',v:'icf',u:'km',r:'l_ahimsa',vr:[42,62],lp:'shuttle',sp:230,amb:['station','city'],tx:'whistle',pt:.98},
+  l_konark:{name:'Konark Express to Bhubaneswar',m:'rail',v:'mail',u:'km',r:'l_konark',vr:[40,58],lp:'shuttle',sp:230,amb:['station','temple'],tx:'conch',pt:.86},
+  l_jdp:{name:'Suryanagari Express to Jodhpur',m:'rail',v:'lhb',u:'km',r:'l_jdp',vr:[45,65],lp:'shuttle',sp:250,amb:['station','music'],tx:'whistle',pt:1},
+  l_hatia:{name:'LTT–Hatia Express to Ranchi',m:'rail',v:'icf',u:'km',r:'l_hatia',vr:[40,58],lp:'shuttle',sp:230,amb:['forest','station'],tx:'whistle',pt:.9}
+};
+Object.assign(TR10,LT14);
+
 /* which trips each quest type offers */
 const MENU10={day:['local','dq','vb_dli','vb_kkn','dhr','kalka','nilgiri','shivneri','shivshahi','lalpari','bus','goa'],
   week:['vidarbha','koyna','sleeper','vivek','kashmir','raj_mum','raj_hwh','dfc','truck','dhow','andaman','gulf','leh'],
@@ -4337,6 +4446,7 @@ const MENU10={day:['local','dq','vb_dli','vb_kkn','dhr','kalka','nilgiri','shivn
   nw:['sagar','narmada','gq','houston'],
   quest:Object.keys(TR10)};
 ['day','week','pay','due','emi','nw'].forEach(k=>{MENU10[k]=MENU10[k].concat(Object.keys(MH12T));});
+['week','pay','due','emi','nw'].forEach(k=>{MENU10[k]=MENU10[k].concat(Object.keys(LT14));});
 function rev10(R){const L=R.tot,st=R.st.slice().reverse().map(s=>[s[0],s[1],L-s[2]]),rg=[];
   for(let i=R.rg.length-1;i>=0;i--){const b=i+1<R.rg.length?R.rg[i+1][0]:L;rg.push([L-b,R.rg[i][1]]);}rg[0][0]=0;
   return {st,rg,br:(R.br||[]).map(b=>[L-b[0],b[1]]),tot:L,unit:R.unit,ic:R.ic};}
@@ -4347,7 +4457,7 @@ function plan10(T,hrs){const L=route10(T).f.tot,v=L/hrs,[a,b]=T.vr;if(v>b)return
 function opts10(q){const k=qKey(q),hrs=Math.max(.25,(q.t-q.created)/36e5),pick=ids=>ids.map(id=>({id,p:plan10(TR10[id],hrs)})).filter(o=>o.p).sort((x,y)=>x.p.sc-y.p.sc);
   let L=pick(MENU10[k]||MENU10.quest);if(L.length<2)L=L.concat(pick(Object.keys(TR10)).filter(o=>!L.some(x=>x.id===o.id)));
   if(!L.length){const id=Object.keys(TR10).map(id=>({id,g:Math.abs(Math.log((route10(TR10[id]).f.tot/hrs)/TR10[id].vr[1]))})).sort((x,y)=>x.g-y.g)[0].id;L=[{id,p:{n:1,v:route10(TR10[id]).f.tot/hrs}}];}
-  return L.slice(0,40).map(o=>J10S(o.id,o.p));}
+  return L.slice(0,90).map(o=>J10S(o.id,o.p));}
 function J10S(id,p){const T=TR10[id],RR=route10(T),len=RR.f.tot;return {id,name:T.name,jr:id,gnd:'#0B1026',
   html:()=>'<canvas class="j9" aria-hidden="true"></canvas>',
   init(q,d){J9.cv=$('#stBg canvas.j9');J9.c=J9.cv.getContext('2d');J9.L={};J9.P=[];J9.W=0;J9.H=0;J9.rg='';J9.err=0;J9.cam=hs9(dN8())*5e4;J9.v=0;J9.last=0;J9.rk='';
@@ -4577,12 +4687,60 @@ function vo13(id,T,ev,i){if(!SN9.on||SN9.kind!==id||!('speechSynthesis' in windo
   let d=chime?1500:250;L.forEach(x=>{d+=(x[3]&&x[3].d)||0;setTimeout(()=>say13(x,id),d);d+=60;});}
 if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{});}catch(e){}
 
-function hud10Build(T,R,lap,N){let h=$('#j9Hud');if(!h){h=document.createElement('div');h.id='j9Hud';h.className='j9-hud';$('#qdStage').appendChild(h);}
+/* v14: timetable for the trip in progress. Opens from the trip panel or a tap on the scene */
+const TT14={el:null,tm:0};
+function tt14Clock(ms,sec,day){const d=new Date(ms),p=v=>String(v).padStart(2,'0');let s=p(d.getHours())+':'+p(d.getMinutes())+(sec?':'+p(d.getSeconds()):'');
+  return day?d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+s:s;}
+function tt14Dur(ms){const s=Math.max(0,Math.round(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+  return d?`${d}d ${h}h`:h?`${h}h ${m}m`:m?(x?`${m}m ${x}s`:`${m} min`):`${x}s`;}
+function tt14Data(){const T=J9.E,R=J9.Rd;if(!T||!R||J9.lap<0)return null;const n=R.st.length,LhMs=J9.Lh*36e5,now=Date.now();
+  const done=!!J9.done,base=done?now-LhMs:now-(J9.f*J9.N-J9.lap)*LhMs,P=J9.Pf,rows=R.st.map(s=>({nm:s[0],dv:s[1],km:s[2],arr:null,dep:null}));
+  if(P)P.seg.forEach((g,i)=>{rows[i].dep=base+g.t0*36e5;rows[i+1].arr=base+(g.t0+g.dur)*36e5;});
+  else rows.forEach((r,i)=>{const t=base+r.km/R.tot*LhMs;if(i)r.arr=t;if(i<n-1)r.dep=t;});
+  return {T,R,rows,now,done,base,end:rows[n-1].arr,start:rows[0].dep,LhMs};}
+function tt14Html(){const D=tt14Data();if(!D)return '<p class="tt-note">No trip is running.</p>';
+  const {T,R,rows,now,done,LhMs}=D,o=J9.o,u=T.u,n=rows.length,lap=J9.lap,N=J9.N,clk=J9.rt,sec=LhMs<36e5*3,day=LhMs>=36e5*20||new Date(D.start).getDate()!==new Date(D.end).getDate();
+  const ft=ms=>ms==null?'<span class="tt-dash">—</span>':tt14Clock(ms,sec,day),fc=ms=>ms==null?'<span class="tt-dash">—</span>':tt14Clock(ms,sec,false)+(day?'<small>'+new Date(ms).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'</small>':''),km=done?R.tot:J9.o&&J9.o.km!=null?J9.o.km:Math.max(0,Math.min(R.tot,J9.f*J9.D-J9.lap*R.tot)),word=J9.word||'Trip';
+  let nowTxt='',cur=-1,nxt=-1;
+  if(done){nowTxt=`Arrived at ${R.st[n-1][0]}. This quest has finished.`;cur=n-1;}
+  else if(o&&o.halt>=0){cur=o.halt;nowTxt=`Halted at <b>${rows[cur].nm}</b>`+(clk&&rows[cur].dep?` · departs ${ft(rows[cur].dep)}, in ${tt14Dur(rows[cur].dep-now)}`:'');}
+  else{nxt=rows.findIndex(r=>r.km>km+1e-9);if(nxt<0)nxt=n-1;const pv=Math.max(0,nxt-1);
+    nowTxt=`Between <b>${rows[pv].nm}</b> and <b>${rows[nxt].nm}</b> · ${fD9(km-rows[pv].km,1)} ${u} past ${rows[pv].nm}, ${fD9(rows[nxt].km-km,1)} ${u} to go`;}
+  const head=`<div class="tt-k">${word} ${lap+1} of ${N} · ${fD9(R.tot,0)} ${u}</div><h2 id="ttH">${T.name}</h2><div class="tt-rt">${R.st[0][0]} → ${R.st[n-1][0]}</div>`;
+  const sum=clk?`<div class="tt-sum"><div><small>${done?'Ended':'This '+word.toLowerCase()+' ends'}</small><b>${ft(D.end)}</b><span>${done?'':'in '+tt14Dur(D.end-now)+' · '}at ${R.st[n-1][0]}</span></div>
+    <div><small>Started</small><b>${ft(D.start)}</b><span>from ${R.st[0][0]}</span></div></div>`
+    :`<p class="tt-note">This quest moves with your payments, not the clock, so the stops have no set times.</p>`;
+  const prog=`<div class="tt-now">${nowTxt}</div><div class="tt-km"><span><b>${fD9(km,1)}</b> ${u} done</span><span><b>${fD9(Math.max(0,R.tot-km),1)}</b> ${u} left</span></div>`;
+  const body=rows.map((r,i)=>{let st,cls;
+    if(done||(cur>=0&&i<cur)||(cur<0&&i<nxt)){st='Departed';cls='past';}
+    else if(i===cur){st=i===0&&!done?'Boarding':'Here now';cls='cur';}
+    else if(i===nxt||(cur>=0&&i===cur+1)){st=clk&&r.arr?'Next · in '+tt14Dur(r.arr-now):'Next';cls='nxt';}
+    else{st=clk&&r.arr?'in '+tt14Dur(r.arr-now):'';cls='';}
+    if(done&&i===n-1){st='Arrived';cls='cur';}
+    const halt=r.arr&&r.dep?`<em>${tt14Dur(r.dep-r.arr)} stop</em>`:i===0?'<em>Starts here</em>':'<em>Ends here</em>';
+    return `<tr class="${cls}"${cls==='cur'||cls==='nxt'?' data-f="1"':''}><td class="tt-st"><i aria-hidden="true"></i><span><b>${r.nm}</b><small>${r.dv}</small>${st?`<small class="tt-s">${st}</small>`:''}</span></td>
+      <td class="tt-n">${fD9(r.km,0)}</td>${clk?`<td class="tt-n">${fc(r.arr)}</td><td class="tt-n">${fc(r.dep)}${r.arr&&r.dep?halt:''}</td>`:''}</tr>`;}).join('');
+  const tbl=`<div class="tt-wrap" id="ttW"><table><thead><tr><th>Station</th><th class="tt-n">${u}</th>${clk?'<th class="tt-n">Arrives</th><th class="tt-n">Departs</th>':''}</tr></thead><tbody>${body}</tbody></table></div>`;
+  let foot='';if(N>1&&clk&&!done){const back=T.lp==='shuttle';foot=lap<N-1?`<p class="tt-note">Next ${word.toLowerCase()}: ${back?R.st[n-1][0]+' → '+R.st[0][0]:R.st[0][0]+' → '+R.st[n-1][0]}, starting ${ft(D.base+LhMs+(J9.Pf?J9.Pf.w/2*36e5:0))}. ${N-lap-1} more after this one.</p>`:`<p class="tt-note">This is the last ${word.toLowerCase()} of the quest.</p>`;}
+  return head+sum+prog+tbl+foot;}
+function tt14Render(first){const b=TT14.el&&TT14.el.querySelector('.tt-b');if(!b)return;const w=b.querySelector('#ttW'),y=w?w.scrollTop:0;b.innerHTML=tt14Html();
+  const w2=b.querySelector('#ttW');if(!w2)return;if(first){const r=w2.querySelector('tr[data-f]');if(r)w2.scrollTop=Math.max(0,r.offsetTop-w2.clientHeight*.35);}else w2.scrollTop=y;}
+function tt14Open(){if(!J9.E)return;let d=TT14.el;if(!d){d=document.createElement('dialog');d.className='tt14';d.setAttribute('aria-labelledby','ttH');
+    d.innerHTML='<button class="tt-x" type="button" aria-label="Close timetable"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt-b"></div>';
+    d.querySelector('.tt-x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close();});d.addEventListener('close',()=>{clearInterval(TT14.tm);TT14.tm=0;});
+    document.body.appendChild(d);TT14.el=d;}
+  tt14Render(true);if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','');}clearInterval(TT14.tm);TT14.tm=setInterval(()=>{if(!J9.E||!d.open||!document.getElementById('j9Hud')){if(d.open)d.close();clearInterval(TT14.tm);return;}tt14Render(false);},1000);}
+function tt14Wire(h){if(h.dataset.tt)return;h.dataset.tt='1';h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-label','Open the timetable for this trip');
+  h.addEventListener('click',e=>{e.stopPropagation();tt14Open();});h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tt14Open();}});}
+document.addEventListener('click',e=>{const st=e.target.closest&&e.target.closest('#qdStage');if(!st||!J9.E||!document.getElementById('j9Hud'))return;
+  if(e.target.closest('button,a,input,select,textarea,label,[role=button],.j9-hud'))return;const cv=st.querySelector('canvas.j9');if(!cv)return;
+  const r=cv.getBoundingClientRect();if(e.clientY<r.top+r.height*.45)return;tt14Open();});
+function hud10Build(T,R,lap,N){let h=$('#j9Hud');if(!h){h=document.createElement('div');h.id='j9Hud';h.className='j9-hud';$('#qdStage').appendChild(h);}tt14Wire(h);
   const ticks=R.st.map(s=>`<i style="left:${(s[2]/R.tot*100).toFixed(2)}%"></i>`).join(''),ic=T.m==='rail'?'train':T.m==='sea'?'ship':({truck:'truck',bus:'bus',lux:'bus',car:'car',wari:'foot',yatri:'foot'})[T.v]||'bike';
   const word=T.m==='sea'?'Voyage':T.v==='wari'||T.v==='yatri'?'Round':T.lp==='circuit'?'Lap':'Trip';
   J9.word=word;h.innerHTML=`<div class="j9-t">${T.name}</div><div class="j9-r"><svg class="i" aria-hidden="true"><use href="#i-${ic}"/></svg><span>${R.st[0][0]} → ${R.st[R.st.length-1][0]}</span></div>
     <div class="j9-n"><b id="j9A">0</b><small>${T.u} ${N>1?'done this '+word.toLowerCase():'covered'}</small></div><div class="j9-n"><b id="j9B">0</b><small>${T.u} ${N>1?'left this '+word.toLowerCase():'to go'}</small></div>
-    ${N>1?`<div class="j9-l">${word} ${lap+1} of ${N} · ${fD9(R.tot,0)} ${T.u} each</div><div class="j9-l" id="j9T"></div>`:''}<div class="j9-x" id="j9X"></div><div class="j9-bar">${ticks}<em id="j9F"></em><u id="j9D"></u></div>`;}
+    ${N>1?`<div class="j9-l">${word} ${lap+1} of ${N} · ${fD9(R.tot,0)} ${T.u} each</div><div class="j9-l" id="j9T"></div>`:''}<div class="j9-x" id="j9X"></div><div class="j9-bar">${ticks}<em id="j9F"></em><u id="j9D"></u></div><div class="j9-tt">Timetable · every stop</div>`;if(TT14.el&&TT14.el.open)tt14Render(true);}
 function hud10(T,R,km,kt,done,sp){const S=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v;};
   if(J9.N>1){S('j9A',fD9(km));S('j9B',fD9(Math.max(0,R.tot-km)));S('j9T',`All ${J9.word.toLowerCase()}s: ${fD9(kt,1)} of ${fD9(J9.D,0)} ${T.u}`);}else{S('j9A',fD9(kt));S('j9B',fD9(Math.max(0,J9.D-kt)));}const s=jStop9(R,km);
   const o=J9.o,mmss=h=>{const x=Math.max(0,Math.round(h*3600));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
