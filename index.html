@@ -1613,6 +1613,20 @@ html.privacy #qd .nw-tip b{filter:blur(6px)}
 #qd .qd-stage:has(.j9-hud) .j9-hud>.j9-t{grid-area:t}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-r{grid-area:r}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-n:nth-child(3){grid-area:a}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-n:nth-child(4){grid-area:b}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-l:nth-child(5){grid-area:c}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-l:nth-child(6){grid-area:d}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-sp{grid-area:s;align-self:center}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-x{grid-area:x}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-bar{grid-area:g}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-bar+*{grid-area:h}
 #qd .qd-stage:has(.j9-hud) .j9-hud>.j9-sp{margin-top:2px}
 #qd .qd-stage:has(.j9-hud) .j9-n{white-space:nowrap}
+@media (min-width:641px){
+  #qd .qd-stage.v8:has(.j9-hud){grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:var(--scH) auto}
+  #qd .qd-stage.v8:has(.j9-hud) .st-scene{grid-column:1/-1;grid-row:1}
+  #qd .qd-stage.v8:has(.j9-hud) .st-fg{grid-column:1;grid-row:2;justify-content:flex-start;padding:20px 14px 26px 30px}
+  #qd .qd-stage.v8:has(.j9-hud) .j9-hud{grid-column:2;grid-row:2;align-self:stretch;margin:20px 30px 26px 14px;padding:16px 18px 14px;grid-template-rows:repeat(6,auto) 1fr auto auto;grid-template-areas:'t t' 'r r' 'a s' 'b s' 'c x' 'd x' '. .' 'g g' 'h h';column-gap:20px}
+  #qd .qd-stage.v8:has(.j9-hud) .st-hint{display:none}
+  #qd .qd-stage.v8:has(.j9-hud) .j9-hud .j9-t{display:block;font-size:17px;line-height:1.25;margin-bottom:4px}
+  #qd .qd-stage.v8:has(.j9-hud) .j9-hud .j9-r{font-size:12.5px;margin-bottom:10px}
+  #qd .qd-stage.v8:has(.j9-hud) .j9-hud .j9-n b{font-size:19px}#qd .qd-stage.v8:has(.j9-hud) .j9-hud .j9-n small{font-size:12.5px}#qd .qd-stage.v8:has(.j9-hud) .j9-hud .j9-n+.j9-n{margin-top:4px}
+  #qd .qd-stage.v8:has(.j9-hud) .j9-hud .j9-l{font-size:12px}
+  #qd .qd-stage.v8:has(.j9-hud) .j9-hud .j9-x{font-size:12.5px;line-height:1.4;margin-top:8px}
+  #qd .qd-stage.v8:has(.j9-hud) .j9-hud .j9-sp b{font-size:24px}#qd .qd-stage.v8:has(.j9-hud) .j9-hud .j9-sp em{font-size:11.5px}#qd .qd-stage.v8:has(.j9-hud) .j9-hud .j9-sp svg{width:70px;height:38px}
+  #qd .qd-stage.v8:has(.j9-hud) .j9-hud .j9-bar{margin-top:14px}#qd .qd-stage.v8:has(.j9-hud) .j9-hud .j9-bar+*{font-size:13px}
+}
 #qd .qd-stage:has(.j9-hud) .st-scene{order:-2;min-height:var(--scH)}
 #qd .qd-stage.v8:has(.j9-hud) .st-bg canvas.j9{height:240px;bottom:auto;clip-path:inset(0 0 calc(240px - var(--scH)) 0)}
 @media (max-width:640px){#qd .qd-stage.v8:has(.j9-hud) .st-bg canvas.j9{height:230px;clip-path:inset(0 0 calc(230px - var(--scH)) 0)}}
