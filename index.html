@@ -1607,11 +1607,11 @@ html.privacy #qd .nw-tip b{filter:blur(6px)}
 @media (max-width:640px){#qd .j9-sp{margin-top:5px;gap:6px}#qd .j9-sp svg{width:46px;height:26px}#qd .j9-sp b{font-size:16px}#qd .j9-sp em{font-size:9.5px}}
 @media (prefers-reduced-motion:reduce){#qd .j9-sp .g1,#qd .j9-sp line{transition:none}}
 /* v15b: scene on top, trip panel below it, then the clock and stats */
-#qd .qd-stage:has(.j9-hud){grid-template-columns:minmax(0,1fr);grid-template-rows:240px auto auto;min-height:0}
-#qd .qd-stage:has(.j9-hud) .st-scene{order:-2;min-height:240px}
-#qd .qd-stage.v8:has(.j9-hud) .st-bg canvas.j9{height:240px;bottom:auto}
-@media (max-width:640px){#qd .qd-stage.v8:has(.j9-hud) .st-bg canvas.j9{height:230px}}
-#qd .qd-stage:has(.j9-hud) .st-bg{background:linear-gradient(180deg,transparent 236px,var(--gnd,#0B1026) 240px)}
+#qd .qd-stage:has(.j9-hud){grid-template-columns:minmax(0,1fr);grid-template-rows:var(--scH,216px) auto auto;min-height:0;--scH:216px}
+#qd .qd-stage:has(.j9-hud) .st-scene{order:-2;min-height:var(--scH)}
+#qd .qd-stage.v8:has(.j9-hud) .st-bg canvas.j9{height:240px;bottom:auto;clip-path:inset(0 0 calc(240px - var(--scH)) 0)}
+@media (max-width:640px){#qd .qd-stage.v8:has(.j9-hud) .st-bg canvas.j9{height:230px;clip-path:inset(0 0 calc(230px - var(--scH)) 0)}}
+#qd .qd-stage:has(.j9-hud) .st-bg{background:linear-gradient(180deg,transparent calc(var(--scH) - 2px),var(--gnd,#0B1026) var(--scH))}
 #qd .qd-stage:has(.j9-hud) .j9-hud{position:relative;order:-1;left:auto;right:auto;top:auto;width:auto;margin:14px 30px 0;box-shadow:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
 #qd .qd-stage:has(.j9-hud) .j9-hud:hover{background:rgba(255,255,255,.1)}
 #qd .qd-stage:has(.j9-hud) .st-fg{padding:18px 30px 26px}
@@ -1622,8 +1622,7 @@ html.privacy #qd .nw-tip b{filter:blur(6px)}
   #qd .qd-stage:has(.j9-hud) .j9-hud>.j9-sp,#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-x,#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-bar,#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-bar~*{grid-column:2}
 }
 @media (max-width:640px){
-  #qd .qd-stage:has(.j9-hud){grid-template-rows:230px auto auto}
-  #qd .qd-stage:has(.j9-hud) .st-scene{min-height:230px}
+  #qd .qd-stage:has(.j9-hud){--scH:204px}
   #qd .qd-stage:has(.j9-hud) .j9-hud{margin:10px 14px 0;padding:10px 12px}
   #qd .qd-stage:has(.j9-hud) .st-fg{padding:14px 20px 22px}
 }
