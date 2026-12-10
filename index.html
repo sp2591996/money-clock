@@ -1607,7 +1607,12 @@ html.privacy #qd .nw-tip b{filter:blur(6px)}
 @media (max-width:640px){#qd .j9-sp{margin-top:5px;gap:6px}#qd .j9-sp svg{width:46px;height:26px}#qd .j9-sp b{font-size:16px}#qd .j9-sp em{font-size:9.5px}}
 @media (prefers-reduced-motion:reduce){#qd .j9-sp .g1,#qd .j9-sp line{transition:none}}
 /* v15b: scene on top, trip panel below it, then the clock and stats */
-#qd .qd-stage:has(.j9-hud){grid-template-columns:minmax(0,1fr);grid-template-rows:var(--scH,216px) auto auto;min-height:0;--scH:216px}
+#qd .qd-stage:has(.j9-hud){grid-template-columns:minmax(0,1fr);grid-template-rows:var(--scH,214px) auto auto;min-height:0;--scH:214px}
+#qd .qd-stage[data-vm=road]:has(.j9-hud){--scH:236px}
+#qd .qd-stage:has(.j9-hud) .j9-hud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:start;grid-template-areas:'t t' 'r r' 'a s' 'b s' 'c x' 'd x' 'g g' 'h h'}
+#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-t{grid-area:t}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-r{grid-area:r}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-n:nth-child(3){grid-area:a}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-n:nth-child(4){grid-area:b}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-l:nth-child(5){grid-area:c}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-l:nth-child(6){grid-area:d}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-sp{grid-area:s;align-self:center}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-x{grid-area:x}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-bar{grid-area:g}#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-bar+*{grid-area:h}
+#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-sp{margin-top:2px}
+#qd .qd-stage:has(.j9-hud) .j9-n{white-space:nowrap}
 #qd .qd-stage:has(.j9-hud) .st-scene{order:-2;min-height:var(--scH)}
 #qd .qd-stage.v8:has(.j9-hud) .st-bg canvas.j9{height:240px;bottom:auto;clip-path:inset(0 0 calc(240px - var(--scH)) 0)}
 @media (max-width:640px){#qd .qd-stage.v8:has(.j9-hud) .st-bg canvas.j9{height:230px;clip-path:inset(0 0 calc(230px - var(--scH)) 0)}}
@@ -1616,13 +1621,9 @@ html.privacy #qd .nw-tip b{filter:blur(6px)}
 #qd .qd-stage:has(.j9-hud) .j9-hud:hover{background:rgba(255,255,255,.1)}
 #qd .qd-stage:has(.j9-hud) .st-fg{padding:18px 30px 26px}
 #qd .qd-stage:has(.j9-hud) .st-prog{max-width:none}
-@media (min-width:641px){
-  #qd .qd-stage:has(.j9-hud) .j9-hud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start;align-content:start;grid-auto-flow:row dense;padding:14px 18px}
-  #qd .qd-stage:has(.j9-hud) .j9-hud>*{grid-column:1}
-  #qd .qd-stage:has(.j9-hud) .j9-hud>.j9-sp,#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-x,#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-bar,#qd .qd-stage:has(.j9-hud) .j9-hud>.j9-bar~*{grid-column:2}
-}
 @media (max-width:640px){
-  #qd .qd-stage:has(.j9-hud){--scH:204px}
+  #qd .qd-stage:has(.j9-hud){--scH:196px}
+  #qd .qd-stage[data-vm=road]:has(.j9-hud){--scH:224px}
   #qd .qd-stage:has(.j9-hud) .j9-hud{margin:10px 14px 0;padding:10px 12px}
   #qd .qd-stage:has(.j9-hud) .st-fg{padding:14px 20px 22px}
 }
@@ -4826,11 +4827,11 @@ function tt14Wire(h){if(h.dataset.tt)return;h.dataset.tt='1';h.setAttribute('rol
 document.addEventListener('click',e=>{const st=e.target.closest&&e.target.closest('#qdStage');if(!st||!J9.E||!document.getElementById('j9Hud'))return;
   if(e.target.closest('button,a,input,select,textarea,label,[role=button],.j9-hud'))return;const cv=st.querySelector('canvas.j9');if(!cv)return;
   const r=cv.getBoundingClientRect();if(e.clientY<r.top+r.height*.45)return;tt14Open();});
-function hud10Build(T,R,lap,N){let h=$('#j9Hud');if(!h){h=document.createElement('div');h.id='j9Hud';h.className='j9-hud';$('#qdStage').appendChild(h);}tt14Wire(h);
+function hud10Build(T,R,lap,N){{const g=$('#qdStage');if(g)g.dataset.vm=T.m==='road'?'road':'rail';}let h=$('#j9Hud');if(!h){h=document.createElement('div');h.id='j9Hud';h.className='j9-hud';$('#qdStage').appendChild(h);}tt14Wire(h);
   const ticks=R.st.map(s=>`<i style="left:${(s[2]/R.tot*100).toFixed(2)}%"></i>`).join(''),ic=T.m==='rail'?'train':T.m==='sea'?'ship':({truck:'truck',bus:'bus',lux:'bus',car:'car',wari:'foot',yatri:'foot'})[T.v]||'bike';
   const word=T.m==='sea'?'Voyage':T.v==='wari'||T.v==='yatri'?'Round':T.lp==='circuit'?'Lap':'Trip';
   J9.word=word;h.innerHTML=`<div class="j9-t">${T.name}</div><div class="j9-r"><svg class="i" aria-hidden="true"><use href="#i-${ic}"/></svg><span>${R.st[0][0]} → ${R.st[R.st.length-1][0]}</span></div>
-    <div class="j9-n"><b id="j9A">0</b><small>${T.u} ${N>1?'done this '+word.toLowerCase():'covered'}</small></div><div class="j9-n"><b id="j9B">0</b><small>${T.u} ${N>1?'left this '+word.toLowerCase():'to go'}</small></div>
+    <div class="j9-n"><b id="j9A">0</b><small>${T.u} done</small></div><div class="j9-n"><b id="j9B">0</b><small>${T.u} left</small></div>
     ${N>1?`<div class="j9-l">${word} ${lap+1} of ${N} · ${fD9(R.tot,0)} ${T.u} each</div><div class="j9-l" id="j9T"></div>`:''}${J9.rt?`<div class="j9-sp"><svg viewBox="0 0 120 66" aria-hidden="true"><path class="g0" d="M10 60 A50 50 0 0 1 110 60"/><path class="g1" id="j9G" d="M10 60 A50 50 0 0 1 110 60" pathLength="100" stroke-dasharray="0 100"/><line id="j9N" x1="60" y1="60" x2="60" y2="20"/><circle cx="60" cy="60" r="5"/></svg><div><b id="j9V">0</b><small>km/h</small><em id="j9M">dial up to ${VMAX15[T.sv||T.v]||120} km/h</em></div></div>`:''}<div class="j9-x" id="j9X"></div><div class="j9-bar">${ticks}<em id="j9F"></em><u id="j9D"></u></div><div class="j9-tt">Timetable · every stop</div>`;if(TT14.el&&TT14.el.open)tt14Render(true);}
 function hud10(T,R,km,kt,done,sp){const S=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v;};
   {const G=document.getElementById('j9G');if(G){const vt=done?0:J9.Pf&&J9.vk?J9.vk*(J9.spf||0):sp||0,mx=VMAX15[T.sv||T.v]||120;J9.vs=(J9.vs||0)+(vt-(J9.vs||0))*.12;const v=Math.max(0,J9.vs),p=Math.min(1,v/mx);S('j9V',String(Math.round(v)));G.setAttribute('stroke-dasharray',(p*100).toFixed(1)+' 100');const N=document.getElementById('j9N');if(N)N.style.transform=`rotate(${(-90+180*p).toFixed(1)}deg)`;}}
