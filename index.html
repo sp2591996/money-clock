@@ -4265,7 +4265,7 @@ DRAW10.road=function(c,W,H,dt,km,rg,q){if(BRG[rg]||rg==='tunnel')return roadMtn1
     c.fillStyle='#222';c.font=`700 ${4.6*s}px 'IBM Plex Sans',sans-serif`;c.textAlign='center';c.fillText(last[0].toUpperCase().slice(0,6),x,y-9*s);c.fillText(Math.ceil(rem),x,y-3.5*s);});
   const bx=W*(J9.mob?.6:.68),by=ry+(H-ry)*(foot?.55:.72),sc=u*(v==='truck'||v==='bus'||v==='lux'?1.25:v==='car'?1.3:v==='cycle'?1.5:foot?1.75:1.25);
   if(lit>.25&&!foot&&!J9.done){const bg=c.createLinearGradient(bx,0,bx+W*.35,0);bg.addColorStop(0,`rgba(255,240,190,${.35*lit})`);bg.addColorStop(1,'rgba(255,240,190,0)');c.fillStyle=bg;c.beginPath();c.moveTo(bx+40*sc,by-12*sc);c.lineTo(bx+W*.35,by-30*sc);c.lineTo(bx+W*.35,by+8*sc);c.fill();}
-  if(J9.kf)rd13(c,W,H,ry,hz,bx,sc,0);const bo=J9.kf?bump13(bx,sc):0;c.save();c.translate(0,bo);const ex=ROAD10[v](c,bx,by,sc,lit);c.restore();if(J9.kf)rd13(c,W,H,ry,hz,bx,sc,1);
+  if(J9.kf)rd13(c,W,H,ry,hz,bx,sc,0);const bo=J9.kf?bump13(bx,sc):0;c.save();c.translate(0,bo);const ex=ROAD10[J9.E.sk||v](c,bx,by,sc,lit);c.restore();if(J9.kf)rd13(c,W,H,ry,hz,bx,sc,1);
   if(ex&&!reduced&&J9.v>1&&Math.random()<.5)J9.P.push({x:ex[0],y:ex[1],vx:-J9.v*.6-20,vy:-8,l:1.2,s:2.4*u});
   if(foot&&!reduced&&J9.v>1&&Math.random()<.3)J9.P.push({x:bx-Math.random()*130*u,y:by-2*u,vx:-J9.v*.4,vy:-6,l:1,s:2*u,dust:1});
   J9.P=J9.P.filter(p=>(p.l-=dt)>0);for(const p of J9.P){p.x+=p.vx*dt;p.y+=p.vy*dt;c.fillStyle=p.dust?`rgba(200,170,120,${p.l*.35})`:`rgba(200,200,205,${p.l*.3})`;c.beginPath();c.arc(p.x,p.y,p.s*(2.4-p.l),0,7);c.fill();}
@@ -4630,6 +4630,73 @@ Object.assign(TR10,{
 });
 TR10.l_nzm.sk='dur';
 Object.assign(RHX,{indrayani:3.6,pune_ic:3.6,pragati:3.6,deccan:4.2,sinhagad:4.1,demu_dd:1.8,demu_bm:2.6,memu_pd:3.6,memu_vd:1.1,jan_mao:9,tej_goa:8.7,tej_adi:6.5,karnavati:7.8,franee:4.8,gr_ngp:16,gr_dli:21.5,hum_ajni:15.5,dur_ngp:12,dur_hwh:27,abh_srs:36,anty_tata:31,raj_csmt:20.5,vb_hbl:8.5,mahalaxmi:12.5,kkanya:12,tutari:10.5,divr:8.5,rrani:12,sewagram:15.5,pawan:35,hutatma:5,siddhe:8.2,f_car:9,f_kisan:35,f_cem:22});
+/* v16 phase 3: MSRTC, city and private buses */
+Object.assign(RT10,{
+  b_ngn:{st:[['Shivajinagar','शिवाजीनगर',0],['Bhosari','भोसरी',13],['Chakan','चाकण',30],['Rajgurunagar','राजगुरुनगर',42],['Manchar','मंचर',63],['Narayangaon','नारायणगाव',80]],rg:[[0,'rcity'],[18,'rdeccan'],[76,'rcity']],br:[[40,.4]]},
+  b_jej:{st:[['Swargate','स्वारगेट',0],['Hadapsar','हडपसर',9],['Dive Ghat','दिवे घाट',20],['Saswad','सासवड',31],['Jejuri','जेजुरी',50]],rg:[[0,'rcity'],[14,'rghat'],[25,'rdeccan'],[46,'rtemple']]},
+  b_bmt:{st:[['Swargate','स्वारगेट',0],['Hadapsar','हडपसर',9],['Dive Ghat','दिवे घाट',20],['Saswad','सासवड',31],['Jejuri','जेजुरी',50],['Morgaon','मोरगाव',70],['Baramati','बारामती',100]],rg:[[0,'rcity'],[14,'rghat'],[25,'rdeccan'],[95,'rcity']]},
+  b_mur:{st:[['Kalyan','कल्याण',0],['Shahad','शहाड',4],['Rayate','रायते',14],['Murbad','मुरबाड',30]],rg:[[0,'rcity'],[8,'rplains'],[27,'rcity']],br:[[16,.4]]},
+  b_alb:{st:[['Panvel','पनवेल',0],['Pen','पेण',30],['Vadkhal','वडखळ',37],['Poynad','पोयनाड',50],['Alibag','अलिबाग',62]],rg:[[0,'rcity'],[5,'rplains'],[45,'rcoast'],[58,'rcity']],br:[[20,.5]]},
+  b_mlsj:{st:[['Kalyan','कल्याण',0],['Murbad','मुरबाड',30],['Tokawade','टोकावडे',50],['Malshej Ghat','माळशेज घाट',75],['Otur','ओतूर',100],['Alephata','आळेफाटा',118],['Ahmednagar','अहमदनगर',185]],rg:[[0,'rcity'],[8,'rplains'],[60,'rghat'],[95,'rdeccan'],[178,'rcity']]},
+  b_pnsk:{st:[['Shivajinagar','शिवाजीनगर',0],['Bhosari','भोसरी',13],['Chakan','चाकण',30],['Rajgurunagar','राजगुरुनगर',42],['Narayangaon','नारायणगाव',80],['Alephata','आळेफाटा',97],['Sangamner','संगमनेर',140],['Sinnar','सिन्नर',180],['Nashik CBS','नाशिक सीबीएस',210]],rg:[[0,'rcity'],[18,'rdeccan'],[200,'rcity']],br:[[40,.4],[138,.5]]},
+  b_shirdi:{st:[['Dadar','दादर',0],['Thane','ठाणे',22],['Bhiwandi','भिवंडी',38],['Shahapur','शहापूर',75],['Kasara Ghat','कसारा घाट',105],['Igatpuri','इगतपुरी',120],['Sinnar','सिन्नर',175],['Shirdi','शिर्डी',245]],rg:[[0,'rcity'],[45,'rplains'],[95,'rghat'],[125,'rdeccan'],[235,'rtemple']]},
+  b_ltr:{st:[['Swargate','स्वारगेट',0],['Hadapsar','हडपसर',10],['Yavat','यवत',45],['Bhigwan','भिगवण',100],['Tembhurni','टेंभुर्णी',175],['Barshi','बार्शी',220],['Yedshi','येडशी',260],['Latur','लातूर',330]],rg:[[0,'rcity'],[18,'rdeccan'],[320,'rcity']],br:[[98,1]]},
+  b_sww:{st:[['Mumbai Central','मुंबई सेंट्रल',0],['Sion','सायन',10],['Panvel','पनवेल',45],['Pen','पेण',75],['Mangaon','माणगाव',135],['Mahad','महाड',170],['Kashedi Ghat','कशेडी घाट',200],['Chiplun','चिपळूण',250],['Sangameshwar','संगमेश्वर',290],['Lanja','लांजा',380],['Rajapur','राजापूर',400],['Kankavli','कणकवली',450],['Kudal','कुडाळ',480],['Sawantwadi','सावंतवाडी',510]],rg:[[0,'rcity'],[40,'rplains'],[190,'rghat'],[230,'rcoast'],[330,'rforest'],[440,'rcoast'],[500,'rcity']],br:[[168,.5],[245,.5]]},
+  b_ngpsl:{st:[['Pune Station','पुणे स्टेशन',0],['Shirur','शिरूर',65],['Ahmednagar','अहमदनगर',120],['Chh. Sambhajinagar','छ. संभाजीनगर',235],['Jalna','जालना',295],['Mehkar','मेहकर',395],['Karanja','कारंजा',490],['Amravati','अमरावती',560],['Nagpur','नागपूर',715]],rg:[[0,'rcity'],[20,'rdeccan'],[550,'rcity'],[570,'rplains'],[700,'rcity']]},
+  c_hinj:{st:[['Swargate','स्वारगेट',0],['Deccan','डेक्कन',4],['Shivajinagar','शिवाजीनगर',6],['Aundh','औंध',11],['Baner','बाणेर',14],['Wakad','वाकड',20],['Hinjewadi Phase 1','हिंजवडी फेज 1',24],['Hinjewadi Phase 3','हिंजवडी फेज 3',29]],rg:[[0,'rcity']],br:[[17,.3]]},
+  c_nigdi:{st:[['Katraj','कात्रज',0],['Swargate','स्वारगेट',6],['Shivajinagar','शिवाजीनगर',12],['Bopodi','बोपोडी',17],['Dapodi','दापोडी',19],['Pimpri','पिंपरी',25],['Chinchwad','चिंचवड',28],['Akurdi','आकुर्डी',31],['Nigdi','निगडी',33]],rg:[[0,'rcity']],br:[[19,.4]]},
+  c_hdp:{st:[['Hadapsar','हडपसर',0],['Magarpatta','मगरपट्टा',3],['Fatima Nagar','फातिमा नगर',6],['Pulgate','पुलगेट',8],['Pune Station','पुणे स्टेशन',11]],rg:[[0,'rcity']]},
+  c_air:{st:[['Pune Station','पुणे स्टेशन',0],['Yerwada','येरवडा',5],['Viman Nagar','विमाननगर',8],['Pune Airport','पुणे विमानतळ',11]],rg:[[0,'rcity']],br:[[4,.4]]},
+  c_sinh:{st:[['Swargate','स्वारगेट',0],['Vadgaon','वडगाव',7],['Dhayari','धायरी',11],['Khadakwasla','खडकवासला',17],['Donaje','डोणजे',25],['Sinhagad Paytha','सिंहगड पायथा',30]],rg:[[0,'rcity'],[14,'rghat']],br:[[16,.4]]},
+  t_gb:{st:[['Thane Station','ठाणे स्टेशन',0],['Cadbury Junction','कॅडबरी जंक्शन',2],['Manpada','मानपाडा',7],['Kasarvadavali','कासारवडवली',11],['Gaimukh','गायमुख',15],['Fountain Hotel','फाउंटन हॉटेल',19],['Dahisar Check Naka','दहिसर चेकनाका',23],['Borivali Station','बोरीवली स्टेशन',28]],rg:[[0,'rcity'],[12,'rforest'],[21,'rcity']],br:[[14,.5]]},
+  t_hir:{st:[['Thane Station','ठाणे स्टेशन',0],['Teen Hath Naka','तीन हात नाका',3],['Vartak Nagar','वर्तक नगर',5],['Vasant Vihar','वसंत विहार',7],['Hiranandani Estate','हिरानंदानी इस्टेट',10]],rg:[[0,'rcity']]},
+  t_bhy:{st:[['Thane Station','ठाणे स्टेशन',0],['Kapurbawdi','कापूरबावडी',4],['Ghodbunder','घोडबंदर',16],['Mira Road','मीरा रोड',22],['Bhayandar','भाईंदर',26]],rg:[[0,'rcity'],[10,'rforest'],[18,'rcity']],br:[[15,.5]]},
+  t_mum:{st:[['Thane Station','ठाणे स्टेशन',0],['Kalwa','कळवा',4],['Kharegaon','खारेगाव',6],['Mumbra','मुंब्रा',11]],rg:[[0,'rcity']],br:[[3,.5]]},
+  p_goa:{st:[['Dadar','दादर',0],['Sion','सायन',6],['Panvel','पनवेल',45],['Pen','पेण',75],['Mahad','महाड',170],['Chiplun','चिपळूण',250],['Sangameshwar','संगमेश्वर',290],['Lanja','लांजा',380],['Kankavli','कणकवली',450],['Kudal','कुडाळ',480],['Sawantwadi','सावंतवाडी',510],['Mapusa','म्हापसा',550],['Panaji','पणजी',565]],rg:[[0,'rcity'],[40,'rplains'],[190,'rghat'],[230,'rcoast'],[330,'rforest'],[440,'rcoast'],[555,'rcity']],br:[[168,.5],[245,.5],[558,.8]]},
+  p_pgoa:{st:[['Pune','पुणे',0],['Katraj','कात्रज',10],['Khed Shivapur','खेड शिवापूर',25],['Satara','सातारा',110],['Karad','कराड',165],['Kolhapur','कोल्हापूर',235],['Ajra','आजरा',315],['Amboli Ghat','आंबोली घाट',345],['Sawantwadi','सावंतवाडी',375],['Mapusa','म्हापसा',415],['Panaji','पणजी',430]],rg:[[0,'rcity'],[12,'rghat'],[30,'rdeccan'],[330,'rghat'],[365,'rcoast'],[420,'rcity']],br:[[170,.8],[423,.8]]},
+  p_adi:{st:[['Borivali','बोरीवली',0],['Vasai Phata','वसई फाटा',25],['Manor','मनोर',70],['Vapi','वापी',160],['Valsad','वलसाड',185],['Surat','सूरत',260],['Bharuch','भरूच',330],['Vadodara','वडोदरा',405],['Ahmedabad','अहमदाबाद',510]],rg:[[0,'rcity'],[20,'rplains'],[255,'rcity'],[275,'rplains'],[500,'rcity']],br:[[322,1.2]]},
+  p_pngp:{st:[['Pune','पुणे',0],['Shikrapur','शिक्रापूर',40],['Ahmednagar','अहमदनगर',120],['Chh. Sambhajinagar','छ. संभाजीनगर',235],['Samruddhi Expressway','समृद्धी महामार्ग',255],['Jalna','जालना',300],['Mehkar','मेहकर',400],['Karanja','कारंजा',500],['Nagpur','नागपूर',720]],rg:[[0,'rcity'],[20,'rdeccan'],[255,'rplains'],[700,'rcity']]},
+  p_kop:{st:[['Dadar','दादर',0],['Sion','सायन',6],['Panvel','पनवेल',45],['Lonavala','लोणावळा',95],['Pune','पुणे',150],['Katraj','कात्रज',160],['Satara','सातारा',255],['Karad','कराड',310],['Kolhapur','कोल्हापूर',380]],rg:[[0,'rcity'],[30,'rcoast'],[75,'rghat'],[105,'rdeccan'],[140,'rcity'],[165,'rghat'],[180,'rdeccan'],[370,'rcity']],br:[[315,.8]]},
+  p_padi:{st:[['Pune','पुणे',0],['Wakad','वाकड',12],['Lonavala','लोणावळा',65],['Panvel','पनवेल',115],['Thane','ठाणे',150],['Ghodbunder','घोडबंदर',165],['Vapi','वापी',320],['Surat','सूरत',420],['Vadodara','वडोदरा',565],['Ahmedabad','अहमदाबाद',670]],rg:[[0,'rcity'],[20,'rdeccan'],[50,'rghat'],[90,'rplains'],[140,'rcity'],[170,'rplains'],[660,'rcity']],br:[[482,1.2]]}
+});
+Object.assign(TR10,{
+  b_ngn:{name:'Lal Pari, Shivajinagar to Narayangaon',m:'road',v:'bus',sk:'ord',u:'km',r:'b_ngn',vr:[1,2],lp:'shuttle',sp:150,amb:['city'],tx:'ticket'},
+  b_jej:{name:'Lal Pari, Swargate to Jejuri',m:'road',v:'bus',sk:'ord',u:'km',r:'b_jej',vr:[1,2],lp:'shuttle',sp:150,amb:['ghat','temple'],tx:'ticket'},
+  b_bmt:{name:'Hirkani, Swargate to Baramati',m:'road',v:'bus',sk:'ord',u:'km',r:'b_bmt',vr:[1,2],lp:'shuttle',sp:150,amb:['ghat'],tx:'ticket',cl:['#2E8B57','#F4F6F8','#F4F6F8'],lb:'HIRKANI'},
+  b_mur:{name:'Lal Pari, Kalyan to Murbad',m:'road',v:'bus',sk:'ord',u:'km',r:'b_mur',vr:[1,2],lp:'shuttle',sp:150,amb:['city'],tx:'ticket'},
+  b_alb:{name:'Lal Pari, Panvel to Alibag',m:'road',v:'bus',sk:'ord',u:'km',r:'b_alb',vr:[1,2],lp:'shuttle',sp:150,amb:['coast'],tx:'ticket'},
+  b_mlsj:{name:'Lal Pari via Malshej Ghat to Ahmednagar',m:'road',v:'bus',sk:'ord',u:'km',r:'b_mlsj',vr:[1,2],lp:'shuttle',sp:150,amb:['ghat','forest'],tx:'ticket'},
+  b_pnsk:{name:'Shivshahi, Pune to Nashik',m:'road',v:'lux',u:'km',r:'b_pnsk',vr:[1,2],lp:'shuttle',sp:150,amb:['ac'],tx:'ticket',cl:['#E67E22','#C0392B'],lb:'SHIVSHAHI'},
+  b_shirdi:{name:'Shivshahi, Dadar to Shirdi',m:'road',v:'lux',u:'km',r:'b_shirdi',vr:[1,2],lp:'shuttle',sp:150,amb:['ac','ghat'],tx:'ticket',cl:['#E67E22','#C0392B'],lb:'SHIVSHAHI'},
+  b_ltr:{name:'Hirkani, Swargate to Latur',m:'road',v:'bus',sk:'ord',u:'km',r:'b_ltr',vr:[1,2],lp:'shuttle',sp:150,amb:['city'],tx:'ticket',cl:['#2E8B57','#F4F6F8','#F4F6F8'],lb:'HIRKANI'},
+  b_sww:{name:'Lal Pari, Mumbai Central to Sawantwadi',m:'road',v:'bus',sk:'ord',u:'km',r:'b_sww',vr:[1,2],lp:'shuttle',sp:150,amb:['coast','ghat'],tx:'ticket'},
+  b_ngpsl:{name:'MSRTC sleeper, Pune to Nagpur',m:'road',v:'lux',u:'km',r:'b_ngpsl',vr:[1,2],lp:'shuttle',sp:150,amb:['crickets'],tx:'ticket',cl:['#6C3483','#2E86C1'],lb:'MSRTC SLEEPER'},
+  c_hinj:{name:'PMPML e-bus, Swargate to Hinjewadi',m:'road',v:'bus',sk:'ecity',u:'km',r:'c_hinj',vr:[1,2],lp:'shuttle',sp:150,amb:['city'],tx:'ticket',sv:'ebus',op:'city',city:'pune',dw:.5,cl:['#F4F6F8','#2E86C1','#27AE60'],lb:'PMPML',rn:'E-1'},
+  c_nigdi:{name:'PMPML on the BRT, Katraj to Nigdi',m:'road',v:'bus',sk:'city',u:'km',r:'c_nigdi',vr:[1,2],lp:'shuttle',sp:150,amb:['city'],tx:'ticket',op:'city',city:'pune',dw:.5,cl:['#8E2B2B','#F2E6C8','#F2C230'],lb:'PMPML',rn:'42'},
+  c_hdp:{name:'PMPML, Hadapsar to Pune Station',m:'road',v:'bus',sk:'city',u:'km',r:'c_hdp',vr:[1,2],lp:'shuttle',sp:150,amb:['city'],tx:'ticket',op:'city',city:'pune',dw:.5,cl:['#8E2B2B','#F2E6C8','#F2C230'],lb:'PMPML',rn:'159'},
+  c_air:{name:'PMPML e-bus to Pune Airport',m:'road',v:'bus',sk:'ecity',u:'km',r:'c_air',vr:[1,2],lp:'shuttle',sp:150,amb:['city'],tx:'ticket',sv:'ebus',op:'city',city:'pune',dw:.5,cl:['#F4F6F8','#2E86C1','#27AE60'],lb:'PMPML',rn:'E-AIR'},
+  c_sinh:{name:'PMPML, Swargate to Sinhagad Paytha',m:'road',v:'bus',sk:'city',u:'km',r:'c_sinh',vr:[1,2],lp:'shuttle',sp:150,amb:['city','forest'],tx:'ticket',op:'city',city:'pune',dw:.5,cl:['#8E2B2B','#F2E6C8','#F2C230'],lb:'PMPML',rn:'50'},
+  t_gb:{name:'TMT via Ghodbunder Road to Borivali',m:'road',v:'bus',sk:'city',u:'km',r:'t_gb',vr:[1,2],lp:'shuttle',sp:150,amb:['city','forest'],tx:'ticket',op:'city',city:'thane',dw:.5,cl:['#1F4FA8','#F4F6F8','#F28C28'],lb:'TMT',rn:'101'},
+  t_hir:{name:'TMT e-bus to Hiranandani Estate',m:'road',v:'bus',sk:'ecity',u:'km',r:'t_hir',vr:[1,2],lp:'shuttle',sp:150,amb:['city'],tx:'ticket',sv:'ebus',op:'city',city:'thane',dw:.5,cl:['#F4F6F8','#1F4FA8','#F28C28'],lb:'TMT',rn:'E-12'},
+  t_bhy:{name:'TMT, Thane to Bhayandar',m:'road',v:'bus',sk:'city',u:'km',r:'t_bhy',vr:[1,2],lp:'shuttle',sp:150,amb:['city'],tx:'ticket',op:'city',city:'thane',dw:.5,cl:['#1F4FA8','#F4F6F8','#F28C28'],lb:'TMT',rn:'85'},
+  t_mum:{name:'TMT, Thane to Mumbra',m:'road',v:'bus',sk:'city',u:'km',r:'t_mum',vr:[1,2],lp:'shuttle',sp:150,amb:['city'],tx:'ticket',op:'city',city:'thane',dw:.5,cl:['#1F4FA8','#F4F6F8','#F28C28'],lb:'TMT',rn:'61'},
+  p_goa:{name:'Private AC sleeper, Mumbai to Goa',m:'road',v:'lux',sk:'msl',u:'km',r:'p_goa',vr:[1,2],lp:'shuttle',sp:150,amb:['ac','music'],tx:'ticket',op:'private',slp:1,cl:['#F4F6F8','#6C3483','#E8742A'],lb:'AC SLEEPER'},
+  p_pgoa:{name:'Private AC sleeper, Pune to Goa',m:'road',v:'lux',sk:'msl',u:'km',r:'p_pgoa',vr:[1,2],lp:'shuttle',sp:150,amb:['ac','music'],tx:'ticket',op:'private',slp:1,cl:['#1E2A44','#F2C230','#E8742A'],lb:'AC SLEEPER'},
+  p_adi:{name:'Private AC seater, Mumbai to Ahmedabad',m:'road',v:'lux',sk:'msl',u:'km',r:'p_adi',vr:[1,2],lp:'shuttle',sp:150,amb:['ac'],tx:'ticket',op:'private',cl:['#F4F6F8','#C0392B','#212F3D'],lb:'MULTI-AXLE AC'},
+  p_pngp:{name:'Private AC sleeper on Samruddhi, Pune to Nagpur',m:'road',v:'lux',sk:'msl',u:'km',r:'p_pngp',vr:[1,2],lp:'shuttle',sp:150,amb:['ac'],tx:'ticket',op:'private',slp:1,cl:['#F4F6F8','#1E8449','#F2C230'],lb:'AC SLEEPER'},
+  p_kop:{name:'Private AC sleeper, Mumbai to Kolhapur',m:'road',v:'lux',sk:'msl',u:'km',r:'p_kop',vr:[1,2],lp:'shuttle',sp:150,amb:['ac','ghat'],tx:'ticket',op:'private',slp:1,cl:['#8E1B2B','#F2C230','#F4F6F8'],lb:'AC SLEEPER'},
+  p_padi:{name:'Private AC sleeper, Pune to Ahmedabad',m:'road',v:'lux',sk:'msl',u:'km',r:'p_padi',vr:[1,2],lp:'shuttle',sp:150,amb:['ac'],tx:'ticket',op:'private',slp:1,cl:['#F4F6F8','#2E86C1','#E8742A'],lb:'AC SLEEPER'},
+  p_dp:{name:'Private AC seater, Dadar to Pune',m:'road',v:'lux',sk:'msl',u:'km',r:'pune',vr:[1,2],lp:'shuttle',sp:150,amb:['ac','ghat'],tx:'ticket',op:'private',cl:['#F4F6F8','#6C3483','#E8742A'],lb:'AC SEATER'},
+  p_tp:{name:'Private AC seater, Thane to Pune',m:'road',v:'lux',sk:'msl',u:'km',r:'m_esh',vr:[1,2],lp:'shuttle',sp:150,amb:['ac','ghat'],tx:'ticket',op:'private',cl:['#F4F6F8','#C0392B','#212F3D'],lb:'AC SEATER'},
+  p_nsk:{name:'Private AC seater, Pune to Nashik',m:'road',v:'lux',sk:'msl',u:'km',r:'b_pnsk',vr:[1,2],lp:'shuttle',sp:150,amb:['ac'],tx:'ticket',op:'private',cl:['#F2C230','#1E3A78','#F4F6F8'],lb:'AC SEATER'},
+  p_shirdi:{name:'Private AC seater, Mumbai to Shirdi',m:'road',v:'lux',sk:'msl',u:'km',r:'b_shirdi',vr:[1,2],lp:'shuttle',sp:150,amb:['ac','temple'],tx:'ticket',op:'private',cl:['#F4F6F8','#E8742A','#C0392B'],lb:'AC SEATER'},
+  p_mbl:{name:'Tempo Traveller, Pune to Mahabaleshwar',m:'road',v:'lux',sk:'tt',u:'km',r:'m_mbl',vr:[1,2],lp:'shuttle',sp:150,amb:['ghat','music'],tx:'ticket',op:'private',cl:['#F4F6F8','#2E86C1'],lb:'TRAVELLER'}
+});
+Object.keys(TR10).forEach(k=>{const T=TR10[k];if(T.v==='bus'&&!T.sk&&!T.op)T.sk='ord';});
+TR10.m_trimbak.name='Lal Pari, Nashik to Trimbakeshwar';
+Object.assign(TR10.m_amboli,{v:'bus',sk:'ord',cl:['#2E8B57','#F4F6F8','#F4F6F8'],lb:'HIRKANI'});
+['m_blr','m_indore','m_hyd','m_samr'].forEach(k=>Object.assign(TR10[k],{sk:'msl',slp:1,op:'private'}));
+Object.assign(RHX,{b_ngn:2.5,b_jej:1.6,b_bmt:2.9,b_mur:1.1,b_alb:1.9,b_mlsj:5.25,b_pnsk:5.5,b_shirdi:6.25,b_ltr:7.25,b_sww:12.5,b_ngpsl:14.5,c_hinj:1.4,c_nigdi:1.6,c_hdp:0.7,c_air:0.55,c_sinh:1.3,t_gb:1.4,t_hir:0.6,t_bhy:1.1,t_mum:0.6,p_goa:13,p_pgoa:10.5,p_adi:9.5,p_pngp:12,p_kop:8.5,p_padi:13,p_dp:3.8,p_tp:3.5,p_nsk:5.25,p_shirdi:5.75,p_mbl:3.4});
 /* real-life journey time in hours for one trip, end to end. Every trip runs within 20% of this */
 const RH15={local:1.5,vb_kkn:7.8,raj_mum:16,dfc:26,dq:3.25,vidarbha:14.5,koyna:11.7,truck:52,bus:4,shivneri:3.5,lalpari:5.5,shivshahi:4.5,sleeper:7,
   m_cr:2.6,m_kho:2.5,m_hbr:1.33,m_pl:1.4,m_met1:.35,m_m2a:.58,m_m7:.53,m_pmp:.55,m_pma:.5,m_dhn:2.6,m_thb:1,
@@ -4659,7 +4726,7 @@ const MENU10={day:['local','dq','vb_dli','vb_kkn','dhr','kalka','nilgiri','shivn
 ['week','pay','due','emi','nw'].forEach(k=>{MENU10[k]=MENU10[k].concat(Object.keys(LT14));});
 {const NEW15=['m_m2a','m_m7','m_pmp','m_pma','m_dhn','m_thb','l_pushpak','l_jp','l_ddn','l_shatsc','l_vbs','t_dl','t_blr','t_samr'];Object.keys(MENU10).forEach(k=>{MENU10[k]=[...new Set(MENU10[k].concat(NEW15))].filter(id=>TR10[id]);});MENU10.quest=Object.keys(TR10);}
 /* v16: operators and kinds used to group the picker */
-['sleeper','m_blr','m_indore','m_hyd','m_samr'].forEach(k=>{if(TR10[k])TR10[k].op='private';});
+
 function menu16(){const all=Object.keys(TR10);Object.keys(MENU10).forEach(k=>{MENU10[k]=all;});}menu16();
 function rev10(R){const L=R.tot,st=R.st.slice().reverse().map(s=>[s[0],s[1],L-s[2]]),rg=[];
   for(let i=R.rg.length-1;i>=0;i--){const b=i+1<R.rg.length?R.rg[i+1][0]:L;rg.push([L-b,R.rg[i][1]]);}rg[0][0]=0;
@@ -4716,6 +4783,57 @@ function board12(c,W,H,s,a,road){if(a<.02||!s)return;const u=J9.u,bw=Math.max(11
 const SGEN={g:[[0,'#8A2F2A'],[1,'#6A221E']],win:'box',bands:[[.2,.04,'#E8D9B0'],[.66,.04,'#E8D9B0']]};
 const S3A={g:[[0,'#3E86B8'],[1,'#2C6A96']],win:'strip',wy:.24,wh:.22,bands:[[.62,.05,'#EDE2C8']]};
 const SSHT={g:[[0,'#2D5DA8'],[.12,'#2D5DA8'],[.13,'#E6E2D6'],[.6,'#E6E2D6'],[.61,'#2D5DA8'],[1,'#22488A']],win:'strip',wy:.24,wh:.24};
+/* v16 buses: MSRTC ordinary and Hirkani, CNG and electric city buses, private multi-axle coaches, a Traveller */
+function dest16(){const st=J9.Rd.st[J9.Rd.st.length-1];return st[1]||st[0];}
+Object.assign(ROAD10,{
+  ord(c,x,y,s,lit){const r=6*s,L=112*s,h=40*s,x0=x-L/2,yb=y-r*1.45,bt=yb-h,cl=J9.E.cl||['#C0282E','#F2C230','#F2EEE2'];
+    c.fillStyle=C9(cl[0]);c.beginPath();c.moveTo(x0,yb);c.lineTo(x0,bt+5*s);c.quadraticCurveTo(x0,bt,x0+5*s,bt);c.lineTo(x0+L-4*s,bt);c.quadraticCurveTo(x0+L,bt,x0+L,bt+4*s);c.lineTo(x0+L,yb);c.fill();
+    c.fillStyle=C9(cl[2]);c.fillRect(x0+3*s,bt,L-7*s,h*.1);c.fillStyle=C9(mixH(cl[0],'#000000',.28));c.fillRect(x0,yb-h*.15,L,h*.15);
+    c.fillStyle=C9(cl[1]);c.fillRect(x0,bt+h*.6,L,h*.07);c.fillRect(x0,bt+h*.15,L-12*s,h*.025);
+    const n=8,wx0=x0+4*s,ww=(L-30*s)/n;for(let k=0;k<n;k++){const wx=wx0+k*ww;c.fillStyle=lit>.3&&hs9(k*3+1)<.8?`rgba(255,220,150,${.5+.5*lit})`:C9('#1C2433');c.fillRect(wx,bt+h*.19,ww-1.6*s,h*.36);c.fillStyle='rgba(255,255,255,.14)';c.fillRect(wx,bt+h*.19,ww-1.6*s,h*.1);
+      if(lit<.3&&hs9(k+7)<.6){c.fillStyle=C9('#3A2A22');c.beginPath();c.arc(wx+ww*.45,bt+h*.42,2*s,0,7);c.fill();}}
+    c.fillStyle=C9('#1C2433');c.fillRect(x0+L-23*s,bt+h*.19,8*s,h*.75);c.fillStyle='rgba(255,255,255,.12)';c.fillRect(x0+L-22*s,bt+h*.22,2*s,h*.6);
+    c.fillStyle=C9('#16202E');c.fillRect(x0+L-11*s,bt+h*.14,10*s,h*.46);c.fillStyle='rgba(255,255,255,.22)';c.fillRect(x0+L-9*s,bt+h*.18,2*s,h*.3);
+    c.fillStyle='#111';c.fillRect(x0+L-40*s,bt+h*.02,26*s,h*.1);c.fillStyle='#FFA43A';c.font=`700 ${3.6*s}px 'IBM Plex Sans',sans-serif`;c.textAlign='left';c.fillText(dest16(),x0+L-39*s,bt+h*.1);
+    c.fillStyle=C9('#6A6E76');c.fillRect(x0+10*s,bt-4*s,L*.5,1.4*s);for(let k=0;k<5;k++)c.fillRect(x0+10*s+k*L*.12,bt-4*s,1.2*s,4*s);
+    c.fillStyle='rgba(255,255,255,.9)';c.font=`700 ${5*s}px 'IBM Plex Sans',sans-serif`;c.fillText(J9.E.lb||'MSRTC',x0+6*s,bt+h*.8);
+    c.fillStyle=lit>.2?'#FFF6C8':'#DDD8C4';c.beginPath();c.arc(x0+L-2*s,yb-h*.22,2.2*s,0,7);c.fill();c.fillStyle='#C0392B';c.fillRect(x0,yb-h*.3,2*s,4*s);
+    [x0+20*s,x0+L-26*s].forEach(wx=>whl10(c,wx,y,r));return [x0-1*s,y-r*1.6];},
+  city(c,x,y,s,lit,e){const r=5.4*s,L=106*s,h=38*s,x0=x-L/2,yb=y-r*1.15,bt=yb-h,cl=J9.E.cl||['#8E2B2B','#F2E6C8','#F2C230'];
+    c.fillStyle=C9(cl[0]);c.beginPath();c.moveTo(x0,yb);c.lineTo(x0,bt+6*s);c.quadraticCurveTo(x0,bt,x0+6*s,bt);c.lineTo(x0+L-6*s,bt);c.quadraticCurveTo(x0+L,bt,x0+L,bt+6*s);c.lineTo(x0+L,yb);c.fill();
+    c.fillStyle=C9(cl[1]);c.fillRect(x0,bt+h*.66,L,h*.08);c.fillStyle=C9(cl[2]);c.fillRect(x0,bt+h*.75,L,h*.04);
+    c.fillStyle=C9('#18222F');c.fillRect(x0+3*s,bt+h*.13,L-6*s,h*.48);const pil=L/7;for(let k=0;k<7;k++){const wx=x0+3*s+k*pil;if(lit>.3&&hs9(k*5+2)<.85){c.fillStyle=`rgba(255,236,190,${.45+.5*lit})`;c.fillRect(wx+1.5*s,bt+h*.16,pil-3*s,h*.42);}
+      if(hs9(k*11+3)<.55){c.fillStyle=C9('#2A2026');c.beginPath();c.arc(wx+pil*.5,bt+h*.36,2.2*s,0,7);c.fill();c.fillRect(wx+pil*.5-2*s,bt+h*.42,4*s,h*.2);}c.fillStyle=C9(cl[0]);c.fillRect(wx,bt+h*.13,1.4*s,h*.48);}
+    [x0+L-16*s,x0+L*.42].forEach(dx=>{c.fillStyle=C9('#22303F');c.fillRect(dx,bt+h*.13,10*s,h*.87);c.fillStyle='rgba(255,255,255,.18)';c.fillRect(dx+4.6*s,bt+h*.13,.8*s,h*.87);});
+    c.fillStyle=C9('#16202E');c.fillRect(x0+L-4*s,bt+h*.1,4*s,h*.62);
+    if(e){c.fillStyle=C9('#D8DCE2');c.fillRect(x0+10*s,bt-5*s,L*.36,5*s);c.fillRect(x0+L*.52,bt-5*s,L*.3,5*s);c.fillStyle=C9(cl[2]);c.fillRect(x0+L*.56,bt-1.2*s,L*.26,1.2*s);}
+    else{c.fillStyle=C9('#C8CCD2');c.beginPath();c.moveTo(x0+L*.3,bt);c.quadraticCurveTo(x0+L*.3,bt-6*s,x0+L*.3+5*s,bt-6*s);c.lineTo(x0+L*.68,bt-6*s);c.quadraticCurveTo(x0+L*.72,bt-6*s,x0+L*.72,bt);c.fill();c.fillStyle='rgba(0,0,0,.3)';c.font=`700 ${3.4*s}px 'IBM Plex Sans',sans-serif`;c.textAlign='left';c.fillText('CNG',x0+L*.46,bt-1.6*s);}
+    c.fillStyle='#111';c.fillRect(x0+L-34*s,bt+h*.015,30*s,h*.09);c.fillStyle='#FFA43A';c.font=`700 ${3.4*s}px 'IBM Plex Sans',sans-serif`;c.textAlign='left';c.fillText((J9.E.rn?J9.E.rn+'  ':'')+dest16(),x0+L-33*s,bt+h*.085);
+    c.fillStyle=C9(cl[1]);c.font=`800 ${5.6*s}px 'IBM Plex Sans',sans-serif`;c.fillText(J9.E.lb||'',x0+8*s,bt+h*.9);
+    c.fillStyle=lit>.2?'#FFF6C8':'#DDD8C4';c.beginPath();c.arc(x0+L-2*s,yb-h*.14,2*s,0,7);c.fill();c.fillStyle='#C0392B';c.fillRect(x0,yb-h*.25,2*s,4*s);
+    [x0+18*s,x0+L-26*s].forEach(wx=>whl10(c,wx,y,r));return e?null:[x0-1*s,y-r*1.3];},
+  ecity(c,x,y,s,lit){return ROAD10.city(c,x,y,s,lit,1);},
+  msl(c,x,y,s,lit){const r=6*s,L=128*s,h=46*s,x0=x-L/2,yb=y-r*1.45,bt=yb-h,cl=J9.E.cl||['#F4F6F8','#6C3483','#E8742A'],slp=J9.E.slp;
+    c.fillStyle=C9(cl[0]);c.beginPath();c.moveTo(x0,yb);c.lineTo(x0,bt+4*s);c.quadraticCurveTo(x0,bt,x0+5*s,bt);c.lineTo(x0+L-18*s,bt);c.bezierCurveTo(x0+L-5*s,bt,x0+L,bt+8*s,x0+L,bt+22*s);c.lineTo(x0+L,yb);c.fill();
+    c.fillStyle=C9(cl[1]);c.beginPath();c.moveTo(x0,yb-h*.08);c.bezierCurveTo(x0+L*.35,yb-h*.1,x0+L*.6,bt+h*.62,x0+L,bt+h*.6);c.lineTo(x0+L,bt+h*.72);c.bezierCurveTo(x0+L*.6,bt+h*.74,x0+L*.35,yb-h*.02,x0,yb);c.fill();
+    c.fillStyle=C9(cl[2]);c.beginPath();c.moveTo(x0,yb-h*.2);c.bezierCurveTo(x0+L*.3,yb-h*.22,x0+L*.55,bt+h*.55,x0+L*.85,bt+h*.54);c.lineTo(x0+L*.85,bt+h*.58);c.bezierCurveTo(x0+L*.55,bt+h*.6,x0+L*.3,yb-h*.16,x0,yb-h*.15);c.fill();
+    const tint=C9('#141C28'),wl=k=>lit>.3&&hs9(k*7+3)<.7;
+    if(slp){[[.13,.2],[.4,.15]].forEach(([p,hh],row)=>{c.fillStyle=tint;c.fillRect(x0+4*s,bt+h*p,L-24*s,h*hh);for(let k=0;k<(L-24*s)/(15*s);k++){if(wl(k+row*20)){c.fillStyle=`rgba(190,170,255,${.35+.4*lit})`;c.fillRect(x0+5*s+k*15*s,bt+h*p+1*s,12*s,h*hh-2*s);}c.fillStyle=C9(cl[0]);c.fillRect(x0+4*s+k*15*s,bt+h*p,1*s,h*hh);}});}
+    else{c.fillStyle=tint;c.fillRect(x0+4*s,bt+h*.14,L-24*s,h*.38);for(let k=0;k<(L-24*s)/(13*s);k++){if(wl(k)){c.fillStyle=`rgba(160,200,255,${.3+.4*lit})`;c.fillRect(x0+5*s+k*13*s,bt+h*.17,11*s,h*.32);}c.fillStyle='rgba(255,255,255,.08)';c.fillRect(x0+4*s+k*13*s,bt+h*.14,1*s,h*.38);}}
+    c.fillStyle=C9('#101722');c.beginPath();c.moveTo(x0+L-17*s,bt+2*s);c.bezierCurveTo(x0+L-6*s,bt+2*s,x0+L-1*s,bt+10*s,x0+L-1*s,bt+h*.55);c.lineTo(x0+L-15*s,bt+h*.55);c.fill();c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x0+L-13*s,bt+h*.12,2*s,h*.3);
+    c.fillStyle='rgba(0,0,0,.2)';for(let k=0;k<4;k++)c.fillRect(x0+40*s+k*14*s,yb-h*.3,.8*s,h*.26);
+    c.fillStyle=C9('#C8CCD2');c.fillRect(x0+L*.3,bt-4*s,L*.26,4*s);
+    c.fillStyle=C9(cl[1]);c.font=`800 ${5.4*s}px 'IBM Plex Sans',sans-serif`;c.textAlign='left';c.fillText(J9.E.lb||'',x0+6*s,bt+h*(slp?.66:.66));
+    c.fillStyle=lit>.2?'#FFF6C8':'#DDD8C4';c.fillRect(x0+L-5*s,yb-h*.2,4*s,2.6*s);c.fillStyle='#C0392B';c.fillRect(x0,yb-h*.36,2*s,6*s);
+    [x0+20*s,x0+33*s,x0+L-26*s].forEach(wx=>whl10(c,wx,y,r));return [x0-1*s,y-r*1.6];},
+  tt(c,x,y,s,lit){const r=5*s,L=74*s,h=34*s,x0=x-L/2,yb=y-r*1.5,bt=yb-h,cl=J9.E.cl||['#F4F6F8','#2E86C1'];
+    c.fillStyle=C9(cl[0]);c.beginPath();c.moveTo(x0,yb);c.lineTo(x0,bt+3*s);c.quadraticCurveTo(x0,bt,x0+3*s,bt);c.lineTo(x0+L-17*s,bt);c.lineTo(x0+L-7*s,bt+h*.46);c.lineTo(x0+L,bt+h*.56);c.lineTo(x0+L,yb);c.fill();
+    for(let k=0;k<4;k++){const wx=x0+4*s+k*12.5*s;c.fillStyle=lit>.3&&hs9(k+9)<.8?`rgba(255,226,170,${.45+.5*lit})`:C9('#18222F');c.fillRect(wx,bt+h*.16,10.5*s,h*.3);}
+    c.fillStyle=C9('#16202E');c.beginPath();c.moveTo(x0+L-19*s,bt+h*.12);c.lineTo(x0+L-15.5*s,bt+h*.12);c.lineTo(x0+L-8*s,bt+h*.46);c.lineTo(x0+L-19*s,bt+h*.46);c.fill();
+    c.fillStyle=C9(cl[1]);c.fillRect(x0,bt+h*.58,L,h*.07);c.fillStyle=C9('#6A6E76');c.fillRect(x0+6*s,bt-3*s,L*.5,1.2*s);c.fillStyle=C9('#B8742A');c.fillRect(x0+10*s,bt-7*s,12*s,4*s);c.fillStyle=C9('#2E5A8A');c.fillRect(x0+24*s,bt-6*s,9*s,3*s);
+    c.fillStyle=C9(cl[1]);c.font=`800 ${4.4*s}px 'IBM Plex Sans',sans-serif`;c.textAlign='left';c.fillText(J9.E.lb||'',x0+5*s,bt+h*.82);
+    c.fillStyle=lit>.2?'#FFF6C8':'#DDD8C4';c.fillRect(x0+L-3*s,yb-h*.26,3*s,2.6*s);[x0+14*s,x0+L-15*s].forEach(wx=>whl10(c,wx,y,r));return [x0-1*s,y-r*1.6];}
+});
 /* v16 liveries, after the real trainsets */
 const L7={g:[[0,'#F4F2EC'],[.42,'#F4F2EC'],[.43,'#C23A2E'],[1,'#8E2620']],bands:[[.58,.07,'#F2C230']]};
 const SDUR={g:[[0,'#F2C230'],[.55,'#F2C230'],[.56,'#2E8B57'],[1,'#1E6B40']],win:'box',bands:[[.52,.04,'#F4F6F8']]};
@@ -5007,7 +5125,7 @@ function cat16(id){const T=TR10[id],h=T.rh||0;if(T.fut)return [7,T.fut==='hsr'?0
   if(T.m==='road'){if(T.op==='city')return [3,T.city==='thane'?1:0];if(T.op==='private')return [4,h>=6?0:1];return [2,h>=5?0:1];}
   if(T.sv==='metro')return [1,2];if(T.v==='emu')return [1,T.fast?0:1];
   if(T.v==='goods'||T.v==='frt'||T.v==='tank')return [5,h>=12?0:1];return [0,h>=14?0:h>=5?1:2];}
-function pk15Dur(h){return h>=24?`${Math.floor(h/24)} d ${Math.round(h%24)} h`:h>=1?`${Math.floor(h)} h${Math.round(h%1*60)?' '+Math.round(h%1*60)+' min':''}`:`${Math.round(h*60)} min`;}
+function pk15Dur(h){const m=Math.round(h*60);if(m>=1440){const H=Math.round(m/60);return `${Math.floor(H/24)} d ${H%24} h`;}return m>=60?`${Math.floor(m/60)} h${m%60?' '+m%60+' min':''}`:`${m} min`;}
 function pk15Open(e){if(e)e.stopPropagation();if(!qdQ||!S8.k)return;const k=S8.k,L=SC8[k](qdQ),hrs=Math.max(.25,(qdQ.t-qdQ.created)/36e5),cur=S8.s&&S8.s.id;
   let d=$('#pk15');if(!d){d=document.createElement('dialog');d.id='pk15';d.className='pk15';d.setAttribute('aria-labelledby','pkH');document.body.appendChild(d);
     d.addEventListener('click',ev=>{if(ev.target===d){d.close();return;}const r=ev.target.closest('[data-id]');if(!r)return;try{localStorage.setItem('mq:pick:'+d.dataset.k,r.dataset.id);}catch(_){}d.close();if(qdQ)qdBuild(qdQ);});
