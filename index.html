@@ -4629,7 +4629,7 @@ Object.assign(TR10,{
   f_cem:{name:'Cement rake, Wadi to Kalyan',m:'rail',v:'goods',u:'km',r:'cem',vr:[1,2],lp:'shuttle',sp:240,amb:['ghat'],tx:'whistle',wg:['bcfc']}
 });
 TR10.l_nzm.sk='dur';
-Object.assign(RHX,{indrayani:3.6,pune_ic:3.6,pragati:3.6,deccan:4.2,sinhagad:4.1,demu_dd:1.8,demu_bm:2.6,memu_pd:3.6,memu_vd:1.1,jan_mao:9,tej_goa:8.7,tej_adi:6.5,karnavati:7.8,franee:4.8,gr_ngp:16,gr_dli:21.5,hum_ajni:15.5,dur_ngp:12.4,dur_hwh:27,abh_srs:36,anty_tata:31,raj_csmt:21.2,vb_hbl:8.5,mahalaxmi:12.5,kkanya:12,tutari:10.5,divr:8.5,rrani:12,sewagram:15.5,pawan:35,hutatma:5,siddhe:8.2,f_car:9,f_kisan:35,f_cem:22});
+Object.assign(RHX,{indrayani:3.6,pune_ic:3.6,pragati:3.6,deccan:4.6,sinhagad:4.6,demu_dd:1.8,demu_bm:2.6,memu_pd:3.6,memu_vd:1.1,jan_mao:9,tej_goa:8.7,tej_adi:6.5,karnavati:7.8,franee:4.8,gr_ngp:16,gr_dli:21.5,hum_ajni:15.5,dur_ngp:12.4,dur_hwh:27,abh_srs:36,anty_tata:31,raj_csmt:21.2,vb_hbl:8.5,mahalaxmi:12.5,kkanya:12,tutari:10.5,divr:8.5,rrani:12,sewagram:15.5,pawan:35,hutatma:5,siddhe:8.2,f_car:9,f_kisan:35,f_cem:22});
 /* v16 phase 3: MSRTC, city and private buses */
 Object.assign(RT10,{
   b_ngn:{st:[['Shivajinagar','शिवाजीनगर',0],['Bhosari','भोसरी',13],['Chakan','चाकण',30],['Rajgurunagar','राजगुरुनगर',42],['Manchar','मंचर',63],['Narayangaon','नारायणगाव',80]],rg:[[0,'rcity'],[18,'rdeccan'],[76,'rcity']],br:[[40,.4]]},
@@ -4707,7 +4707,7 @@ Object.assign(RHX,{b_ngn:2.5,b_jej:1.6,b_bmt:2.9,b_mur:1.1,b_alb:1.9,b_mlsj:5.25
 /* real-life journey time in hours for one trip, end to end. Every trip runs within 20% of this */
 const RH15={local:1.5,vb_kkn:7.8,raj_mum:16,dfc:26,dq:3.25,vidarbha:14.5,koyna:11.7,truck:52,bus:4,shivneri:3.5,lalpari:5.5,shivshahi:4.5,sleeper:7,
   m_cr:2.6,m_kho:2.5,m_hbr:1.33,m_pl:1.4,m_met1:.35,m_m2a:.58,m_m7:.53,m_pmp:.55,m_pma:.5,m_dhn:2.6,m_thb:1,
-  m_vbsol:6.6,m_vbshd:5.4,m_vbjal:7,m_mandovi:14,m_tapovan:11.2,m_latur:10,m_hussain:14.5,m_shat:6.4,m_gitanjali:27,m_maha:29,m_panch:4.7,m_pandh:6,m_matheran:2.3,
+  m_vbsol:6.6,m_vbshd:5.4,m_vbjal:7,m_mandovi:14,m_tapovan:11.2,m_latur:10,m_hussain:14.5,m_shat:6.4,m_gitanjali:27,m_maha:29,m_panch:5.4,m_pandh:6,m_matheran:2.3,
   m_roro:12,m_oil:8,m_jnpt:28,m_ody:150,m_esh:3.25,m_shivai:3,m_mbl:3.5,m_rtn:8.5,m_alibag:3.5,m_samr:10,m_sol:5,m_palkhi:5,m_trimbak:.9,m_ajanta:2.75,m_ellora:1,
   m_shani:1.75,m_amboli:5.5,m_blr:17,m_indore:11,m_hyd:10.5,m_chikh:2.5,m_tadoba:4,m_ganpati:.9,m_tulja:1.25,m_bhima:3.5,m_shegaon:1.2,
   l_mas:24,l_jat:42,l_nzm:20,l_kyq:52,l_dbrg:62,l_cape:44,l_udyan:24,l_hwhm:37,l_gtm:32,l_mng:26,l_ksn:31,l_ntr:30,l_azad:33,l_dnr:30,l_poorna:26,l_bbs:37,l_ahimsa:11,l_konark:37,l_jdp:16,l_hatia:33,
@@ -4735,7 +4735,7 @@ const MENU10={day:['local','dq','vb_dli','vb_kkn','dhr','kalka','nilgiri','shivn
 /* v16: operators and kinds used to group the picker */
 
 function menu16(){const all=Object.keys(TR10);Object.keys(MENU10).forEach(k=>{MENU10[k]=all;});}menu16();
-function rev10(R){const L=R.tot,st=R.st.slice().reverse().map(s=>[s[0],s[1],L-s[2]]),rg=[];
+function rev10(R){const L=R.tot,st=R.st.slice().reverse().map(s=>s.length>3?[s[0],s[1],L-s[2],s[3]]:[s[0],s[1],L-s[2]]),rg=[];
   for(let i=R.rg.length-1;i>=0;i--){const b=i+1<R.rg.length?R.rg[i+1][0]:L;rg.push([L-b,R.rg[i][1]]);}rg[0][0]=0;
   return {st,rg,br:(R.br||[]).map(b=>[L-b[0],b[1]]),tot:L,unit:R.unit,ic:R.ic};}
 const RTX10={};function route10(T){const k=T.r;if(!RTX10[k]){const r=RT10[k],tot=r.st[r.st.length-1][2],R={st:r.st,rg:r.rg,br:r.br||[],tot,unit:T.u,ic:T.m==='rail'?'train':T.m==='sea'?'ship':'bike'};RTX10[k]={f:R,b:rev10(R)};}return RTX10[k];}
@@ -4898,18 +4898,44 @@ function rdA16(c,W,u,ey,bx,s,i,lit){if(!J9.ST||J9.ST[i]!=='meal')return;const A=
 const DW12={emu:.75,metro:.5},AC12={emu:.8,metro:.5,goods:5,frt:5,bus:1,lux:1.2,ebus:1,toyr:1};
 Object.assign(DW12,{mail:5,icf:5,lhb:5,raj:5,vb:3,vbo:3,shat:4,dq:3,goods:15,frt:10,toyr:3,ody:600,bus:5,lux:8,ebus:6,truck:25});
 Object.assign(AC12,{mail:3,icf:3,lhb:3,raj:3.5,vb:2,vbo:2,shat:3,dq:3,ody:3,truck:2});
+/* v16 phase 5: terrain-aware running. Each route is cut into speed zones from its scenery regions
+   (city, ghat, coast, plains) and named ghat sections; f is the share of line speed allowed there.
+   City roads get traffic signals: a red one is a real stop (a step in "effort" W with no distance). */
+const TZF16={rail:{city:.74,hills:.8,coast:.86,tunnel:.7,port:.6},road:{rcity:.5,city:.5,rghat:.62,rcoast:.8,rtemple:.7,rforest:.8,rnarmada:.9}};
+const TZL16={city:'Suburban section · speed restrictions',hills:'Hilly section · curves',coast:'Konkan curves',tunnel:'Tunnels',rcity:'City traffic · signals',city:'City traffic · signals',rghat:'Ghat road · slow climb',rcoast:'Coastal road · curves',rtemple:'Pilgrim town · crowded',rforest:'Forest road'};
+const GZ16=[['Karjat','Lonavala',.36,'Bhor Ghat · banker locos, 30–40 km/h','rail'],['Kasara','Igatpuri',.38,'Thal Ghat · banker locos, 30–40 km/h','rail'],
+  ['Khopoli','Lonavala',.6,'Khandala Ghat · heavy vehicles keep left','road'],['Kasara','Igatpuri',.6,'Kasara Ghat · slow climb','road'],['Katraj','Shirwal',.65,'Katraj and Khambatki ghats','road']];
+function tzCut16(P,a,b,f,lab,ty){const out=[];P.forEach(p=>{if(p[1]<=a||p[0]>=b){out.push(p);return;}if(p[0]<a)out.push([p[0],a,p[2],p[3],p[4]]);if(p[1]>b)out.push([b,p[1],p[2],p[3],p[4]]);});out.push([a,b,f,lab,ty]);out.sort((x,y)=>x[0]-y[0]);P.length=0;P.push(...out);}
+function tz16(T,R){const L=R.tot,road=T.m==='road';let P=[[0,L,1,'','']];
+  if(road||(T.m==='rail'&&T.v!=='emu'&&T.v!=='metro')){const tb=road?TZF16.road:TZF16.rail;P=[];
+    R.rg.forEach((g,i)=>{const k0=Math.max(0,g[0]),k1=i+1<R.rg.length?Math.min(L,R.rg[i+1][0]):L;if(k1>k0)P.push([k0,k1,tb[g[1]]||1,TZL16[g[1]]||'',g[1]]);});
+    if(!P.length)P=[[0,L,1,'','']];
+    const ix=nm=>R.st.findIndex(s=>s[0]===nm);
+    GZ16.forEach(z=>{if((z[4]==='road')!==road)return;const a=ix(z[0]),b=ix(z[1]);if(a<0||b<0)return;const k0=Math.min(R.st[a][2],R.st[b][2])+.6,k1=Math.max(R.st[a][2],R.st[b][2])-.6;if(k1>k0)tzCut16(P,k0,k1,z[2],z[3],'ghat');});}
+  /* signals on city roads (not trucks), away from stops */
+  const SG=[];if(road&&T.v!=='truck'){const near=k=>R.st.some(s=>Math.abs(s[2]-k)<.4);
+    P.slice().forEach(p=>{if(p[4]!=='rcity'&&p[4]!=='city')return;for(let k=p[0]+.5+hs9(p[0]*1.7)*.6,i=0;k<p[1]-.3&&i<200;i++){if(!near(k))SG.push([k,hs9(k*7.7+3.1)<.38?0:.22+.3*hs9(k*3.3)]);k+=.75+hs9(k*5.3+i)*1.1;}});}
+  SG.forEach(s=>{if(s[1]>0){const lb=(P.find(p=>p[0]<=s[0]&&p[1]>=s[0])||[])[3]||'';tzCut16(P,s[0]-.05,s[0],.35,lb,'sig');tzCut16(P,s[0],s[0]+.04,.45,lb,'sig');}});
+  const Z=[];let W=0;P.forEach(p=>{const sg=SG.find(s=>s[1]>0&&Math.abs(s[0]-p[0])<1e-9);if(sg){Z.push({k0:p[0],k1:p[0],f:0,W0:W,W1:W+sg[1],lab:'',sig:1});W+=sg[1];}
+    const w=(p[1]-p[0])/p[2];Z.push({k0:p[0],k1:p[1],f:p[2],W0:W,W1:W+w,lab:p[3]});W+=w;});
+  return {Z,W:W,sg:SG};}
+function tzW16(TZ,k){const Z=TZ.Z;let lo=0,hi=Z.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(Z[m].k0<=k)lo=m;else hi=m-1;}const z=Z[lo];return z.f?z.W0+(Math.min(k,z.k1)-z.k0)/z.f:z.W1;}
+function tzK16(TZ,w){const Z=TZ.Z;let lo=0,hi=Z.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(Z[m].W0<=w)lo=m;else hi=m-1;}const z=Z[lo];
+  if(!z.f)return {k:z.k0,f:0,sig:1,rem:(z.W1-w)/(z.W1-z.W0),lab:''};return {k:Math.min(z.k1,z.k0+(w-z.W0)*z.f),f:z.f,lab:z.lab};}
+function tzMax16(TZ,a,b){let m=0;TZ.Z.forEach(z=>{if(z.f&&z.k1>a&&z.k0<b)m=Math.max(m,z.f);});return m||1;}
 function prof12(T,R,Lh){if(!(T.m==='rail'||T.v==='bus'||T.v==='lux'||T.v==='truck')||!(Lh>0))return null;const st=R.st.map(s=>s[2]),n=st.length;if(n<2)return null;
-  const k=T.sv||T.v,ty=stys16(T,R),S=[];ty.forEach((t,i)=>{if(i===0||i===n-1||t!=='pass')S.push(i);});const ns=S.length;
+  const k=T.sv||T.v,ty=stys16(T,R),S=[],TZ=tz16(T,R);ty.forEach((t,i)=>{if(i===0||i===n-1||t!=='pass')S.push(i);});const ns=S.length;
   let w=(T.dw!=null?T.dw:(DW12[k]||2))/60;const wt=S.map((i,j)=>j===0||j===ns-1?.5:(DWM16[ty[i]]||1)),fm=S.map((i,j)=>j===0||j===ns-1?0:fixm16(T,ty[i])/60);
-  const sw=wt.reduce((a,b)=>a+b,0),sf=fm.reduce((a,b)=>a+b,0),wf=T.wf||.5;let cap=Lh*wf;const cp=CAP15[k];if(cp)cap=Math.min(cap,Lh-R.tot/(cp*.8));
+  const sw=wt.reduce((a,b)=>a+b,0),sf=fm.reduce((a,b)=>a+b,0),wf=T.wf||.5;let cap=Lh*wf;const cp=CAP15[k];if(cp)cap=Math.min(cap,Lh-TZ.W/(cp*.8));
   const Wt=w*sw+sf,sc=Wt>cap?Math.max(0,cap)/Wt:1,ws=wt.map((x,j)=>(w*x+fm[j])*sc),M=Lh-ws.reduce((a,b)=>a+b,0),A=(AC12[k]||2.5)/60,seg=[];let t=ws[0];
-  for(let j=0;j<ns-1;j++){const i=S[j],i2=S[j+1],d=st[i2]-st[i],dur=M*d/R.tot,a=Math.min(dur*.4,A);const rr=dur>0?a/dur:0,vc=dur>0?d/dur/(1-rr):0,Am=Math.max(0,Math.min(MA15[k]!=null?MA15[k]:.3,cp&&vc?cp/vc-1:.3));seg.push({t0:t,w0:ws[j],dur,r:rr,k0:st[i],d,i,j:i2,k:d>=12?Math.max(1,Math.round(d/70)):0,A:Am});t+=dur+ws[j+1];}
-  return {seg,Lh,w,ty,wl:ws[ns-1]};}
+  for(let j=0;j<ns-1;j++){const i=S[j],i2=S[j+1],d=st[i2]-st[i],W0=tzW16(TZ,st[i]),dW=tzW16(TZ,st[i2])-W0,dur=M*dW/TZ.W,a=Math.min(dur*.4,A);const rr=dur>0?a/dur:0,vc=dur>0?dW/dur/(1-rr):0,fx=tzMax16(TZ,st[i],st[i2]),Am=Math.max(0,Math.min(MA15[k]!=null?MA15[k]:.3,cp&&vc?cp/(vc*fx)-1:.3));seg.push({t0:t,w0:ws[j],W0,dW,dur,r:rr,k0:st[i],d,i,j:i2,k:d>=12?Math.max(1,Math.round(d/70)):0,A:Am});t+=dur+ws[j+1];}
+  return {seg,Lh,w,ty,wl:ws[ns-1],TZ};}
 function pos12(P,u){const t=u*P.Lh;
   for(const g of P.seg){if(t<g.t0)return {km:g.k0,spf:0,halt:g.i,left:g.t0-t,bi:g.i,wt:g.w0};
     if(t<=g.t0+g.dur){const x=g.dur>0?(t-g.t0)/g.dur:1,r=g.r,vm=1/(1-r);let f,sp,ph='run';
       if(r>0&&x<r){f=vm*x*x/(2*r);sp=x/r;ph='acc';}else if(r>0&&x>1-r){f=1-vm*(1-x)*(1-x)/(2*r);sp=(1-x)/r;ph='dec';}else{const Lr=1-2*r,uu=Lr>0?(x-r)/Lr:0,kk=g.k||0,A=g.A||0;f=vm*(x-r/2)+(kk?vm*Lr*A*(1-Math.cos(2*Math.PI*kk*uu))/(2*Math.PI*kk):0);sp=1+(kk?A*Math.sin(2*Math.PI*kk*uu):0);}
-      return {km:g.k0+g.d*Math.min(1,Math.max(0,f)),spf:sp===undefined?1:sp,halt:-1,left:0,ph,bi:x<.5?g.i:g.j,vk:g.dur>0?g.d/g.dur/(1-r):0};}}
+      const ff=Math.min(1,Math.max(0,f)),z=P.TZ&&g.dW!=null?tzK16(P.TZ,g.W0+g.dW*ff):null;
+      return {km:z?Math.max(g.k0,Math.min(g.k0+g.d,z.k)):g.k0+g.d*ff,spf:(sp===undefined?1:sp)*(z?z.f:1),halt:-1,left:0,ph,bi:x<.5?g.i:g.j,vk:g.dur>0?(z?g.dW:g.d)/g.dur/(1-r):0,zl:z?z.lab:'',sig:z&&z.sig?z.rem:-1,sk:z&&z.sig?z.k:0};}}
   const L=P.seg[P.seg.length-1];return {km:L.k0+L.d,spf:0,halt:L.j,left:Math.max(0,P.Lh-t),bi:L.j,wt:P.wl};}
 function board12(c,W,H,s,a,road){if(a<.02||!s)return;const u=J9.u,bw=Math.max(112,Math.min(210,W*.2)),bh=36*u,x=Math.round(Math.min(W-bw-8,W*(J9.mob?.78:.56)-bw/2)),y=Math.round(H*(J9.mob?.2:.16));
   c.save();c.globalAlpha=Math.min(1,a);c.fillStyle='#2B2B30';c.fillRect(x+10*u,y+bh,3*u,H*.3);c.fillRect(x+bw-13*u,y+bh,3*u,H*.3);
@@ -5082,6 +5108,33 @@ function sp13(c,dt,fx,ty,W){const o=J9.o;if(!J9.SP)J9.SP=[];if(!reduced&&o&&o.ph
   J9.SP=J9.SP.filter(p=>(p.l-=dt)>0);c.fillStyle='rgba(255,196,90,.95)';for(const p of J9.SP){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=280*dt;c.fillRect(p.x,p.y,1.8,1.8);}}
 /* ---------- road: ST stands, rail crossings over the road, river bridges ---------- */
 function bump13(bx,sc){let b=J9.v>5&&!reduced?Math.sin(J9.t*13)*.35*sc*Math.min(1,J9.v/120):0;for(const g of J9.F.g){const d=Math.abs((g-J9.km)*J9.ppk);if(d<40*sc)b-=1.6*sc*Math.abs(Math.sin(d*.18/sc))*(1-d/(40*sc));}return b;}
+/* v16 phase 5: city roads. Traffic signals (real stops), zebra crossings, oncoming autos/scooters/cars/buses, busy footpaths */
+function rgAt16(km){const g=J9.Rd.rg;let t=g[0][1];for(const x of g){if(x[0]<=km)t=x[1];else break;}return t;}
+function SGT16(){const o=J9.o,TZ=J9.Pf&&J9.Pf.TZ,sg=TZ&&o?TZ.sg.find(s=>Math.abs(s[0]-o.sk)<1e-6):null;return sg&&J9.vk?sg[1]/J9.vk*3600:30;}
+function sigS16(s){const o=J9.o;if(!s[1]||J9.km>s[0]+1e-6)return {c:'g'};if(o&&o.sig>=0&&Math.abs(o.sk-s[0])<1e-6){const n=Math.ceil(o.sig*SGT16());return {c:n<=3?'a':'r',n};}return {c:'r'};}
+function sigP16(c,x,ey,u,S,lit){c.fillStyle=C9('#3A3A3A');c.fillRect(x-1.3*u,ey-62*u,2.6*u,62*u);c.fillStyle=C9('#F2C230');for(let y=ey-18*u;y<ey;y+=8*u)c.fillRect(x-1.3*u,y,2.6*u,4*u);
+  const hx=x-6*u,hy=ey-92*u;c.fillStyle='#16181C';c.fillRect(hx,hy,12*u,31*u);c.strokeStyle='#F2C230';c.lineWidth=1*u;c.strokeRect(hx,hy,12*u,31*u);
+  [['r','#FF3B30'],['a','#FFB020'],['g','#22D36B']].forEach(([k,col],i)=>{const on=S.c===k,cy=hy+5.5*u+i*10*u;if(on){c.fillStyle=col.replace(')',',.25)').replace('#','#');c.save();c.globalAlpha=.35+.4*lit;c.fillStyle=col;c.beginPath();c.arc(x,cy,7*u,0,7);c.fill();c.restore();}
+    c.fillStyle=on?col:'#2E3036';c.beginPath();c.arc(x,cy,3.6*u,0,7);c.fill();});
+  if(S.n!=null){c.fillStyle='#0E0E10';c.fillRect(x+7*u,hy+2*u,15*u,10*u);c.fillStyle=S.c==='g'?'#22D36B':'#FF3B30';c.font=`700 ${7.5*u}px 'IBM Plex Mono',monospace`;c.textAlign='center';c.fillText(String(Math.min(99,S.n)).padStart(2,'0'),x+14.5*u,hy+9.6*u);}}
+function scoot16(c,x,y,s,k){const col=['#C0392B','#1F3A93','#1A1A1A','#E2E2E2','#2E7D32'][Math.floor(k*50)%5];c.save();c.translate(x,0);
+  whl10(c,-9*s,y,3.2*s);whl10(c,9*s,y,3.2*s);c.fillStyle=C9(col);c.beginPath();c.moveTo(-12*s,y-4*s);c.lineTo(-9*s,y-12*s);c.lineTo(-6*s,y-12*s);c.lineTo(-4*s,y-5*s);c.lineTo(8*s,y-5*s);c.lineTo(12*s,y-9*s);c.lineTo(5*s,y-10*s);c.lineTo(3*s,y-5*s);c.fill();
+  c.fillStyle=C9(PC13[Math.floor(k*77)%PC13.length]);c.fillRect(1*s,y-21*s,6*s,11*s);c.strokeStyle=c.fillStyle;c.lineWidth=2*s;c.beginPath();c.moveTo(2*s,y-18*s);c.lineTo(-7*s,y-13*s);c.stroke();
+  c.fillStyle=C9(k>.5?'#F2F2F2':'#222');c.beginPath();c.arc(4*s,y-24*s,3.4*s,0,7);c.fill();if(1-J9.T.dl>.25){c.fillStyle='rgba(255,246,200,.9)';c.beginPath();c.arc(-11*s,y-10*s,1.6*s,0,7);c.fill();}c.restore();}
+function obus16(c,x,y,s,k){const lit=1-J9.T.dl,col=k>.5?'#B3261E':'#2E7D32',L=64*s,h=22*s;c.fillStyle=C9(col);c.fillRect(x-L/2,y-h-5*s,L,h);c.fillStyle=C9('#F2E6C8');c.fillRect(x-L/2,y-h*.42-5*s,L,3*s);
+  c.fillStyle=lit>.3?'rgba(255,226,160,.85)':C9('#22303F');for(let w=x-L/2+4*s;w<x+L/2-8*s;w+=10*s)c.fillRect(w,y-h-2*s,7*s,7*s);whl10(c,x-L/3,y,4.5*s);whl10(c,x+L/3,y,4.5*s);}
+function city16(c,W,H,ry,hz,bx,sc){const u=J9.u,ty=rgAt16(J9.km),cy=ty==='rcity'||ty==='city',tm=ty==='rtemple',lit=1-J9.T.dl,ey=ry-7*u;
+  if(J9.lt16==null)J9.lt16=J9.t;const dt=Math.max(0,Math.min(.1,J9.t-J9.lt16));J9.lt16=J9.t;const red=J9.o&&J9.o.sig>=0;J9.tf16=(J9.tf16||0)+dt*(red?.15:1);
+  /* busy footpath */
+  const np=cy?11:tm?14:0,span=W+300;for(let k=0;k<np;k++){const x=((hs9(k*9.1+1)*span-J9.cam+J9.t*(k%2?13:-13)*u)%span+span)%span-150;person13(c,x,ry-5*u,u*.72,k*13+5,1);}
+  /* oncoming traffic with its own speed: autos, scooters, cars, city buses */
+  const ov=cy?8:tm?4:0,oy=ry+(H-ry)*.3;for(let k=0;k<ov;k++){const r=hs9(k*5.7+2),x=((hs9(k*3.1)*span*1.6-J9.cam-J9.tf16*(60+r*50)*u)%(span*1.6)+span*1.6)%(span*1.6)-150;if(x<-90||x>W+90)continue;
+    if(r<.32)onc10(c,x,oy,u*.9,.1+r*.2);else if(r<.62)scoot16(c,x,oy,u*.95,r);else if(r<.9)onc10(c,x,oy,u*.9,.5+r*.4);else obus16(c,x,oy,u*.9,r);}
+  /* signals with zebra crossings */
+  const TZ=J9.Pf&&J9.Pf.TZ;if(TZ)TZ.sg.forEach((s,i)=>{const x=X13(bx,s[0])+52*sc;if(x<-80||x>W+80)return;const S=sigS16(s);
+    c.fillStyle='rgba(240,240,232,.8)';for(let y=ry+2*u;y<H-3*u;y+=7*u)c.fillRect(x+4*u,y,22*u,3.4*u);c.fillRect(x-3*u,ry+(H-ry)*.52,2.4*u,(H-ry)*.46);
+    sigP16(c,x,ey,u,S,lit);
+    if(S.c!=='g'&&red&&Math.abs(J9.o.sk-s[0])<1e-6)for(let k=0;k<4;k++){const f=(J9.t*.08+k*.27+hs9(i+k))%1;person13(c,x+10*u+(k%2)*9*u,ry+f*(H-ry),u*.74,i*7+k,1);}});}
 function rd13(c,W,H,ry,hz,bx,sc,front){const u=J9.u,lit=1-J9.T.dl,ey=ry-7*u;
   J9.F.br.forEach(b=>{const xs=X13(bx,b[0]-b[1]),xe=X13(bx,b[0]+b[1]);if(xe<-60*u||xs>W+60*u)return;
     if(front){c.fillStyle=C9('#D8D2C4');c.fillRect(xs,H-9*u,xe-xs,5*u);for(let p=xs;p<xe;p+=16*u)c.fillRect(p,H-9*u,3*u,9*u);return;}
@@ -5097,6 +5150,7 @@ function rd13(c,W,H,ry,hz,bx,sc,front){const u=J9.u,lit=1-J9.T.dl,ey=ry-7*u;
     c.fillStyle=C9('#5E646E');c.fillRect(x+58*u,ey-30*u,4*u,30*u);c.save();c.translate(x+60*u,ey-28*u);c.rotate(-1.45);boom13(c,0,62*u,0,u*.9);c.restore();
     {const hx=x+92*u;c.fillStyle=C9('#E8DFC8');c.fillRect(hx-12*u,ey-20*u,24*u,20*u);c.fillStyle=C9('#9A4A2A');c.beginPath();c.moveTo(hx-16*u,ey-19*u);c.lineTo(hx,ey-28*u);c.lineTo(hx+16*u,ey-19*u);c.fill();c.fillStyle='#16305A';c.fillRect(hx-8*u,ey-15*u,16*u,7*u);c.fillStyle='#fff';c.font=`700 ${4.6*u}px 'IBM Plex Sans',sans-serif`;c.textAlign='center';c.fillText('LC '+(17+Math.floor(hs9(gk)*180)),hx,ey-10*u,15*u);person13(c,hx+18*u,ey,u*.75,i*5+2,0);}
     {const sx=x-70*u;c.fillStyle='#555';c.fillRect(sx-1*u,ey-26*u,2*u,26*u);c.fillStyle='#fff';c.beginPath();c.moveTo(sx,ey-42*u);c.lineTo(sx+11*u,ey-24*u);c.lineTo(sx-11*u,ey-24*u);c.fill();c.strokeStyle='#C62828';c.lineWidth=2*u;c.stroke();c.fillStyle='#111';c.font=`700 ${4.6*u}px 'IBM Plex Sans',sans-serif`;c.textAlign='center';c.fillText('फाटक',sx,ey-27*u,14*u);}});
+  if(!front)city16(c,W,H,ry,hz,bx,sc);
   if(front||!(J9.E.v==='bus'||J9.E.v==='lux'))return;
   J9.Rd.st.forEach((s,i)=>{if(J9.ST&&rdS16(c,W,u,ey,bx,s,i,J9.ST[i],lit)===true)return;const A=X13(bx,s[2]),x0=A-W*.55,x1=A+W*.24;if(x1<-20||x0>W+20)return;
     c.fillStyle=C9('#B9B2A2');c.fillRect(x0,ey-4*u,x1-x0,6*u);const b0=x0+W*.04,b1=x1-W*.03,top=ey-74*u;
@@ -5180,7 +5234,7 @@ function tt14Dur(ms){const s=Math.max(0,Math.round(ms/1000)),d=Math.floor(s/8640
   return d?`${d}d ${h}h`:h?`${h}h ${m}m`:m?(x?`${m}m ${x}s`:`${m} min`):`${x}s`;}
 function tt14Data(){const T=J9.E,R=J9.Rd;if(!T||!R||J9.lap<0)return null;const n=R.st.length,LhMs=J9.Lh*36e5,now=Date.now();
   const done=!!J9.done,base=done?now-LhMs:now-(J9.f*J9.N-J9.lap)*LhMs,P=J9.Pf,rows=R.st.map(s=>({nm:s[0],dv:s[1],km:s[2],arr:null,dep:null}));
-  if(P)P.seg.forEach(g=>{rows[g.i].dep=base+g.t0*36e5;rows[g.j].arr=base+(g.t0+g.dur)*36e5;for(let m=g.i+1;m<g.j;m++){rows[m].ps=1;rows[m].arr=base+(g.t0+g.dur*(R.st[m][2]-g.k0)/(g.d||1))*36e5;}});
+  if(P)P.seg.forEach(g=>{rows[g.i].dep=base+g.t0*36e5;rows[g.j].arr=base+(g.t0+g.dur)*36e5;for(let m=g.i+1;m<g.j;m++){rows[m].ps=1;rows[m].arr=base+(g.t0+g.dur*(P.TZ&&g.dW?(tzW16(P.TZ,R.st[m][2])-g.W0)/g.dW:(R.st[m][2]-g.k0)/(g.d||1)))*36e5;}});
   else rows.forEach((r,i)=>{const t=base+r.km/R.tot*LhMs;if(i)r.arr=t;if(i<n-1)r.dep=t;});
   {const TY=stys16(T,R);rows.forEach((r,i)=>{const t=TY[i];r.ty=t==='meal'||t==='mall'?mealN16(r.arr)+' break'+(t==='mall'?' · Food Mall':''):t==='x'?'':TYL16[t]||'';});}
   return {T,R,rows,now,done,base,end:rows[n-1].arr,start:rows[0].dep,LhMs};}
@@ -5231,7 +5285,7 @@ function hud10(T,R,km,kt,done,sp){const S=(id,v)=>{const e=document.getElementBy
   {const G=document.getElementById('j9G');if(G){const vt=done?0:J9.Pf&&J9.vk?J9.vk*(J9.spf||0):sp||0,mx=VMAX15[T.sv||T.v]||120;J9.vs=(J9.vs||0)+(vt-(J9.vs||0))*.12;const v=Math.max(0,J9.vs),p=Math.min(1,v/mx);S('j9V',String(Math.round(v)));G.setAttribute('stroke-dasharray',(p*100).toFixed(1)+' 100');const N=document.getElementById('j9N');if(N)N.style.transform=`rotate(${(-90+180*p).toFixed(1)}deg)`;}}
   if(J9.N>1){S('j9A',fD9(km));S('j9B',fD9(Math.max(0,R.tot-km)));S('j9T',`All ${J9.word.toLowerCase()}s: ${fD9(kt,1)} of ${fD9(J9.D,0)} ${T.u}`);}else{S('j9A',fD9(kt));S('j9B',fD9(Math.max(0,J9.D-kt)));}const s=jStop9(R,km);
   const o=J9.o,mmss=h=>{const x=Math.max(0,Math.round(h*3600));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
-  S('j9X',done?`Arrived at ${R.st[R.st.length-1][0]}`:o&&o.halt>=0?`${T.v==='truck'?'Driver break at':'Halted at'} ${R.st[o.halt][0]}`+(J9.rt?` · departs in ${mmss(o.left)}`:''):o&&o.ph==='dec'?`Slowing down for ${R.st[o.bi][0]}`:o&&o.ph==='acc'?`Leaving ${R.st[o.bi][0]}, picking up speed`:`Next: ${s.nx[0]} in ${fD9(s.nx[2]-km,1)} ${T.u}`+(sp?` · avg ${fD9(sp,sp<10?2:1)} ${T.u==='nm'?'knots':'km/h'}`:''));
+  S('j9X',done?`Arrived at ${R.st[R.st.length-1][0]}`:o&&o.halt>=0?`${T.v==='truck'?'Driver break at':'Halted at'} ${R.st[o.halt][0]}`+(J9.rt?` · departs in ${mmss(o.left)}`:''):o&&o.sig>=0?`Waiting at a red signal`+(J9.rt?` · green in ${Math.max(1,Math.ceil(o.sig*SGT16()))} s`:''):o&&o.ph==='dec'?`Slowing down for ${R.st[o.bi][0]}`:o&&o.ph==='acc'?`Leaving ${R.st[o.bi][0]}, picking up speed`:`${o&&o.zl?o.zl+' · ':''}Next: ${s.nx[0]} in ${fD9(s.nx[2]-km,1)} ${T.u}`+(sp?` · avg ${fD9(sp,sp<10?2:1)} ${T.u==='nm'?'knots':'km/h'}`:''));
   const pc=(km/R.tot*100).toFixed(3)+'%',F=$('#j9F'),D=$('#j9D');if(F)F.style.width=pc;if(D)D.style.left=pc;}
 
 const SC8={day:opts10,week:opts10,pay:opts10,emi:opts10,due:opts10,nw:opts10,quest:opts10};
