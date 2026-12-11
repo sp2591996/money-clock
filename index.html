@@ -3688,7 +3688,7 @@ function snNoise9(ac){const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d
 function snWhite9(ac){const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;}
 function snStop9(){if(SN9.tm){clearInterval(SN9.tm);SN9.tm=null;}const ac=SN9.ac;if(ac&&SN9.m){const m=SN9.m,ns=SN9.nodes;m.gain.setTargetAtTime(0,ac.currentTime,.25);setTimeout(()=>{ns.forEach(n=>{try{n.stop&&n.stop();}catch(e){}try{n.disconnect();}catch(e){}});},900);}SN9.m=null;SN9.nodes=[];SN9.kind='';SN9.on=false;try{speechSynthesis.cancel();}catch(e){}}
 /* v11 sound: every vehicle has its own engine, rhythm and horn, all made live with Web Audio */
-function snKit11(ac,m,N,wb){const H={ac,m,tr:[],pf:1,tp:1};
+function snKit11(ac,m,N,wb){const H={ac,m,tr:[],pf:1,tp:1,wb,ups:[]};H.up=f=>H.ups.push(f);
   H.add=(src,...chain)=>{let x=src;chain.forEach(n=>{x.connect(n);x=n;});x.connect(m);N.push(src,...chain);if(src.start)src.start();return chain;};
   H.filt=(t,f,Q=1)=>{const b=ac.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=Q;return b;};
   H.gain=v=>{const g=ac.createGain();g.gain.value=v;return g;};
@@ -3744,9 +3744,9 @@ function snStart9(kind){if(!snPref9()||reduced)return;try{if(!SN9.ac)SN9.ac=new 
   if(SN9.on&&SN9.kind===kind)return;snStop9();const m=ac.createGain();m.gain.value=0;m.connect(ac.destination);m.gain.setTargetAtTime(.5,ac.currentTime,.6);SN9.m=m;SN9.kind=kind;SN9.on=true;
   let T=trip12(kind);const base=T?(T.sv||T.v):kind,wb=snWhite9(ac);
   const vf=ac.createBiquadFilter();vf.type='lowpass';vf.frequency.value=6000;const vg=ac.createGain();vg.gain.value=1;vf.connect(vg);vg.connect(m);SN9.nodes.push(vf,vg);SN9.spd=1;
-  const H=snKit11(ac,vf,SN9.nodes,wb);if(T&&T.pt)H.pf=T.pt;(SND11[base]||SND11.box)(H);H.tr.forEach(x=>x.veh=1);
+  const H=snKit11(ac,vf,SN9.nodes,wb);if(T&&T.pt)H.pf=T.pt;SN9.ms=null;rv16(ac,m);const C16=T&&cfg16(T);if(C16)snd16(H,T,C16);else (SND11[base]||SND11.box)(H);H.tr.forEach(x=>x.veh=1);
   const A={tr:[]},AG={};[...new Set(((T&&T.amb)||[]).concat(T&&T.m==='rail'?['station','bridge']:[]))].filter(a=>AMB12[a]).forEach(a=>{const g=ac.createGain();g.gain.value=0;g.connect(m);SN9.nodes.push(g);AG[a]=g;const K=snKit11(ac,g,SN9.nodes,wb);AMB12[a](K);A.tr.push(...K.tr);});const tr=H.tr.concat(A.tr);
-  SN9.tm=setInterval(()=>{const lim=ac.currentTime+.6,sp=SN9.spd==null?1:SN9.spd;vg.gain.setTargetAtTime(.12+.88*sp,ac.currentTime,.5);vf.frequency.setTargetAtTime(500+5500*sp,ac.currentTime,.5);for(const a in AG)AG[a].gain.setTargetAtTime(amb15(a,T),ac.currentTime,.7);
+  SN9.tm=setInterval(()=>{const lim=ac.currentTime+.6,sp=SN9.spd==null?1:SN9.spd;if(H.ups.length)try{const M16=mot16();H.ups.forEach(f=>f(ac.currentTime,lim,M16));}catch(e){}vg.gain.setTargetAtTime(.12+.88*sp,ac.currentTime,.5);vf.frequency.setTargetAtTime(500+5500*sp,ac.currentTime,.5);for(const a in AG)AG[a].gain.setTargetAtTime(amb15(a,T),ac.currentTime,.7);
     tr.forEach(X=>{while(X.nx<lim){const pd=typeof X.p==='function'?X.p(X.k):X.p;if(!X.veh||sp>.06)X.fn(X.nx,X.k);X.k++;X.nx+=X.veh?pd/Math.max(.25,sp):pd;}});},150);}
 /* horns: f = notes played together, d = length, at = start times, w = wave, lp = brightness */
 const HN11={vb:{f:[523,659],d:.6,w:'square',lp:2400},emu:{f:[466,587],d:.9,lp:2600},raj:{f:[370,466],d:1.3},icf:{f:[277,349],d:1.6,lp:1500},frt:{f:[220,277],d:2,lp:1200},toyr:{f:[494,622],d:.8},
@@ -3811,11 +3811,138 @@ const TX12={
 function trip12(id){try{return TR10[id]||null;}catch(e){return null;}}
 function snOne12(fn){if(!SN9.on||!SN9.ac)return;const H=snKit11(SN9.ac,SN9.m,[],snWhite9(SN9.ac));fn(H,SN9.ac.currentTime+.02);}
 function snHorn9(id){if(!SN9.on||!SN9.ac)return;const T=trip12(id);if(!T)return snHorn11(id);SN9.tc=(SN9.tc||0)+1;
-  if(T.tx&&TX12[T.tx]&&SN9.tc%2===0)return snOne12((H,t)=>TX12[T.tx](H,t,1.4));snHorn11(T.sv||T.v,T.pt||1);}
+  if(T.tx&&TX12[T.tx]&&SN9.tc%2===0)return snOne12((H,t)=>TX12[T.tx](H,t,1.4));horn16(T);}
 function snEv12(id,ev){const T=trip12(id);if(!T||!SN9.on||SN9.kind!==id)return;const road=T.m==='road';
   if(ev==='arr')snOne12((H,t)=>{road?TX12.air(H,t):TX12.brake(H,t);if(!road&&T.v!=='goods')TX12.chime(H,t+1.6,.7);});
-  else{snOne12((H,t)=>road?TX12.ticket(H,t):T.v!=='goods'&&TX12.whistle(H,t,.8));setTimeout(()=>snHorn11(T.sv||T.v,T.pt||1),road?900:1100);}}
+  else{snOne12((H,t)=>road?TX12.ticket(H,t):T.v!=='goods'&&TX12.whistle(H,t,.8));setTimeout(()=>horn16(T),road?900:1100);}ev16(T,ev);}
 
+/* v16 phase 6: speed-aware layered sound. Track rhythm follows real speed and coach length, engines follow rpm, notches and gears,
+   horns get body and echo, and passing trains, trucks, level-crossing bells, squeal, rattles and crowds come and go. */
+function cfg16(T){if(!T)return null;const v=T.v,sv=T.sv||'',sk=T.sk||'';
+  if(T.m==='rail'){const c={rail:1,L:24,jt:0,tr:'elec',win:.5,fan:0,crowd:0,squeal:.6,horn:'elec'};
+    if(v==='emu'){if(sv==='metro')return {...c,tr:'metro',L:22,win:.08,crowd:.35,horn:'metro'};return {...c,tr:'emu',L:20.7,jt:1,win:sk==='acl'?.1:.9,crowd:sk==='acl'?.4:1,fan:sk==='acl'?0:1,horn:'emu'};}
+    if(v==='vb'||v==='vbo')return {...c,tr:'vb',win:.12,horn:'vb'};
+    if(v==='raj'||v==='shat'||v==='dq'||v==='ody')return {...c,win:.18};
+    if(v==='lhb'){const gn=sk==='garib'||sk==='antyo'||sk==='abh';return {...c,win:gn?.6:.3,fan:gn?1:0,crowd:gn?.4:0};}
+    if(v==='icf'){if(sk==='demu')return {...c,tr:'demu',L:21,jt:1,win:1,fan:1,crowd:.6,horn:'demu'};return {...c,L:22.3,jt:1,win:1,fan:1,crowd:.3};}
+    if(v==='mail')return {...c,L:22.3,jt:1,win:1,fan:1,crowd:.3};
+    if(v==='goods')return {...c,tr:'diesel',L:10.7,jt:1,win:0,squeal:1,horn:'diesel',heavy:1};
+    if(v==='frt')return {...c,L:15,win:0,heavy:1,horn:'frt'};
+    if(v==='toyr')return {...c,tr:'toy',L:9,jt:1,win:.7,squeal:1.8,horn:'toy'};
+    return c;}
+  if(T.m==='road'){if(v==='truck')return {road:1,cyl:6,idle:600,max:2200,g:[8,16,26,38,52,68,82],rat:.5,turbo:.6,eng:.55,horn:'truck',heavy:1};
+    if(sv==='ebus')return {road:1,ev:1,rat:v==='lux'?.12:.4,horn:v==='lux'?'air':'city',door:1};
+    if(v==='lux'){if(sk==='tt')return {road:1,cyl:4,idle:780,max:3800,g:[15,30,50,72,100],rat:.3,turbo:.6,eng:.3,horn:'music'};
+      return {road:1,cyl:6,idle:550,max:2000,g:[12,24,38,55,75,95,115],rat:.1,turbo:1,eng:.24,horn:T.op==='private'?'music':'air',ac:1,door:1};}
+    const city=T.op==='city';return {road:1,cyl:6,idle:620,max:2300,g:[10,20,32,48,66,85],rat:city?.6:.95,turbo:.25,eng:.5,horn:city?'city':'ms',bell:!city,door:city};}
+  return null;}
+function ir16(ac,sec,dec){const n=Math.floor(ac.sampleRate*sec),b=ac.createBuffer(2,n,ac.sampleRate),a=ac.sampleRate*.012;for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,dec)*(i<a?i/a:1);}return b;}
+function rv16(ac,m){SN9.rv=null;try{const cv=ac.createConvolver();cv.buffer=ir16(ac,2.4,3.2);const s=ac.createGain();s.gain.value=.08;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;m.connect(s);s.connect(lp);lp.connect(cv);cv.connect(ac.destination);SN9.nodes.push(cv,s,lp);SN9.rv=s;}catch(e){}}
+function mot16(){const ac=SN9.ac,now=ac.currentTime,k=Math.max(0,+SN9.kmh||0),s=SN9.ms||(SN9.ms={k,t:now,a:0}),dt=Math.max(.05,now-s.t),a=(k-s.k)/dt;s.a=s.a*.6+a*.4;s.k=k;s.t=now;
+  const o=J9.o,R=J9.Rd,km=J9.km||0;let near=1e9;if(R)for(const x of R.st)near=Math.min(near,Math.abs(x[2]-km));
+  return {k,a:s.a,halt:!!(o&&o.halt>=0)||J9.done,red:!!(o&&o.sig>=0),near,rg:R?rgAt16(km):'',km};}
+function kit16(H){const ac=H.ac,D=ac.createGain();D.gain.value=1;D.connect(SN9.m);SN9.nodes.push(D);const K={ac,D,H};
+  K.g=v=>{const g=ac.createGain();g.gain.value=v;return g;};K.f=(t,f,Q=1)=>H.filt(t,f,Q);
+  K.o=(type,f)=>{const o=ac.createOscillator();o.type=type;o.frequency.value=f;return o;};
+  K.chain=(src,...ch)=>{let x=src;ch.forEach(n=>{x.connect(n);x=n;});x.connect(D);SN9.nodes.push(src,...ch);if(src.start)src.start();return ch;};
+  K.set=(p,v,tc=.2)=>{if(isFinite(v))p.setTargetAtTime(v,ac.currentTime,tc);};
+  K.out=(g,pan)=>{if(pan&&ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));g.connect(p);p.connect(D);}else g.connect(D);};
+  K.tk=(t,f,dur,v,Q=3,pan=0)=>{const s=ac.createBufferSource();s.buffer=H.wb;const b=H.filt('bandpass',f,Q),g=K.g(0);s.connect(b);b.connect(g);K.out(g,pan);g.gain.setValueAtTime(Math.max(.0009,v),t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);s.start(t,Math.random()*.5);s.stop(t+dur+.05);};
+  K.tn=(t,f,dur,v,type='sine',f2,pan=0,lp)=>{const o=K.o(type,f),g=K.g(0);if(f2)o.frequency.linearRampToValueAtTime(f2,t+dur);let x=o;if(lp){const b=H.filt('lowpass',lp);o.connect(b);x=b;}x.connect(g);K.out(g,pan);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.08,dur*.3));g.gain.setValueAtTime(v,t+dur*.7);g.gain.linearRampToValueAtTime(0,t+dur);o.start(t);o.stop(t+dur+.05);};
+  K.babble=v=>{const gs=[[380,1],[950,.7],[2300,.35]].map(([f,w],i)=>{const [b,g]=K.chain(H.noise(),K.f('bandpass',f,2.5),K.g(v*w));const l=K.o('sine',2.2+i*1.4),lg=K.g(v*w*.8);l.connect(lg);lg.connect(g.gain);l.start();const l2=K.o('sine',.5+i*.3),lg2=K.g(f*.25);l2.connect(lg2);lg2.connect(b.frequency);l2.start();SN9.nodes.push(l,lg,l2,lg2);return [g,v*w];});return x=>gs.forEach(([g,b])=>K.set(g.gain,b*x,.6));};
+  return K;}
+/* a passing vehicle: whoosh, its own engine or clatter, sometimes a horn with doppler */
+function pass16(K,t,d,o){const ac=K.ac,s=K.H.noise(),b=K.f('bandpass',300,.6),g=K.g(0),p=ac.createStereoPanner?ac.createStereoPanner():null;s.connect(b);b.connect(g);if(p){g.connect(p);p.connect(K.D);p.pan.setValueAtTime(o.p0,t);p.pan.linearRampToValueAtTime(-o.p0,t+d);}else g.connect(K.D);
+  b.frequency.setValueAtTime(260,t);b.frequency.linearRampToValueAtTime(o.f||900,t+d*.45);b.frequency.linearRampToValueAtTime(280,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.v,t+d*.4);g.gain.linearRampToValueAtTime(o.v*.8,t+d*.6);g.gain.linearRampToValueAtTime(0,t+d);s.start(t);s.stop(t+d+.1);
+  if(o.clat)for(let x=t+d*.2;x<t+d*.85;x+=rnd11(.045,.11)){const q=(x-t)/d;K.tk(x,rnd11(900,1800),.03,o.clat*Math.sin(Math.PI*q),3,o.p0*(1-2*q));}
+  if(o.eng){const e=K.o('sawtooth',o.eng),lp=K.f('lowpass',300),eg=K.g(0);e.frequency.linearRampToValueAtTime(o.eng*.8,t+d);e.connect(lp);lp.connect(eg);K.out(eg,0);eg.gain.setValueAtTime(0,t);eg.gain.linearRampToValueAtTime(o.ev||.06,t+d*.45);eg.gain.linearRampToValueAtTime(0,t+d);e.start(t);e.stop(t+d+.1);}
+  if(o.horn)o.horn.forEach(f=>K.tn(t+d*.2,f*1.05,d*.45,o.hv||.025,'sawtooth',f*.93,o.p0*.6,1800));}
+function rail16(H,T,c){const K=kit16(H),ac=K.ac;
+  const [rb,rg]=K.chain(H.noise(),K.f('bandpass',400,.7),K.g(0)),[,wg]=K.chain(H.noise(),K.f('highpass',1400),K.g(0)),[,lg]=K.chain(H.noise(),K.f('lowpass',110),K.g(0));
+  const crowd=c.crowd?K.babble(.014*c.crowd):null;
+  if(c.fan){const [fb,fg]=K.chain(H.noise(),K.f('bandpass',280,1.4),K.g(.012*c.fan));K.chain(K.o('sine',100),K.g(.0016*c.fan));}
+  /* traction */
+  let T1=null;const tr=c.tr;
+  if(tr==='elec'){const o=K.o("sine",60),[g]=K.chain(o,K.g(0));K.chain(H.noise(),K.f('bandpass',180,.8),K.g(.008));T1=(M)=>{K.set(o.frequency,50+M.k*6.5);K.set(g.gain,M.k>1?(.003+.006*(M.a>.25?1:.3)):0);};}
+  if(tr==='diesel'||tr==='demu'||tr==='toy'){const o=K.o('sawtooth',40),o2=K.o('sawtooth',40.4),lp=K.f('lowpass',300,2),g=K.g(0);o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(K.D);o.start();o2.start();SN9.nodes.push(o,o2,lp,g);
+    const tb=K.o('sine',1800),[tg]=K.chain(tb,K.g(0));let rpm=0;
+    T1=(M)=>{const id=tr==='diesel'?270:tr==='demu'?700:900,mx=tr==='diesel'?904:tr==='demu'?1900:2400,want=M.halt||M.k<1?id:M.a>.3?mx:M.a<-.3?id*1.3:id+(mx-id)*.62;rpm=rpm?rpm+(want-rpm)*.08:id;const r=(rpm-id)/(mx-id),f=tr==='diesel'?rpm/60*8:rpm/60*3;
+      K.set(o.frequency,f);K.set(o2.frequency,f*1.008);K.set(lp.frequency,160+rpm*(tr==='diesel'?.6:.35));K.set(g.gain,(tr==='diesel'?.05:.07)+.09*r);K.set(tb.frequency,1500+rpm*2.2);K.set(tg.gain,tr==='diesel'?.0006+.004*r*r:.0008*r);};}
+  if(tr==='emu'||tr==='vb'||tr==='metro'){const base=tr==='emu'?.02:tr==='vb'?.012:.014,o1=K.o('sine',400),o2=K.o('triangle',40),[g1]=K.chain(o1,K.g(0)),[,g2]=K.chain(o2,K.f('lowpass',900),K.g(0));
+    T1=(M)=>{const k=M.k;let fc=k<15?420+k*40:k<40?640+(k-15)*22:300+k*5.5;if(tr==='vb')fc*=1.15;const dr=M.a>.25?1:M.a<-.25?.75:.3;K.set(o1.frequency,fc,.08);K.set(g1.gain,k>.5?dr*base:0);K.set(o2.frequency,Math.max(20,k*4.2));K.set(g2.gain,Math.min(1,k/25)*base*.9);};}
+  const S={nx:0,cmp:0,pn:ac.currentTime+rnd11(40,100),bell:0};const ax=c.L<12?1.8:c.L<21?2.6:2.8,bc=c.L*.66,P=[-c.L+bc,-c.L+bc+ax,0,ax,bc,bc+ax,c.L,c.L+ax],mid=c.L*.42;
+  const joint=(t,v,amp)=>P.forEach(p=>{const d=(p-P[0])/v,vol=amp/(1+Math.pow((p-mid)/(c.L*.3),2));K.tk(t+d,rnd11(1200,1800),.045,.32*vol,2.5);K.tk(t+d,rnd11(120,170),.09,.5*vol*(c.heavy?1.3:1),1.2);});
+  const squeal=t=>{const f=rnd11(2600,5200),d=rnd11(.6,2.4),o=K.o('sine',f),o2=K.o('sine',f*1.51),g=K.g(0),g2=K.g(.25),lf=K.o('sine',rnd11(6,13)),lfg=K.g(f*.004);lf.connect(lfg);lfg.connect(o.frequency);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(K.D);
+    const v=rnd11(.005,.016);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.3);g.gain.linearRampToValueAtTime(v*.6,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);[o,o2,lf].forEach(x=>{x.start(t);x.stop(t+d+.1);});};
+  H.up((now,lim,M)=>{const k=M.k,v=k/3.6,x=Math.min(1,k/110);
+    K.set(rb.frequency,250+k*6);K.set(rg.gain,(.025+.2*Math.pow(x,1.2))*(c.heavy?1.3:1)*(tr==='vb'||tr==='metro'?.6:1));K.set(wg.gain,c.win*.09*x*x);K.set(lg.gain,.2*Math.min(1,k/50));
+    if(T1)T1(M);if(crowd)crowd(M.halt?1.8:1);
+    if(v<.8)S.nx=Math.max(S.nx,now+.3);else{if(S.nx<now)S.nx=now+.05;while(S.nx<lim){const pts=M.near<.7&&k<75,sp=pts?rnd11(5,11):c.jt?13:rnd11(90,260);joint(S.nx,v,(pts?1.2:c.jt?1:.5)*(.55+.45*x));S.nx+=sp/v;}}
+    if(k>6&&k<65&&(/hills|ghat/.test(M.rg)||M.near<.6)&&Math.random()<.012*c.squeal)squeal(now+.1);
+    if(M.halt&&tr!=='metro'&&now>S.cmp){S.cmp=now+rnd11(28,55);const n=Math.floor(rnd11(40,80));for(let i=0;i<n;i++){const t=now+.3+i/6.5;K.tk(t,95,.1,.09,1.5);K.tk(t,1100,.04,.025,4);}}
+    if(tr!=='metro'&&!M.halt&&k>30&&M.near>1.5&&now>S.pn){S.pn=now+rnd11(80,200);const d=rnd11(4,7),fr=Math.random()<.3;pass16(K,now+.2,d,{p0:.9,v:.22,f:900,clat:fr?.16:.12,horn:Math.random()<.6?(fr?[277,330,392]:[311,392]):null,hv:.02});}
+    if(J9.F&&J9.F.g&&!M.halt){const gk=J9.F.g.find(g=>Math.abs(g-M.km)<.25);if(gk!=null&&now>S.bell){const d=gk-M.km;for(let t=now;t<lim;t+=1/9){const q=1-Math.abs(d)/.25;K.tk(t,2300,.07,.03*q,8,d>0?.6:-.6);}S.bell=lim;}}
+    if(SN9.rv)K.set(SN9.rv.gain,M.halt?.2:/hills|tunnel|ghat/.test(M.rg)?.18:/city/.test(M.rg)?.1:.06,.8);});}
+function road16(H,T,c){const K=kit16(H),ac=K.ac;
+  const [tb,tg]=K.chain(H.noise(),K.f('bandpass',600,.6),K.g(0)),[,wg]=K.chain(H.noise(),K.f('highpass',1500),K.g(0));let E=null;
+  if(c.ev){const o1=K.o('sine',120),o2=K.o('sine',240),o3=K.o('sine',370),lp=K.f('lowpass',3500),g=K.g(0),g2=K.g(.3),g3=K.g(.15);o1.connect(lp);o2.connect(g2);g2.connect(lp);o3.connect(g3);g3.connect(lp);lp.connect(g);g.connect(K.D);[o1,o2,o3].forEach(o=>o.start());SN9.nodes.push(o1,o2,o3,lp,g,g2,g3);
+    const av=K.o('square',360),[,ag]=K.chain(av,K.f('lowpass',900),K.g(0));
+    E=(M)=>{const f=110+M.k*15,dr=M.a>.25?1:M.a<-.25?.7:.3;K.set(o1.frequency,f);K.set(o2.frequency,f*2.02);K.set(o3.frequency,f*3.1);K.set(g.gain,M.k>.5?.006+.018*dr:0);K.set(ag.gain,M.k>.5&&M.k<20?.004:0);};}
+  else{const o1=K.o('sawtooth',30),o2=K.o('square',15),lp=K.f('lowpass',300,2),gE=K.g(0),g2=K.g(.35);o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(gE);gE.connect(K.D);o1.start();o2.start();SN9.nodes.push(o1,o2,lp,gE,g2);
+    const [,gK]=K.chain(H.noise(),K.f('bandpass',1700,.7),K.g(0)),am=K.o('sawtooth',30),gA=K.g(0);am.connect(gA);gA.connect(gK.gain);am.start();SN9.nodes.push(am,gA);
+    const tu=K.o('sine',2000),[gT]=K.chain(tu,K.g(0));let gear=0,rpm=c.idle,sh=0;
+    E=(M,now)=>{const k=M.k,G=c.g;if(k<1.5)gear=0;else{if(k>G[gear]*.97&&gear<G.length-1&&M.a>-.2){gear++;sh=now;if(c.door||c.heavy)K.tk(now+.1,3500,.25,.03,.6);}if(gear>0&&k<G[gear-1]*.75)gear--;}
+      const shift=now-sh<.45,want=k<1.5?c.idle:Math.max(c.idle*1.15,c.max*Math.min(1.02,k/G[gear]))*(shift?.82:1);rpm+=(want-rpm)*(shift?.2:.35);
+      const load=M.halt||M.red||k<1.5?.12:shift?.05:M.a>.3?1:M.a<-.3?.15:.5,f=rpm/60*c.cyl/2,r=rpm/c.max;
+      K.set(o1.frequency,f,.06);K.set(o2.frequency,f/2,.06);K.set(am.frequency,f,.06);K.set(lp.frequency,140+load*600+rpm*.12);
+      K.set(gE.gain,c.eng*(.28+.72*load)*(.45+.55*r)*.5,.1);K.set(gK.gain,c.eng*.05*(.3+.7*load));K.set(gA.gain,c.eng*.05*(.3+.7*load));
+      K.set(tu.frequency,1400+rpm*1.7);K.set(gT.gain,.004*c.turbo*load*r);};}
+  const S={pn:ac.currentTime+rnd11(15,40),cp:0};
+  H.up((now,lim,M)=>{const k=M.k,cy=/city/.test(M.rg),rough=cy||/temple|ghat/.test(M.rg);E(M,now);
+    K.set(tb.frequency,450+k*7);K.set(tg.gain,(.015+.12*Math.pow(Math.min(1.2,k/80),1.3))*(rough?1.2:1));K.set(wg.gain,.07*Math.pow(Math.min(1.2,k/90),2)*(c.ac?.3:1));
+    const n=c.rat*k/12*.15;for(let i=0;i<Math.floor(n)+(Math.random()<n%1?1:0);i++)K.tk(now+Math.random()*.15,rnd11(1400,4200),.025,.012+rnd11(.01,.05)*c.rat,6);
+    if(k>10&&Math.random()<c.rat*.03){const t=now+.05;K.tk(t,rnd11(500,900),.18,.1*c.rat,5);K.tk(t+.05,rnd11(1500,2500),.08,.04,6);}
+    if(rough&&k>8&&Math.random()<.015*k/30){K.tk(now+.05,75,.25,.3,1);for(let i=0;i<5;i++)K.tk(now+.08+i*.03,rnd11(1500,3500),.03,.05*(c.rat+.2),6);}
+    if(c.ev&&M.halt&&now>S.cp){S.cp=now+rnd11(25,45);for(let i=0;i<30;i++)K.tk(now+.3+i/7,110,.08,.06,1.5);}
+    if(now>S.pn&&(k>25||M.red)){if(cy){S.pn=now+rnd11(4,11);const au=Math.random()<.5;pass16(K,now+.1,rnd11(.8,1.6),{p0:.8,v:.06,f:1400,eng:au?26:70,ev:au?.04:.025,horn:Math.random()<.3?(au?[740,880]:[520]):null,hv:.015});}
+      else{S.pn=now+rnd11(14,40);const tk=Math.random()<.6;pass16(K,now+.1,rnd11(1.2,2.2),{p0:.85,v:.18,f:700,eng:tk?52:68,ev:.06,horn:Math.random()<.4?(tk?[392,494]:[415,523]):null,hv:.02});}}
+    if(SN9.rv)K.set(SN9.rv.gain,cy?.1:/ghat/.test(M.rg)?.14:.05,.8);});}
+function snd16(H,T,c){(c.rail?rail16:road16)(H,T,c);}
+/* horns with body: two detuned voices, soft clip, a resonance, a small attack bend; echo comes from the reverb send */
+let SC16=null;
+function horn16(T){if(!SN9.on||!SN9.ac)return;const c=cfg16(T);if(!c||!c.horn)return snHorn11(T.sv||T.v,T.pt||1);const ac=SN9.ac,m=SN9.m,t=ac.currentTime+.02;
+  if(!SC16){SC16=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;SC16[i]=Math.tanh(2.2*x);}}
+  const blow=(t0,f,dur,v,o={})=>{const sh=ac.createWaveShaper();sh.curve=SC16;const pre=ac.createGain();pre.gain.value=.45;const pk=ac.createBiquadFilter();pk.type='peaking';pk.frequency.value=f*(o.fm||2.2);pk.Q.value=3;pk.gain.value=7;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=o.lp||2600;const g=ac.createGain();
+    [0,1].forEach(i=>{const x=ac.createOscillator();x.type=o.w||'sawtooth';const ff=f*(i?1.004:.997)*(T.pt||1);x.frequency.setValueAtTime(ff*(o.bend||.96),t0);x.frequency.linearRampToValueAtTime(ff,t0+(o.ba||.07));x.connect(pre);x.start(t0);x.stop(t0+dur+.25);});
+    pre.connect(sh);sh.connect(pk);pk.connect(lp);lp.connect(g);g.connect(m);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+(o.at||.05));g.gain.setValueAtTime(v,t0+Math.max(.08,dur-.12));g.gain.linearRampToValueAtTime(0,t0+dur+.1);};
+  const chord=(t0,fs,dur,v,o)=>fs.forEach(f=>blow(t0,f,dur,v/fs.length,o)),r=Math.random();
+  switch(c.horn){
+    case 'elec':if(r<.45){chord(t,[277,349],.35,.2);chord(t+.5,[277,349],.35,.2);chord(t+1,[277,349],1.3,.22);}else chord(t,[277,349],1.5,.22);break;
+    case 'emu':chord(t,[554,698],r<.5?.55:.9,.2,{lp:3200});if(r<.3)chord(t+.75,[554,698],.4,.18,{lp:3200});break;
+    case 'vb':chord(t,[523,659],.45,.16,{w:'square',lp:3000,bend:1});chord(t+.6,[523,659],.7,.16,{w:'square',lp:3000,bend:1});break;
+    case 'metro':chord(t,[740,988],.22,.12,{w:'square',lp:2500,bend:1});chord(t+.32,[740,988],.22,.12,{w:'square',lp:2500,bend:1});break;
+    case 'diesel':chord(t,[277,330,392,466,554],r<.5?1.8:.6,.26,{lp:2200,ba:.12});if(r<.5)break;chord(t+.8,[277,330,392,466,554],1.6,.26,{lp:2200,ba:.12});break;
+    case 'demu':chord(t,[392,494],.9,.2);break;
+    case 'frt':chord(t,[233,294],2,.24,{lp:1600,ba:.15});break;
+    case 'toy':chord(t,[880,1175],.9,.12,{w:'triangle',lp:4000,bend:.9,ba:.15});break;
+    case 'ms':chord(t,[415,523],.24,.2,{w:'square',lp:3200,bend:1,at:.01});chord(t+.32,[415,523],r<.5?.24:.6,.2,{w:'square',lp:3200,bend:1,at:.01});break;
+    case 'city':chord(t,[440,554],.3,.17,{w:'square',lp:3000,bend:1,at:.01});break;
+    case 'air':chord(t,[220,277,330],r<.5?.9:.45,.22,{lp:2000,bend:.9,ba:.12});if(r>=.5)chord(t+.6,[220,277,330],.45,.22,{lp:2000,bend:.9,ba:.12});break;
+    case 'music':[659,784,988,784,659,880,988].forEach((f,i)=>blow(t+i*.14,f,.12,.07,{w:'square',lp:2200,bend:1,at:.01}));break;
+    case 'truck':snHorn11('truck');chord(t+1.1,[196,247],.8,.2,{lp:1800,ba:.12});break;
+    default:snHorn11(T.sv||T.v,T.pt||1);}}
+/* small events: conductor bell, indicators, doors */
+function ev16(T,ev){const c=cfg16(T);if(!c||!c.road)return;snOne12((H,t)=>{for(let i=0;i<6;i++){H.tick(t+i*.7,3000,.02,.05,6);H.tick(t+i*.7+.35,1300,.02,.04,6);}
+  if(ev==='dep'&&c.bell)[0,.45].forEach(d=>{H.tone(t+.2+d,2250,.7,.03);H.tone(t+.2+d,3380,.5,.012);});
+  if(c.door)H.tick(t+(ev==='arr'?1.4:.05),3200,.7,.08,.5);});}
+/* richer city and station backgrounds */
+AMB12.city=function(H){const g=H.add(H.noise(),H.filt('lowpass',420),H.gain(.05))[1];H.lfo(.08,.02,g.gain);H.add(H.noise(),H.filt('bandpass',900,.6),H.gain(.012));
+  H.every(()=>rnd11(1.8,5),t=>{const r=Math.random();if(r<.35){const n=1+(Math.random()*3|0);for(let i=0;i<n;i++)H.tone(t+i*.16,rnd11(700,820),.11,.014,'square');}
+    else if(r<.6){H.tone(t,rnd11(480,540),.15,.012,'square');H.tone(t+.22,rnd11(480,540),.15,.012,'square');}
+    else if(r<.85){const f=rnd11(400,440);H.tone(t,f,.25,.012,'square');H.tone(t,f*1.26,.25,.01,'square');}
+    else{H.tone(t,rnd11(330,370),.6,.012,'sawtooth');H.tone(t,rnd11(415,440),.6,.01,'sawtooth');}});};
+AMB12.station=function(H){[[380,1],[950,.6],[2300,.3]].forEach(([f,w],i)=>{const ch=H.add(H.noise(),H.filt('bandpass',f,2.5),H.gain(.02*w));H.lfo(2+i*1.3,.016*w,ch[1].gain);H.lfo(.4+i*.3,f*.25,ch[0].frequency);});
+  H.every(()=>rnd11(30,45),t=>TX12.chime(H,t,.6));H.every(()=>rnd11(25,60),t=>{H.tone(t,rnd11(270,300),1.4,.008,'sawtooth');H.tone(t,rnd11(340,360),1.4,.006,'sawtooth');});};
 function snBtn9(kind){const b=$('#stSnd');if(!b)return;b.hidden=!kind;if(!kind)return;const on=snPref9();b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');b.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-${on?'vol':'mute'}"/></svg>`;}
 function snToggle9(e){e.stopPropagation();const on=!snPref9();try{localStorage.setItem('mq:snd',on?'1':'0');}catch(_){}const k=S8.s&&S8.s.jr;if(on&&k)snStart9(k);else snStop9();snBtn9(k);}
 setInterval(()=>{if(SN9.on&&(document.hidden||!qdId||!S8.s||S8.s.jr!==SN9.kind))snStop9();},600);
@@ -4902,13 +5029,13 @@ Object.assign(AC12,{mail:3,icf:3,lhb:3,raj:3.5,vb:2,vbo:2,shat:3,dq:3,ody:3,truc
    (city, ghat, coast, plains) and named ghat sections; f is the share of line speed allowed there.
    City roads get traffic signals: a red one is a real stop (a step in "effort" W with no distance). */
 const TZF16={rail:{city:.74,hills:.8,coast:.86,tunnel:.7,port:.6},road:{rcity:.5,city:.5,rghat:.62,rcoast:.8,rtemple:.7,rforest:.8,rnarmada:.9}};
-const TZL16={city:'Suburban section · speed restrictions',hills:'Hilly section · curves',coast:'Konkan curves',tunnel:'Tunnels',rcity:'City traffic · signals',city:'City traffic · signals',rghat:'Ghat road · slow climb',rcoast:'Coastal road · curves',rtemple:'Pilgrim town · crowded',rforest:'Forest road'};
-const GZ16=[['Karjat','Lonavala',.36,'Bhor Ghat · banker locos, 30–40 km/h','rail'],['Kasara','Igatpuri',.38,'Thal Ghat · banker locos, 30–40 km/h','rail'],
-  ['Khopoli','Lonavala',.6,'Khandala Ghat · heavy vehicles keep left','road'],['Kasara','Igatpuri',.6,'Kasara Ghat · slow climb','road'],['Katraj','Shirwal',.65,'Katraj and Khambatki ghats','road']];
+const TZL16={city:'Slow · suburban speed limits',hills:'Slow · hilly curves',coast:'Slow · Konkan curves',tunnel:'Slow · tunnels',port:'Slow · port yard',rcity:'Slow · city traffic and signals',rghat:'Slow · ghat road climb',rcoast:'Slow · coastal road curves',rtemple:'Slow · crowded pilgrim town',rforest:'Slow · forest road',rnarmada:'River valley road'};
+const GZ16=[['Karjat','Lonavala',.36,'Slow · Bhor Ghat climb, banker locos, 30–40 km/h','rail'],['Kasara','Igatpuri',.38,'Slow · Thal Ghat climb, banker locos, 30–40 km/h','rail'],
+  ['Khopoli','Lonavala',.6,'Slow · Khandala Ghat, heavy vehicles keep left','road'],['Kasara','Igatpuri',.6,'Slow · Kasara Ghat climb','road'],['Katraj','Shirwal',.65,'Slow · Katraj and Khambatki ghats','road']];
 function tzCut16(P,a,b,f,lab,ty){const out=[];P.forEach(p=>{if(p[1]<=a||p[0]>=b){out.push(p);return;}if(p[0]<a)out.push([p[0],a,p[2],p[3],p[4]]);if(p[1]>b)out.push([b,p[1],p[2],p[3],p[4]]);});out.push([a,b,f,lab,ty]);out.sort((x,y)=>x[0]-y[0]);P.length=0;P.push(...out);}
 function tz16(T,R){const L=R.tot,road=T.m==='road';let P=[[0,L,1,'','']];
   if(road||(T.m==='rail'&&T.v!=='emu'&&T.v!=='metro')){const tb=road?TZF16.road:TZF16.rail;P=[];
-    R.rg.forEach((g,i)=>{const k0=Math.max(0,g[0]),k1=i+1<R.rg.length?Math.min(L,R.rg[i+1][0]):L;if(k1>k0)P.push([k0,k1,tb[g[1]]||1,TZL16[g[1]]||'',g[1]]);});
+    R.rg.forEach((g,i)=>{const k0=Math.max(0,g[0]),k1=i+1<R.rg.length?Math.min(L,R.rg[i+1][0]):L;if(k1>k0)P.push([k0,k1,tb[g[1]]||1,(road&&g[1]==='city'?'Slow · city traffic and signals':TZL16[g[1]])||(road?(R.st.some(s=>/Expressway|Toll/.test(s[0]))?'Expressway · fast lane':'Highway · cruising'):'Open line · full speed'),g[1]]);});
     if(!P.length)P=[[0,L,1,'','']];
     const ix=nm=>R.st.findIndex(s=>s[0]===nm);
     GZ16.forEach(z=>{if((z[4]==='road')!==road)return;const a=ix(z[0]),b=ix(z[1]);if(a<0||b<0)return;const k0=Math.min(R.st[a][2],R.st[b][2])+.6,k1=Math.max(R.st[a][2],R.st[b][2])-.6;if(k1>k0)tzCut16(P,k0,k1,z[2],z[3],'ghat');});}
@@ -5282,7 +5409,7 @@ function hud10Build(T,R,lap,N){{const g=$('#qdStage');if(g)g.dataset.vm=T.m==='r
     <div class="j9-n"><b id="j9A">0</b><small>${T.u} done</small></div><div class="j9-n"><b id="j9B">0</b><small>${T.u} left</small></div>
     ${N>1?`<div class="j9-l">${word} ${lap+1} of ${N} · ${fD9(R.tot,0)} ${T.u} each</div><div class="j9-l" id="j9T"></div>`:''}${J9.rt?`<div class="j9-sp"><svg viewBox="0 0 120 66" aria-hidden="true"><path class="g0" d="M10 60 A50 50 0 0 1 110 60"/><path class="g1" id="j9G" d="M10 60 A50 50 0 0 1 110 60" pathLength="100" stroke-dasharray="0 100"/><line id="j9N" x1="60" y1="60" x2="60" y2="20"/><circle cx="60" cy="60" r="5"/></svg><div><b id="j9V">0</b><small>km/h</small><em id="j9M">dial up to ${VMAX15[T.sv||T.v]||120} km/h</em></div></div>`:''}<div class="j9-x" id="j9X"></div><div class="j9-bar">${ticks}<em id="j9F"></em><u id="j9D"></u></div><div class="j9-tt">Timetable · every stop</div>`;if(TT14.el&&TT14.el.open)tt14Render(true);}
 function hud10(T,R,km,kt,done,sp){const S=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v;};
-  {const G=document.getElementById('j9G');if(G){const vt=done?0:J9.Pf&&J9.vk?J9.vk*(J9.spf||0):sp||0,mx=VMAX15[T.sv||T.v]||120;J9.vs=(J9.vs||0)+(vt-(J9.vs||0))*.12;const v=Math.max(0,J9.vs),p=Math.min(1,v/mx);S('j9V',String(Math.round(v)));G.setAttribute('stroke-dasharray',(p*100).toFixed(1)+' 100');const N=document.getElementById('j9N');if(N)N.style.transform=`rotate(${(-90+180*p).toFixed(1)}deg)`;}}
+  {const G=document.getElementById('j9G');if(G){const vt=SN9.kmh=done?0:J9.Pf&&J9.vk?J9.vk*(J9.spf||0):sp||0,mx=VMAX15[T.sv||T.v]||120;J9.vs=(J9.vs||0)+(vt-(J9.vs||0))*.12;const v=Math.max(0,J9.vs),p=Math.min(1,v/mx);S('j9V',String(Math.round(v)));G.setAttribute('stroke-dasharray',(p*100).toFixed(1)+' 100');const N=document.getElementById('j9N');if(N)N.style.transform=`rotate(${(-90+180*p).toFixed(1)}deg)`;}}
   if(J9.N>1){S('j9A',fD9(km));S('j9B',fD9(Math.max(0,R.tot-km)));S('j9T',`All ${J9.word.toLowerCase()}s: ${fD9(kt,1)} of ${fD9(J9.D,0)} ${T.u}`);}else{S('j9A',fD9(kt));S('j9B',fD9(Math.max(0,J9.D-kt)));}const s=jStop9(R,km);
   const o=J9.o,mmss=h=>{const x=Math.max(0,Math.round(h*3600));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0');};
   S('j9X',done?`Arrived at ${R.st[R.st.length-1][0]}`:o&&o.halt>=0?`${T.v==='truck'?'Driver break at':'Halted at'} ${R.st[o.halt][0]}`+(J9.rt?` · departs in ${mmss(o.left)}`:''):o&&o.sig>=0?`Waiting at a red signal`+(J9.rt?` · green in ${Math.max(1,Math.ceil(o.sig*SGT16()))} s`:''):o&&o.ph==='dec'?`Slowing down for ${R.st[o.bi][0]}`:o&&o.ph==='acc'?`Leaving ${R.st[o.bi][0]}, picking up speed`:`${o&&o.zl?o.zl+' · ':''}Next: ${s.nx[0]} in ${fD9(s.nx[2]-km,1)} ${T.u}`+(sp?` · avg ${fD9(sp,sp<10?2:1)} ${T.u==='nm'?'knots':'km/h'}`:''));
