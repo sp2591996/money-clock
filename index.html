@@ -4289,8 +4289,8 @@ const STOYR={g:[[0,'#EDE2C8'],[.5,'#EDE2C8'],[.51,'#9A2E2A'],[1,'#7A2420']],win:
 function chain10(c,fx,ty,h,first,Lf,Lc,gp,draw){let x=fx-Lf;first(x);for(let i=1;x>-Lc;i++){x-=Lc+gp;c.fillStyle='#22242A';c.fillRect(x+Lc-1,ty-h*1.15,gp+2,h*.6);draw(x,i);}}
 const SACL={g:[[0,'#F2F4F6'],[.6,'#F2F4F6'],[.61,'#1F4FA8'],[.78,'#1F4FA8'],[.79,'#C0392B'],[.84,'#C0392B'],[.85,'#D8DCE2'],[1,'#B8BEC6']],win:'strip',wy:.22,wh:.26,doors:1,panto:1,cab:'#1F4FA8'};
 const RAIL10={
-  vb:(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>car10(c,x,ty,h*5.2,h,SVB,0,1),h*5.2,h*4.8,h*.06,(x,i)=>car10(c,x,ty,h*4.8,h,SVB,i,0)),
-  vbo:(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>car10(c,x,ty,h*5.2,h,SVBO,0,1),h*5.2,h*4.8,h*.06,(x,i)=>car10(c,x,ty,h*4.8,h,SVBO,i,0)),
+  vb:(c,fx,ty,h)=>{const S=J9.E.cs||SVB;chain10(c,fx,ty,h,x=>car10(c,x,ty,h*5.2,h,S,0,1),h*5.2,h*4.8,h*.06,(x,i)=>car10(c,x,ty,h*4.8,h,S,i,0));},
+  vbo:(c,fx,ty,h)=>{const S=J9.E.cs||SVBO;chain10(c,fx,ty,h,x=>car10(c,x,ty,h*5.2,h,S,0,1),h*5.2,h*4.8,h*.06,(x,i)=>car10(c,x,ty,h*4.8,h,S,i,0));},
   acl:(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>car10(c,x,ty,h*4.2,h,SACL,0,2),h*4.2,h*4.2,h*.1,(x,i)=>car10(c,x,ty,h*4.2,h,SACL,i,0)),
   emu:(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>car10(c,x,ty,h*4.2,h,SEMU,0,2),h*4.2,h*4.2,h*.1,(x,i)=>car10(c,x,ty,h*4.2,h,SEMU,i,0)),
   raj:(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>loco10(c,x,ty,h*4.1,h,{g:[[0,'#E8E4DC'],[.42,'#E8E4DC'],[.43,'#C23A2E'],[1,'#8E2620']],bands:[[.58,.07,'#F2C230']]},0),h*4.1,h*4.7,h*.14,(x,i)=>car10(c,x,ty,h*4.7,h,SRAJ,i,0)),
@@ -4935,6 +4935,75 @@ Object.assign(TR10,{
   h_mcok:{name:'Konkan coast bullet train, Mumbai to Kochi (concept)',fut:'hsr',lv:{n:'beak',g:['#1478B8','#0B5E8E','#073E60'],b:'#062B44',s:'#3CC0B0',s2:'#FFFFFF',rf:'#3CC0B0',t:'KONKAN HSR'},m:'rail',v:'hsr',u:'km',r:'h_mcok',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','rain'],tx:'chime',pt:1}
 });
 Object.assign(RHX,{h_mdel:6.75,h_mblr:4.95,h_mkol:9,h_pmaa:5.15,h_mcok:6.35});
+/* v23 Phase 3: more long imaginary fast routes from Mumbai and Pune: Vande Bharat sleepers, semi-high-speed (up to ~200 km/h)
+   and bullet trains (our own concepts, not official plans) */
+Object.assign(RT10,{
+  x_mjsm:{st:[['Mumbai Central','मुंबई सेंट्रल',0],['Borivali','बोरीवली',30],['Surat','सूरत',263],['Vadodara','वडोदरा',392],['Ahmedabad','अहमदाबाद',492],['Palanpur','पालनपुर',630],['Abu Road','आबू रोड',683],['Marwar Jn','मारवाड़ जं.',875],['Jodhpur','जोधपुर',945],['Phalodi','फलोदी',1080],['Jaisalmer','जैसलमेर',1240]],
+    rg:[[0,'city'],[35,'coast'],[180,'plains'],[485,'city'],[500,'plains'],[650,'hills'],[740,'desert']],br:[[320,1.4],[600,.8]]},
+  x_mbsb:{st:[['Mumbai CSMT','मुंबई सीएसएमटी',0],['Kalyan','कल्याण',54],['Nashik Road','नाशिक रोड',188],['Bhusawal','भुसावळ',444],['Khandwa','खंडवा',568],['Itarsi','इटारसी',752],['Jabalpur','जबलपुर',997],['Katni','कटनी',1088],['Satna','सतना',1186],['Prayagraj','प्रयागराज',1373],['Varanasi','वाराणसी',1509]],
+    rg:[[0,'city'],[60,'hills'],[150,'deccan'],[440,'plains'],[700,'east'],[1340,'plains'],[1495,'city']],br:[[740,1.2],[1370,2],[1500,1]]},
+  x_mjat:{st:[['Mumbai Central','मुंबई सेंट्रल',0],['Surat','सूरत',263],['Vadodara','वडोदरा',392],['Ratlam','रतलाम',652],['Kota','कोटा',917],['Sawai Madhopur','सवाई माधोपुर',1025],['Mathura','मथुरा',1253],['New Delhi','नई दिल्ली',1386],['Ambala Cantt','अंबाला कैंट',1585],['Ludhiana','लुधियाना',1698],['Jalandhar','जालंधर',1756],['Pathankot','पठानकोट',1868],['Jammu Tawi','जम्मू तवी',1975]],
+    rg:[[0,'city'],[35,'coast'],[180,'plains'],[560,'hills'],[700,'plains'],[1370,'city'],[1400,'punjab'],[1850,'kashmir']],br:[[330,1.4],[900,1],[1700,1.2],[1900,1]]},
+  x_mgau:{st:[['Mumbai LTT','मुंबई एलटीटी',0],['Nashik Road','नाशिक रोड',170],['Bhusawal','भुसावळ',427],['Nagpur','नागपूर',818],['Raipur','रायपुर',1107],['Jharsuguda','झारसुगुड़ा',1420],['Tatanagar','टाटानगर',1690],['Asansol','आसनसोल',1860],['Malda Town','मालदा टाउन',2090],['New Jalpaiguri','न्यू जलपाईगुड़ी',2390],['New Bongaigaon','न्यू बोंगाईगांव',2620],['Guwahati','गुवाहाटी',2770]],
+    rg:[[0,'city'],[60,'hills'],[150,'deccan'],[810,'city'],[830,'deccan'],[1200,'east'],[2000,'plains'],[2380,'east'],[2760,'city']],br:[[1300,1.4],[2050,1.2],[2600,2]]},
+  x_mind:{st:[['Mumbai BKC','मुंबई बीकेसी',0],['Thane','ठाणे',28],['Igatpuri','इगतपुरी',110],['Nashik','नाशिक',165],['Malegaon','मालेगाव',270],['Dhule','धुळे',330],['Shirpur','शिरपूर',390],['Barwani','बड़वानी',460],['Indore','इंदौर',590]],
+    rg:[[0,'city'],[30,'plains'],[70,'hills'],[160,'deccan'],[420,'plains'],[580,'city']],br:[[95,1.4],[440,1.6]]},
+  x_mlko:{st:[['Mumbai BKC','मुंबई बीकेसी',0],['Thane','ठाणे',28],['Nashik','नाशिक',165],['Jalgaon','जळगाव',400],['Khandwa','खंडवा',540],['Bhopal','भोपाल',770],['Jhansi','झांसी',1050],['Kanpur','कानपुर',1270],['Lucknow','लखनऊ',1350]],
+    rg:[[0,'city'],[30,'plains'],[70,'hills'],[160,'deccan'],[450,'plains'],[760,'city'],[780,'plains'],[1340,'city']],br:[[95,1.4],[600,1.2],[1260,1.4]]},
+  x_mnnd:{st:[['Mumbai BKC','मुंबई बीकेसी',0],['Thane','ठाणे',28],['Kasara','कसारा',95],['Nashik','नाशिक',165],['Shirdi','शिर्डी',250],['Chhatrapati Sambhajinagar','छत्रपती संभाजीनगर',345],['Jalna','जालना',405],['Parbhani','परभणी',525],['Nanded','नांदेड',600]],
+    rg:[[0,'city'],[30,'plains'],[70,'hills'],[160,'deccan'],[590,'city']],br:[[95,1.4],[560,1]]},
+  x_pnzm:{st:[['Pune','पुणे',0],['Daund','दौंड',76],['Ahmednagar','अहमदनगर',160],['Manmad','मनमाड',300],['Bhusawal','भुसावळ',480],['Khandwa','खंडवा',605],['Itarsi','इटारसी',790],['Bhopal','भोपाल',882],['Jhansi','झांसी',1173],['Gwalior','ग्वालियर',1270],['Agra Cantt','आगरा कैंट',1388],['Mathura','मथुरा',1442],['Hazrat Nizamuddin','हज़रत निज़ामुद्दीन',1580]],
+    rg:[[0,'city'],[15,'deccan'],[470,'plains'],[870,'city'],[890,'plains'],[1570,'city']],br:[[60,1],[770,1.2],[1300,1.4]]},
+  x_pind:{st:[['Pune','पुणे',0],['Chakan','चाकण',30],['Rajgurunagar','राजगुरुनगर',45],['Sangamner','संगमनेर',140],['Nashik','नाशिक',235],['Malegaon','मालेगाव',340],['Dhule','धुळे',400],['Shirpur','शिरपूर',460],['Indore','इंदौर',660]],
+    rg:[[0,'city'],[15,'deccan'],[230,'city'],[245,'deccan'],[490,'plains'],[650,'city']],br:[[100,1],[510,1.6]]},
+  x_padi:{st:[['Pune','पुणे',0],['Lonavala','लोणावळा',60],['Navi Mumbai','नवी मुंबई',120],['Thane','ठाणे',150],['Vapi','वापी',290],['Surat','सूरत',385],['Vadodara','वडोदरा',520],['Ahmedabad','अहमदाबाद',615],['Sabarmati','साबरमती',625]],
+    rg:[[0,'city'],[15,'deccan'],[40,'hills'],[110,'city'],[160,'coast'],[300,'plains'],[610,'city']],br:[[30,1.2],[80,1.5],[140,2.5],[450,1.4]]},
+  x_ppnb:{st:[['Pune','पुणे',0],['Daund','दौंड',76],['Manmad','मनमाड',300],['Bhusawal','भुसावळ',480],['Itarsi','इटारसी',790],['Jabalpur','जबलपुर',1035],['Katni','कटनी',1126],['Satna','सतना',1224],['Prayagraj','प्रयागराज',1411],['Pt. DD Upadhyaya Jn','पं. दीनदयाल उपाध्याय जं.',1560],['Buxar','बक्सर',1650],['Patna','पटना',1780]],
+    rg:[[0,'city'],[15,'deccan'],[470,'plains'],[740,'east'],[1380,'plains'],[1770,'city']],br:[[60,1],[1400,2],[1640,1.4]]},
+  x_pcape:{st:[['Pune','पुणे',0],['Satara','सातारा',125],['Miraj','मिरज',280],['Belagavi','बेळगावी',420],['Hubballi','हुब्बळ्ळी',555],['Davangere','दावणगेरे',700],['Bengaluru','बेंगळूरु',1010],['Salem','सेलम',1210],['Madurai','मदुरै',1440],['Tirunelveli','तिरुनेलवेली',1600],['Kanyakumari','कन्याकुमारी',1685]],
+    rg:[[0,'city'],[15,'deccan'],[400,'hills'],[480,'south'],[1000,'city'],[1020,'south'],[1640,'cape']],br:[[250,1],[600,1.2],[1300,1.4]]},
+  x_pgoa:{st:[['Pune','पुणे',0],['Satara','सातारा',115],['Karad','कराड',170],['Kolhapur','कोल्हापूर',235],['Belagavi','बेळगावी',335],['Londa','लोंडा',380],['Kulem','कुळे',420],['Madgaon','मडगाँव',470]],
+    rg:[[0,'city'],[15,'deccan'],[300,'hills'],[400,'coast'],[460,'city']],br:[[150,1],[390,1.6],[430,1.2]]},
+  x_pngp:{st:[['Pune','पुणे',0],['Ahmednagar','अहमदनगर',120],['Chhatrapati Sambhajinagar','छत्रपती संभाजीनगर',235],['Jalna','जालना',295],['Washim','वाशिम',420],['Amravati','अमरावती',560],['Wardha','वर्धा',640],['Nagpur','नागपूर',720]],
+    rg:[[0,'city'],[15,'deccan'],[630,'plains'],[710,'city']],br:[[150,1],[500,1.2]]},
+  x_pjp:{st:[['Pune','पुणे',0],['Lonavala','लोणावळा',64],['Kalyan','कल्याण',138],['Vasai Road','वसई रोड',190],['Surat','सूरत',410],['Vadodara','वडोदरा',540],['Ratlam','रतलाम',800],['Kota','कोटा',1065],['Sawai Madhopur','सवाई माधोपुर',1173],['Jaipur','जयपुर',1305]],
+    rg:[[0,'city'],[15,'deccan'],[40,'hills'],[110,'city'],[200,'coast'],[330,'plains'],[700,'hills'],[860,'plains'],[1200,'desert'],[1290,'city']],br:[[30,1.2],[480,1.4],[1050,1]]},
+  x_pviz:{st:[['Pune','पुणे',0],['Daund','दौंड',76],['Solapur','सोलापूर',263],['Kalaburagi','कलबुर्गी',375],['Secunderabad','सिकंदराबाद',600],['Kazipet','काजीपेट',730],['Khammam','खम्मम',840],['Vijayawada','विजयवाडा',960],['Rajahmundry','राजमहेंद्रवरम',1110],['Samalkot','सामलकोट',1160],['Visakhapatnam','विशाखापट्टणम',1310]],
+    rg:[[0,'city'],[15,'deccan'],[590,'city'],[610,'deccan'],[900,'south'],[1100,'coast'],[1300,'city']],br:[[60,1],[1100,3],[1200,1]]},
+  x_plko:{st:[['Pune','पुणे',0],['Ahmednagar','अहमदनगर',120],['Chhatrapati Sambhajinagar','छत्रपती संभाजीनगर',235],['Jalgaon','जळगाव',390],['Khandwa','खंडवा',530],['Bhopal','भोपाल',760],['Jhansi','झांसी',1040],['Kanpur','कानपुर',1260],['Lucknow','लखनऊ',1340]],
+    rg:[[0,'city'],[15,'deccan'],[440,'plains'],[750,'city'],[770,'plains'],[1330,'city']],br:[[150,1],[600,1.2],[1250,1.4]]}
+});
+Object.assign(TR10,{
+  x_mjsm:{name:'Vande Bharat sleeper, Mumbai to Jaisalmer (concept)',m:'rail',v:'vb',u:'km',r:'x_mjsm',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','desert'],tx:'chime',pt:.98},
+  x_mbsb:{name:'Vande Bharat sleeper, Mumbai to Varanasi (concept)',m:'rail',v:'vbo',u:'km',r:'x_mbsb',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','temple'],tx:'bell',pt:1.02},
+  x_mjat:{name:'Vande Bharat sleeper, Mumbai to Jammu Tawi (concept)',m:'rail',v:'vb',u:'km',r:'x_mjat',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','bridge'],tx:'chime',pt:.95},
+  x_mgau:{name:'Vande Bharat sleeper, Mumbai to Guwahati (concept)',m:'rail',v:'vbo',u:'km',r:'x_mgau',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','forest'],tx:'chime',pt:1.05},
+  x_mind:{name:'Semi-high-speed, Mumbai to Indore (concept)',fut:'hsr',ls:['Nashik','Dhule'],lv:{n:'arrow',g:['#FFFFFF','#EEF1F6','#C3CBD8'],b:'#8A1538',s:'#F28C28',t:'MALWA SHSR'},m:'rail',v:'hsr',u:'km',r:'x_mind',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:1.01},
+  x_mlko:{name:'Mumbai–Bhopal–Lucknow bullet train (concept)',fut:'hsr',lv:{n:'bullet',g:['#FFF6E5','#F4E3C0','#D8BE8A'],b:'#7A1E12',s:'#C9A24A',rf:'#7A1E12',t:'AWADH HSR'},m:'rail',v:'hsr',u:'km',r:'x_mlko',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:.97},
+  x_mnnd:{name:'Semi-high-speed, Mumbai to Nanded via Shirdi (concept)',fut:'hsr',lv:{n:'beak',g:['#F2F7F2','#DCEADC','#A9C5A9'],b:'#1E5B33',s:'#F2C230',t:'GODAVARI SHSR'},m:'rail',v:'hsr',u:'km',r:'x_mnnd',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','temple'],tx:'bell',pt:1.03},
+  x_pnzm:{name:'Vande Bharat sleeper, Pune to Delhi (concept)',m:'rail',v:'vb',u:'km',r:'x_pnzm',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','bridge'],tx:'chime',pt:1},
+  x_pind:{name:'Semi-high-speed, Pune to Indore via Nashik (concept)',fut:'hsr',lv:{n:'wedge',g:['#F4F5F7','#E3E6EA','#B9BFC8'],b:'#0F4C81',s:'#E04E39',t:'PUNE–NASHIK SHSR'},m:'rail',v:'hsr',u:'km',r:'x_pind',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:1.04},
+  x_padi:{name:'Pune–Ahmedabad bullet train (concept)',fut:'hsr',ls:['Thane','Surat','Vadodara'],lv:{n:'swan',g:['#FFFFFF','#F1F1F1','#CFCFCF'],b:'#1B1B1B',s:'#E2007A',rf:'#E2007A',t:'WESTERN HSR'},m:'rail',v:'hsr',u:'km',r:'x_padi',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:1.02},
+  x_ppnb:{name:'Vande Bharat sleeper, Pune to Patna (concept)',m:'rail',v:'vbo',u:'km',r:'x_ppnb',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','bridge'],tx:'chime',pt:.96},
+  x_pcape:{name:'Vande Bharat sleeper, Pune to Kanyakumari (concept)',m:'rail',v:'vb',u:'km',r:'x_pcape',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','coast'],tx:'chime',pt:1.06},
+  x_pgoa:{name:'Semi-high-speed, Pune to Goa through the ghats (concept)',fut:'hsr',lv:{n:'duck',g:['#E8F6F5','#CDEBEA','#8FC9C6'],b:'#0B5E66',s:'#F28C28',rf:'#0B5E66',t:'SAHYADRI SHSR'},m:'rail',v:'hsr',u:'km',r:'x_pgoa',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','ghat','rain'],tx:'chime',pt:1.08},
+  x_pngp:{name:'Pune–Nagpur bullet train via Sambhajinagar (concept)',fut:'hsr',lv:{n:'arrow',g:['#FFF8EE','#F4E9D8','#D9C7AA'],b:'#E05A1A',s:'#2B2B2B',s2:'#2B2B2B',w:'box',t:'ORANGE CITY HSR'},m:'rail',v:'hsr',u:'km',r:'x_pngp',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:.99},
+  x_pjp:{name:'Vande Bharat sleeper, Pune to Jaipur (concept)',m:'rail',v:'vbo',u:'km',r:'x_pjp',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','desert'],tx:'chime',pt:1.01},
+  x_pviz:{name:'Vande Bharat sleeper, Pune to Visakhapatnam (concept)',m:'rail',v:'vb',u:'km',r:'x_pviz',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','bridge'],tx:'chime',pt:1.03},
+  x_plko:{name:'Pune–Lucknow bullet train (concept)',fut:'hsr',lv:{n:'beak',g:['#F7F3FA','#E9E1F0','#C6B6D6'],b:'#3B2A7A',s:'#E2B23A',rf:'#3B2A7A',t:'NAWABI HSR'},m:'rail',v:'hsr',u:'km',r:'x_plko',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:.98}
+});
+/* each Vande Bharat sleeper has its own livery: body, window band, stripe, skirt */
+const VS23=(b,w,st,sk)=>({g:[[0,b],[.6,b],[.61,w],[.8,w],[.81,sk],[1,sk]],win:'strip',wy:.22,wh:.27,bands:[[.55,.035,st]],panto:1});
+Object.assign(TR10.x_mjsm,{cs:VS23('#F3E6C8','#A8501E','#E2B23A','#7A3A16')});
+Object.assign(TR10.x_mbsb,{cs:VS23('#FFF4E6','#C2551E','#7A1E12','#5A2A1A')});
+Object.assign(TR10.x_mjat,{cs:VS23('#F1F4F8','#1E3A6E','#D72638','#2A2E36')});
+Object.assign(TR10.x_mgau,{cs:VS23('#EEF5EA','#2E6B3A','#F2C230','#1F3A24')});
+Object.assign(TR10.x_pnzm,{cs:VS23('#F4F6F8','#6A1B4D','#E2B23A','#3A1030')});
+Object.assign(TR10.x_ppnb,{cs:VS23('#FBF6EE','#0F6E6A','#E8742A','#0B3F3C')});
+Object.assign(TR10.x_pcape,{cs:VS23('#F0F7FA','#0B7FA8','#F2C230','#08465E')});
+Object.assign(TR10.x_pjp,{cs:VS23('#FCEFF3','#C2185B','#F2C230','#6A0E33')});
+Object.assign(TR10.x_pviz,{cs:VS23('#F2F2F6','#3B3F8F','#3CC0B0','#22244F')});
+Object.assign(RHX,{x_mjsm:13.6,x_mbsb:16.5,x_mjat:21.6,x_mgau:30.5,x_mind:3.45,x_mlko:6.3,x_mnnd:3.6,x_pnzm:17.2,x_pind:3.95,x_padi:2.8,x_ppnb:19.5,x_pcape:18.6,x_pgoa:3.25,x_pngp:3.3,x_pjp:14.2,x_pviz:14.4,x_plko:6.2});
 /* v19 Phase 1: more Mumbai/Pune rail, 20 city bus routes each in Mumbai, Thane and Pune, container and tanker trucks */
 Object.assign(RT10,{
   n_pjm:{st:[['Mumbai CSMT', 'मुंबई सीएसएमटी', 0], ['Kalyan', 'कल्याण', 54], ['Igatpuri', 'इगतपुरी', 137], ['Nashik Road', 'नाशिक रोड', 188], ['Manmad', 'मनमाड', 261], ['Jalgaon', 'जळगाव', 420], ['Bhusawal', 'भुसावळ', 444], ['Khandwa', 'खंडवा', 568], ['Itarsi', 'इटारसी', 752], ['Bhopal', 'भोपाल', 844], ['Jhansi', 'झांसी', 1135], ['Gwalior', 'ग्वालियर', 1232], ['Agra Cantt', 'आगरा कैंट', 1350], ['Mathura', 'मथुरा', 1404], ['New Delhi', 'नई दिल्ली', 1545], ['Panipat', 'पानीपत', 1634], ['Ambala Cantt', 'अंबाला कैंट', 1745], ['Ludhiana', 'लुधियाना', 1858], ['Firozpur Cantt', 'फिरोजपुर कैंट', 1930]],rg:[[0, 'city'], [60, 'hills'], [150, 'deccan'], [440, 'plains'], [1540, 'city'], [1560, 'punjab']],br:[[770, 1.2], [1410, 0.8], [1850, 1.2]]},
