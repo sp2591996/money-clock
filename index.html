@@ -1705,6 +1705,23 @@ dialog.tt14{position:fixed;inset:0;margin:auto;height:fit-content;width:min(560p
 dialog.tt14[open]{display:flex;flex-direction:column}
 dialog.tt14::backdrop{background:rgba(8,10,20,.55);backdrop-filter:blur(3px)}
 .tt14 .tt-b{display:flex;flex-direction:column;min-height:0;padding:20px 20px 16px;overflow:hidden}
+dialog.tt14:not(.mp26) .tt-b{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-top:44px}
+dialog.tt14:not(.mp26) thead th{top:-20px}.tt14 .tt-x{z-index:3}
+.tt14 .tt-tb{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tt14 .tt-tb button,.tt14 .tt-more button,.tt14 .tt-tg{min-height:36px;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface-solid);color:var(--ink);font:600 13px/1.2 var(--body);cursor:pointer}
+.tt14 .tt-tb button[aria-pressed=true]{background:var(--lav-soft);border-color:var(--lav)}
+.tt14 .tt-tb button:hover,.tt14 .tt-more button:hover,.tt14 .tt-tg:hover{background:var(--tint)}
+.tt14 button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.tt14 .tt-tg{min-height:30px;padding:3px 10px;margin-left:6px;font-size:12px}
+.tt14 .tt-tg::after,.tt14 .tt-rb::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 2px 7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);transition:transform .15s}
+.tt14 [aria-expanded=true]::after{transform:rotate(-135deg);margin-bottom:-1px}
+.tt14:not(.mp26) .mp-ter:not(.open) ol{display:none}
+.tt14 .tt-more td{padding:6px;text-align:center;background:var(--raise)}
+.tt14 .tt-rb{display:inline-grid;place-items:center;width:24px;height:22px;margin:-2px 0 -2px 4px;padding:0;border:0;border-radius:6px;background:var(--tint);color:var(--lav-deep);cursor:pointer;vertical-align:middle}
+.tt14 .tt-rb::after{margin:0 0 3px}.tt14 .tt-rb[aria-expanded=true]::after{margin:3px 0 0}
+.tt14 tr.tt-click{cursor:pointer}.tt14 tr.tt-click:hover td{background:var(--tint)}
+dialog.tt14:not(.mp26) thead th:last-child{padding-right:44px}
+@media (prefers-reduced-motion:reduce){.tt14 .tt-tg::after,.tt14 .tt-rb::after{transition:none}}
 .tt14 .tt-x{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:var(--tint);color:var(--ink);cursor:pointer}
 .tt14 .tt-x:hover{background:var(--tint-2)}.tt14 .tt-x:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 .tt14 .tt-x svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
@@ -1718,7 +1735,7 @@ dialog.tt14::backdrop{background:rgba(8,10,20,.55);backdrop-filter:blur(3px)}
 .tt14 .tt-now{margin-top:12px;font-size:14px;line-height:1.45}
 .mp-ter{margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted)}.mp-ter b{color:var(--ink)}.mp-ter .w{color:#2C7FB8}.mp-ter ol{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}.mp-ter li{padding:1px 8px;border-radius:999px;background:rgba(127,127,127,.12);white-space:nowrap}.mp-ter li.on{outline:1.5px solid currentColor}
 .tt14 .tt-km{display:flex;gap:16px;margin-top:4px;font-size:13px;color:var(--muted)}.tt14 .tt-km b{color:var(--ink)}
-.tt14 .tt-wrap{margin-top:12px;min-height:120px;overflow:auto;border-top:1px solid var(--line);overscroll-behavior:contain}
+.tt14 .tt-wrap{margin-top:10px;border-top:1px solid var(--line)}
 .tt14 table{width:100%;border-collapse:collapse;font-size:13.5px}
 .tt14 thead th{position:sticky;top:0;z-index:1;background:var(--surface-solid);text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line)}
 .tt14 td{padding:8px 6px;vertical-align:top;border-bottom:1px solid var(--line)}
@@ -1738,7 +1755,8 @@ dialog.tt14::backdrop{background:rgba(8,10,20,.55);backdrop-filter:blur(3px)}
 .tt-c{font-weight:500;color:var(--muted)}
 .tt14 .tt-dash{color:var(--faint)}
 @media (max-width:640px){.j9-tt{font-size:10px;margin-top:5px;padding-top:5px}dialog.tt14{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0;border-radius:18px 18px 0 0}
-  .tt14 .tt-b{padding:16px 14px 12px}.tt14 h2{font-size:18px}.tt14 table{font-size:12.5px}.tt14 td,.tt14 thead th{padding:7px 4px}.tt14 .tt-sum b{font-size:16px}}
+  .tt14 .tt-b{padding:16px 14px 12px}dialog.tt14:not(.mp26) thead th{top:-16px}.tt14 .tt-tb button,.tt14 .tt-more button{min-height:44px}.tt14 .tt-tg{min-height:36px}
+  dialog.tt14:not(.mp26) .tt-x{top:8px;right:8px;width:38px;height:38px}dialog.tt14:not(.mp26) thead th:last-child{padding-right:36px}.tt14 h2{font-size:18px}.tt14 table{font-size:12.5px}.tt14 td,.tt14 thead th{padding:7px 4px}.tt14 .tt-sum b{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.j9-hud{transition:none}}
 #qd .j9-bar i{position:absolute;top:-2px;width:1px;height:8px;background:rgba(255,255,255,.35)}
 #qd .j9-bar em{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#FF9933,#FFE08A)}
@@ -6357,7 +6375,7 @@ function vo13(id,T,ev,i){return;/* v20: announcements removed */if(!SN9.on||SN9.
 if('speechSynthesis' in window)try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{});}catch(e){}
 
 /* v14: timetable for the trip in progress. Opens from the trip panel or a tap on the scene */
-const TT14={el:null,tm:0};
+const TT14={el:null,tm:0,pa:false,tr:false,ch:false,op:new Set()};
 function tt14Clock(ms,sec,day){const d=new Date(ms),p=v=>String(v).padStart(2,'0');let s=p(d.getHours())+':'+p(d.getMinutes())+(sec?':'+p(d.getSeconds()):'');
   return day?d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+s:s;}
 function tt14Dur(ms){const s=Math.max(0,Math.round(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
@@ -6381,24 +6399,37 @@ function tt14Html(){const D=tt14Data();if(!D)return '<p class="tt-note">No trip 
     <div><small>Started</small><b>${ft(D.start)}</b><span>from ${R.st[0][0]}</span></div></div>`
     :`<p class="tt-note">This quest moves with your payments, not the clock, so the stops have no set times.</p>`;
   const lg=done?[0,0]:cur>=0?(cur+1<n?[rows[cur].km,rows[cur+1].km]:[0,0]):[rows[Math.max(0,nxt-1)].km,rows[nxt].km];
-  const prog=`<div class="tt-now">${nowTxt}</div><div class="tt-km"><span><b>${fD9(km,1)}</b> ${u} done</span><span><b>${fD9(Math.max(0,R.tot-km),1)}</b> ${u} left</span></div>`+(R.rg&&R.rg.length?`<div class="mp-ter">${mpTer30(R,Math.min(km,R.tot),lg[0],lg[1]).replace("Terrain on this leg","Terrain on the current leg")}</div>`:"");
-  const body=rows.map((r,i)=>{let st,cls;
+  const prog=`<div class="tt-now">${nowTxt}</div><div class="tt-km"><span><b>${fD9(km,1)}</b> ${u} done</span><span><b>${fD9(Math.max(0,R.tot-km),1)}</b> ${u} left</span></div>`+(R.rg&&R.rg.length?(()=>{const h=mpTer30(R,Math.min(km,R.tot),lg[0],lg[1]).replace("Terrain on this leg","Terrain on the current leg"),k=h.indexOf('<ol'),hasOl=k>=0&&lg[1]>lg[0];
+      return `<div class="mp-ter${TT14.ch?' open':''}">${k>=0?h.slice(0,k):h}${hasOl?`<button type="button" class="tt-tg" data-tg="ch" aria-expanded="${TT14.ch}">${TT14.ch?'Hide leg':'Whole leg'}</button>`+h.slice(k):''}</div>`;})():"");
+  const fst=done?n-1:cur>=0?cur:Math.max(0,nxt-1),nPast=Math.max(0,fst),hid=TT14.pa?0:nPast;
+  const tb=`<div class="tt-tb" role="toolbar" aria-label="Timetable view">${R.rg?`<button type="button" data-tg="tr" aria-pressed="${TT14.tr}">Terrain per stop</button>`:''}<button type="button" data-tg="now">Jump to now</button></div>`;
+  const more=nPast>0?`<tr class="tt-more"><td colspan="${clk?4:2}"><button type="button" data-tg="pa" aria-expanded="${TT14.pa}">${TT14.pa?'Hide earlier stops':`Show ${nPast} earlier stop${nPast>1?'s':''}`}</button></td></tr>`:'';
+  const body=more+rows.map((r,i)=>{if(i<hid)return '';let st,cls;
     if(done||(cur>=0&&i<cur)||(cur<0&&i<nxt)){st='Departed';cls='past';}
     else if(i===cur){st=i===0&&!done?'Boarding':'Here now';cls='cur';}
     else if(i===nxt||(cur>=0&&i===cur+1)){st=clk&&r.arr?'Next · in '+tt14Dur(r.arr-now):'Next';cls='nxt';}
     else{st=clk&&r.arr?'in '+tt14Dur(r.arr-now):'';cls='';}
     if(done&&i===n-1){st='Arrived';cls='cur';}
     const halt=r.arr&&r.dep?`<em>${tt14Dur(r.dep-r.arr)} stop</em>`:i===0?'<em>Starts here</em>':'<em>Ends here</em>';
-    return `<tr class="${cls}"${cls==='cur'||cls==='nxt'?' data-f="1"':''}><td class="tt-st"><i aria-hidden="true"></i><span><b>${r.nm}${T.intl&&typeof CTRY26!=='undefined'&&CTRY26[r.nm]?` <span class="tt-c">(${CTRY26[r.nm]})</span>`:''}</b><small>${r.dv}${r.ty?' · '+r.ty:''}</small>${st?`<small class="tt-s">${st}</small>`:''}${i<n-1&&R.rg?`<small class="tt-tr">To next stop: ${tl30(R,r.km,rows[i+1].km)}</small>`:''}</span></td>
+    return `<tr class="${cls}${i<n-1&&R.rg&&!TT14.tr?' tt-click':''}"${i<n-1&&R.rg&&!TT14.tr?` data-ri="${i}"`:''}${cls==='cur'||cls==='nxt'?' data-f="1"':''}><td class="tt-st"><i aria-hidden="true"></i><span><b>${r.nm}${T.intl&&typeof CTRY26!=='undefined'&&CTRY26[r.nm]?` <span class="tt-c">(${CTRY26[r.nm]})</span>`:''}${i<n-1&&R.rg&&!TT14.tr?`<button type="button" class="tt-rb" data-tg="r" data-i="${i}" aria-expanded="${TT14.op.has(i)}" aria-label="${TT14.op.has(i)?'Hide':'Show'} terrain to the next stop" title="Terrain to next stop"></button>`:''}</b><small>${r.dv}${r.ty?' · '+r.ty:''}</small>${st?`<small class="tt-s">${st}</small>`:''}${i<n-1&&R.rg&&(TT14.tr||TT14.op.has(i))?`<small class="tt-tr">To next stop: ${tl30(R,r.km,rows[i+1].km)}</small>`:''}</span></td>
       <td class="tt-n">${fD9(r.km,0)}</td>${clk?`<td class="tt-n">${fc(r.arr)}</td><td class="tt-n">${r.ps?'<em>No stop</em>':fc(r.dep)+(r.arr&&r.dep?halt:'')}</td>`:''}</tr>`;}).join('');
   const tbl=`<div class="tt-wrap" id="ttW"><table><thead><tr><th>Station</th><th class="tt-n">${u}</th>${clk?'<th class="tt-n">Arrives</th><th class="tt-n">Departs</th>':''}</tr></thead><tbody>${body}</tbody></table></div>`;
   let foot='';if(N>1&&clk&&!done){const back=T.lp==='shuttle';foot=lap<N-1?`<p class="tt-note">Next ${word.toLowerCase()}: ${back?R.st[n-1][0]+' → '+R.st[0][0]:R.st[0][0]+' → '+R.st[n-1][0]}, starting ${ft(D.base+LhMs+(J9.Pf?J9.Pf.w/2*36e5:0))}. ${N-lap-1} more after this one.</p>`:`<p class="tt-note">This is the last ${word.toLowerCase()} of the quest.</p>`;}
-  return head+sum+prog+tbl+foot;}
-function tt14Render(first){const b=TT14.el&&TT14.el.querySelector('.tt-b');if(!b)return;const w=b.querySelector('#ttW'),y=w?w.scrollTop:0;b.innerHTML=tt14Html();
-  const w2=b.querySelector('#ttW');if(!w2)return;if(first){const r=w2.querySelector('tr[data-f]');if(r)w2.scrollTop=Math.max(0,r.offsetTop-w2.clientHeight*.35);}else w2.scrollTop=y;}
+  return head+sum+prog+tb+tbl+foot;}
+function tt14Now(){const b=TT14.el&&TT14.el.querySelector('.tt-b'),r=b&&b.querySelector('tr[data-f]');if(!r)return;
+  b.scrollTop=Math.max(0,b.scrollTop+r.getBoundingClientRect().top-b.getBoundingClientRect().top-b.clientHeight*.3);}
+function tt14Render(first){const b=TT14.el&&TT14.el.querySelector('.tt-b');if(!b)return;const y=first?0:b.scrollTop,a=document.activeElement,fk=a&&b.contains(a)&&a.dataset&&a.dataset.tg?a.dataset.tg+'|'+(a.dataset.i||''):'';
+  b.innerHTML=tt14Html();b.scrollTop=y;if(fk){const[t,i]=fk.split('|'),f=b.querySelector(`[data-tg="${t}"]${i?`[data-i="${i}"]`:''}`);if(f)f.focus({preventScroll:true});}}
+function tt14Tg(e){let t=e.target.closest&&e.target.closest('[data-tg]');
+  if(!t){const r=e.target.closest&&e.target.closest('tr[data-ri]');if(r&&TT14.el&&TT14.el.contains(r)&&!(getSelection()+'')){const i=+r.dataset.ri;if(TT14.op.has(i))TT14.op.delete(i);else TT14.op.add(i);tt14Render(false);}return;}
+  if(!TT14.el||!TT14.el.contains(t))return;const k=t.dataset.tg;
+  if(k==='now'){tt14Now();return;}
+  if(k==='pa')TT14.pa=!TT14.pa;else if(k==='ch')TT14.ch=!TT14.ch;else if(k==='tr'){TT14.tr=!TT14.tr;TT14.op.clear();}
+  else if(k==='r'){const i=+t.dataset.i;if(TT14.op.has(i))TT14.op.delete(i);else TT14.op.add(i);}
+  tt14Render(false);}
 function tt14Open(){if(!J9.E)return;let d=TT14.el;if(!d){d=document.createElement('dialog');d.className='tt14';d.setAttribute('aria-labelledby','ttH');
     d.innerHTML='<button class="tt-x" type="button" aria-label="Close timetable"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt-b"></div>';
-    d.querySelector('.tt-x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close();});d.addEventListener('close',()=>{clearInterval(TT14.tm);TT14.tm=0;});
+    d.querySelector('.tt-x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d){d.close();return;}tt14Tg(e);});d.addEventListener('close',()=>{clearInterval(TT14.tm);TT14.tm=0;TT14.op.clear();});
     document.body.appendChild(d);TT14.el=d;}
   tt14Render(true);if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','');}clearInterval(TT14.tm);TT14.tm=setInterval(()=>{if(!J9.E||!d.open||!document.getElementById('j9Hud')){if(d.open)d.close();clearInterval(TT14.tm);return;}tt14Render(false);},1000);}
 function tt14Wire(h){if(h.dataset.tt)return;h.dataset.tt='1';h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-label','Open the timetable for this trip');
