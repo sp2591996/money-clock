@@ -4861,16 +4861,37 @@ Object.assign(RT10,{
 });
 Object.assign(TR10,{
   h_mahsr:{name:'Mumbai–Ahmedabad bullet train, all stops (under construction)',fut:'hsr',m:'rail',v:'hsr',u:'km',r:'h_mahsr',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime'},
-  h_mahsr_r:{name:'Mumbai–Ahmedabad bullet train, rapid (under construction)',fut:'hsr',ls:['Surat','Vadodara'],m:'rail',v:'hsr',u:'km',r:'h_mahsr',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:1.04},
-  h_mngp:{name:'Mumbai–Nashik–Nagpur bullet train (planned)',fut:'hsr',m:'rail',v:'hsr',u:'km',r:'h_mngp',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:.97},
-  h_mhyd:{name:'Mumbai–Pune–Hyderabad bullet train (planned)',fut:'hsr',m:'rail',v:'hsr',u:'km',r:'h_mhyd',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:1.02},
-  h_mpune:{name:'Bullet train, Mumbai to Pune (planned)',fut:'hsr',m:'rail',v:'hsr',u:'km',r:'h_mpune',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime'},
+  h_mahsr_r:{name:'Mumbai–Ahmedabad bullet train, rapid (under construction)',lv:{n:'arrow',g:['#FFFFFF','#EEF1F6','#C3CBD8'],b:'#0D2A5C',s:'#D4A017',t:'MAHSR RAPID'},fut:'hsr',ls:['Surat','Vadodara'],m:'rail',v:'hsr',u:'km',r:'h_mahsr',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:1.04},
+  h_mngp:{name:'Mumbai–Nashik–Nagpur bullet train (planned)',lv:{n:'beak',g:['#FFF8EE','#F4E9D8','#D9C7AA'],b:'#C2551E',s:'#1C3F7A',t:'SAMRUDDHI HSR'},fut:'hsr',m:'rail',v:'hsr',u:'km',r:'h_mngp',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:.97},
+  h_mhyd:{name:'Mumbai–Pune–Hyderabad bullet train (planned)',lv:{n:'wedge',g:['#E9ECEF','#D3D8DD','#9EA7B0'],b:'#2E3A8C',s:'#E04E39',w:'box',t:'HYDERABAD HSR'},fut:'hsr',m:'rail',v:'hsr',u:'km',r:'h_mhyd',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:1.02},
+  h_mpune:{name:'Bullet train, Mumbai to Pune (planned)',lv:{n:'wedge',dd:1,g:['#F4F5F7','#E3E6EA','#B9BFC8'],b:'#3A3A44',s:'#E2007A',rf:'#E2007A',t:'PUNE SHUTTLE'},fut:'hsr',m:'rail',v:'hsr',u:'km',r:'h_mpune',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime'},
   p_pnk:{name:'Pune–Nashik semi high-speed (planned)',fut:'plan',m:'rail',v:'vb',sv:'smh',sk:'smh',u:'km',r:'p_pnk',vr:[1,2],lp:'shuttle',sp:280,amb:['ac'],tx:'chime',pt:.95},
   p_hyp:{name:'Hyperloop, Mumbai to Pune (proposed)',fut:'plan',m:'rail',v:'hyp',u:'km',r:'p_hyp',vr:[1,2],lp:'shuttle',sp:400,amb:['ac'],tx:'chime'},
   p_pod:{name:'BKC pod taxi, Kurla to Bandra (planned)',fut:'plan',m:'rail',v:'pod',u:'km',r:'p_pod',vr:[1,2],lp:'shuttle',sp:200,amb:['city'],tx:'chime'},
   p_h2:{name:'Hydrogen toy train to Matheran (planned)',fut:'plan',m:'rail',v:'toyr',sk:'h2',u:'km',r:'m_matheran',vr:[7,14],lp:'shuttle',sp:100,el:false,dw:1.5,amb:['forest','ghat'],tx:'chime',pt:1.2}
 });
 Object.assign(RHX,{h_mahsr:2.97,h_mahsr_r:2.12,h_mngp:4.25,h_mhyd:3.6,h_mpune:.85,p_pnk:2.1,p_hyp:.45,p_pod:.4,p_h2:2});
+/* v18: long concept bullet-train corridors from Mumbai and Pune (our own designs, not official plans) */
+Object.assign(RT10,{
+  h_mdel:{st:[['Mumbai BKC','मुंबई बीकेसी',0],['Thane','ठाणे',28],['Surat','सूरत',263],['Vadodara','वडोदरा',397],['Ahmedabad','अहमदाबाद',492],['Udaipur','उदयपुर',750],['Chittorgarh','चित्तौड़गढ़',860],['Ajmer','अजमेर',1040],['Jaipur','जयपुर',1170],['Alwar','अलवर',1300],['Gurugram','गुरुग्राम',1420],['New Delhi','नई दिल्ली',1450]],
+    rg:[[0,'city'],[30,'plains'],[60,'coast'],[120,'plains'],[485,'city'],[500,'plains'],[600,'hills'],[800,'desert'],[1160,'city'],[1180,'desert'],[1290,'punjab'],[1410,'city']],br:[[8,3],[320,1.4],[640,1.2],[980,.8]]},
+  h_mblr:{st:[['Mumbai BKC','मुंबई बीकेसी',0],['Navi Mumbai','नवी मुंबई',30],['Lonavala','लोणावळा',95],['Pune','पुणे',150],['Satara','सातारा',260],['Karad','कराड',310],['Kolhapur','कोल्हापूर',380],['Belagavi','बेळगावी',480],['Hubballi','हुब्बळ्ळी',570],['Davangere','दावणगेरे',710],['Chitradurga','चित्रदुर्ग',780],['Tumakuru','तुमकूरु',920],['Bengaluru','बेंगळूरु',990]],
+    rg:[[0,'city'],[35,'plains'],[65,'hills'],[120,'deccan'],[142,'city'],[160,'deccan'],[440,'hills'],[500,'south'],[980,'city']],br:[[20,2.5],[80,1.5],[300,1],[600,1.2]]},
+  h_mkol:{st:[['Thane','ठाणे',0],['Nashik','नाशिक',160],['Jalgaon','जळगाव',390],['Akola','अकोला',560],['Nagpur','नागपूर',800],['Gondia','गोंदिया',930],['Raipur','रायपुर',1090],['Bilaspur','बिलासपुर',1200],['Jharsuguda','झारसुगुड़ा',1410],['Rourkela','राउरकेला',1510],['Jamshedpur','जमशेदपुर',1680],['Kharagpur','खड़गपुर',1820],['Howrah','हावड़ा',1930]],
+    rg:[[0,'city'],[12,'plains'],[60,'hills'],[115,'deccan'],[155,'city'],[170,'deccan'],[790,'city'],[812,'deccan'],[1300,'east'],[1900,'city']],br:[[70,2],[95,1.5],[1250,1.4],[1600,1],[1880,1.6]]},
+  h_pmaa:{st:[['Pune','पुणे',0],['Daund','दौंड',75],['Solapur','सोलापूर',250],['Kalaburagi','कलबुर्गी',360],['Raichur','रायचूर',500],['Guntakal','गुंतकल',620],['Kadapa','कडपा',800],['Renigunta','रेणिगुंटा',930],['Arakkonam','अरक्कोणम',1010],['Chennai','चेन्नई',1080]],
+    rg:[[0,'city'],[15,'deccan'],[450,'south'],[1065,'city']],br:[[60,1],[480,1.4],[700,1]]},
+  h_mcok:{st:[['Mumbai BKC','मुंबई बीकेसी',0],['Panvel','पनवेल',45],['Ratnagiri','रत्नागिरी',330],['Sawantwadi','सावंतवाडी',470],['Madgaon','मडगाँव',560],['Karwar','कारवार',640],['Udupi','उडुपी',820],['Mangaluru','मंगळूरु',880],['Kasaragod','कासरगोड',930],['Kannur','कण्णूर',1010],['Kozhikode','कोझिकोड',1100],['Thrissur','त्रिशूर',1200],['Kochi','कोच्चि',1270]],
+    rg:[[0,'city'],[50,'hills'],[160,'coast'],[920,'kerala'],[1260,'city']],br:[[200,1.6],[380,1.2],[600,1.4],[860,1],[1150,1.2]]}
+});
+Object.assign(TR10,{
+  h_mdel:{name:'Mumbai–Delhi bullet train (concept)',fut:'hsr',lv:{n:'swan',g:['#B02A40','#8E1B2E','#5E1020'],b:'#2A0F16',s:'#E2B23A',rf:'#C9A24A',t:'RAJDHANI HSR'},m:'rail',v:'hsr',u:'km',r:'h_mdel',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:.96},
+  h_mblr:{name:'Mumbai–Pune–Bengaluru bullet train (concept)',fut:'hsr',lv:{n:'arrow',g:['#2E9A62','#1F7A4D','#145536'],b:'#0E2E20',s:'#F2C230',s2:'#F2C230',w:'box',t:'DECCAN HSR'},m:'rail',v:'hsr',u:'km',r:'h_mblr',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:1.03},
+  h_mkol:{name:'Mumbai–Nagpur–Kolkata bullet train (concept)',fut:'hsr',lv:{n:'duck',dd:1,g:['#F7F3FA','#E9E1F0','#C6B6D6'],b:'#5B2C83',s:'#F08A24',rf:'#5B2C83',t:'EAST–WEST HSR'},m:'rail',v:'hsr',u:'km',r:'h_mkol',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:.94},
+  h_pmaa:{name:'Pune–Chennai bullet train (concept)',fut:'hsr',lv:{n:'bullet',g:['#FDFDFB','#EEF3F2','#C7D6D4'],b:'#0F7C86',s:'#F2C230',w:'box',t:'SOUTHERN HSR'},m:'rail',v:'hsr',u:'km',r:'h_pmaa',vr:[1,2],lp:'shuttle',sp:320,amb:['ac'],tx:'chime',pt:1.06},
+  h_mcok:{name:'Konkan coast bullet train, Mumbai to Kochi (concept)',fut:'hsr',lv:{n:'beak',g:['#1478B8','#0B5E8E','#073E60'],b:'#062B44',s:'#3CC0B0',s2:'#FFFFFF',rf:'#3CC0B0',t:'KONKAN HSR'},m:'rail',v:'hsr',u:'km',r:'h_mcok',vr:[1,2],lp:'shuttle',sp:320,amb:['ac','rain'],tx:'chime',pt:1}
+});
+Object.assign(RHX,{h_mdel:6.75,h_mblr:4.95,h_mkol:9,h_pmaa:5.15,h_mcok:6.35});
 const RH15={local:1.5,vb_kkn:7.8,raj_mum:16,dfc:26,dq:3.25,vidarbha:14.5,koyna:11.7,truck:52,bus:4,shivneri:3.5,lalpari:5.5,shivshahi:4.5,sleeper:7,
   m_cr:2.6,m_kho:2.5,m_hbr:1.33,m_pl:1.4,m_met1:.35,m_m2a:.58,m_m7:.53,m_pmp:.55,m_pma:.5,m_dhn:2.6,m_thb:1,
   m_vbsol:6.6,m_vbshd:5.4,m_vbjal:7,m_mandovi:14,m_tapovan:11.2,m_latur:10,m_hussain:14.5,m_shat:6.4,m_gitanjali:27,m_maha:29,m_panch:5.4,m_pandh:6,m_matheran:2.3,
@@ -5084,18 +5105,36 @@ TZF16.fut={city:.75,hills:.92,coast:.95};
 const TZH17=(T,g)=>T.v==='hyp'?(g==='city'?'Tube portal · slow approach':'Inside the low-pressure tube · near-vacuum'):T.v==='pod'?'Elevated guideway · BKC traffic below':
   ({city:'Slow · city approach',hills:'Sahyadri crossing on tunnels and viaducts',coast:'Viaduct along the coast',deccan:'Elevated viaduct · full speed',plains:'Elevated viaduct · full speed'})[g]||'Elevated viaduct · full speed';
 /* bullet train: long duckbill nose, white body, blue skirt, saffron pinstripe */
-function hsr17(c,x,y,L,h,i,lead){const r=h*.15,bb=y-r*1.9,bt=bb-h*.92,lit=lit10(),N=h*3.4,sw=J9.v>1?Math.sin(J9.t*9+i*1.3)*.25:0;c.save();c.translate(0,sw);bog10(c,x,y,L,r);
-  c.beginPath();if(lead){c.moveTo(x,bt+h*.1);c.quadraticCurveTo(x,bt,x+h*.2,bt);c.lineTo(x+L-N,bt);c.bezierCurveTo(x+L-N*.45,bt,x+L-N*.2,bb-h*.6,x+L-h*.05,bb-h*.14);c.quadraticCurveTo(x+L+h*.04,bb,x+L-h*.25,bb);c.lineTo(x,bb);}
-  else{c.moveTo(x,bt+h*.12);c.quadraticCurveTo(x,bt,x+h*.16,bt);c.lineTo(x+L-h*.16,bt);c.quadraticCurveTo(x+L,bt,x+L,bt+h*.12);c.lineTo(x+L,bb);c.lineTo(x,bb);}
-  c.closePath();const g=c.createLinearGradient(0,bt,0,bb);g.addColorStop(0,C9('#FBFCFD'));g.addColorStop(.55,C9('#ECEFF3'));g.addColorStop(1,C9('#C9D0DA'));c.fillStyle=g;c.fill();c.save();c.clip();
-  c.fillStyle=C9('#1D4E9E');c.fillRect(x,bt+h*.66,L,h*.4);c.fillStyle=C9('#F08A24');c.fillRect(x,bt+h*.6,L,h*.035);
-  const wy=bt+h*.26,wh=h*.2,we=lead?L-N-h*.1:L-h*.5;c.fillStyle=C9('#1A2332');c.fillRect(x+h*.3,wy,we-h*.3,wh);
-  if(lit>.25){c.fillStyle=`rgba(255,230,170,${.5+.5*lit})`;for(let k=0;x+h*.4+k*h*.62<x+we-h*.5;k++)if(hs9(i*29+k)<.9)c.fillRect(x+h*.4+k*h*.62,wy+wh*.18,h*.46,wh*.64);}else{c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x+h*.3,wy,we-h*.3,wh*.25);}
-  if(!lead)[L*.08,L*.92].forEach(d=>{c.strokeStyle=C9('#B8C0CA');c.lineWidth=1;c.strokeRect(x+d-h*.15,bt+h*.14,h*.3,h*.62);});
-  if(lead){c.fillStyle=C9('#111A28');c.beginPath();c.moveTo(x+L-N*.98,bt+h*.08);c.quadraticCurveTo(x+L-N*.62,bt+h*.06,x+L-N*.42,bt+h*.34);c.lineTo(x+L-N*.98,bt+h*.36);c.fill();c.fillStyle='rgba(255,255,255,.3)';c.fillRect(x+L-N*.9,bt+h*.12,h*.4,h*.05);
-    c.fillStyle='rgba(255,255,255,.75)';c.font=`700 ${Math.max(6,h*.13)}px 'IBM Plex Sans',sans-serif`;c.textAlign='left';c.fillText('MAHSR',x+h*.6,bt+h*.88);}
-  c.restore();if(lead){c.fillStyle=lit>.2?'#FFF6C8':'#E9E2C8';c.beginPath();c.ellipse(x+L-h*.5,bb-h*.3,h*.12,h*.05,-.35,0,7);c.fill();}
-  if(i%4===2||lead){const px=x+L*(lead?.3:.5);c.fillStyle=C9('#C9D0DA');c.beginPath();c.moveTo(px-h*.6,bt);c.quadraticCurveTo(px,bt-h*.16,px+h*.6,bt);c.fill();panto10(c,px,bt-h*.08,h*.8);}c.restore();}
+/* bullet trainsets: each train carries a design D = nose shape n (duck|arrow|bullet|swan|beak|wedge), body colours g, skirt b, stripe s,
+   double-deck dd, window style w (strip|box), roof colour rf, lettering t */
+const HD18={n:'duck',g:['#FBFCFD','#ECEFF3','#C9D0DA'],b:'#1D4E9E',s:'#F08A24',w:'strip',t:'MAHSR'};
+const HN18={duck:3.4,arrow:3.8,bullet:1.7,swan:4.4,beak:3.6,wedge:2.4};
+function hsr17(c,x,y,L,h,i,lead){const D=Object.assign({},HD18,J9.E.lv||{}),dd=!!D.dd,hh=dd?h*1.28:h,r=h*.15,bb=y-r*1.9,bt=bb-hh*.92,lit=lit10(),N=h*(HN18[D.n]||3.4)*(dd?.75:1),sw=J9.v>1?Math.sin(J9.t*9+i*1.3)*.25:0;
+  c.save();c.translate(0,sw);bog10(c,x,y,L,r);const X=x+L,T=bt,B=bb;c.beginPath();
+  if(lead){c.moveTo(x,T+h*.1);c.quadraticCurveTo(x,T,x+h*.2,T);c.lineTo(X-N,T);
+    switch(D.n){
+      case 'arrow':c.lineTo(X-N*.55,T+hh*.06);c.lineTo(X,B-hh*.16);c.lineTo(X-h*.08,B);break;
+      case 'bullet':c.bezierCurveTo(X-N*.2,T,X,T+hh*.3,X,B-hh*.32);c.quadraticCurveTo(X,B,X-h*.2,B);break;
+      case 'swan':c.bezierCurveTo(X-N*.55,T,X-N*.35,B-hh*.38,X,B-hh*.08);c.quadraticCurveTo(X+h*.03,B,X-h*.3,B);break;
+      case 'beak':c.quadraticCurveTo(X-N*.78,T-hh*.07,X-N*.55,T+hh*.02);c.bezierCurveTo(X-N*.3,T+hh*.12,X-N*.1,B-hh*.42,X,B-hh*.2);c.quadraticCurveTo(X+h*.03,B,X-h*.2,B);break;
+      case 'wedge':c.lineTo(X-N*.3,T+hh*.3);c.quadraticCurveTo(X,T+hh*.5,X,B-hh*.18);c.lineTo(X-h*.06,B);break;
+      default:c.bezierCurveTo(X-N*.45,T,X-N*.2,B-hh*.6,X-h*.05,B-hh*.14);c.quadraticCurveTo(X+h*.04,B,X-h*.25,B);}
+    c.lineTo(x,B);}
+  else{c.moveTo(x,T+h*.12);c.quadraticCurveTo(x,T,x+h*.16,T);c.lineTo(X-h*.16,T);c.quadraticCurveTo(X,T,X,T+h*.12);c.lineTo(X,B);c.lineTo(x,B);}
+  c.closePath();const g=c.createLinearGradient(0,T,0,B);g.addColorStop(0,C9(D.g[0]));g.addColorStop(.55,C9(D.g[1]));g.addColorStop(1,C9(D.g[2]));c.fillStyle=g;c.fill();c.save();c.clip();
+  if(D.rf){c.fillStyle=C9(D.rf);c.fillRect(x,T,L,hh*.1);}
+  const sk=dd?.8:.66;c.fillStyle=C9(D.b);c.fillRect(x,T+hh*sk,L,hh*.4);c.fillStyle=C9(D.s);c.fillRect(x,T+hh*(sk-.06),L,hh*.035);
+  if(D.s2){c.fillStyle=C9(D.s2);c.fillRect(x,T+hh*(sk-.11),L,hh*.02);}
+  const we=lead?L-N-h*.1:L-h*.5,rows=dd?[.16,.48]:[.26],wh=hh*(dd?.17:.2);
+  rows.forEach((ry,ri)=>{const wy=T+hh*ry;if(D.w==='box'){for(let k=0;x+h*.45+k*h*.55<x+we-h*.35;k++){c.fillStyle=lit>.25&&hs9(i*29+k+ri*50)<.9?`rgba(255,230,170,${.55+.45*lit})`:C9('#1A2332');c.fillRect(x+h*.45+k*h*.55,wy,h*.36,wh);}}
+    else{c.fillStyle=C9('#1A2332');c.fillRect(x+h*.3,wy,we-h*.3,wh);if(lit>.25){c.fillStyle=`rgba(255,230,170,${.5+.5*lit})`;for(let k=0;x+h*.4+k*h*.62<x+we-h*.5;k++)if(hs9(i*29+k+ri*50)<.9)c.fillRect(x+h*.4+k*h*.62,wy+wh*.18,h*.46,wh*.64);}else{c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x+h*.3,wy,we-h*.3,wh*.25);}}});
+  if(!lead)[L*.08,L*.92].forEach(d=>{c.strokeStyle=C9('#B8C0CA');c.lineWidth=1;c.strokeRect(x+d-h*.15,T+hh*.14,h*.3,hh*.62);});
+  if(lead){const cx=X-N*(D.n==='bullet'?.55:D.n==='wedge'?.5:.66),cy=T+hh*(D.n==='swan'?.3:D.n==='wedge'?.3:.22);c.fillStyle=C9('#111A28');c.beginPath();c.ellipse(cx,cy,N*(D.n==='bullet'?.42:.3),hh*.13,D.n==='arrow'?.12:.2,0,7);c.fill();
+    c.fillStyle='rgba(255,255,255,.3)';c.fillRect(cx-N*.18,cy-hh*.07,h*.35,hh*.04);
+    c.fillStyle=lit>.2?'#FFF6C8':'#E9E2C8';c.beginPath();c.ellipse(X-Math.min(N*.16,h*.5),B-hh*.3,h*.12,h*.045,-.35,0,7);c.fill();
+    c.fillStyle='rgba(255,255,255,.8)';c.font=`700 ${Math.max(6,h*.13)}px 'IBM Plex Sans',sans-serif`;c.textAlign='left';c.fillText(D.t,x+h*.6,T+hh*(sk+(dd?.14:.2)));}
+  c.restore();
+  if(i%4===2||lead){const px=x+L*(lead?.3:.5);c.fillStyle=C9(D.rf||'#C9D0DA');c.beginPath();c.moveTo(px-h*.6,T);c.quadraticCurveTo(px,T-h*.16,px+h*.6,T);c.fill();panto10(c,px,T-h*.08,h*.8);}c.restore();}
 const SSMH={g:[[0,'#F6F4F0'],[.6,'#F6F4F0'],[.61,'#7A1F3D'],[.82,'#7A1F3D'],[.83,'#D8D2C8'],[1,'#BEB6AA']],win:'strip',wy:.22,wh:.26,bands:[[.56,.035,'#E2B23A']],panto:1};
 const SH2={g:[[0,'#F4F7F4'],[.58,'#F4F7F4'],[.59,'#1E8A5A'],[.8,'#1E8A5A'],[.81,'#2A5BA8'],[1,'#1F467F']],win:'box',wy:.2,wh:.28,cab:'#1E8A5A',bands:[[.54,.03,'#7CC8E8']]};
 Object.assign(RAIL10,{
