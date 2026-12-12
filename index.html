@@ -5171,6 +5171,18 @@ const RH15={local:1.5,vb_kkn:7.8,raj_mum:16,dfc:26,dq:3.25,vidarbha:14.5,koyna:1
   l_mas:24,l_jat:42,l_nzm:20,l_kyq:52,l_dbrg:62,l_cape:44,l_udyan:24,l_hwhm:37,l_gtm:32,l_mng:26,l_ksn:31,l_ntr:30,l_azad:33,l_dnr:30,l_poorna:26,l_bbs:37,l_ahimsa:11,l_konark:37,l_jdp:16,l_hatia:33,
   l_pushpak:24,l_jp:18.5,l_ddn:34,l_shatsc:8.4,l_vbs:16,t_dl:38,t_blr:20,t_samr:13};
 Object.assign(RH15,RHX);Object.keys(TR10).forEach(id=>{const T=TR10[id],h=RH15[id];if(!h)return;T.rh=h;const r=RT10[T.r],L=r.st[r.st.length-1][2];T.vr=[L/(h*1.2),L/(h*.8)];});
+/* v22: no two trains on one line are twins. Each train sharing a line gets its own stopping pattern (ss: the stations it stops at)
+   and its own run time, so two trains on the same quest never show the same stops, distances between halts or timings. */
+Object.assign(TR10.dq,{ss:['Dadar','Thane','Kalyan','Karjat','Lonavala','Shivajinagar'],rh:3.25});
+Object.assign(TR10.pune_ic,{ss:['Dadar','Thane','Lonavala'],rh:3.0});
+Object.assign(TR10.indrayani,{ss:['Dadar','Thane','Kalyan','Karjat','Lonavala','Talegaon','Pimpri','Shivajinagar'],rh:3.6});
+Object.assign(TR10.pragati,{ss:['Dadar','Kalyan','Karjat','Khandala','Lonavala','Pimpri'],rh:3.45});
+Object.assign(TR10.deccan,{ss:['Dadar','Thane','Kalyan','Karjat','Lonavala','Talegaon','Chinchwad','Khadki','Shivajinagar'],rh:4.35});
+(()=>{const G={};Object.keys(TR10).forEach(id=>{const T=TR10[id];if(T.m==='rail'&&T.rh)(G[T.r]=G[T.r]||[]).push(id);});
+  Object.values(G).forEach(ids=>{if(ids.length<2)return;const st=RT10[TR10[ids[0]].r].st;ids.sort((a,b)=>TR10[b].rh-TR10[a].rh);
+    ids.forEach((id,r)=>{const T=TR10[id];if(r&&T.rh>=TR10[ids[r-1]].rh-.05)T.rh=+(TR10[ids[r-1]].rh-.15).toFixed(2);
+      if(!T.ss&&r&&st.length>3){let ss=st.slice(1,-1).filter((x,i)=>hs9(id.length*7.3+i*3.17+r)>=.22+.18*r).map(x=>x[0]);if(!ss.length)ss=[st[1+Math.floor(st.length/2-1)][0]];T.ss=ss;}});});
+  Object.keys(TR10).forEach(id=>{const T=TR10[id];if(T.ss){const L=RT10[T.r].st[RT10[T.r].st.length-1][2];T.vr=[L/(T.rh*1.2),L/(T.rh*.8)];}});})();
 /* stops last as long as they do in real life (minutes); the Deccan Odyssey stays at each stop for sightseeing */
 const MA15={metro:.15,emu:.22,toyr:.2,toy:.2};
 const VMAX15={metro:100,emu:120,vb:180,vbo:180,raj:160,shat:160,dq:140,mail:140,icf:140,lhb:140,goods:100,frt:120,toyr:40,ody:140,bus:100,lux:120,ebus:100,truck:100};
@@ -5196,7 +5208,7 @@ function menu16(){const all=Object.keys(TR10);Object.keys(MENU10).forEach(k=>{ME
 function rev10(R){const L=R.tot,st=R.st.slice().reverse().map(s=>s.length>3?[s[0],s[1],L-s[2],s[3]]:[s[0],s[1],L-s[2]]),rg=[];
   for(let i=R.rg.length-1;i>=0;i--){const b=i+1<R.rg.length?R.rg[i+1][0]:L;rg.push([L-b,R.rg[i][1]]);}rg[0][0]=0;
   return {st,rg,br:(R.br||[]).map(b=>[L-b[0],b[1]]),tot:L,unit:R.unit,ic:R.ic};}
-const RTX10={};function route10(T){const k=T.r;if(!RTX10[k]){const r=RT10[k],tot=r.st[r.st.length-1][2],R={st:r.st,rg:r.rg,br:r.br||[],tot,unit:T.u,ic:T.m==='rail'?'train':T.m==='sea'?'ship':'bike'};RTX10[k]={f:R,b:rev10(R)};}return RTX10[k];}
+const RTX10={};function route10(T){const k=T.r+(T.ss?'|'+T.ss.join(','):'');if(!RTX10[k]){const r0=RT10[T.r],r=T.ss?{...r0,st:r0.st.filter((x,i,a)=>!i||i===a.length-1||T.ss.includes(x[0]))}:r0,tot=r.st[r.st.length-1][2],R={st:r.st,rg:r.rg,br:r.br||[],tot,unit:T.u,ic:T.m==='rail'?'train':T.m==='sea'?'ship':'bike'};RTX10[k]={f:R,b:rev10(R)};}return RTX10[k];}
 /* laps needed so the average speed lands in the trip's realistic range; null when it can't */
 function plan10(T,hrs,free){const L=route10(T).f.tot,v=L/hrs,[a,b]=T.vr;if(free)return {n:1,v,sc:-Math.log(L)/50};
   if(T.rh){let best=null;const n0=Math.max(1,Math.round(hrs/T.rh));for(const n of [n0,n0-1,n0+1]){if(n<1||n>60000||(n>1&&!T.lp))continue;const th=hrs/n;if(th<T.rh*.8-1e-9||th>T.rh*1.2+1e-9)continue;const sc=Math.abs(Math.log(th/T.rh))+n*1e-4;if(!best||sc<best.sc)best={n,v:L/th,sc};}return best;}if(v>b)return null;if(v>=a)return {n:1,v,sc:Math.abs(Math.log(v/Math.sqrt(a*b)))};
