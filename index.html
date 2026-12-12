@@ -1716,6 +1716,7 @@ dialog.tt14::backdrop{background:rgba(8,10,20,.55);backdrop-filter:blur(3px)}
 .tt14 .tt-sum>div:first-child{background:var(--lav-soft)}
 .tt14 .tt-sum small{font-size:12px;color:var(--muted)}.tt14 .tt-sum b{font-size:19px;line-height:1.25}.tt14 .tt-sum span{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
 .tt14 .tt-now{margin-top:12px;font-size:14px;line-height:1.45}
+.mp-ter{margin-top:8px;font-size:13px;line-height:1.5;color:var(--muted)}.mp-ter b{color:var(--ink)}.mp-ter .w{color:#2C7FB8}.mp-ter ol{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}.mp-ter li{padding:1px 8px;border-radius:999px;background:rgba(127,127,127,.12);white-space:nowrap}.mp-ter li.on{outline:1.5px solid currentColor}
 .tt14 .tt-km{display:flex;gap:16px;margin-top:4px;font-size:13px;color:var(--muted)}.tt14 .tt-km b{color:var(--ink)}
 .tt14 .tt-wrap{margin-top:12px;min-height:120px;overflow:auto;border-top:1px solid var(--line);overscroll-behavior:contain}
 .tt14 table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -1727,6 +1728,7 @@ dialog.tt14::backdrop{background:rgba(8,10,20,.55);backdrop-filter:blur(3px)}
 .tt14 .tt-st i{flex:none;width:10px;height:10px;margin-top:5px;border-radius:50%;border:2px solid var(--line-2);background:var(--surface-solid)}
 .tt14 .tt-st span{display:flex;flex-direction:column;min-width:0}.tt14 .tt-st b{font-weight:600;overflow-wrap:break-word}
 .tt14 .tt-st small{font-size:12px;color:var(--faint)}
+.tt14 .tt-st .tt-tr{color:var(--muted)}.tt14 .tt-st .tt-tr b{font-weight:600;color:#2C7FB8}.tt14 .mp-ter{margin-top:8px}
 .tt14 .tt-st .tt-s{color:var(--muted);font-weight:600}
 .tt14 tr.past td{color:var(--faint)}.tt14 tr.past .tt-st b{font-weight:500}
 .tt14 tr.past .tt-st i{background:var(--line-2);border-color:var(--line-2)}
@@ -6378,7 +6380,8 @@ function tt14Html(){const D=tt14Data();if(!D)return '<p class="tt-note">No trip 
   const sum=clk?`<div class="tt-sum"><div><small>${done?'Ended':'This '+word.toLowerCase()+' ends'}</small><b>${ft(D.end)}</b><span>${done?'':'in '+tt14Dur(D.end-now)+' · '}at ${R.st[n-1][0]}</span></div>
     <div><small>Started</small><b>${ft(D.start)}</b><span>from ${R.st[0][0]}</span></div></div>`
     :`<p class="tt-note">This quest moves with your payments, not the clock, so the stops have no set times.</p>`;
-  const prog=`<div class="tt-now">${nowTxt}</div><div class="tt-km"><span><b>${fD9(km,1)}</b> ${u} done</span><span><b>${fD9(Math.max(0,R.tot-km),1)}</b> ${u} left</span></div>`;
+  const lg=done?[0,0]:cur>=0?(cur+1<n?[rows[cur].km,rows[cur+1].km]:[0,0]):[rows[Math.max(0,nxt-1)].km,rows[nxt].km];
+  const prog=`<div class="tt-now">${nowTxt}</div><div class="tt-km"><span><b>${fD9(km,1)}</b> ${u} done</span><span><b>${fD9(Math.max(0,R.tot-km),1)}</b> ${u} left</span></div>`+(R.rg&&R.rg.length?`<div class="mp-ter">${mpTer30(R,Math.min(km,R.tot),lg[0],lg[1]).replace("Terrain on this leg","Terrain on the current leg")}</div>`:"");
   const body=rows.map((r,i)=>{let st,cls;
     if(done||(cur>=0&&i<cur)||(cur<0&&i<nxt)){st='Departed';cls='past';}
     else if(i===cur){st=i===0&&!done?'Boarding':'Here now';cls='cur';}
@@ -6386,7 +6389,7 @@ function tt14Html(){const D=tt14Data();if(!D)return '<p class="tt-note">No trip 
     else{st=clk&&r.arr?'in '+tt14Dur(r.arr-now):'';cls='';}
     if(done&&i===n-1){st='Arrived';cls='cur';}
     const halt=r.arr&&r.dep?`<em>${tt14Dur(r.dep-r.arr)} stop</em>`:i===0?'<em>Starts here</em>':'<em>Ends here</em>';
-    return `<tr class="${cls}"${cls==='cur'||cls==='nxt'?' data-f="1"':''}><td class="tt-st"><i aria-hidden="true"></i><span><b>${r.nm}${T.intl&&typeof CTRY26!=='undefined'&&CTRY26[r.nm]?` <span class="tt-c">(${CTRY26[r.nm]})</span>`:''}</b><small>${r.dv}${r.ty?' · '+r.ty:''}</small>${st?`<small class="tt-s">${st}</small>`:''}</span></td>
+    return `<tr class="${cls}"${cls==='cur'||cls==='nxt'?' data-f="1"':''}><td class="tt-st"><i aria-hidden="true"></i><span><b>${r.nm}${T.intl&&typeof CTRY26!=='undefined'&&CTRY26[r.nm]?` <span class="tt-c">(${CTRY26[r.nm]})</span>`:''}</b><small>${r.dv}${r.ty?' · '+r.ty:''}</small>${st?`<small class="tt-s">${st}</small>`:''}${i<n-1&&R.rg?`<small class="tt-tr">To next stop: ${tl30(R,r.km,rows[i+1].km)}</small>`:''}</span></td>
       <td class="tt-n">${fD9(r.km,0)}</td>${clk?`<td class="tt-n">${fc(r.arr)}</td><td class="tt-n">${r.ps?'<em>No stop</em>':fc(r.dep)+(r.arr&&r.dep?halt:'')}</td>`:''}</tr>`;}).join('');
   const tbl=`<div class="tt-wrap" id="ttW"><table><thead><tr><th>Station</th><th class="tt-n">${u}</th>${clk?'<th class="tt-n">Arrives</th><th class="tt-n">Departs</th>':''}</tr></thead><tbody>${body}</tbody></table></div>`;
   let foot='';if(N>1&&clk&&!done){const back=T.lp==='shuttle';foot=lap<N-1?`<p class="tt-note">Next ${word.toLowerCase()}: ${back?R.st[n-1][0]+' → '+R.st[0][0]:R.st[0][0]+' → '+R.st[n-1][0]}, starting ${ft(D.base+LhMs+(J9.Pf?J9.Pf.w/2*36e5:0))}. ${N-lap-1} more after this one.</p>`:`<p class="tt-note">This is the last ${word.toLowerCase()} of the quest.</p>`;}
@@ -6489,9 +6492,21 @@ function mpDraw26(t){const v=MP26.v,cv=MP26.cv,P=MP26.P;if(!v||!cv||!P)return;co
     c.beginPath();c.arc(x,y,2.6,0,7);c.fillStyle='#fff';c.fill();});}
 function mpLoop26(t){if(!MP26.el||!MP26.el.open){MP26.raf=0;return;}if(MP26.follow){const P=MP26.P,a=mpAt26(P,mpKm26()),v=MP26.v;if(Math.abs(a[0]-v.cx)*v.k>1||Math.abs(a[1]-v.cy)*v.k>1){v.cx=a[0];v.cy=a[1];mpClamp26();mpBase26();}}
   mpDraw26(t);MP26.raf=requestAnimationFrame(mpLoop26);}
-function mpInfo26(){const P=MP26.P,el=MP26.el;if(!P||!el)return;const km=mpKm26(),st=P.st,n=st.length,u='km';let s;
-  if(J9.done||km>=P.tot-1e-6)s=`Arrived at <b>${st[n-1][0]}</b>`;else{const o=J9.o;if(o&&o.halt>=0)s=`Halted at <b>${st[o.halt][0]}</b>`;else{let j=st.findIndex(x=>x[2]>km+1e-9);if(j<1)j=1;s=`Between <b>${st[j-1][0]}</b> and <b>${st[j][0]}</b> · ${fD9(st[j][2]-km,0)} ${u} to ${st[j][0]}`;}}
+/* terrain names for the route map popup: what the scene shows on each stretch */
+const TN30={city:"City",wcity:"City",plains:"Plains",hills:"Hills",desert:"Desert",punjab:"Punjab farmland",plateau:"Plateau",mount:"Mountains",subsea:"Undersea tunnel",ocean:"Sea bridge",gulf:"Gulf desert coast",nile:"River valley",euro:"European countryside",alpine:"Alpine",dunes:"Sand dunes",med:"Mediterranean coast",jungle:"Tropical forest",savanna:"Savanna",kalahari:"Kalahari",deccan:"Deccan plateau",east:"East Asian farmland",paddy:"Rice paddies",taiga:"Taiga forest",steppe:"Steppe",prairie:"Prairie",mesa:"Mesa country",polar:"Polar ice",outback:"Outback",coast:"Coast",kerala:"Kerala backwaters",south:"South Indian plains",barren:"Barren highlands",cape:"Cape fynbos",indus:"Indus valley",jodhpur:"Thar desert",kashmir:"Kashmir valley",lahaul:"Lahaul valley",leh:"Ladakh high desert",mumbai:"City",pass:"Mountain pass"};
+const tn30=k=>TN30[k]||(k?k[0].toUpperCase()+k.slice(1):"Land"),tw30=k=>k==="subsea"||k==="ocean";
+function tl30(R,a,b){const g=R.rg,L=[];for(let j=0;j<g.length;j++){const x0=Math.max(g[j][0],a),x1=Math.min(j+1<g.length?g[j+1][0]:R.tot,b);if(x1-x0<.5)continue;const n=tn30(g[j][1]),l=L[L.length-1];if(l&&l.n===n)l.d+=x1-x0;else L.push({n,d:x1-x0,w:tw30(g[j][1])});}
+  return L.map(t=>t.w?`<b class="w">${t.n} ${fD9(t.d,0)} km</b>`:`${t.n} ${fD9(t.d,0)} km`).join(" · ");}
+function mpTer30(R,km,a,b){const g=R.rg,end=i=>i+1<g.length?g[i+1][0]:R.tot;let i=0;while(i+1<g.length&&g[i+1][0]<=km+1e-9)i++;
+  const now=g[i][1];let nx=null;for(let j=i+1;j<g.length;j++)if(tn30(g[j][1])!==tn30(now)){nx=g[j];break;}
+  let s=`Terrain now: <b class="${tw30(now)?"w":""}">${tn30(now)}</b>`+(nx?` · next: <b class="${tw30(nx[1])?"w":""}">${tn30(nx[1])}</b> in ${fD9(Math.max(0,nx[0]-km),0)} km`:"");
+  if(b>a){const L=[];for(let j=0;j<g.length;j++){const x0=Math.max(g[j][0],a),x1=Math.min(end(j),b);if(x1-x0<.5)continue;const n=tn30(g[j][1]),l=L[L.length-1];if(l&&l.n===n){l.b=x1;l.on=l.on||(km>=x0&&km<x1);}else L.push({n,a:x0,b:x1,w:tw30(g[j][1]),on:km>=x0&&km<x1});}
+    s+=`<ol aria-label="Terrain on this leg">`+L.map(t=>`<li class="${t.w?"w":""}${t.on?" on":""}">${t.n} ${fD9(t.a-a,0)}–${fD9(t.b-a,0)} km</li>`).join("")+"</ol>";}
+  return s;}
+function mpInfo26(){const P=MP26.P,el=MP26.el;if(!P||!el)return;const km=mpKm26(),st=P.st,n=st.length,u='km';let s,lg=[0,0];
+  if(J9.done||km>=P.tot-1e-6)s=`Arrived at <b>${st[n-1][0]}</b>`;else{const o=J9.o;if(o&&o.halt>=0){s=`Halted at <b>${st[o.halt][0]}</b>`;if(o.halt+1<n)lg=[st[o.halt][2],st[o.halt+1][2]];}else{let j=st.findIndex(x=>x[2]>km+1e-9);if(j<1)j=1;lg=[st[j-1][2],st[j][2]];s=`Between <b>${st[j-1][0]}</b> and <b>${st[j][0]}</b> · ${fD9(st[j][2]-km,0)} ${u} to ${st[j][0]}`;}}
   const pc=P.tot?km/P.tot*100:0;el.querySelector('.mp-now').innerHTML=s;el.querySelector('.mp-km').innerHTML=`<span><b>${fD9(km,0)}</b> km done</span><span><b>${fD9(Math.max(0,P.tot-km),0)}</b> km left</span><span><b>${pc.toFixed(pc<10?2:1)}%</b> of the way</span>`;
+  const te=el.querySelector('.mp-ter');if(te&&MP26.R&&MP26.R.rg)te.innerHTML=mpTer30(MP26.R,Math.min(km,P.tot),lg[0],lg[1]);
   MP26.cv.setAttribute('aria-label',`Map of the route from ${st[0][0]} to ${st[n-1][0]}. `+el.querySelector('.mp-now').textContent+'.');}
 function mpSize26(){const w=MP26.wrap,r=w.getBoundingClientRect(),W=Math.max(200,Math.round(r.width)),H=Math.max(160,Math.round(r.height)),dpr=Math.min(2.5,window.devicePixelRatio||1);
   const v=MP26.v||{};const first=!MP26.v;Object.assign(v,{W,H,dpr});MP26.v=v;MP26.cv.width=W*dpr;MP26.cv.height=H*dpr;if(first)mpFit26(0);else{mpClamp26();mpBase26();}}
@@ -6502,7 +6517,7 @@ function mpOpen26(e){if(e)e.stopPropagation();const T=J9.E,R=J9.Rd;if(!T||!R||!T
   if(!d){d=document.createElement('dialog');d.className='tt14 mp26';d.setAttribute('aria-labelledby','mpH');
     d.innerHTML=`<button class="tt-x" type="button" aria-label="Close map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt-b"><div class="tt-k">Route map</div><h2 id="mpH"></h2><div class="tt-rt mp-rt"></div>
       <div class="mp-tb" role="toolbar" aria-label="Map view"><button type="button" data-mv="route">Whole route</button><button type="button" data-mv="train">Follow train</button><button type="button" data-mv="world">World</button><span></span><button type="button" class="mp-z" data-z="1.6" aria-label="Zoom in">+</button><button type="button" class="mp-z" data-z="0.625" aria-label="Zoom out">−</button></div>
-      <div class="mp-w"><canvas role="img"></canvas></div><div class="tt-now mp-now"></div><div class="tt-km mp-km"></div>
+      <div class="mp-w"><canvas role="img"></canvas></div><div class="tt-now mp-now"></div><div class="tt-km mp-km"></div><div class="mp-ter"></div>
       <div class="mp-lg" aria-hidden="true"><span><i class="d"></i>Done</span><span><i class="g"></i>Still to go</span><span><i class="t"></i>Your train</span><span><i class="s"></i>Station</span></div>
       <p class="tt-note">Drag to move, pinch or scroll to zoom. Coastlines: Natural Earth. Stops are shown at their real places; the line joins them directly, so it is a guide, not the exact track.</p></div>`;
     document.body.appendChild(d);MP26.el=d;MP26.cv=d.querySelector('canvas');MP26.wrap=d.querySelector('.mp-w');MP26.base=document.createElement('canvas');
