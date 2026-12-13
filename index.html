@@ -1638,7 +1638,12 @@ dialog.pk15[open]{display:flex;flex-direction:column}dialog.pk15::backdrop{backg
 .pk15 .pk-r:hover{background:var(--tint)}.pk15 .pk-r.on{background:var(--lav-soft)}
 .pk15 .pk-r span{display:flex;flex-direction:column;min-width:0}.pk15 .pk-r b{font-size:14.5px;font-weight:600;overflow-wrap:anywhere}.pk15 .pk-r small{font-size:12.5px;color:var(--muted)}
 .pk15 .pk-r em{flex:none;font-style:normal;font-size:12.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
-.pk15 .pk-q,.pk15 .pk-k,.pk15 h2,.pk15 .pk-s{flex:none}.pk15 .pk-tb{flex:none;display:flex;justify-content:flex-end;margin-top:8px}
+.pk15 .pk-q,.pk15 .pk-k,.pk15 h2,.pk15 .pk-s{flex:none}.pk15 .pk-tb{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pk-so{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pk-so>span{font-size:13px;color:var(--muted);font-weight:600}
+.pk-so button{min-height:36px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--raise);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pk-so button:hover{background:var(--tint)}.pk-so button[aria-pressed=true]{background:var(--lav-soft);border-color:var(--lav);color:var(--lav-deep)}
+.pk-so button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+@media (max-width:640px){.pk-so button{min-height:44px}}
 .pk15 .pk-ea{min-height:36px;padding:0 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--raise);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}.pk15 .pk-ea:hover{background:var(--tint)}
 .pk15 details.pk-g{border-top:1px solid var(--line-2)}.pk15 details.pk-g:first-child{border-top:0}
 .pk15 summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 8px;border-radius:10px;cursor:pointer;list-style:none;user-select:none}
@@ -1707,6 +1712,18 @@ dialog.tt14::backdrop{background:rgba(8,10,20,.55);backdrop-filter:blur(3px)}
 .tt14 .tt-b{display:flex;flex-direction:column;min-height:0;padding:20px 20px 16px;overflow:hidden}
 dialog.tt14:not(.mp26) .tt-b{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-padding-top:44px}
 dialog.tt14:not(.mp26) thead th{top:-20px}.tt14 .tt-x{z-index:3}
+.nt-bell{position:relative}.nt-bell[hidden]{display:none}.nt-bell.on{color:var(--lav-deep);border-color:var(--lav)}
+.nt-bell b{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#C62828;color:#fff;font:700 11px/19px var(--head,inherit);text-align:center;box-shadow:0 0 0 2px var(--surface)}
+.nt-bell b[hidden]{display:none}
+dialog.nt33{width:min(560px,calc(100vw - 24px))}.nt33 .tt-b{overflow-y:auto;max-height:min(80dvh,720px)}
+.nt33 .nt-s{margin:6px 0 12px;color:var(--muted);font-size:13px;line-height:1.5}.nt33 .nt-e{margin:8px 0;padding:14px;border-radius:12px;background:var(--raise);color:var(--muted);font-size:14px}
+.nt33 .nt-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}.nt33 .nt-i>button,.nt33 .nt-i.old>span{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.nt33 .nt-i>button:hover{background:var(--tint)}.nt33 .nt-i>button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.nt33 .nt-i i{flex:none;width:10px;height:10px;margin-top:5px;border-radius:50%;background:var(--lav)}.nt33 .nt-i.halt i{background:#2E7D32}.nt33 .nt-i.left i{background:var(--muted)}
+.nt33 .nt-i em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-bottom:2px}.nt33 .nt-t{font-size:14px;line-height:1.45}.nt33 .nt-t span{color:var(--muted)}
+.nt33 .nt-i.old>span{cursor:default;background:var(--raise);flex-direction:column;gap:0}.nt33 .nt-a{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.nt33 .nt-a summary{min-height:40px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700}.nt33 .nt-a summary i{font-style:normal;color:var(--muted);font-weight:600}
+.nt33 .nt-clr{margin-top:10px;min-height:36px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--raise);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .tt14 .tt-tb{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tt14 .tt-tb button,.tt14 .tt-more button,.tt14 .tt-tg{min-height:36px;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface-solid);color:var(--ink);font:600 13px/1.2 var(--body);cursor:pointer}
 .tt14 .tt-tb button[aria-pressed=true]{background:var(--lav-soft);border-color:var(--lav)}
@@ -5563,6 +5580,28 @@ RT10.bharat={st:[['Thane','ठाणे',0],['Vasai Road','वसई रोड',
     lv:{n:'needle',g:['#FFFFFF','#F3F0EA','#D3CCBE'],b:'#0B3D91',s:'#E8742A',s2:'#138808',rf:'#0B3D91',w:'strip',t:'BHARAT HSR'}},base);
   Object.assign(RHX,{bh_raj:rh(0,inner.length),bh_semi:rh(1,SEMI.length),bh_bul:rh(2,BUL.length)});
 })();
+/* v33: Bharat Parikrama sleeper bus. Same loop by road, with the rail stops plus highway towns between them, at Indian long-distance bus speeds. */
+(()=>{const R0=RT10.bharat,X=[['Palghar','पालघर',95],['Valsad','वलसाड',190],['Navsari','नवसारी',235],['Bharuch','भरूच',335],['Anand','आणंद',440],['Nadiad','नडियाद',460],['Sirohi','सिरोही',750],['Pali','पाली',905],
+  ['Kishangarh','किशनगढ़',1170],['Tonk','टोंक',1365],['Jhalawar','झालावाड़',1610],['Sehore','सीहोर',2040],['Vidisha','विदिशा',2140],['Lalitpur','ललितपुर',2290],['Datia','दतिया',2400],['Morena','मुरैना',2510],['Dholpur','धौलपुर',2540],
+  ['Palwal','पलवल',2715],['Faridabad','फ़रीदाबाद',2750],['Sonipat','सोनीपत',2830],['Karnal','करनाल',2915],['Kurukshetra','कुरुक्षेत्र',2945],['Phagwara','फगवाड़ा',3180],['Gurdaspur','गुरदासपुर',3355],['Kathua','कठुआ',3430],
+  ['Ramban','रामबन',3650],['Qazigund','क़ाज़ीगुंड',3710],['Ganderbal','गांदरबल',3820],['Sundernagar','सुंदरनगर',4785],['Kiratpur Sahib','कीरतपुर साहिब',4880],['Rishikesh','ऋषिकेश',5205],['Rampur','रामपुर',5470],['Hardoi','हरदोई',5650],
+  ['Unnao','उन्नाव',5795],['Fatehpur','फ़तेहपुर',5920],['Ghazipur','ग़ाज़ीपुर',6210],['Ara','आरा',6320],['Khagaria','खगड़िया',6560],['Purnia','पूर्णिया',6630],['Gangtok','गंगटोक',6975],['Tezpur','तेज़पुर',7560],['Itanagar','ईटानगर',7700],
+  ['Dhemaji','धेमाजी',7800],['Sivasagar','शिवसागर',7950],['Jorhat','जोरहाट',7990],['Golaghat','गोलाघाट',8030],['Kolasib','कोलासिब',8680],['Aizawl','आइज़ोल',8720],['Nagaon','नगांव',9600],['Farakka','फरक्का',10450],
+  ['Baharampur','बहरामपुर',10520],['Krishnanagar','कृष्णनगर',10590],['Dhenkanal','ढेंकानाल',11670],['Srikakulam','श्रीकाकुलम',12090],['Rajnandgaon','राजनांदगांव',12900],['Bhandara','भंडारा',13090],['Chandrapur','चंद्रपुर',13330],
+  ['Suryapet','सूर्यापेट',13920],['Tindivanam','तिंडिवनम',14740],['Cuddalore','कडलूर',14850],['Thanjavur','तंजावुर',15000],['Alappuzha','आलप्पुझा',15690],['Tiruppur','तिरुप्पुर',16035],['Krishnagiri','कृष्णगिरि',16260],
+  ['Mandya','मंड्या',16430],['Kundapura','कुंदापुर',16880],['Panaji','पणजी',17110],['Kolhapur','कोल्हापुर',17330],['Karad','कराड',17460],['Khopoli','खोपोली',17735]];
+  const st=R0.st.concat(X).sort((a,b)=>a[2]-b[2]);
+  const RM={city:'rcity',plains:'rplains',punjab:'rpunjab',hills:'rghat',coast:'rcoast',desert:'rdesert',jodhpur:'rdesert',kashmir:'rkashmir',pass:'rpass',leh:'rleh',lahaul:'rlahaul',south:'rsouth',cape:'rsouth',kerala:'rkerala',deccan:'rdeccan'};
+  RT10.bharat_bus={st,rg:R0.rg.map(g=>[g[0],RM[g[1]]||'rplains']),br:R0.br};
+  TR10.bh_bus={name:'Bharat Parikrama sleeper bus, Thane round all of India (concept)',m:'road',v:'lux',u:'km',r:'bharat_bus',vr:[1,2],lp:'circuit',sp:180,cl:['#0B3D91','#E8742A'],lb:'BHARAT PARIKRAMA',
+    sk:'msl',slp:1,op:'private',amb:['ac','music'],tx:'ticket',pt:.9,map:1,allst:1};
+  /* a meal break about every 450 km, as long-distance sleeper buses do */
+  {let lm=0;st.forEach((x,i)=>{if(i&&i<st.length-1&&x[2]-lm>=450){st[i]=x.concat('meal');lm=x[2];}});}
+  /* about 55 km/h on open highway, slower in towns, ghats and the high passes, plus a short halt at every stop: roughly 45 km/h door to door */
+  const F={rcity:.5,rghat:.62,rcoast:.8,rkashmir:.7,rleh:.6,rlahaul:.55,rpass:.4,rkerala:.75},L=st[st.length-1][2],rg=RT10.bharat_bus.rg;let t=0;
+  rg.forEach((g,i)=>{const b=i+1<rg.length?rg[i+1][0]:L;t+=(b-g[0])/(55*(F[g[1]]||1));});RHX.bh_bus=+(t+(st.length-2)*.12).toFixed(2);
+  ['bh_raj','bh_semi','bh_bul'].forEach(k=>{TR10[k].map=1;});
+})();
 Object.assign(RH15,RHX);Object.keys(TR10).forEach(id=>{const T=TR10[id],h=RH15[id];if(!h)return;T.rh=h;const r=RT10[T.r],L=r.st[r.st.length-1][2];T.vr=[L/(h*1.2),L/(h*.8)];});
 /* v22: no two trains on one line are twins. Each train sharing a line gets its own stopping pattern (ss: the stations it stops at)
    and its own run time, so two trains on the same quest never show the same stops, distances between halts or timings. */
@@ -5651,7 +5690,7 @@ function sty16(T,R,i){const s=R.st[i],nm=s[0],n=R.st.length,e=i===0||i===n-1;if(
   if(T.m!=='road'||T.v==='truck')return 'x';
   const tg=s[3];if(tg==='meal'||tg==='mall')return tg;
   if(T.op==='city')return e?'city':T.r==='c_nigdi'?'brt':'city';
-  if(T.op==='private')return e||PKP16.has(nm)?'plaza':'pass';
+  if(T.op==='private')return e||T.allst||PKP16.has(nm)?'plaza':'pass';
   if(e)return CBS16.has(nm)?'cbs':'stand';
   if(T.ns||/Ghat$|Toll|Expressway/.test(nm))return 'pass';
   if(CBS16.has(nm))return 'cbs';if(PO16.has(nm))return 'pole';if(SH16.has(nm))return 'shelter';return 'stand';}
@@ -6566,7 +6605,7 @@ function mpSize26(){const w=MP26.wrap,r=w.getBoundingClientRect(),W=Math.max(200
 function mpZoom26(f,px,py){const v=MP26.v;if(!v)return;px=px==null?v.W/2:px;py=py==null?v.H/2:py;const X=(px-v.W/2)/v.k+v.cx,Y=(py-v.H/2)/v.k+v.cy;v.k*=f;mpClamp26();
   v.cx=X-(px-v.W/2)/v.k;v.cy=Y-(py-v.H/2)/v.k;mpClamp26();MP26.follow=0;mpSeg26();mpBase26();}
 function mpSeg26(){const el=MP26.el;if(!el)return;el.querySelectorAll('[data-mv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mv===MP26.mode)));}
-function mpOpen26(e){if(e)e.stopPropagation();const T=J9.E,R=J9.Rd;if(!T||!R||!T.intl)return;let d=MP26.el;
+function mpOpen26(e){if(e)e.stopPropagation();const T=J9.E,R=J9.Rd;if(!T||!R||!(T.intl||T.map))return;let d=MP26.el;
   if(!d){d=document.createElement('dialog');d.className='tt14 mp26';d.setAttribute('aria-labelledby','mpH');
     d.innerHTML=`<button class="tt-x" type="button" aria-label="Close map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt-b"><div class="tt-k">Route map</div><h2 id="mpH"></h2><div class="tt-rt mp-rt"></div>
       <div class="mp-tb" role="toolbar" aria-label="Map view"><button type="button" data-mv="route">Whole route</button><button type="button" data-mv="train">Follow train</button><button type="button" data-mv="world">World</button><span></span><button type="button" class="mp-z" data-z="1.6" aria-label="Zoom in">+</button><button type="button" class="mp-z" data-z="0.625" aria-label="Zoom out">−</button></div>
@@ -6590,12 +6629,12 @@ function mpOpen26(e){if(e)e.stopPropagation();const T=J9.E,R=J9.Rd;if(!T||!R||!T
     if(window.ResizeObserver)new ResizeObserver(()=>{if(d.open&&MP26.v)mpSize26();}).observe(MP26.wrap);}
   MP26.P=mpRoute26(T,R);MP26.R=R;d.querySelector('#mpH').textContent=T.name;d.querySelector('.mp-rt').textContent=`${R.st[0][0]} → ${R.st[R.st.length-1][0]} · ${fD9(R.tot,0)} km`;
   if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','');}MP26.v=null;MP26.follow=0;MP26.mode='route';mpSize26();mpSeg26();mpInfo26();
-  clearInterval(MP26.tm);MP26.tm=setInterval(()=>{if(!J9.E||!J9.E.intl){d.close();return;}if(J9.Rd!==MP26.R){MP26.P=mpRoute26(J9.E,J9.Rd);MP26.R=J9.Rd;}mpInfo26();},1000);
+  clearInterval(MP26.tm);MP26.tm=setInterval(()=>{if(!J9.E||!(J9.E.intl||J9.E.map)){d.close();return;}if(J9.Rd!==MP26.R){MP26.P=mpRoute26(J9.E,J9.Rd);MP26.R=J9.Rd;}mpInfo26();},1000);
   cancelAnimationFrame(MP26.raf);MP26.raf=requestAnimationFrame(mpLoop26);}
 function mpBtn26(show){let b=$('#stMap');const w=$('#stChips');if(!b&&w&&show){b=document.createElement('button');b.type='button';b.id='stMap';b.className='st-snd st-map';b.setAttribute('aria-label','Show this route on the world map');b.title='Route map';
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>';b.addEventListener('click',mpOpen26);w.insertBefore(b,w.firstChild.nextSibling);}
   if(b)b.hidden=!show;}
-function hud10Build(T,R,lap,N){mpBtn26(!!T.intl);{const g=$('#qdStage');if(g)g.dataset.vm=T.m==='road'?'road':'rail';}let h=$('#j9Hud');if(!h){h=document.createElement('div');h.id='j9Hud';h.className='j9-hud';$('#qdStage').appendChild(h);}tt14Wire(h);
+function hud10Build(T,R,lap,N){mpBtn26(!!(T.intl||T.map));{const g=$('#qdStage');if(g)g.dataset.vm=T.m==='road'?'road':'rail';}let h=$('#j9Hud');if(!h){h=document.createElement('div');h.id='j9Hud';h.className='j9-hud';$('#qdStage').appendChild(h);}tt14Wire(h);
   const ticks=R.st.map(s=>`<i style="left:${(s[2]/R.tot*100).toFixed(2)}%"></i>`).join(''),ic=T.m==='rail'?'train':T.m==='sea'?'ship':({truck:'truck',bus:'bus',lux:'bus',car:'car',wari:'foot',yatri:'foot'})[T.v]||'bike';
   const word=T.m==='sea'?'Voyage':T.v==='wari'||T.v==='yatri'?'Round':T.lp==='circuit'?'Lap':'Trip';
   J9.word=word;h.innerHTML=`<div class="j9-t">${T.name}</div><div class="j9-r"><svg class="i" aria-hidden="true"><use href="#i-${ic}"/></svg><span>${R.st[0][0]} → ${R.st[R.st.length-1][0]}</span></div>
@@ -6696,22 +6735,26 @@ function fav20Tog(d,id){const q=qdQ;if(!q)return;const a=fav20Get(q),i=a.indexOf
 /* v26: International has three buckets (sleeper, semi-high-speed, bullet), each listed longest route first.
    v25: the picker is split into Domestic (everything inside India) and International (the concept corridors) */
 function sec25(p){const dom=p.slice(0,8).join(''),intl=p.slice(8).join('');return (dom?`<section class="pk-sec" aria-label="Domestic"><h3 class="pk-h">Domestic <span>India</span></h3>${dom}</section>`:'')+(intl?`<section class="pk-sec" aria-label="International"><h3 class="pk-h">International <span>corridors from Mumbai, longest first</span></h3>${intl}</section>`:'');}
-function pk15Open(e){if(e)e.stopPropagation();if(!qdQ||!S8.k)return;fav20Prune();const q=qdQ,k=S8.k,L=SC8[k](q),hrs=Math.max(.25,(q.t-q.created)/36e5),cur=S8.s&&S8.s.id,FV=fav20Get(q);
+/* v33: each quest remembers how its ride list is sorted: by trip length (default) or by average speed, highest first, within each group */
+function pk33Get(q){try{return localStorage.getItem('mq:sort:'+q.id)==='spd'?'spd':'len';}catch(e){return 'len';}}
+function pk33Rng(v,k){const u=k==='spd'?' km/h':' km',a=fD9(v[0],0),b=fD9(v[v.length-1],0);return v.length>1&&a!==b?`${a} to ${b}${u}`:a+u;}
+function pk33Set(id,v){try{if(v==='spd')localStorage.setItem('mq:sort:'+id,v);else localStorage.removeItem('mq:sort:'+id);}catch(e){}}
+function pk15Open(e){if(e)e.stopPropagation();if(!qdQ||!S8.k)return;fav20Prune();const q=qdQ,k=S8.k,L=SC8[k](q),hrs=Math.max(.25,(q.t-q.created)/36e5),cur=S8.s&&S8.s.id,FV=fav20Get(q),SK=pk33Get(q),kv=r=>SK==='spd'?r[4]:r[3];
   let d=$('#pk15');if(!d){d=document.createElement('dialog');d.id='pk15';d.className='pk15';d.setAttribute('aria-labelledby','pkH');document.body.appendChild(d);
     d.addEventListener('click',ev=>{if(ev.target===d){d.close();return;}const ea=ev.target.closest('.pk-ea');if(ea){const on=ea.getAttribute('aria-pressed')!=='true';d.querySelectorAll('details').forEach(x=>x.open=on);ea.setAttribute('aria-pressed',String(on));ea.textContent=on?'Collapse all':'Expand all';return;}
-      const fb=ev.target.closest('[data-fav]');if(fb){fav20Tog(d,fb.dataset.fav);return;}const r=ev.target.closest('[data-id]');if(!r)return;try{localStorage.setItem('mq:pickq:'+d.dataset.q,r.dataset.id);}catch(_){}A20.t=0;d.close();if(qdQ)qdBuild(qdQ);});
+      const so=ev.target.closest('[data-sort]');if(so){if(so.getAttribute('aria-pressed')!=='true'){pk33Set(d.dataset.q,so.dataset.sort);pk15Open();}return;}const fb=ev.target.closest('[data-fav]');if(fb){fav20Tog(d,fb.dataset.fav);return;}const r=ev.target.closest('[data-id]');if(!r)return;try{localStorage.setItem('mq:pickq:'+d.dataset.q,r.dataset.id);}catch(_){}A20.t=0;d.close();if(qdQ)qdBuild(qdQ);});
     d.addEventListener('input',ev=>{if(!ev.target.matches('.pk-q'))return;const v=ev.target.value.trim().toLowerCase();d.querySelectorAll('.pk-row').forEach(r=>{r.hidden=!!v&&!r.dataset.s.includes(v);});d.querySelectorAll('.pk-g,.pk-s2').forEach(g=>{if(g.classList.contains('pk-fv')&&!g.querySelector('.pk-row'))return;const any=!!g.querySelector('.pk-row:not([hidden])');g.hidden=!any;if(v)g.open=any;});d.querySelectorAll('.pk-sec').forEach(x=>{x.hidden=!x.querySelector('.pk-row:not([hidden])');});});}
-  d.dataset.q=q.id;const G={},RW={},star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.75.85-4.15 4.05.98 5.7L12 16.7l-5.13 2.7.98-5.7L3.7 9.65l5.75-.85z"/></svg>';
-  L.forEach(x=>{const T=TR10[x.id];if(!T)return;const st=RT10[T.r].st,a=st[0][0],b=st[st.length-1][0],n=x.pp?x.pp.n:1,h=hrs/n,on=x.id===cur,fv=FV.includes(x.id),nm=T.name.replace(/"/g,'');
-    const row=`<div class="pk-row" data-h="${h}" data-s="${(T.name+' '+st.map(s=>s[0]).join(' ')).toLowerCase().replace(/"/g,'')}"><button type="button" class="pk-r${on?' on':''}" data-id="${x.id}"${on?' aria-current="true"':''}><span><b>${T.name}</b><small>${a} → ${b}</small></span><em>${n>1?n+' trips · ':''}${pk15Dur(h)}${n>1?' each':''}</em></button><button type="button" class="pk-fav" data-fav="${x.id}" data-n="${nm}" aria-pressed="${fv}" aria-label="${fv?'Remove from favourites: ':'Add to favourites: '}${nm}" title="Favourite for this quest">${star}</button></div>`;
-    RW[x.id]=[h,row];const c=cat16(x.id),gk=c[0]*10+c[1],rg=c[0]===0?reg20(T):'';((G[gk]=G[gk]||{})[rg]=G[gk][rg]||[]).push([h,on,row,st[st.length-1][2]]);});
-  const fr=FV.filter(id=>RW[id]).sort((x,y)=>RW[y][0]-RW[x][0]).map(id=>RW[id][1]);
+  const qv0=d.open?(d.querySelector('.pk-q')||{}).value||'':'';d.dataset.q=q.id;const G={},RW={},star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.75.85-4.15 4.05.98 5.7L12 16.7l-5.13 2.7.98-5.7L3.7 9.65l5.75-.85z"/></svg>';
+  L.forEach(x=>{const T=TR10[x.id];if(!T)return;const st=RT10[T.r].st,a=st[0][0],b=st[st.length-1][0],n=x.pp?x.pp.n:1,h=hrs/n,km=st[st.length-1][2],sp=km/h,on=x.id===cur,fv=FV.includes(x.id),nm=T.name.replace(/"/g,'');
+    const row=`<div class="pk-row" data-h="${h}" data-s="${(T.name+' '+st.map(s=>s[0]).join(' ')).toLowerCase().replace(/"/g,'')}"><button type="button" class="pk-r${on?' on':''}" data-id="${x.id}"${on?' aria-current="true"':''}><span><b>${T.name}</b><small>${a} → ${b} · ${fD9(km,0)} km · avg ${fD9(sp,0)} km/h</small></span><em>${n>1?n+' trips · ':''}${pk15Dur(h)}${n>1?' each':''}</em></button><button type="button" class="pk-fav" data-fav="${x.id}" data-n="${nm}" aria-pressed="${fv}" aria-label="${fv?'Remove from favourites: ':'Add to favourites: '}${nm}" title="Favourite for this quest">${star}</button></div>`;
+    RW[x.id]=[h,row,km,sp];const c=cat16(x.id),gk=c[0]*10+c[1],rg=c[0]===0?reg20(T):'';((G[gk]=G[gk]||{})[rg]=G[gk][rg]||[]).push([h,on,row,km,sp]);});
+  const fr=FV.filter(id=>RW[id]).sort((x,y)=>(SK==='spd'?RW[y][3]-RW[x][3]:RW[y][2]-RW[x][2])).map(id=>RW[id][1]);
   const anyOn=Object.values(G).some(o=>Object.values(o).some(rs=>rs.some(r=>r[1])));let first=!anyOn&&!fr.length;
-  const parts=PK16.map((P,ci)=>{const B=[];P[1].forEach((sn,si)=>{const o=G[ci*10+si];if(!o)return;Object.entries(o).map(([rg,rows])=>{rows.sort((a,b)=>ci>=8?b[3]-a[3]:b[0]-a[0]);return [rg,rows];}).sort((x,y)=>y[1][0][0]-x[1][0][0]).forEach(([rg,rows])=>{const m=ci>=8?1:Math.ceil(rows.length/6),z=Math.ceil(rows.length/m);for(let j=0;j<m;j++)B.push([sn+(rg?' · '+rg:'')+(m>1?` (${j+1} of ${m})`:''),rows.slice(j*z,j*z+z)]);});});
+  const parts=PK16.map((P,ci)=>{const B=[];P[1].forEach((sn,si)=>{const o=G[ci*10+si];if(!o)return;Object.entries(o).map(([rg,rows])=>{rows.sort((a,b)=>kv(b)-kv(a));return [rg,rows];}).sort((x,y)=>kv(y[1][0])-kv(x[1][0])).forEach(([rg,rows])=>{const m=ci>=8?1:Math.ceil(rows.length/6),z=Math.ceil(rows.length/m);for(let j=0;j<m;j++)B.push([sn+(rg?' · '+rg:'')+(m>1?` (${j+1} of ${m})`:''),rows.slice(j*z,j*z+z)]);});});
     if(!B.length)return '';const tot=B.reduce((a,x)=>a+x[1].length,0),op=B.some(x=>x[1].some(r=>r[1]))||first;first=false;
-    return `<details class="pk-g"${op?' open':''}><summary><b>${P[0]}</b><i>${tot} ${tot===1?'ride':'rides'}</i></summary>${B.map(([sn,rows])=>{if(!sn)return `<div class="pk-s2 pk-flat">${rows.map(r=>r[2]).join('')}</div>`;const o2=rows.some(r=>r[1])||(op&&!anyOn&&B.length===1);return `<details class="pk-s2"${o2?' open':''}><summary><span>${sn}</span><i>${rows.length} · ${pk15Dur(rows[0][0])}${rows.length>1?' to '+pk15Dur(rows[rows.length-1][0]):''}</i></summary>${rows.map(r=>r[2]).join('')}</details>`;}).join('')}</details>`;});const body=sec25(parts);
-  d.innerHTML=`<div class="pk-b"><button type="button" class="pk-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pk-k">Choose your ride</div><h2 id="pkH">Trains, buses and trucks</h2><p class="pk-s">Grouped by type and where they go, longest trip first. Tap the star to keep a ride in this quest's favourites; they clear when the quest ends, except for repeating quests like Workday, Payday and EMIs. Shuffle clears your choice.</p><input type="search" class="pk-q" placeholder="Search by name or city" aria-label="Search by name or city"><div class="pk-tb"><button type="button" class="pk-ea" aria-pressed="false">Expand all</button></div><div class="pk-l"><details class="pk-g pk-fv"${fr.length?' open':' hidden'}><summary><b>Favourites for this quest</b><i>${fr.length} ${fr.length===1?'ride':'rides'}</i></summary><div class="pk-fl">${fr.join('')}</div></details>${body}</div></div>`;
-  d.querySelector('.pk-x').addEventListener('click',()=>d.close());d.showModal();const c=d.querySelector('.pk-s2 .pk-r.on');if(c)c.scrollIntoView({block:'center'});else d.querySelector('.pk-l').scrollTop=0;}
+    return `<details class="pk-g"${op?' open':''}><summary><b>${P[0]}</b><i>${tot} ${tot===1?'ride':'rides'}</i></summary>${B.map(([sn,rows])=>{if(!sn)return `<div class="pk-s2 pk-flat">${rows.map(r=>r[2]).join('')}</div>`;const o2=rows.some(r=>r[1])||(op&&!anyOn&&B.length===1);return `<details class="pk-s2"${o2?' open':''}><summary><span>${sn}</span><i>${rows.length} · ${pk33Rng(rows.map(kv),SK)}</i></summary>${rows.map(r=>r[2]).join('')}</details>`;}).join('')}</details>`;});const body=sec25(parts);
+  d.innerHTML=`<div class="pk-b"><button type="button" class="pk-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pk-k">Choose your ride</div><h2 id="pkH">Trains, buses and trucks</h2><p class="pk-s">Grouped by type and where they go. Within each group, rides are sorted by length or average speed, highest first; this quest remembers your choice. Tap the star to keep a ride in this quest's favourites; they clear when the quest ends, except for repeating quests like Workday, Payday and EMIs. Shuffle clears your choice.</p><input type="search" class="pk-q" placeholder="Search by name or city" aria-label="Search by name or city"><div class="pk-tb"><div class="pk-so" role="group" aria-label="Sort rides, highest first"><span>Sort</span><button type="button" data-sort="len" aria-pressed="${SK==='len'}">Length</button><button type="button" data-sort="spd" aria-pressed="${SK==='spd'}">Avg speed</button></div><button type="button" class="pk-ea" aria-pressed="false">Expand all</button></div><div class="pk-l"><details class="pk-g pk-fv"${fr.length?' open':' hidden'}><summary><b>Favourites for this quest</b><i>${fr.length} ${fr.length===1?'ride':'rides'}</i></summary><div class="pk-fl">${fr.join('')}</div></details>${body}</div></div>`;
+  d.querySelector('.pk-x').addEventListener('click',()=>d.close());if(qv0){const iq=d.querySelector('.pk-q');iq.value=qv0;iq.dispatchEvent(new Event('input',{bubbles:true}));}if(!d.open)d.showModal();else{const sb=d.querySelector('[data-sort][aria-pressed=true]');if(sb)sb.focus();}const c=d.querySelector('.pk-s2 .pk-r.on');if(c)c.scrollIntoView({block:'center'});else d.querySelector('.pk-l').scrollTop=0;}
 function s8Poke(){const s=S8.el;if(!s)return;s.classList.remove('poke');void s.getBoundingClientRect();s.classList.add('poke');clearTimeout(S8.pk);S8.pk=setTimeout(()=>s.classList.remove('poke'),1400);}
 {const _f=stFrame;stFrame=function(q,pe,ie){if(S8.s){if(S8.s.frame)S8.s.frame(q,pe,ie,S8.d);return;}_f(q,pe,ie);};}
 {const _s=stSecond;stSecond=function(q,p,now,ik){_s(q,p,now,ik);if(S8.s&&S8.s.sec)S8.s.sec(q,p,now,ik,S8.d);};}
@@ -6738,6 +6781,65 @@ setInterval(update,100);
 if(location.hash.startsWith('#q-')){const id=decodeURIComponent(location.hash.slice(3));history.replaceState(null,'',location.pathname+location.search);if(qdFind(id))openQD(id);}
 /* v32: the Bharat Parikrama's mountain stretches borrow the nearest scenery: Thar desert, Ladakh high desert (steppe), Lahaul (mountains), high passes (alpine) */
 Object.assign(TRG,{jodhpur:TRG.desert,leh:TRG.steppe,lahaul:TRG.mount,pass:TRG.alpine});
+/* v33: Bharat Parikrama on the route map. Station positions (lat, lon) for the loop; towns not listed are placed along the line by distance. */
+{const g={"Thane":[19.19,72.97],"Vasai Road":[19.38,72.83],"Vapi":[20.37,72.9],"Mahesana":[23.6,72.39],"Palanpur":[24.17,72.43],"Abu Road":[24.48,72.78],"Marwar Jn":[25.73,73.61],"Merta Road":[26.68,73.93],"Pushkar":[26.49,74.55],"Ajmer":[26.45,74.64],
+  "Sawai Madhopur":[26.02,76.35],"Nagda":[23.46,75.42],"Ujjain":[23.18,75.78],"Dewas":[22.97,76.05],"Bina":[24.18,78.2],"Agra Cantt":[27.16,77.99],"Mathura":[27.48,77.67],"Panipat":[29.39,76.97],"Ambala Cantt":[30.34,76.84],"Jalandhar City":[31.33,75.58],
+  "Pathankot":[32.27,75.65],"Jammu Tawi":[32.71,74.86],"Udhampur":[32.93,75.14],"Katra":[32.99,74.93],"Banihal":[33.44,75.19],"Anantnag":[33.73,75.15],"Srinagar":[34.08,74.8],"Sonamarg":[34.3,75.29],"Zoji La":[34.28,75.47],"Drass":[34.43,75.76],
+  "Kargil":[34.56,76.13],"Lamayuru":[34.28,76.78],"Leh":[34.16,77.58],"Upshi":[33.83,77.82],"Tanglang La":[33.51,77.77],"More Plains":[33.25,77.85],"Pang":[33.14,77.8],"Sarchu":[32.91,77.57],"Baralacha La":[32.76,77.42],"Keylong":[32.57,77.03],
+  "Atal Tunnel":[32.4,77.15],"Manali":[32.24,77.19],"Kullu":[31.96,77.11],"Mandi":[31.71,76.93],"Bilaspur (HP)":[31.34,76.76],"Bhanupali":[31.27,76.56],"Rupnagar":[30.97,76.53],"Rajpura":[30.48,76.59],"Yamunanagar-Jagadhri":[30.15,77.29],"Saharanpur":[29.96,77.55],
+  "Roorkee":[29.87,77.89],"Haridwar":[29.95,78.16],"Laksar":[29.75,78.03],"Najibabad":[29.61,78.34],"Moradabad":[28.84,78.77],"Shahjahanpur":[27.88,79.91],"Kanpur Central":[26.45,80.35],"Buxar":[25.56,83.98],"Barauni":[25.47,85.98],"Katihar":[25.54,87.58],
+  "New Jalpaiguri":[26.68,88.44],"Sivok":[26.89,88.47],"Rangpo":[27.18,88.53],"Gangtok":[27.33,88.61],"Alipurduar":[26.49,89.53],"Kokrajhar":[26.4,90.27],"Rangiya":[26.45,91.62],"Rangapara North":[26.83,92.66],"Tezpur":[26.63,92.8],"Harmuti":[27.15,93.87],
+  "Naharlagun":[27.1,93.69],"Itanagar":[27.08,93.61],"North Lakhimpur":[27.24,94.1],"Dibrugarh":[27.47,94.91],"Sivasagar":[26.98,94.64],"Jorhat":[26.75,94.2],"Mariani":[26.66,94.32],"Furkating":[26.48,93.96],"Dimapur":[25.91,93.73],"Lumding":[25.75,93.17],
+  "Haflong":[25.17,93.02],"Badarpur":[24.87,92.6],"Silchar":[24.83,92.78],"Jiribam":[24.8,93.11],"Bairabi":[24.18,92.54],"Sairang":[23.81,92.65],"Aizawl":[23.73,92.72],"Karimganj":[24.87,92.36],"Dharmanagar":[24.37,92.17],"Agartala":[23.83,91.28],
+  "Hojai":[26,92.86],"Nagaon":[26.35,92.68],"Dudhnoi":[25.99,90.78],"Mendipathar":[25.92,90.63],"Goalpara":[26.17,90.62],"New Bongaigaon":[26.47,90.56],"New Cooch Behar":[26.32,89.45],"Kishanganj":[26.1,87.95],"Malda Town":[25.01,88.14],"Farakka":[24.81,87.9],
+  "Baharampur":[24.1,88.25],"Krishnanagar":[23.4,88.5],"Bardhaman":[23.25,87.86],"Howrah":[22.58,88.34],"Kharagpur":[22.34,87.32],"Tatanagar":[22.77,86.2],"Ranchi":[23.35,85.31],"Rourkela":[22.26,84.85],"Jharsuguda":[21.86,84.01],"Sambalpur":[21.47,83.97],
+  "Angul":[20.84,85.1],"Cuttack":[20.46,85.88],"Brahmapur":[19.31,84.79],"Srikakulam":[18.3,83.9],"Vizianagaram":[18.11,83.4],"Rayagada":[19.17,83.42],"Titlagarh":[20.29,83.15],"Durg":[21.19,81.28],"Gondia":[21.46,80.19],"Balharshah":[19.85,79.35],
+  "Ramagundam":[18.8,79.45],"Kazipet":[17.98,79.53],"Secunderabad":[17.43,78.5],"Nalgonda":[17.05,79.27],"Guntur":[16.31,80.44],"Vijayawada":[16.51,80.62],"Ongole":[15.5,80.05],"Gudur":[14.15,79.85],"Tirupati":[13.63,79.42],"Chennai Central":[13.08,80.27],
+  "Chengalpattu":[12.69,79.98],"Villupuram":[11.94,79.49],"Puducherry":[11.93,79.83],"Tiruchirappalli":[10.79,78.7],"Dindigul":[10.36,77.98],"Madurai":[9.93,78.12],"Tirunelveli":[8.71,77.76],"Nagercoil":[8.18,77.41],"Kanyakumari":[8.08,77.54],"Kollam":[8.89,76.61],
+  "Alappuzha":[9.5,76.34],"Ernakulam (Kochi)":[9.98,76.28],"Thrissur":[10.52,76.21],"Palakkad":[10.78,76.65],"Coimbatore":[11,76.96],"Erode":[11.34,77.72],"Salem":[11.66,78.15],"Mysuru":[12.3,76.64],"Hassan":[13,76.1],"Sakleshpur":[12.94,75.78],
+  "Subrahmanya Road":[12.67,75.61],"Udupi":[13.34,74.75],"Bhatkal":[13.98,74.56],"Karwar":[14.81,74.13],"Madgaon":[15.27,73.96],"Panaji":[15.49,73.83],"Londa":[15.47,74.51],"Belagavi":[15.85,74.5],"Kolhapur":[16.7,74.24],"Miraj":[16.82,74.64],
+  "Satara":[17.68,74.02],"Lonavala":[18.75,73.41],"Khopoli":[18.79,73.34],"Karjat":[18.91,73.33],"Kalyan":[19.24,73.13]};
+  Object.keys(g).forEach(k=>{if(!GEO26[k])GEO26[k]=g[k];});}
+Object.assign(RRG10,{rpunjab:'punjab',rkashmir:'kashmir',rpass:'pass',rleh:'leh',rlahaul:'lahaul',rkerala:'kerala'});
+{const n={rcity:'City',rplains:'Plains',rpunjab:'Punjab farmland',rghat:'Ghat road',rcoast:'Coast road',rdesert:'Desert',rdeccan:'Deccan plateau',rsouth:'South Indian plains',rtemple:'Temple town',rforest:'Forest',rnarmada:'Narmada valley',
+  rkashmir:'Kashmir valley',rpass:'Mountain pass',rleh:'Ladakh high desert',rlahaul:'Lahaul valley',rkerala:'Kerala backwaters'};Object.keys(n).forEach(k=>{if(!TN30[k])TN30[k]=n[k];});}
+
+/* v33: station alerts for international and Bharat Parikrama rides. The bell lists every station any running quest reaches in the next 15 minutes,
+   the stop it is halted at, and one it just left; 5 minutes after departure an alert moves to the archive. */
+const NT33={el:null,P:{},on:[],seen:null,arch:null,last:''};
+function nt33Load(){if(NT33.seen)return;try{NT33.seen=JSON.parse(localStorage.getItem('mq:ntf:seen')||'{}');NT33.arch=JSON.parse(localStorage.getItem('mq:ntf:arch')||'[]');}catch(e){NT33.seen={};NT33.arch=[];}}
+function nt33Save(){try{localStorage.setItem('mq:ntf:seen',JSON.stringify(NT33.seen));localStorage.setItem('mq:ntf:arch',JSON.stringify(NT33.arch.slice(0,50)));}catch(e){}}
+function nt33Ride(q,s,now){const T=TR10[s.id];if(!T||!(T.intl||T.map)||!s.pp||qKey(q)==='nw'||q.done||now>=q.t||now<q.created)return [];
+  const n=s.pp.n,Lh=Math.max(.25,(q.t-q.created)/36e5)/n,LhMs=Lh*36e5,lap=Math.min(n-1,Math.floor((now-q.created)/LhMs)),base=q.created+lap*LhMs,RR=route10(T),rev=T.lp==='shuttle'&&lap%2,R=rev?RR.b:RR.f;
+  const ck=s.id+'|'+(rev?'b':'f')+'|'+Lh.toFixed(5);let P=NT33.P[ck];if(P===undefined){try{P=prof12(T,R,Lh);}catch(e){P=null;}NT33.P[ck]=P;}
+  const rows=R.st.map(x=>({nm:x[0],km:x[2],arr:null,dep:null}));
+  if(P)P.seg.forEach(g=>{rows[g.i].dep=base+g.t0*36e5;rows[g.j].arr=base+(g.t0+g.dur)*36e5;});else rows.forEach((r,i)=>{const t=base+r.km/R.tot*LhMs;if(i)r.arr=t;if(i<rows.length-1)r.dep=t;});
+  const out=[],M=6e4;rows.forEach((r,i)=>{const a=r.arr!=null?r.arr:r.dep,d=r.dep!=null?r.dep:r.arr;if(a==null)return;if(a-now>15*M||now>=d+5*M)return;
+    const ty=now<a?'soon':now<d?'halt':'left',last=i===rows.length-1;
+    out.push({k:q.id+'|'+s.id+'|'+lap+'|'+i,q:q.id,qn:q.name,rn:T.name,m:T.m,st:r.nm,ty,a,d,last,lap:lap+1,n});});
+  return out;}
+function nt33Calc(){nt33Load();const now=Date.now(),A=[];let any=false;
+  try{const m=asg20();for(const q of questView()){const a=m[q.id];if(!a)continue;const s=a.L[a.i],T=s&&TR10[s.id];if(!T||!(T.intl||T.map))continue;if(!(q.done||now>=q.t))any=true;A.push(...nt33Ride(q,s,now));}}catch(e){}
+  const live=new Set(A.map(x=>x.k));A.forEach(x=>{NT33.seen[x.k]={st:x.st,qn:x.qn,rn:x.rn,d:x.d,last:x.last};});
+  Object.keys(NT33.seen).forEach(k=>{if(live.has(k))return;const o=NT33.seen[k];if(o.d&&now>=o.d)NT33.arch.unshift({k,st:o.st,qn:o.qn,rn:o.rn,t:o.d||now,last:o.last});delete NT33.seen[k];});
+  A.sort((x,y)=>x.a-y.a);NT33.on=A;NT33.any=any;nt33Save();return A;}
+function nt33Tm(t){return new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+function nt33Txt(x,now){const mn=v=>{const m=Math.max(0,Math.round(v/6e4));return m<1?'under a minute':m+' min';};
+  return x.ty==='soon'?`${x.last?'Arrives at the end of the line, ':'Arriving at '}<b>${x.st}</b> in ${mn(x.a-now)} <span>· ${nt33Tm(x.a)}</span>`:x.ty==='halt'?`Halted at <b>${x.st}</b> · departs in ${mn(x.d-now)} <span>· ${nt33Tm(x.d)}</span>`:`${x.last?'Reached':'Left'} <b>${x.st}</b> ${mn(now-x.d)} ago`;}
+function nt33Html(){const now=Date.now(),A=NT33.on,ar=NT33.arch,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const act=A.length?`<ul class="nt-l">${A.map(x=>`<li class="nt-i ${x.ty}"><button type="button" data-q="${esc(x.q)}"><i aria-hidden="true"></i><span><em>${esc(x.qn)} · ${esc(x.rn)}${x.n>1?` · ${x.m==='road'?'trip':'lap'} ${x.lap} of ${x.n}`:''}</em><span class="nt-t">${nt33Txt(x,now)}</span></span></button></li>`).join('')}</ul>`
+    :`<p class="nt-e">${NT33.any?'No stations in the next 15 minutes.':'No international or Bharat Parikrama ride is running. Pick one in a quest to get station alerts.'}</p>`;
+  const arc=ar.length?`<details class="nt-a"><summary>Archived <i>${ar.length}</i></summary><ul class="nt-l">${ar.map(x=>`<li class="nt-i old"><span><em>${esc(x.qn)} · ${esc(x.rn)}</em><span class="nt-t">${x.last?'Reached':'Passed'} <b>${esc(x.st)}</b> <span>· ${new Date(x.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></span></span></li>`).join('')}</ul><button type="button" class="nt-clr">Clear archive</button></details>`:'';
+  return `<button class="tt-x" type="button" aria-label="Close alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt-b"><div class="tt-k">Station alerts</div><h2 id="ntH">${A.length?A.length+' active':'Nothing due'}</h2><p class="nt-s">International and Bharat Parikrama rides on all your quests. Alerts show 15 minutes before a station and move to the archive 5 minutes after departure.</p><div class="nt-live" aria-live="polite">${act}</div>${arc}</div>`;}
+function nt33Draw(){const b=$('#ntBell');const A=NT33.on,c=A.length;if(b){b.hidden=!(NT33.any||c||NT33.arch.length);const bd=b.querySelector('b');bd.textContent=c>9?'9+':String(c);bd.hidden=!c;b.classList.toggle('on',!!c);
+    b.setAttribute('aria-label',c?`Station alerts, ${c} active`:'Station alerts');}
+  const d=NT33.el;if(d&&d.open){const op=!!d.querySelector('.nt-a[open]'),sc=d.querySelector('.tt-b').scrollTop;d.innerHTML=nt33Html();if(op){const a=d.querySelector('.nt-a');if(a)a.open=true;}d.querySelector('.tt-b').scrollTop=sc;}}
+function nt33Open(){let d=NT33.el;if(!d){d=document.createElement('dialog');d.className='tt14 nt33';d.setAttribute('aria-labelledby','ntH');document.body.appendChild(d);NT33.el=d;
+    d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('.tt-x')){d.close();return;}if(ev.target.closest('.nt-clr')){NT33.arch=[];nt33Save();nt33Draw();return;}
+      const qb=ev.target.closest('[data-q]');if(qb){d.close();if(qdFind(qb.dataset.q))openQD(qb.dataset.q);}});}
+  nt33Calc();d.innerHTML=nt33Html();d.showModal();}
+{const t=$('#hideBtn');if(t){const b=document.createElement('button');b.className='icon-btn nt-bell';b.id='ntBell';b.type='button';b.hidden=true;b.title='Station alerts';b.innerHTML='<svg class="i"><use href="#i-bell"/></svg><b hidden>0</b>';b.addEventListener('click',nt33Open);t.parentNode.insertBefore(b,t);}
+  const tk=()=>{try{nt33Calc();nt33Draw();}catch(e){}};setTimeout(tk,1500);setInterval(tk,15000);}
 fetchFx();setInterval(fetchFx,3600e3);
 })();
 </script>
