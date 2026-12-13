@@ -3945,13 +3945,17 @@ function rail16(H,T,c){const K=kit16(H),ac=K.ac;
   if(tr==='emu'||tr==='vb'||tr==='metro'){const base=tr==='emu'?.02:tr==='vb'?.012:.014,o1=K.o('sine',400),o2=K.o('triangle',40),[g1]=K.chain(o1,K.g(0)),[,g2]=K.chain(o2,K.f('lowpass',900),K.g(0));
     T1=(M)=>{const k=M.k;let fc=k<15?420+k*40:k<40?640+(k-15)*22:300+k*5.5;if(tr==='vb')fc*=1.15;fc=Math.min(fc,3200);const dr=M.a>.25?1:M.a<-.25?.75:.3;K.set(o1.frequency,fc,.08);K.set(g1.gain,k>.5?dr*base:0);K.set(o2.frequency,Math.max(20,k*4.2));K.set(g2.gain,Math.min(1,k/25)*base*.9);};}
   const S={nx:0,cmp:0,pn:ac.currentTime+rnd11(40,100),bell:0};const ax=c.L<12?1.8:c.L<21?2.6:2.8,bc=c.L*.66,P=[-c.L+bc,-c.L+bc+ax,0,ax,bc,bc+ax,c.L,c.L+ax],mid=c.L*.42;
+  /* v35: wheel beat. Every train except semi high-speed and bullet trains plays tuck-tuck ... tuck-tuck: one bogie (two axles) crossing a rail joint.
+     The gap between beats is rail length / speed, so the beat speeds up and slows down with the train. */
+  const beat=!c.nojt&&!/^(vb|vbo|hsr)$/.test(T.v),RL=c.jt?13:c.tr==='metro'?18:26,bv=c.tr==='metro'?.7:c.heavy?1.2:1;
+  const tuck=(t,v,amp)=>[0,ax].forEach((p,i)=>{const d=p/v,a=amp*(i?.85:1)*rnd11(.9,1.1);K.tk(t+d,rnd11(1300,1700),.05,.34*a,2.5);K.tk(t+d,rnd11(130,160),.1,.55*a*(c.heavy?1.3:1),1.2);});
   const joint=(t,v,amp)=>P.forEach(p=>{const d=(p-P[0])/v,vol=amp/(1+Math.pow((p-mid)/(c.L*.3),2));K.tk(t+d,rnd11(1200,1800),.045,.32*vol,2.5);K.tk(t+d,rnd11(120,170),.09,.5*vol*(c.heavy?1.3:1),1.2);});
   const squeal=t=>{const f=rnd11(2600,5200),d=rnd11(.6,2.4),o=K.o('sine',f),o2=K.o('sine',f*1.51),g=K.g(0),g2=K.g(.25),lf=K.o('sine',rnd11(6,13)),lfg=K.g(f*.004);lf.connect(lfg);lfg.connect(o.frequency);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(K.D);
     const v=rnd11(.005,.016);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.3);g.gain.linearRampToValueAtTime(v*.6,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);[o,o2,lf].forEach(x=>{x.start(t);x.stop(t+d+.1);});};
   H.up((now,lim,M)=>{const k=M.k,v=k/3.6,x=Math.min(1,k/110);
     K.set(rb.frequency,250+k*6);K.set(rg.gain,(.025+.2*Math.pow(x,1.2))*(c.heavy?1.3:1)*(tr==='vb'||tr==='metro'?.6:1)*(c.rr||1));K.set(wg.gain,c.win*.09*x*x);K.set(lg.gain,.2*Math.min(1,k/50));
     if(T1)T1(M);if(crowd)crowd(M.halt?1.8:1);
-    if(v<.8||c.nojt)S.nx=Math.max(S.nx,now+.3);else{if(S.nx<now)S.nx=now+.05;while(S.nx<lim){const pts=M.near<.7&&k<75,sp=pts?rnd11(5,11):c.jt?13:rnd11(90,260);joint(S.nx,v,(pts?1.2:c.jt?1:.5)*(.55+.45*x));S.nx+=sp/v;}}
+    if(v<.8||c.nojt)S.nx=Math.max(S.nx,now+.3);else if(beat){if(S.nx<now)S.nx=now+.05;while(S.nx<lim){const pts=M.near<.7&&k<75;tuck(S.nx,v,bv*(pts?1.2:1)*(.6+.4*x));S.nx+=(pts?rnd11(7,11):RL*rnd11(.98,1.02))/v;}}else{if(S.nx<now)S.nx=now+.05;while(S.nx<lim){const pts=M.near<.7&&k<75,sp=pts?rnd11(5,11):c.jt?13:rnd11(90,260);joint(S.nx,v,(pts?1.2:c.jt?1:.5)*(.55+.45*x));S.nx+=sp/v;}}
     if(k>6&&k<65&&(/hills|ghat/.test(M.rg)||M.near<.6)&&Math.random()<.012*c.squeal)squeal(now+.1);
     if(M.halt&&tr!=='metro'&&now>S.cmp){S.cmp=now+rnd11(28,55);const n=Math.floor(rnd11(40,80));for(let i=0;i<n;i++){const t=now+.3+i/6.5;K.tk(t,95,.1,.09,1.5);K.tk(t,1100,.04,.025,4);}}
     if(tr!=='metro'&&!M.halt&&k>30&&M.near>1.5&&now>S.pn){S.pn=now+rnd11(80,200);const d=rnd11(4,7),fr=Math.random()<.3;pass16(K,now+.2,d,{p0:.9,v:.22,f:900,clat:fr?.16:.12,horn:Math.random()<.6?(fr?[277,330,392]:[311,392]):null,hv:.02});}
