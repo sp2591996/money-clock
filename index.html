@@ -2812,7 +2812,7 @@ function rap42(o,dst,t0,xf,ban,R){const N=NET42,n=N.nm.length,INF=Infinity,A=[ne
         const rd=A[r-1][k];if(rd<INF){const w=rd+(r>1?xf:0),d=nd42(p,w-ta42(p,j));if(dep==null||d<dep){dep=d;bj=j;}}}});}
   return {A,PR};}
 function legs42(S,dst,r){const N=NET42,L=[];let k=dst;
-  for(;r>0;r--){const x=S.PR[r][k];if(!x)continue;const p=N.P[x.pi];L.unshift({r:p.id,b:p.b,pi:x.pi,i0:p.st[x.bj].i,i1:p.st[x.aj].i,a:N.lab[p.st[x.bj].k],z:N.lab[p.st[x.aj].k],km0:p.st[x.bj].km,km1:p.st[x.aj].km,t0:x.dep+ta42(p,x.bj),t1:x.dep+ta42(p,x.aj)});k=p.st[x.bj].k;}
+  for(;r>0;r--){const x=S.PR[r][k];if(!x)continue;const p=N.P[x.pi];L.unshift({r:p.id,b:p.b,pi:x.pi,i0:p.st[x.bj].i,i1:p.st[x.aj].i,a:p.st[x.bj].n,z:p.st[x.aj].n,km0:p.st[x.bj].km,km1:p.st[x.aj].km,t0:x.dep+ta42(p,x.bj),t1:x.dep+ta42(p,x.aj)});k=p.st[x.bj].k;}
   return L;}
 /* up to 5 options from o to dst leaving at t0, fastest first */
 function opts42(o,dst,t0,xf){net42();const out=[],seen=new Set(),add=L=>{if(!L.length)return;const s=L.map(l=>l.r+':'+l.a+'>'+l.z).join('|');if(seen.has(s))return;seen.add(s);out.push(L);};
@@ -2847,12 +2847,12 @@ function jpCur42(q){if(!jpOk42(q))return null;const J=jpGet42(q.id);if(!J)return
 const jpOn42=()=>{const Q=$('#qd');return !!Q&&!Q.hidden&&Q.classList.contains('jp-live');};
 function jx42(q,id){if(!jpOn42())return null;const C=jpCur42(q);if(!C||C.g.r!==id)return null;const g=C.g,s=C.s,fr=s.st==='ride'?s.fr:s.st==='done'?1:0;
   return {b:g.b,i0:g.i0,i1:g.i1,fr,km:g.km0+(g.km1-g.km0)*fr,tot:route10(TR10[id]).f.tot,done:s.st==='done',st:s.st,C};}
-function ux42(X){const P=J9.Pf;if(!P)return Math.max(0,Math.min(1,X.km/X.tot));let pb=null,pa=null;
-  P.seg.forEach(g=>{if(g.i===X.i0&&pb==null)pb=g.t0;if(g.j===X.i1)pa=g.t0+g.dur;});
-  if(pb==null)pb=P.Lh*X.km/X.tot;if(pa==null)pa=P.Lh;const t=X.st==='ride'?pb+(pa-pb)*X.fr:X.st==='done'?pa:Math.max(0,pb-1e-5);
+function pw42(X){const P=J9.Pf;let pb=null,pa=null;if(P)P.seg.forEach(g=>{if(g.i===X.i0&&pb==null)pb=g.t0;if(g.j===X.i1)pa=g.t0+g.dur;});const Lh=P?P.Lh:J9.Lh,R=J9.Rd;
+  if(pb==null)pb=Lh*(R?R.st[X.i0][2]/R.tot:0);if(pa==null)pa=Lh*(R?R.st[X.i1][2]/R.tot:1);return [pb,pa];}
+function ux42(X){const P=J9.Pf;if(!P)return Math.max(0,Math.min(1,X.km/X.tot));const [pb,pa]=pw42(X);const t=X.st==='ride'?pb+(pa-pb)*X.fr:X.st==='done'?pa:Math.max(0,pb-1e-5);
   return Math.max(0,Math.min(1,t/P.Lh));}
 function hx42(X,T){const C=X.C,J=C.J,g=C.g,s=C.s,S=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v;},now=Date.now();
-  S('j9A',fD9(Math.abs(X.km-g.km0)));S('j9B',fD9(Math.abs(g.km1-X.km)));
+  const lo=Math.min(g.km0,g.km1),hi=Math.max(g.km0,g.km1),k=s.st==='ride'&&J9.Pf&&isFinite(J9.km)?Math.max(lo,Math.min(hi,J9.km)):X.km;S('j9A',fD9(Math.abs(k-g.km0)));S('j9B',fD9(Math.abs(g.km1-k)));
   const nx=J.L[s.i];let m=null;
   if(s.st==='start')m=`Waiting at ${nx.a} · ${T.name} leaves ${tm42(nx.t0)} (in ${dur42(nx.t0-now)})`;
   else if(s.st==='change')m=`Change at ${nx.a} · ${T.name} leaves ${tm42(nx.t0)} (in ${dur42(nx.t0-now)})`;
@@ -6450,7 +6450,7 @@ function J10S(id,p){const T=TR10[id],RR=route10(T),len=RR.f.tot;return {id,name:
     const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
     if(W!==J9.W||H!==J9.H||dpr!==J9.dpr){J9.W=W;J9.H=H;J9.dpr=dpr;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);J9.L={};}
     if(!W||!H)return;J9.mob=innerWidth<=640;J9.u=Math.max(.55,Math.min(1.15,H/330));J9.T=tod9();
-    const jt=jt9(q,pe,d),X42=jx42(q,id);if(X42){jt.done=X42.done;jt.f=0;}J9.f=jt.f;J9.done=jt.done;let kt=J9.D*jt.f,lap=Math.min(J9.N-1,Math.floor(kt/len+1e-9)),pos=Math.min(len,kt-lap*len);if(X42){lap=X42.b;pos=X42.km;}
+    const jt=jt9(q,pe,d),X42=jx42(q,id);J9.X42=X42;if(X42){jt.done=X42.done;jt.f=0;}J9.f=jt.f;J9.done=jt.done;let kt=J9.D*jt.f,lap=Math.min(J9.N-1,Math.floor(kt/len+1e-9)),pos=Math.min(len,kt-lap*len);if(X42){lap=X42.b;pos=X42.km;}
     if(lap!==J9.lap){J9.lap=lap;J9.rv=T.lp==='shuttle'&&(lap+(J9.o39||0))%2===1;J9.Rd=J9.rv?RR.b:RR.f;J9.ST=stys16(T,J9.Rd);J9.Pf=reduced?null:prof12(T,J9.Rd,J9.Lh);hud10Build(T,J9.Rd,lap,J9.N);J9.rg='';J9.F=feat13(T,RR,J9.rv);J9.RF=T.m==='road'?rf41(T,J9.Rd):null;J9.ap=-1;J9.vk=0;J9.SP=[];}
     if(X42)kt=lap*len+ux42(X42)*len;let km=pos,spf=1,hl=-1,o=null;if(J9.Pf&&!jt.done){o=pos12(J9.Pf,Math.max(0,Math.min(1,(kt-lap*len)/len)));km=o.km;spf=o.spf;hl=o.halt;}
     J9.o=o;J9.spf=spf;if(o&&o.vk)J9.vk=o.vk;J9.kf=J9.rt&&!reduced&&T.m!=='sea';J9.ppk=J9.Pf?J9.u*pp17(T):T.sp*J9.u*3600/Math.max(1e-9,len/J9.Lh);J9.dopen=0;if(o&&o.halt>=0&&J9.Pf){const ti=((o.wt!=null?o.wt:J9.Pf.w)-o.left)*3600,tl=o.left*3600;J9.dopen=clamp01((ti-2)/1.5)*clamp01((tl-4)/1.5);}if(SN9.kind===id)SN9.spd=jt.done?0:spf;if(J9.hl!==null&&hl!==J9.hl&&!jt.done){if(hl>=0&&J9.hl<0){snEv12(id,'arr');vo13(id,T,'arr',hl);}else if(hl<0&&J9.hl>=0){snEv12(id,'dep');vo13(id,T,'dep',J9.hl);}}J9.hl=hl;if(o&&o.ph==='dec'&&J9.ap!==o.bi&&!jt.done){J9.ap=o.bi;vo13(id,T,'next',o.bi);}
@@ -7365,22 +7365,23 @@ function tt14Data(){const T=J9.E,R=J9.Rd;if(!T||!R||J9.lap<0)return null;const n
   const done=!!J9.done,base=done?now-LhMs:now-(J9.f*J9.N-J9.lap)*LhMs,P=J9.Pf,rows=R.st.map(s=>({nm:s[0],dv:s[1],km:s[2],arr:null,dep:null}));
   if(P)P.seg.forEach(g=>{rows[g.i].dep=base+g.t0*36e5;rows[g.j].arr=base+(g.t0+g.dur)*36e5;for(let m=g.i+1;m<g.j;m++){rows[m].ps=1;rows[m].arr=base+(g.t0+g.dur*(P.TZ&&g.dW?(tzW16(P.TZ,R.st[m][2])-g.W0)/g.dW:(R.st[m][2]-g.k0)/(g.d||1)))*36e5;}});
   else rows.forEach((r,i)=>{const t=base+r.km/R.tot*LhMs;if(i)r.arr=t;if(i<n-1)r.dep=t;});
+  if(J9.X42&&J9.X42.C){const X=J9.X42,g=X.C.g,[pb,pa]=pw42(X),k=(g.t1-g.t0)/Math.max(1e-9,pa-pb),mp=v=>v==null?null:g.t0+((v-base)/36e5-pb)*k;rows.forEach(r=>{r.arr=mp(r.arr);r.dep=mp(r.dep);});}
   {const TY=stys16(T,R);rows.forEach((r,i)=>{const t=TY[i];r.ty=t==='meal'||t==='mall'?mealN16(r.arr)+' break'+(t==='mall'?' · Food Mall':''):t==='x'?'':TYL16[t]||'';});}
   return {T,R,rows,now,done,base,end:rows[n-1].arr,start:rows[0].dep,LhMs};}
 function tt14Html(){const D=tt14Data();if(!D)return '<p class="tt-note">No trip is running.</p>';
   const {T,R,rows,now,done,LhMs}=D,o=J9.o,u=T.u,n=rows.length,lap=J9.lap,N=J9.N,clk=J9.rt,sec=LhMs<36e5*3,day=LhMs>=36e5*20||new Date(D.start).getDate()!==new Date(D.end).getDate();
   const ft=ms=>ms==null?'<span class="tt-dash">—</span>':tt14Clock(ms,sec,day),fc=ms=>ms==null?'<span class="tt-dash">—</span>':tt14Clock(ms,sec,false)+(day?'<small>'+new Date(ms).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'</small>':''),km=done?R.tot:J9.o&&J9.o.km!=null?J9.o.km:Math.max(0,Math.min(R.tot,J9.f*J9.D-J9.lap*R.tot)),word=J9.word||'Trip';
   let nowTxt='',cur=-1,nxt=-1;
-  if(done){nowTxt=`Arrived at ${R.st[n-1][0]}. This quest has finished.`;cur=n-1;}
+  if(done){nowTxt=J9.X42?`You got off at ${J9.X42.C.g.z}.`:`Arrived at ${R.st[n-1][0]}. This quest has finished.`;cur=n-1;}
   else if(o&&o.halt>=0){cur=o.halt;nowTxt=`Halted at <b>${rows[cur].nm}</b>`+(clk&&rows[cur].dep?` · departs ${ft(rows[cur].dep)}, in ${tt14Dur(rows[cur].dep-now)}`:'');}
   else{nxt=rows.findIndex(r=>r.km>km+1e-9);if(nxt<0)nxt=n-1;const pv=Math.max(0,nxt-1);
     nowTxt=`Between <b>${rows[pv].nm}</b> and <b>${rows[nxt].nm}</b> · ${fD9(km-rows[pv].km,1)} ${u} past ${rows[pv].nm}, ${fD9(rows[nxt].km-km,1)} ${u} to go`;}
-  const head=`<div class="tt-k">${word} ${lap+1} of ${N} · ${fD9(R.tot,0)} ${u}</div><h2 id="ttH">${T.name}</h2><div class="tt-rt">${R.st[0][0]} → ${R.st[n-1][0]}</div>`;
-  const sum=clk?`<div class="tt-sum"><div><small>${done?'Ended':'This '+word.toLowerCase()+' ends'}</small><b>${ft(D.end)}</b><span>${done?'':'in '+tt14Dur(D.end-now)+' · '}at ${R.st[n-1][0]}</span></div>
+  const head=`<div class="tt-k">${J9.X42?`Your ride · ${J9.X42.C.g.a} to ${J9.X42.C.g.z}`:`${word} ${lap+1} of ${N}`} · ${fD9(R.tot,0)} ${u}</div><h2 id="ttH">${T.name}</h2><div class="tt-rt">${R.st[0][0]} → ${R.st[n-1][0]}</div>`;
+  const sum=J9.X42?(()=>{const g=J9.X42.C.g;return `<div class="tt-sum"><div><small>You get off</small><b>${ft(g.t1)}</b><span>${now<g.t1?"in "+tt14Dur(g.t1-now)+" · ":""}at ${g.z}</span></div><div><small>You board</small><b>${ft(g.t0)}</b><span>at ${g.a}</span></div></div>`;})():clk?`<div class="tt-sum"><div><small>${done?'Ended':'This '+word.toLowerCase()+' ends'}</small><b>${ft(D.end)}</b><span>${done?'':'in '+tt14Dur(D.end-now)+' · '}at ${R.st[n-1][0]}</span></div>
     <div><small>Started</small><b>${ft(D.start)}</b><span>from ${R.st[0][0]}</span></div></div>`
     :`<p class="tt-note">This quest moves with your payments, not the clock, so the stops have no set times.</p>`;
   const lg=done?[0,0]:cur>=0?(cur+1<n?[rows[cur].km,rows[cur+1].km]:[0,0]):[rows[Math.max(0,nxt-1)].km,rows[nxt].km];
-  const prog=`<div class="tt-now">${nowTxt}</div><div class="tt-km"><span><b>${fD9(km,1)}</b> ${u} done</span><span><b>${fD9(Math.max(0,R.tot-km),1)}</b> ${u} left</span></div>`+(R.rg&&R.rg.length?(()=>{const h=mpTer30(R,Math.min(km,R.tot),lg[0],lg[1]).replace("Terrain on this leg","Terrain on the current leg"),k=h.indexOf('<ol'),hasOl=k>=0&&lg[1]>lg[0];
+  const prog=`<div class="tt-now">${nowTxt}</div><div class="tt-km">${(()=>{const X=J9.X42;if(!X)return `<span><b>${fD9(km,1)}</b> ${u} done</span><span><b>${fD9(Math.max(0,R.tot-km),1)}</b> ${u} left</span>`;const g=X.C.g,k=Math.max(Math.min(g.km0,g.km1),Math.min(Math.max(g.km0,g.km1),km));return `<span><b>${fD9(Math.abs(k-g.km0),1)}</b> ${u} done on your ride</span><span><b>${fD9(Math.abs(g.km1-k),1)}</b> ${u} to ${g.z}</span>`;})()}</div>`+(R.rg&&R.rg.length?(()=>{const h=mpTer30(R,Math.min(km,R.tot),lg[0],lg[1]).replace("Terrain on this leg","Terrain on the current leg"),k=h.indexOf('<ol'),hasOl=k>=0&&lg[1]>lg[0];
       return `<div class="mp-ter${TT14.ch?' open':''}">${k>=0?h.slice(0,k):h}${hasOl?`<button type="button" class="tt-tg" data-tg="ch" aria-expanded="${TT14.ch}">${TT14.ch?'Hide leg':'Whole leg'}</button>`+h.slice(k):''}</div>`;})():"");
   const fst=done?n-1:cur>=0?cur:Math.max(0,nxt-1),nPast=Math.max(0,fst),hid=TT14.pa?0:nPast;
   const tb=`<div class="tt-tb" role="toolbar" aria-label="Timetable view">${R.rg?`<button type="button" data-tg="tr" aria-pressed="${TT14.tr}">Terrain per stop</button>`:''}<button type="button" data-tg="now">Jump to now</button></div>`;
@@ -7390,7 +7391,7 @@ function tt14Html(){const D=tt14Data();if(!D)return '<p class="tt-note">No trip 
     else if(i===cur){st=i===0&&!done?'Boarding':'Here now';cls='cur';}
     else if(i===nxt||(cur>=0&&i===cur+1)){st=clk&&r.arr?'Next · in '+tt14Dur(r.arr-now):'Next';cls='nxt';}
     else{st=clk&&r.arr?'in '+tt14Dur(r.arr-now):'';cls='';}
-    if(done&&i===n-1){st='Arrived';cls='cur';}
+    if(done&&i===n-1&&!J9.X42){st='Arrived';cls='cur';}if(J9.X42){const X=J9.X42;if(i===X.i0)st=(st?st+' · ':'')+'You board here';if(i===X.i1)st=(st?st+' · ':'')+'You get off here';}
     const halt=r.arr&&r.dep?`<em>${tt14Dur(r.dep-r.arr)} stop</em>`:i===0?'<em>Starts here</em>':'<em>Ends here</em>';
     return `<tr class="${cls}${i<n-1&&R.rg&&!TT14.tr?' tt-click':''}"${i<n-1&&R.rg&&!TT14.tr?` data-ri="${i}"`:''}${cls==='cur'||cls==='nxt'?' data-f="1"':''}><td class="tt-st"><i aria-hidden="true"></i><span><b>${r.nm}${T.intl&&typeof CTRY26!=='undefined'&&CTRY26[r.nm]?` <span class="tt-c">(${CTRY26[r.nm]})</span>`:''}${i<n-1&&R.rg&&!TT14.tr?`<button type="button" class="tt-rb" data-tg="r" data-i="${i}" aria-expanded="${TT14.op.has(i)}" aria-label="${TT14.op.has(i)?'Hide':'Show'} terrain to the next stop" title="Terrain to next stop"></button>`:''}</b><small>${r.dv}${r.ty?' · '+r.ty:''}</small>${st?`<small class="tt-s">${st}</small>`:''}${i<n-1&&R.rg&&(TT14.tr||TT14.op.has(i))?`<small class="tt-tr">To next stop: ${tl30(R,r.km,rows[i+1].km)}</small>`:''}</span></td>
       <td class="tt-n">${fD9(r.km,0)}</td>${clk?`<td class="tt-n">${fc(r.arr)}</td><td class="tt-n">${r.ps?'<em>No stop</em>':fc(r.dep)+(r.arr&&r.dep?halt:'')}</td>`:''}</tr>`;}).join('');
