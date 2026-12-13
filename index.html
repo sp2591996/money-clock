@@ -1907,6 +1907,25 @@ html.privacy #qd .j9-n b{filter:none}
 .jp-o .btn[disabled]{background:var(--tint);color:var(--muted);box-shadow:none;cursor:not-allowed;filter:none}
 /* live window */
 #qd.jp-live{overflow:hidden}
+/* v43: full-screen close-up of any quest ride: the scene fills the left, the rest of the quest page scrolls on the right */
+#qd.fs43{--fsw:min(440px,max(340px,36vw))}
+#qd.fs43 #stFx{display:none!important}
+#qd.fs43 .qd-stage .st-fg{width:auto;max-width:none;grid-area:auto;order:-1}
+#qd.fs43 .qd-stage .j9-hud{grid-area:auto;margin:0;width:auto;max-width:none}
+#qd.fs43 .qd-stage,#qd.fs43 .qd-stage.v8,#qd.fs43 .qd-stage.v8:has(.j9-hud){min-height:0;display:flex;flex-direction:column;gap:14px;padding:52px 14px 14px;background:linear-gradient(180deg,#1A2132,#11151F);cursor:default}
+#qd.fs43 .qd-stage.v8 .st-scene{min-height:0}
+#qd.fs43 .qd-stage .st-bg::after{display:none}
+#qd.fs43 .qd-stage .st-bg{position:fixed;top:0;left:0;bottom:0;right:var(--fsw);width:auto;height:auto;z-index:2;transform:none;border-radius:0;background:var(--gnd,#0B1026)}
+#qd.fs43 .qd-stage .st-bg canvas.j9{height:100%!important;bottom:0;clip-path:none!important}
+#qd.fs43 .qd-top{padding-left:calc(100vw - var(--fsw) + 12px);padding-right:12px}
+#qd.fs43 .qd-wrap{max-width:none;width:var(--fsw);margin:0 0 0 auto;padding:12px 12px calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.fs43-x{position:fixed;top:12px;left:12px;z-index:70;display:none;width:44px;height:44px;border:0;border-radius:999px;background:rgba(10,12,30,.55);color:#fff;cursor:pointer;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.fs43-x svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.fs43-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#qd.fs43 .fs43-x{display:grid}
+.st-fs svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#qd.jp-live .st-fs{display:none}
+@media (max-width:760px){#qd.fs43 .qd-top{display:none}#qd.fs43 .qd-stage .st-bg{right:0;bottom:auto;height:52dvh}#qd.fs43 .qd-wrap{width:auto;margin:0;padding-top:calc(52dvh + 12px)}}
 #qd.jp-live .st-fg{visibility:hidden}
 #qd.jp-live .qd-stage .st-bg::after{display:none}
 @media (min-width:761px){#qd.jp-live .qd-stage.v8:has(.j9-hud){grid-template-rows:minmax(0,1fr) auto}#qd.jp-live .qd-stage.v8:has(.j9-hud) .j9-hud{align-self:end;margin-top:0}}
@@ -3018,7 +3037,11 @@ function jpStart42(d,i){const P=JPF42.P,f=JPF42.f,o=P&&P.U[i];if(!o||o.fit==='no
   J.arc=qAt42(qid,J.end).t;const old=jpGet42(qid);if(old)jpFile42(qid,old,'replaced');jpPut42(qid,J);d.close();A20.t=0;
   if(qdQ&&qdQ.id===qid){qdBuild(qdQ);jpLive42(true);}else openQD(qid);renderQuests();}
 /* the live window: the quest page's own scene, made full screen, with the journey beside it (below it on phones) */
-function jpLive42(on){const Q=$('#qd');if(!Q)return;let p=$('#jpLvP');
+function fs43(on){const Q=$('#qd');if(!Q)return;let x=Q.querySelector('.fs43-x');
+  if(!x){x=document.createElement('button');x.type='button';x.className='fs43-x';x.setAttribute('aria-label','Close full screen');x.title='Close (Esc)';x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';x.addEventListener('click',()=>fs43(false));Q.appendChild(x);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&Q.classList.contains('fs43')&&!document.querySelector('dialog[open]')){e.preventDefault();e.stopImmediatePropagation();fs43(false);}},true);}
+  if(on===Q.classList.contains('fs43'))return;Q.classList.toggle('fs43',on);if(on){Q.scrollTop=0;x.focus();}else{const b=$('#stFs');if(b)b.focus();}}
+function jpLive42(on){if(on)fs43(false);const Q=$('#qd');if(!Q)return;let p=$('#jpLvP');
   if(!on){if(!Q.classList.contains('jp-live'))return;Q.classList.remove('jp-live');if(p)p.hidden=true;if(qdQ&&!Q.hidden)sc8Build(qdQ);const b=$('#qdJp [data-jpw]');if(b)b.focus();return;}
   if(!qdQ||!jpCur42(qdQ))return;
   if(!p){p=document.createElement('aside');p.id='jpLvP';p.className='jp-lv-p';p.setAttribute('aria-label','Live journey');Q.appendChild(p);
@@ -3735,7 +3758,7 @@ function openQD(id,push=true){
   $('#qdBack').focus({preventScroll:true});
   cancelAnimationFrame(qdRaf);qdRaf=requestAnimationFrame(qdTick);
 }
-function closeQD(){
+function closeQD(){fs43(false);
   if(!qdId)return;snStop9();qdId=null;cancelAnimationFrame(qdRaf);const el=$('#qd');
   if(reduced)el.hidden=true;else{qdCloseAn=el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:180,easing:'ease-in'});qdCloseAn.onfinish=()=>{qdCloseAn=null;if(!qdId)el.hidden=true;};}
   document.documentElement.classList.remove('qd-open');document.title='Money Quest';
@@ -7658,7 +7681,7 @@ function sc8Build(q){const st=$('#qdStage'),bg=$('#stBg'),sc=$('#stScene'),P=s8P
   let b=$('#stShuf');{const h=$('#j9Hud');if(h&&!(P&&P.s.jr))h.remove();if(!(P&&P.s.jr)){snStop9();snBtn9('');}}if(!P){if(b)b.hidden=true;return;}
   S8.s=P.s;S8.i=P.i;S8.n=P.n;S8.k=qKey(q);{const g=grain9();if(g!=='x')st.style.setProperty('--grain',`url(${g})`);}
   bg.innerHTML=P.s.html?P.s.html(q,S8.d):`<svg class="p8 s8-${P.s.id}" viewBox="0 0 1000 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">${P.s.svg(q,S8.d)}</svg>`;sc.innerHTML='';S8.el=bg.firstElementChild;bg.style.opacity='';
-  if(!b){const w=document.createElement('div');w.className='st-chips';w.id='stChips';st.appendChild(w);const sn=document.createElement('button');sn.type='button';sn.id='stSnd';sn.className='st-snd';sn.hidden=true;sn.addEventListener('click',snToggle9);w.appendChild(sn);const pk=document.createElement('button');pk.type='button';pk.id='stPick';pk.className='st-snd st-pick';pk.setAttribute('aria-label','Choose a train, bus or truck');pk.title='Choose a train, bus or truck';pk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>';pk.addEventListener('click',pk15Open);w.appendChild(pk);b=document.createElement('button');b.type='button';b.id='stShuf';b.className='st-shuf';w.appendChild(b);b.addEventListener('click',s8Shuffle);}
+  if(!b){const w=document.createElement('div');w.className='st-chips';w.id='stChips';st.appendChild(w);const sn=document.createElement('button');sn.type='button';sn.id='stSnd';sn.className='st-snd';sn.hidden=true;sn.addEventListener('click',snToggle9);w.appendChild(sn);{const fb=document.createElement('button');fb.type='button';fb.id='stFs';fb.className='st-snd st-fs';fb.setAttribute('aria-label','Full screen: watch this ride up close');fb.title='Full screen';fb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';fb.addEventListener('click',e=>{e.stopPropagation();fs43(true);});w.appendChild(fb);}const pk=document.createElement('button');pk.type='button';pk.id='stPick';pk.className='st-snd st-pick';pk.setAttribute('aria-label','Choose a train, bus or truck');pk.title='Choose a train, bus or truck';pk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>';pk.addEventListener('click',pk15Open);w.appendChild(pk);b=document.createElement('button');b.type='button';b.id='stShuf';b.className='st-shuf';w.appendChild(b);b.addEventListener('click',s8Shuffle);}
   b.hidden=P.n<2;{const pk=$('#stPick');if(pk)pk.hidden=!(P.n>1&&P.s.jr);}b.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><span>${P.s.name}</span>`;b.setAttribute('aria-label',`Scene: ${P.s.name}. Show another scene`);
   if(P.s.init)P.s.init(q,S8.d);}
 function s8Shuffle(e){e.stopPropagation();if(!S8.s||!qdQ)return;try{localStorage.removeItem('mq:pick:'+S8.k);localStorage.removeItem('mq:pickq:'+qdQ.id);localStorage.setItem('mq:scn:'+qdQ.id,JSON.stringify({d:iso(new Date()),i:(S8.i+1)%S8.n}));}catch(_){}A20.t=0;qdBuild(qdQ);}
