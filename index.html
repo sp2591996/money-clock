@@ -1193,7 +1193,7 @@ html.privacy .hspark-l b{filter:blur(6px)}
 #qd .st-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #qd .st-fg{position:relative;z-index:2;padding:30px 0 28px 30px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-width:0}
 #qd .st-lbl{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.74)}
-#qd .st-cd{display:flex;align-items:baseline;font-size:clamp(42px,5.6vw,64px);font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 2px 24px rgba(0,0,0,.18)}
+#qd .st-cd{display:flex;align-items:baseline;font-size:clamp(42px,5.6vw,64px);font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 2px 24px rgba(0,0,0,.18)}#qd .st-cd>*{flex-shrink:0}
 #qd .od{display:inline-block;height:1em;overflow:hidden;line-height:1}
 #qd .od-s{display:block;transition:transform .75s var(--spring,cubic-bezier(.2,.8,.2,1));will-change:transform}
 #qd .od-s span{display:block;height:1em;line-height:1}
@@ -3051,23 +3051,38 @@ function door46(c,cx,bt,bb,h,dw,o,lit,col,k){const dt=bt+h*.1,db=bb-h*.04,hw=dw/
 /* door state for the frame: open at a station (from 2 s after stopping to 4 s before leaving), how long it has been open, and how full the train is.
    The first station fills an empty train; at the last one everybody gets off and it leaves empty */
 function ds46(){const t=performance.now(),d=Math.min(.1,(t-(J9.dt46||t))/1000);J9.dt46=t;J9.dr45=[];const o=J9.o,X=J9.X42,E=J9.E||{};
-  let tgt=0,ti=0,tl=0,hi=-1;if(E.m==='rail'&&o&&o.halt>=0&&J9.Pf){ti=((o.wt!=null?o.wt:J9.Pf.w)-o.left)*3600;tl=o.left*3600;hi=o.halt;tgt=ti>2&&tl>4?1:0;}
+  let tgt=0,ti=0,tl=0,hi=-1;if((E.m==='rail'||pv47())&&o&&o.halt>=0&&J9.Pf){ti=((o.wt!=null?o.wt:J9.Pf.w)-o.left)*3600;tl=o.left*3600;hi=o.halt;tgt=ti>2&&tl>4?1:0;}
   if(X&&X.tv&&(J9.dd44||0)>.5)tgt=1;J9.ds46=(J9.ds46||0)+(tgt-(J9.ds46||0))*Math.min(1,d*3);
   if(hi<0){J9.h46=-1;J9.t46=0;}else{if(J9.h46!==hi){J9.h46=hi;J9.t46=0;}if(J9.ds46>.9)J9.t46+=d;}
   const n=J9.Rd&&J9.Rd.st?J9.Rd.st.length:0;J9.org46=hi===0;J9.end46=n>1&&hi===n-1;J9.ti46=ti;
   const op=Math.max(4,ti+tl-7.5),g=Math.max(.35,Math.min(1.1,(op-2)/8));J9.g46=g;const T=J9.t46||0;
   J9.oc45=J9.org46?Math.max(0,Math.min(1,(T-.6)/(4.5*g))):J9.end46?1-Math.max(0,Math.min(1,(T-.3)/(4.5*g))):1;}
 /* the queue at every door: people get off first, then the queue boards one at a time (your own door is handled with you in tv43) */
-function q46(c,W,H){const D=J9.dr45,E=J9.E||{};if(E.m!=='rail'||!D||!D.length||!(J9.h46>=0))return;const M=c.getTransform(),u=J9.u,sc=ps43(),ws=1.3*9.77*u*sc,gp=11*u*.95*sc,t=J9.t46||0,g=J9.g46||1,busy=dn45()[1]>.3,org=J9.org46,end=J9.end46,mine=J9.X42&&J9.X42.tv?J9.my46:null,fin=Math.min(1,(J9.ti46||0)/1.5);
-  const P=(px,py,k,wk,al)=>{if(al<=.02)return;c.save();c.globalAlpha=al;person13(c,px,py,u*.95,k,wk);c.restore();};
-  D.forEach(dd=>{const px=(dd.x-M.e)/M.a,hh=dd.h/M.a;if(px<-40||px>W+40)return;if(mine!=null&&Math.abs(px-mine)<hh*.9)return;
-    const y=J9.gy43!=null?J9.gy43:(dd.y-M.f)/M.d+hh*.12,sd=J9.h46*13.7+dd.k*3.1,dir=hs9(sd+.5)<.5?-1:1;
-    const nA=org?0:end?3+Math.floor(hs9(sd)*4):Math.floor(hs9(sd+.3)*(busy?4:3)),nB=end?0:org?3+Math.floor(hs9(sd+.7)*4):Math.floor(hs9(sd+.9)*(busy?5:3));
+function q46(c,W,H){const D=J9.dr45,E=J9.E||{};if(E.m!=='rail'||!D||!D.length||!(J9.h46>=0))return;const M=c.getTransform(),mine=J9.X42&&J9.X42.tv?J9.my46:null;
+  D.forEach(dd=>{const px=(dd.x-M.e)/M.a,hh=dd.h/M.a;if(px<-40||px>W+40)return;if(mine!=null&&Math.abs(px-mine)<hh*.9)return;qd47(c,px,J9.gy43!=null?J9.gy43:(dd.y-M.f)/M.d+hh*.12,hh*.3,dd.k,J9.u*.95);});}
+/* one door's queue at a halt: people get off first, then the queue boards. At least one person gets off or on at every stop along the way.
+   px door x, y where people stand, up how far they step up into the door, k door id, ps person size */
+function qd47(c,px,y,up,k0,ps,fd){const u=J9.u,sc=ps43(),ws=1.3*9.77*u*sc,gp=11*ps*sc,t=J9.t46||0,g=J9.g46||1,busy=dn45()[1]>.3,org=J9.org46,end=J9.end46,fin=Math.min(1,(J9.ti46||0)/1.5),hh=up/.3;
+  const P=(px,py,k,wk,al)=>{if(al<=.02)return;c.save();c.globalAlpha=al;person13(c,px,py,ps,k,wk);c.restore();};const dd={k:k0};
+  {const sd=J9.h46*13.7+dd.k*3.1,dir=fd||(hs9(sd+.5)<.5?-1:1);
+    let nA=org?0:end?3+Math.floor(hs9(sd)*4):Math.floor(hs9(sd+.3)*(busy?4:3)),nB=end?0:org?3+Math.floor(hs9(sd+.7)*4):Math.floor(hs9(sd+.9)*(busy?5:3));if(!org&&!end&&nA+nB<2){nA=Math.max(nA,1);nB=Math.max(nB,1);}
     for(let j=0;j<nA;j++){const a=t-(.3+j*g),k=dd.k*53+j*11+J9.h46*7;if(a<0)continue;
       if(a<.6)P(px,y-(1-a/.6)*hh*.3,k,1,.3+.7*a/.6);else{const ex=px+dir*(a-.6)*ws*(.85+.3*hs9(k)),dist=Math.abs(ex-px);P(ex,y+((j%3)-1)*1.5*u,k,1,1-Math.max(0,Math.min(1,(dist-hh*2)/(hh*2))));}}
     const tB=.3+nA*g+.4,pr=t>0?(t-tB)/g:-1,pp=pr<=0?0:Math.floor(pr)+sst45(pr%1);
     for(let q=nB-1;q>=0;q--){const k=dd.k*41+q*7+J9.h46*5,rel=t>0?q-pp+1:q+1;
-      if(rel>1)P(px-dir*((rel-1)*gp+gp*.7),y,k,pr>0&&pr%1<.7?1:0,fin);else{const f=Math.max(0,(pr-q)/.7);if(f<1)P(px-dir*gp*.7*(1-Math.min(1,f*2)),y-Math.max(0,f*2-1)*hh*.3,k,1,1-Math.max(0,f*2-1)*.85);}}});}
+      if(rel>1)P(px-dir*((rel-1)*gp+gp*.7),y,k,pr>0&&pr%1<.7?1:0,fin);else{const f=Math.max(0,(pr-q)/.7);if(f<1)P(px-dir*gp*.7*(1-Math.min(1,f*2)),y-Math.max(0,f*2-1)*hh*.3,k,1,1-Math.max(0,f*2-1)*.85);}}}}
+/* passenger road vehicles (buses, minibuses, tempos, jeeps) stop to let people on and off; trucks and walkers do not */
+function pv47(){const E=J9.E||{},k=E.sk||E.v||'';return E.m==='road'&&!/truck|tanker|cont|goods|wari|yatri|cycle|car$/.test(k)&&E.v!=='truck';}
+/* v47: the bus's own side of the road at a stop: kerb and paved platform under the bus, a stop pole, and people getting off and on at its door */
+function rp47(c,W,H,bx,by,sc,front){if(!pv47()||!J9.Rd)return;const u=J9.u,lit=1-J9.T.dl,y0=by+2.5*u;if(H-y0<4*u)return;
+  J9.Rd.st.forEach((s,i)=>{const A=X13(bx,s[2]),x0=A-W*.5,x1=A+W*.22;if(x1<-20||x0>W+20)return;
+    if(!front){c.fillStyle=C9('#C9C1AE');c.fillRect(x0,y0,x1-x0,H-y0);c.fillStyle='rgba(0,0,0,.07)';for(let p=x0;p<x1;p+=14*u)c.fillRect(p,y0+3*u,1,H-y0-3*u);
+      for(let p=x0,k=0;p<x1;p+=9*u,k++){c.fillStyle=C9(k%2?'#26262A':'#F2C230');c.fillRect(p,y0,Math.min(9*u,x1-p),2.6*u);}
+      const px=x0+18*u;c.fillStyle='#777';c.fillRect(px-1*u,y0-30*u,2*u,32*u);c.fillStyle='#C0282E';c.beginPath();c.arc(px,y0-33*u,6*u,0,7);c.fill();c.fillStyle='#fff';c.font=`700 ${4.4*u}px 'IBM Plex Sans',sans-serif`;c.textAlign='center';c.fillText('BUS',px,y0-31.4*u);return;}
+    const halted=J9.o&&J9.o.halt===i&&J9.h46===i,py=Math.min(H-1*u,y0+(H-y0)*.75);
+    for(let k=0;k<4;k++){const r=hs9(i*31.7+k*5.3);let qx=x0+30*u+(x1-x0-60*u)*r;if(halted&&Math.abs(qx-(bx+(J9.vdx||0)-28*sc))<40*u)continue;if(qx<-20||qx>W+20)continue;person13(c,qx,py,u*.85,i*70+k,0);}
+    if(halted&&!(J9.X42&&J9.X42.tv))qd47(c,bx+(J9.vdx||0)-28*sc,py,(py-by+24*sc)*.3,i*9+1,u*.85,1);});}
+
 /* you, in the window seat of the window nearest your door */
 function me45(c,u,me,hh){const M=J9.mw45;if(!M||J9.mb45>hh*2.4*M.m.a)return;const sw=M.w/M.n,j=Math.floor((M.n-1)/2),sx=M.x+sw*j,r=Math.min(sw*.24,M.h*.16);if(M.sl){const j=Math.round((M.x+M.w/2-M.ox)/M.bl-.5),bx=M.ox+j*M.bl,ly=M.y+M.h*.5,lh=M.h*.45;c.save();c.setTransform(M.m);c.beginPath();c.rect(M.x,M.y,M.w,M.h);c.clip();c.fillStyle=M.bg;c.fillRect(bx,ly,M.bl,lh);if(M.nt)lie45(c,bx,M.y+M.h*.56,M.bl,M.h*.38,0,0,{col:me.col,sk:'#A66B45'});else sit45(c,bx+M.bl*.5,ly,M.h*.46,Math.min(M.bl*.07,M.h*.09),0,{col:me.col,sk:'#A66B45',f:!!me.f});c.restore();c.save();c.setTransform(M.m);c.beginPath();c.rect(M.x,M.y,M.w,M.h);c.clip();c.strokeStyle=me.col;c.lineWidth=1.2;c.strokeRect(bx+.6,ly+.6,M.bl-1.2,lh-1.2);c.restore();c.save();c.setTransform(M.m);tag44(c,Math.max(M.x,Math.min(M.x+M.w,bx+M.bl/2)),M.y-2*u,u,me);c.restore();return;}
   c.save();c.setTransform(M.m);c.beginPath();c.rect(M.x,M.y,M.w,M.h);c.clip();c.fillStyle=M.bg;c.fillRect(sx,M.y,sw,M.h);c.fillStyle=M.D[2];rr28(c,sx+sw*.12,M.y+M.h*.4,sw*.76,M.h*.7,Math.min(2,sw*.1));c.fill();
@@ -3834,8 +3849,11 @@ function odo(el,str){
     el.querySelectorAll('.od-s').forEach(x=>x.style.transition='none');}
   [...str].forEach((c,i)=>{if(/\d/.test(c))el.children[i].firstChild.style.transform=`translateY(${-c*10}%)`;});
   if(shape(old)!==shape(str)){void el.offsetWidth;el.querySelectorAll('.od-s').forEach(x=>x.style.transition='');}
-  el.dataset.s=str;el.setAttribute('aria-label',str);
+  el.dataset.s=str;el.setAttribute('aria-label',str);if(shape(old)!==shape(str))fit47(el);
 }
+/* v47: the big countdown shrinks to fit its card, whatever the width or the length of the text (e.g. 352d 02:41:13) */
+function fit47(el){if(!el||!el.isConnected)return;el.style.fontSize='';const w=el.clientWidth,sw=el.scrollWidth;el.dataset.fw=w;if(w>0&&sw>w+1)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*w/sw*.97).toFixed(1)+'px';
+  if(!el.ro47&&window.ResizeObserver){el.ro47=new ResizeObserver(()=>{if(+el.dataset.fw!==el.clientWidth)fit47(el);});el.ro47.observe(el);}}
 const cdStr=ms=>{const t=Math.max(0,Math.floor(ms/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),x=t%60,p=v=>String(v).padStart(2,'0');
   return (d?d+'d ':'')+p(h)+':'+p(m)+':'+p(x);};
 
@@ -5634,7 +5652,7 @@ DRAW10.road=function(c,W,H,dt,km,rg,q){J9.tnl41=null;if(BRG[rg]){const sg=rfSeg4
     c.fillStyle='#222';c.font=`700 ${4.6*s}px 'IBM Plex Sans',sans-serif`;c.textAlign='center';c.fillText(last[0].toUpperCase().slice(0,6),x,y-9*s);c.fillText(Math.ceil(rem),x,y-3.5*s);});
   const bx=W*(J9.mob?.6:.68),by=ry+(H-ry)*(foot?.55:.72),sc=u*(v==='truck'||v==='bus'||v==='lux'?1.25:v==='car'?1.3:v==='cycle'?1.5:foot?1.75:1.25);
   if(lit>.25&&!foot&&!J9.done){const bg=c.createLinearGradient(bx,0,bx+W*.35,0);bg.addColorStop(0,`rgba(255,240,190,${.35*lit})`);bg.addColorStop(1,'rgba(255,240,190,0)');c.fillStyle=bg;c.beginPath();c.moveTo(bx+40*sc,by-12*sc);c.lineTo(bx+W*.35,by-30*sc);c.lineTo(bx+W*.35,by+8*sc);c.fill();}
-  if(J9.kf)rd13(c,W,H,ry,hz,bx,sc,0);trf20(c,W,bx,by,sc,lit);const rt41=foot?'':rfAt41(km),rgh=rt41==='kaccha'?1:rt41==='semi'?.45:0,mv=Math.min(1,J9.v/20);const bo=(J9.kf?bump13(bx,sc):0)+(reduced||!rgh?0:(Math.sin(J9.t*17)*.6+Math.sin(J9.t*29.3)*.5)*rgh*mv*1.6*u);J9.ax43=bx;J9.gy43=ry-5*u;J9.do43=-28*sc;tv43(c,W,H,1,dt);c.save();c.translate(J9.vdx||0,bo);const ex=J9.vh?null:ROAD10[J9.E.sk||v](c,bx,by,sc,rt41==='tunnel'||rt41==='uwt'?Math.max(lit,.8):lit);c.restore();if(J9.kf)rd13(c,W,H,ry,hz,bx,sc,1);
+  if(J9.kf)rd13(c,W,H,ry,hz,bx,sc,0);trf20(c,W,bx,by,sc,lit);const rt41=foot?'':rfAt41(km),rgh=rt41==='kaccha'?1:rt41==='semi'?.45:0,mv=Math.min(1,J9.v/20);const bo=(J9.kf?bump13(bx,sc):0)+(reduced||!rgh?0:(Math.sin(J9.t*17)*.6+Math.sin(J9.t*29.3)*.5)*rgh*mv*1.6*u);J9.ax43=bx;J9.gy43=ry-5*u;J9.do43=-28*sc;tv43(c,W,H,1,dt);if(!foot)rp47(c,W,H,bx,by,sc,0);c.save();c.translate(J9.vdx||0,bo);const ex=J9.vh?null:ROAD10[J9.E.sk||v](c,bx,by,sc,rt41==='tunnel'||rt41==='uwt'?Math.max(lit,.8):lit);c.restore();if(!foot)rp47(c,W,H,bx,by,sc,1);if(J9.kf)rd13(c,W,H,ry,hz,bx,sc,1);
   if(ex&&!reduced&&J9.v>1&&Math.random()<.5)J9.P.push({x:ex[0],y:ex[1],vx:-J9.v*.6-20,vy:-8,l:1.2,s:2.4*u});
   if((foot||rt41==='kaccha')&&!reduced&&J9.v>1&&Math.random()<.3)J9.P.push({x:bx-Math.random()*130*u,y:by-2*u,vx:-J9.v*.4,vy:-6,l:1,s:2*u,dust:1});
   J9.P=J9.P.filter(p=>(p.l-=dt)>0);for(const p of J9.P){p.x+=p.vx*dt;p.y+=p.vy*dt;c.fillStyle=p.dust?`rgba(200,170,120,${p.l*.35})`:`rgba(200,200,205,${p.l*.3})`;c.beginPath();c.arc(p.x,p.y,p.s*(2.4-p.l),0,7);c.fill();}
