@@ -1906,6 +1906,7 @@ html.privacy #qd .j9-n b{filter:none}
 /* live window */
 #qd.jp-live{overflow:hidden}
 #qd.jp-live .st-fg{visibility:hidden}
+#qd.jp-live .qd-stage .st-bg::after{display:none}
 @media (min-width:761px){#qd.jp-live .qd-stage.v8:has(.j9-hud){grid-template-rows:minmax(0,1fr) auto}#qd.jp-live .qd-stage.v8:has(.j9-hud) .j9-hud{align-self:end;margin-top:0}}
 #qd.jp-live .qd-stage{position:fixed;top:0;left:0;right:360px;bottom:0;z-index:60;margin:0;border-radius:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;grid-template-rows:min(64dvh,600px) auto}
 #qd.jp-live .qd-stage.v8 .st-scene{min-height:min(64dvh,600px)}
@@ -1928,9 +1929,23 @@ html.privacy #qd .j9-n b{filter:none}
 .jp-lv-l .jp-l.r .jp-ic{background:var(--sage);color:#fff}
 .jp-lv-l .jp-l.w .jp-ic{background:var(--lav-soft);color:var(--lav)}
 .jp-lv-l .jp-w.now{color:var(--ink);font-weight:600;border-left-style:solid;border-left-color:var(--lav)}
+.jp-lv-p{display:flex;flex-direction:column}
+.jp-lv-p .jp-now{order:1;margin:10px 0 4px;padding:12px;border-radius:14px;background:var(--tint)}
+.jp-lv-p #jpLvB{order:2}
+.jp-now-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jp-now-h b{font-size:15px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.jp-now-h .rcr{flex:none;min-height:40px}
+.jp-now>small{display:block;font-size:12.5px;color:var(--muted)}
+.jp-now p{margin:6px 0 8px;font-size:13px;color:var(--ink)}
+.jp-nm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.jp-nm div{padding:6px 8px;border-radius:10px;background:var(--surface-solid);min-width:0}
+.jp-nm b{display:block;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jp-nm small{font-size:11.5px;color:var(--muted)}
+#qd.jp-live .qd-stage .j9-hud{display:none!important}
+@media (min-width:761px){#qd.jp-live .qd-stage{display:block;grid-template-rows:none}#qd.jp-live .qd-stage.v8 .st-bg,#qd.jp-live .qd-stage.v8:has(.j9-hud) .st-bg{background:var(--gnd,#111)}#qd.jp-live .qd-stage.v8:has(.j9-hud) .st-bg canvas.j9,#qd.jp-live .qd-stage.v8 .st-bg canvas.j9{height:100%!important;clip-path:none}}
 .jp-lb{display:block;height:4px;margin-top:6px;border-radius:99px;background:var(--tint);overflow:hidden}
 .jp-lb u{display:block;height:100%;background:var(--sage);text-decoration:none}
-@media (max-width:760px){#qd.jp-live .qd-stage{right:0;bottom:42dvh;grid-template-rows:min(34dvh,300px) auto}#qd.jp-live .qd-stage.v8 .st-scene{min-height:min(34dvh,300px)}#qd.jp-live .qd-stage.v8 .st-bg{background:linear-gradient(180deg,transparent calc(min(34dvh,300px) - 20px),var(--gnd,#111) min(34dvh,300px))}#qd.jp-live .qd-stage.v8:has(.j9-hud) .st-bg canvas.j9,#qd.jp-live .qd-stage.v8 .st-bg canvas.j9{height:min(34dvh,300px)}.jp-lv-p{top:auto;left:0;width:auto;height:42dvh;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0}}
+@media (max-width:760px){#qd.jp-live .qd-stage{right:0;bottom:auto;height:min(40dvh,340px);grid-template-rows:min(40dvh,340px)}#qd.jp-live .qd-stage.v8 .st-scene{min-height:min(40dvh,340px)}#qd.jp-live .qd-stage.v8 .st-bg{background:linear-gradient(180deg,transparent calc(min(40dvh,340px) - 20px),var(--gnd,#111) min(40dvh,340px))}#qd.jp-live .qd-stage.v8:has(.j9-hud) .st-bg canvas.j9,#qd.jp-live .qd-stage.v8 .st-bg canvas.j9{height:min(40dvh,340px)}.jp-lv-p{top:auto;left:0;width:auto;height:calc(100dvh - min(40dvh,340px));border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0}}
 @media (max-width:560px){.jp-2{grid-template-columns:1fr}.jp-ab{grid-template-columns:minmax(0,1fr) auto}.jp-ab .jp-fl:last-child{grid-column:1/-1}.jp-ab .jp-sw{order:0}}
 @media (prefers-reduced-motion:reduce){.jp-bar i{transition:none}}
 </style>
@@ -2829,7 +2844,8 @@ function js42(J,t){const L=J.L;for(let i=0;i<L.length;i++){const g=L[i];
   return {st:'done',i:L.length-1,at:L[L.length-1].z};}
 function jpCur42(q){if(!jpOk42(q))return null;const J=jpGet42(q.id);if(!J)return null;const s=js42(J,Date.now());return {J,s,g:J.L[s.i]};}
 /* the live scene: which ride to show, and where on it */
-function jx42(q,id){const C=jpCur42(q);if(!C||C.g.r!==id)return null;const g=C.g,s=C.s,fr=s.st==='ride'?s.fr:s.st==='done'?1:0;
+const jpOn42=()=>{const Q=$('#qd');return !!Q&&!Q.hidden&&Q.classList.contains('jp-live');};
+function jx42(q,id){if(!jpOn42())return null;const C=jpCur42(q);if(!C||C.g.r!==id)return null;const g=C.g,s=C.s,fr=s.st==='ride'?s.fr:s.st==='done'?1:0;
   return {b:g.b,i0:g.i0,i1:g.i1,fr,km:g.km0+(g.km1-g.km0)*fr,tot:route10(TR10[id]).f.tot,done:s.st==='done',st:s.st,C};}
 function ux42(X){const P=J9.Pf;if(!P)return Math.max(0,Math.min(1,X.km/X.tot));let pb=null,pa=null;
   P.seg.forEach(g=>{if(g.i===X.i0&&pb==null)pb=g.t0;if(g.j===X.i1)pa=g.t0+g.dur;});
@@ -2844,7 +2860,7 @@ function hx42(X,T){const C=X.C,J=C.J,g=C.g,s=C.s,S=(id,v)=>{const e=document.get
   else if(s.st==='done')m=`Arrived at ${J.L[J.L.length-1].z} at ${tm42(J.end)}`;
   if(m)S('j9X',m);}
 const JPS42={};
-function jpRide42(q){const C=jpCur42(q);if(!C)return null;const id=C.g.r,T=TR10[id];if(!T)return null;
+function jpRide42(q){if(!jpOn42())return null;const C=jpCur42(q);if(!C)return null;const id=C.g.r,T=TR10[id];if(!T)return null;
   if(!JPS42[id])JPS42[id]=Object.assign(J10S(id,{n:1,v:route10(T).f.tot/T.rh}),{jp42:1});return {i:0,n:1,s:JPS42[id]};}
 
 /* planning */
@@ -2942,13 +2958,14 @@ function jpStart42(d,i){const P=JPF42.P,f=JPF42.f,o=P&&P.U[i];if(!o||o.fit==='no
   if(qdQ&&qdQ.id===qid){qdBuild(qdQ);jpLive42(true);}else openQD(qid);renderQuests();}
 /* the live window: the quest page's own scene, made full screen, with the journey beside it (below it on phones) */
 function jpLive42(on){const Q=$('#qd');if(!Q)return;let p=$('#jpLvP');
-  if(!on){if(!Q.classList.contains('jp-live'))return;Q.classList.remove('jp-live');if(p)p.hidden=true;const b=$('#qdJp [data-jpw]');if(b)b.focus();return;}
+  if(!on){if(!Q.classList.contains('jp-live'))return;Q.classList.remove('jp-live');if(p)p.hidden=true;if(qdQ&&!Q.hidden)sc8Build(qdQ);const b=$('#qdJp [data-jpw]');if(b)b.focus();return;}
   if(!qdQ||!jpCur42(qdQ))return;
   if(!p){p=document.createElement('aside');p.id='jpLvP';p.className='jp-lv-p';p.setAttribute('aria-label','Live journey');Q.appendChild(p);
-    p.innerHTML='<div class="jp-lv-h"><div class="pk-k">Live journey</div><button type="button" class="pk-x jp-lv-x" aria-label="Close live view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="jpLvB"></div>';
+    p.innerHTML='<div class="jp-lv-h"><div class="pk-k">Live journey</div><button type="button" class="pk-x jp-lv-x" aria-label="Close live view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="jpLvB"></div><section class="jp-now" aria-label="This ride"><div class="jp-now-h"><b id="jpNr"></b><button type="button" class="rcr" id="jpNt">Timetable</button></div><small id="jpNd"></small><p id="jpNx" aria-live="polite"></p><div class="jp-nm"><div><b id="jpNv">0</b><small>km/h</small></div><div><b id="jpNa">0</b><small>km done</small></div><div><b id="jpNb">0</b><small>km left</small></div></div></section>';
+    p.querySelector('#jpNt').addEventListener('click',()=>{try{tt14Open();}catch(_){}});
     p.querySelector('.jp-lv-x').addEventListener('click',()=>jpLive42(false));
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&Q.classList.contains('jp-live')){e.preventDefault();e.stopImmediatePropagation();jpLive42(false);}},true);}
-  p.hidden=false;Q.classList.add('jp-live');p.querySelector('.jp-lv-x').focus();jpLvPaint42();}
+  p.hidden=false;Q.classList.add('jp-live');sc8Build(qdQ);p.querySelector('.jp-lv-x').focus();jpLvPaint42();}
 function jpLvPaint42(){const Q=$('#qd');if(!Q||!Q.classList.contains('jp-live')||!qdQ)return;const C=jpCur42(qdQ);if(!C){jpLive42(false);return;}const J=C.J,s=C.s,now=Date.now(),B=$('#jpLvB');
   const k=J.L.map((g,i)=>i<s.i||(i===s.i&&s.st==='done')?'d':i===s.i?(s.st==='ride'?'r':'w'):'n');
   const D=dl42(qdQ.id,J.L[0].t0),cy=qAt42(qdQ.id,now);
@@ -2956,10 +2973,13 @@ function jpLvPaint42(){const Q=$('#qd');if(!Q||!Q.classList.contains('jp-live')|
     <div class="jp-st"><div><small>${s.st==='done'?'Arrived':'Arrives'}</small><b>${tm42(J.rt?J.L.filter(g=>g.s==='out').pop().t1:J.end)}</b></div><div><small>${J.rt?'Back by':'Journey'}</small><b>${J.rt?tm42(J.end):dur42(J.end-J.L[0].t0)}</b></div><div><small>${esc42(cyN42(cy))} ends</small><b>${tm42(cy.t)}</b></div></div>
     <p class="jp-fit in">${s.st==='done'?`Journey complete. It stays here until ${cyN42(qAt42(qdQ.id,J.end))} ends at ${tm42(J.arc)}, then goes to your recent journeys.`:J.end<=D.c.t?`You will reach ${dur42(D.c.t-J.end)} before ${cyN42(D.c)} ends.`:`Runs on into ${cyN42(D.n)}; you are picked up where the last cycle left you.`}</p>
     <ol class="jp-legs jp-lv-l">${J.L.map((g,i)=>{const T=TR10[g.r],w=i?g.t0-J.L[i-1].t1:0;return `${i?`<li class="jp-w${k[i]==='w'?' now':''}">${g.s==='back'&&J.L[i-1].s==='out'?'Rest':'Change'} at ${esc42(g.a)} · ${dur42(w)}${k[i]==='w'?` · leaves in ${dur42(g.t0-now)}`:''}</li>`:k[0]==='w'?`<li class="jp-w now">Leaves ${esc42(g.a)} in ${dur42(g.t0-now)}</li>`:''}<li class="jp-l ${k[i]}"><span class="jp-ic">${vi41(T)}</span><span><b>${esc42(T.name)}</b><small>${esc42(g.a)} ${tm42(g.t0,J.L[0].t0)} → ${esc42(g.z)} ${tm42(g.t1,J.L[0].t0)}</small>${k[i]==='r'?`<i class="jp-lb"><u style="width:${(s.fr*100).toFixed(1)}%"></u></i>`:''}</span></li>`;}).join('')}</ol>`;
-  if(B.dataset.h!==h){B.dataset.h=h;B.innerHTML=h;}}
+  if(B.dataset.h!==h){B.dataset.h=h;B.innerHTML=h;}jpNow42();}
+function jpNow42(){const H=$('#j9Hud'),t=id=>{const e=document.getElementById(id);return e?e.textContent:'';},S=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==v)e.textContent=v;};if(!H)return;
+  const T=H.querySelector('.j9-t'),R=H.querySelector('.j9-r span');S('jpNr',T?T.textContent:'');S('jpNd',R?R.textContent:'');S('jpNx',t('j9X'));S('jpNv',t('j9V')||'0');S('jpNa',t('j9A'));S('jpNb',t('j9B'));}
+setInterval(()=>{if(jpOn42())jpNow42();},400);
 /* every second: keep the scene on the right ride, file finished journeys when their cycle ends, refresh the card and live view */
 function jpTick42(){try{const now=Date.now();JPQ42.forEach(id=>{const J=jpGet42(id);if(J&&now>=J.arc){jpFile42(id,J,'done');if(qdQ&&qdQ.id===id){jpLive42(false);qdBuild(qdQ);}renderQuests();}});
-  {const Q=$('#qd');if(Q&&Q.hidden&&Q.classList.contains('jp-live'))jpLive42(false);}if(qdQ&&jpOk42(qdQ)&&S8.q&&S8.q.id===qdQ.id){const C=jpCur42(qdQ),want=C&&TR10[C.g.r]?C.g.r:null;if(want&&!(S8.s&&S8.s.jp42&&S8.s.id===want))sc8Build(qdQ);else if(!want&&S8.s&&S8.s.jp42)sc8Build(qdQ);jpPaint42(qdQ);jpLvPaint42();}
+  {const Q=$('#qd');if(Q&&Q.hidden&&Q.classList.contains('jp-live'))jpLive42(false);}if(qdQ&&jpOk42(qdQ)&&S8.q&&S8.q.id===qdQ.id){const C=jpCur42(qdQ),want=jpOn42()&&C&&TR10[C.g.r]?C.g.r:null;if(want&&!(S8.s&&S8.s.jp42&&S8.s.id===want))sc8Build(qdQ);else if(!want&&S8.s&&S8.s.jp42)sc8Build(qdQ);jpPaint42(qdQ);jpLvPaint42();}
   const qv=questView();JPQ42.forEach(id=>{const q=qv.find(x=>x.id===id),el=document.querySelector('#qList [data-q="'+id+'"]');if(!q||!el)return;const h=jpCard42(q),c=el.querySelector('.q-jp');if(!h){if(c)c.remove();}else if(!c)el.insertAdjacentHTML('beforeend',h);else if(c.outerHTML!==h)c.outerHTML=h;});}catch(e){console.error('jp42',e);}}
 setInterval(jpTick42,1000);
 document.addEventListener('click',e=>{const b=e.target.closest('#qdJp [data-jpn],#qdJp [data-jpw],#qdJp [data-jpx],#qdJp [data-jpa],#qdJp [data-jpr]');if(!b||!qdQ)return;const q=qdQ;
