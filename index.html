@@ -6843,7 +6843,7 @@ function mpOpen26(e){if(e)e.stopPropagation();const T=J9.E,R=J9.Rd;if(!T||!R||!m
     if(window.ResizeObserver)new ResizeObserver(()=>{if(d.open&&MP26.v)mpSize26();}).observe(MP26.wrap);}
   MP26.P=mpRoute26(T,R);MP26.R=R;d.querySelector('#mpH').textContent=T.name;{const w=T.m==='road'?(T.v==='car'?'car':'bus'):T.m==='sea'?'ship':T.m==='air'?'plane':'train';d.querySelectorAll('.mp-vw').forEach(e=>e.textContent=w);}d.querySelector('.mp-rt').textContent=`${R.st[0][0]} → ${R.st[R.st.length-1][0]} · ${fD9(R.tot,0)} km`;
   if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','');}MP26.v=null;MP26.follow=0;MP26.mode='route';mpSize26();mpSeg26();mpInfo26();
-  clearInterval(MP26.tm);MP26.tm=setInterval(()=>{if(!J9.E||!(J9.E.intl||J9.E.map)){d.close();return;}if(J9.Rd!==MP26.R){MP26.P=mpRoute26(J9.E,J9.Rd);MP26.R=J9.Rd;}mpInfo26();},1000);
+  clearInterval(MP26.tm);MP26.tm=setInterval(()=>{if(!mp40(J9.E)){d.close();return;}if(J9.Rd!==MP26.R){MP26.P=mpRoute26(J9.E,J9.Rd);MP26.R=J9.Rd;}mpInfo26();},1000);
   cancelAnimationFrame(MP26.raf);MP26.raf=requestAnimationFrame(mpLoop26);}
 function mpBtn26(show){let b=$('#stMap');const w=$('#stChips');if(!b&&w&&show){b=document.createElement('button');b.type='button';b.id='stMap';b.className='st-snd st-map';b.setAttribute('aria-label','Show this route on the world map');b.title='Route map';
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>';b.addEventListener('click',mpOpen26);w.insertBefore(b,w.firstChild.nextSibling);}
