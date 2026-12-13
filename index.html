@@ -2548,6 +2548,11 @@ function workView(now){
   else wk={name:'Workweek starts',created:+fe,t:+at(now,WK_S,7-dow),on:false};
   return [Object.assign(day,{id:'workday',kind:'work',unit:'Workday'}),Object.assign(wk,{id:'workweek',kind:'work',unit:'Workweek'})];
 }
+/* v36: three fixed quests that cannot be edited, deleted or pinned: a calendar day (24 h), a Monday-to-Monday week (168 h)
+   and a 15-day block (360 h, counted in fixed blocks from 1 Jan 2026). They sit right after Workday and Workweek. */
+function fixView(now){const d0=new Date(now);d0.setHours(0,0,0,0);const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+  const ws=add(d0,-((d0.getDay()+6)%7)),dn=Math.round((Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate())-Date.UTC(2026,0,1))/864e5),fs=add(d0,-(((dn%15)+15)%15));
+  return [{id:'fx-day',name:'One day',unit:'Day',created:+d0,t:+add(d0,1)},{id:'fx-week',name:'One week',unit:'Week',created:+ws,t:+add(ws,7)},{id:'fx-15',name:'15 days',unit:'15 days',created:+fs,t:+add(fs,15)}].map(q=>Object.assign(q,{kind:'fix'}));}
 function questView(){
   const now=new Date(),np=nextPayday(now);
   const rec=[{id:'pay',name:'Payday',t:np.getTime(),created:prevMonthSame(np,S.payday).getTime(),kind:'pay'}];
@@ -2558,7 +2563,7 @@ function questView(){
   const be=breakEven(now);
   if(be.state==='red')rec.push({id:'nw',name:'Net worth balanced',t:be.t,created:S.beFrom||+now,kind:'nw'});
   const pin=q=>{const i=S.pins.indexOf(q.id);return i<0?1e9:i;};
-  return workView(now).concat(rec.concat(S.quests).sort((a,b)=>(pin(a)-pin(b))||(!!a.done-!!b.done)||(a.done?b.t-a.t:a.t-b.t)));
+  return workView(now).concat(fixView(now),rec.concat(S.quests).sort((a,b)=>(pin(a)-pin(b))||(!!a.done-!!b.done)||(a.done?b.t-a.t:a.t-b.t)));
 }
 const SEGS=[['y','yrs'],['mo','mos'],['d','days'],['h','hrs'],['mi','min'],['s','sec']];
 function renderQuests(){
@@ -2567,7 +2572,7 @@ function renderQuests(){
     <div class="quest ${q.kind||''} ${q.kind==='work'&&!q.on?'off':''} ${q.done?'done':''} ${S.pins.includes(q.id)?'pinned':''}" data-q="${q.id}" data-t="${q.t}">
       <div class="q-top"><button class="q-name q-open" data-openq="${q.id}" aria-label="Open details: ${esc(q.name)}">${esc(q.name)}</button>
         <span class="q-badge">${qBadge(q)}</span>
-        ${q.kind==='work'?'':`<button class="pin" data-pinq="${q.id}" aria-pressed="${S.pins.includes(q.id)}" aria-label="${S.pins.includes(q.id)?'Unpin':'Pin to top'}: ${esc(q.name)}" title="${S.pins.includes(q.id)?'Unpin':'Pin to top'}">${icon('pin')}</button>`}
+        ${q.kind==='work'||q.kind==='fix'?'':`<button class="pin" data-pinq="${q.id}" aria-pressed="${S.pins.includes(q.id)}" aria-label="${S.pins.includes(q.id)?'Unpin':'Pin to top'}: ${esc(q.name)}" title="${S.pins.includes(q.id)?'Unpin':'Pin to top'}">${icon('pin')}</button>`}
         ${q.kind?'':`<button class="del edit" data-editq="${q.id}" aria-label="Edit quest: ${esc(q.name)}" title="Edit">${icon('pencil')}</button><button class="del" data-delq="${q.id}" aria-label="Delete quest: ${esc(q.name)}" title="Delete">${icon('trash')}</button>`}</div>
       <div class="q-cd">${SEGS.map(([k,l])=>`<div class="seg" data-seg="${k}"><b>0</b><small>${l}</small></div>`).join('')}</div>
       <div class="q-abs" aria-label="Total time"></div>
@@ -2603,7 +2608,7 @@ function tickQuests(full){
     if(!el){renderQuests();return;}
     if(q.kind==='due'&&q.t<=now){q.l.ack=true;save();onDue(q.l);projDirty=true;renderLiabs();renderQuests();return;}
     if(q.kind&&q.kind!=='due'&&Number(el.dataset.t)!==q.t){
-      if(Number(el.dataset.t)<=now)q.kind==='pay'?onPayday():q.kind==='work'?onWork(q):onEmi(q.l);
+      if(Number(el.dataset.t)<=now)q.kind==='pay'?onPayday():q.kind==='work'?onWork(q):q.kind==='fix'?0:onEmi(q.l);
       projDirty=true;renderLiabs();renderQuests();return;
     }
     const target=new Date(q.t);
@@ -3083,7 +3088,7 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#in
 
 /* ================= quest detail ================= */
 const QD_UNITS=[['mo','Months',30.436875*DAY,4],['w','Weeks',7*DAY,4],['d','Days',DAY,4],['h','Hours',36e5,2],['mi','Minutes',6e4,2],['s','Seconds',1e3,0]];
-function qBadge(q){return q.kind==='work'?(q.on?q.unit:'Off'):q.kind==='pay'?'Payday':q.kind==='emi'?'EMI':q.kind==='due'?'Payment':q.kind==='nw'?'Goal':q.done?'Cleared':'Quest';}
+function qBadge(q){return q.kind==='fix'?q.unit:q.kind==='work'?(q.on?q.unit:'Off'):q.kind==='pay'?'Payday':q.kind==='emi'?'EMI':q.kind==='due'?'Payment':q.kind==='nw'?'Goal':q.done?'Cleared':'Quest';}
 const fDT=t=>new Date(t).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 let qdIntro=0,qdMile=null,qdSrc=null,qdCloseAn=null,qdId=null,qdQ=null,qdQAt=0,qdRaf=0,qdSec=-1,qdRet=null,qdK='',qdUAt=0;
 const qdFind=id=>questView().find(x=>x.id===id);
@@ -3095,7 +3100,7 @@ document.documentElement.style.setProperty('--spring',SPRING);
 $('#qdUnits').innerHTML=QD_UNITS.map(([k,l])=>`<tr><th scope="row">${l}</th><td id="uP-${k}"></td><td id="uL-${k}"></td></tr>`).join('');
 /* short moment: weekday + time when close, else a date */
 const fE=t=>Math.abs(t-Date.now())<6*DAY?new Date(t).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'}).replace(',',''):new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-const qKey=q=>q.kind==='work'?(q.unit==='Workday'?'day':'week'):q.kind||'quest';
+const qKey=q=>q.kind==='work'?(q.unit==='Workday'?'day':'week'):q.kind==='fix'?'quest':q.kind||'quest';
 
 /* odometer: each digit is a rolling strip */
 function odo(el,str){
@@ -6729,7 +6734,7 @@ function pk15Dur(h){const m=Math.round(h*60);if(m>=1440){const H=Math.round(m/60
    Favourites belong to one quest and are cleared when it ends; repeating quests (Workday, Workweek, Payday, EMIs) keep theirs. */
 const RGN20={kashmir:'North India',punjab:'North India',plains:'North and Central India',east:'East and Northeast',south:'South India',kerala:'South India',cape:'South India',desert:'Gujarat and Rajasthan',coast:'Konkan, Goa and the coast',deccan:'Maharashtra and the Deccan',hills:'Hill routes'};
 function reg20(T){if(T.m!=='rail'||!RT10[T.r])return '';if(T.r==='bharat')return 'All India';const R=RT10[T.r],st=R.st,rg=(R.rg||[]).map(r=>r[1]).filter(t=>t!=='city');if(!rg.length)return '';const home=/^(mumbai|pune|thane|kalyan|lokmanya|ltt|csmt|dadar|bandra|panvel|chhatrapati shivaji)/i.test(st[0][0]);return RGN20[home?rg[rg.length-1]:rg[0]]||'';}
-const REP20={work:1,pay:1,emi:1};
+const REP20={work:1,pay:1,emi:1,fix:1};
 function fav20Get(q){try{return JSON.parse(localStorage.getItem('mq:fav:'+q.id)||'[]');}catch(e){return [];}}
 function fav20Set(q,a){try{if(a.length)localStorage.setItem('mq:fav:'+q.id,JSON.stringify(a));else localStorage.removeItem('mq:fav:'+q.id);}catch(e){}}
 function fav20Prune(){try{const Q=questView(),now=Date.now();Object.keys(localStorage).forEach(k=>{const m=/^mq:(fav|pickq|scn):(.+)$/.exec(k);if(!m)return;const q=Q.find(x=>String(x.id)===m[2]);if(m[1]==='scn'&&!q)return;if(!q||(!REP20[q.kind]&&(q.done||now>=q.t)))localStorage.removeItem(k);});}catch(e){}}
