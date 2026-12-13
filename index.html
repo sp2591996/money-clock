@@ -1724,6 +1724,7 @@ dialog.nt33{width:min(560px,calc(100vw - 24px))}.nt33 .tt-b{overflow-y:auto;max-
 .nt33 .nt-i.old>span{cursor:default;background:var(--raise);flex-direction:column;gap:0}.nt33 .nt-a{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .nt33 .nt-a summary{min-height:40px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700}.nt33 .nt-a summary i{font-style:normal;color:var(--muted);font-weight:600}
 .nt33 .nt-clr{margin-top:10px;min-height:36px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--raise);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.st-bell{display:inline-grid}.st-bell[hidden]{display:none}.st-bell svg{width:16px;height:16px}.st-bell b{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#E5484D;color:#fff;font:700 10px/17px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px rgba(10,12,30,.6)}.st-bell b[hidden]{display:none}.nt33 .nt-i strong{margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--sky);color:var(--on-accent);font-size:11px;font-weight:600}
 .tt14 .tt-tb{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tt14 .tt-tb button,.tt14 .tt-more button,.tt14 .tt-tg{min-height:36px;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface-solid);color:var(--ink);font:600 13px/1.2 var(--body);cursor:pointer}
 .tt14 .tt-tb button[aria-pressed=true]{background:var(--lav-soft);border-color:var(--lav)}
@@ -6804,41 +6805,54 @@ Object.assign(RRG10,{rpunjab:'punjab',rkashmir:'kashmir',rpass:'pass',rleh:'leh'
 {const n={rcity:'City',rplains:'Plains',rpunjab:'Punjab farmland',rghat:'Ghat road',rcoast:'Coast road',rdesert:'Desert',rdeccan:'Deccan plateau',rsouth:'South Indian plains',rtemple:'Temple town',rforest:'Forest',rnarmada:'Narmada valley',
   rkashmir:'Kashmir valley',rpass:'Mountain pass',rleh:'Ladakh high desert',rlahaul:'Lahaul valley',rkerala:'Kerala backwaters'};Object.keys(n).forEach(k=>{if(!TN30[k])TN30[k]=n[k];});}
 
-/* v33: station alerts for international and Bharat Parikrama rides. The bell lists every station any running quest reaches in the next 15 minutes,
-   the stop it is halted at, and one it just left; 5 minutes after departure an alert moves to the archive. */
-const NT33={el:null,P:{},on:[],seen:null,arch:null,last:''};
+/* v34: station alerts for international and Bharat Parikrama rides. For every quest, the bell watches every such ride the quest can run
+   (everything its ride list offers), not only the one on screen. An alert shows 15 minutes before a station, while the ride is halted there,
+   and for 5 minutes after it leaves; then it moves to the archive. The bell in a quest shows that quest's rides; the bell at the top shows all quests.
+   Tap an alert to watch that ride. */
+const NT33={el:null,P:{},L:{},on:[],seen:null,arch:null,any:{},fq:null};
 function nt33Load(){if(NT33.seen)return;try{NT33.seen=JSON.parse(localStorage.getItem('mq:ntf:seen')||'{}');NT33.arch=JSON.parse(localStorage.getItem('mq:ntf:arch')||'[]');}catch(e){NT33.seen={};NT33.arch=[];}}
-function nt33Save(){try{localStorage.setItem('mq:ntf:seen',JSON.stringify(NT33.seen));localStorage.setItem('mq:ntf:arch',JSON.stringify(NT33.arch.slice(0,50)));}catch(e){}}
-function nt33Ride(q,s,now){const T=TR10[s.id];if(!T||!(T.intl||T.map)||!s.pp||qKey(q)==='nw'||q.done||now>=q.t||now<q.created)return [];
+function nt33Save(){try{localStorage.setItem('mq:ntf:seen',JSON.stringify(NT33.seen));localStorage.setItem('mq:ntf:arch',JSON.stringify(NT33.arch.slice(0,200)));}catch(e){}}
+const nt33Ok=T=>!!T&&!!(T.intl||T.map);
+/* the rides a quest can run (same list as its picker), kept for a minute */
+function nt33List(q,now){const ck=q.id+'|'+q.created+'|'+q.t,c=NT33.L[q.id];if(c&&c.ck===ck&&now-c.at<60000)return c.L;
+  let L=[];try{const f=SC8[qKey(q)];L=typeof f==='function'?f(q).filter(s=>s&&s.pp&&nt33Ok(TR10[s.id])):[];}catch(e){L=[];}NT33.L[q.id]={ck,at:now,L};return L;}
+function nt33Ride(q,s,now,cur){const T=TR10[s.id];if(!nt33Ok(T)||!s.pp)return [];
   const n=s.pp.n,Lh=Math.max(.25,(q.t-q.created)/36e5)/n,LhMs=Lh*36e5,lap=Math.min(n-1,Math.floor((now-q.created)/LhMs)),base=q.created+lap*LhMs,RR=route10(T),rev=T.lp==='shuttle'&&lap%2,R=rev?RR.b:RR.f;
   const ck=s.id+'|'+(rev?'b':'f')+'|'+Lh.toFixed(5);let P=NT33.P[ck];if(P===undefined){try{P=prof12(T,R,Lh);}catch(e){P=null;}NT33.P[ck]=P;}
   const rows=R.st.map(x=>({nm:x[0],km:x[2],arr:null,dep:null}));
   if(P)P.seg.forEach(g=>{rows[g.i].dep=base+g.t0*36e5;rows[g.j].arr=base+(g.t0+g.dur)*36e5;});else rows.forEach((r,i)=>{const t=base+r.km/R.tot*LhMs;if(i)r.arr=t;if(i<rows.length-1)r.dep=t;});
   const out=[],M=6e4;rows.forEach((r,i)=>{const a=r.arr!=null?r.arr:r.dep,d=r.dep!=null?r.dep:r.arr;if(a==null)return;if(a-now>15*M||now>=d+5*M)return;
-    const ty=now<a?'soon':now<d?'halt':'left',last=i===rows.length-1;
-    out.push({k:q.id+'|'+s.id+'|'+lap+'|'+i,q:q.id,qn:q.name,rn:T.name,m:T.m,st:r.nm,ty,a,d,last,lap:lap+1,n});});
+    out.push({k:q.id+'|'+s.id+'|'+lap+'|'+i,q:q.id,qn:q.name,r:s.id,rn:T.name,m:T.m,st:r.nm,ty:now<a?'soon':now<d?'halt':'left',a,d,last:i===rows.length-1,lap:lap+1,n,cur});});
   return out;}
-function nt33Calc(){nt33Load();const now=Date.now(),A=[];let any=false;
-  try{const m=asg20();for(const q of questView()){const a=m[q.id];if(!a)continue;const s=a.L[a.i],T=s&&TR10[s.id];if(!T||!(T.intl||T.map))continue;if(!(q.done||now>=q.t))any=true;A.push(...nt33Ride(q,s,now));}}catch(e){}
-  const live=new Set(A.map(x=>x.k));A.forEach(x=>{NT33.seen[x.k]={st:x.st,qn:x.qn,rn:x.rn,d:x.d,last:x.last};});
-  Object.keys(NT33.seen).forEach(k=>{if(live.has(k))return;const o=NT33.seen[k];if(o.d&&now>=o.d)NT33.arch.unshift({k,st:o.st,qn:o.qn,rn:o.rn,t:o.d||now,last:o.last});delete NT33.seen[k];});
+function nt33Calc(){nt33Load();const now=Date.now(),A=[],any={};
+  try{const m=asg20();for(const q of questView()){if(qKey(q)==='nw'||q.done||now>=q.t||now<q.created)continue;const L=nt33List(q,now);if(!L.length)continue;any[q.id]=L.length;
+    const a=m[q.id],cid=a&&a.L[a.i]?a.L[a.i].id:'';L.forEach(s=>A.push(...nt33Ride(q,s,now,s.id===cid)));}}catch(e){}
+  const live=new Set(A.map(x=>x.k));A.forEach(x=>{NT33.seen[x.k]={q:x.q,st:x.st,qn:x.qn,rn:x.rn,d:x.d,last:x.last};});
+  Object.keys(NT33.seen).forEach(k=>{if(live.has(k))return;const o=NT33.seen[k];if(o.d&&now>=o.d&&!NT33.arch.some(z=>z.k===k))NT33.arch.unshift({k,q:o.q,st:o.st,qn:o.qn,rn:o.rn,t:o.d,last:o.last});delete NT33.seen[k];});
   A.sort((x,y)=>x.a-y.a);NT33.on=A;NT33.any=any;nt33Save();return A;}
 function nt33Tm(t){return new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
 function nt33Txt(x,now){const mn=v=>{const m=Math.max(0,Math.round(v/6e4));return m<1?'under a minute':m+' min';};
   return x.ty==='soon'?`${x.last?'Arrives at the end of the line, ':'Arriving at '}<b>${x.st}</b> in ${mn(x.a-now)} <span>· ${nt33Tm(x.a)}</span>`:x.ty==='halt'?`Halted at <b>${x.st}</b> · departs in ${mn(x.d-now)} <span>· ${nt33Tm(x.d)}</span>`:`${x.last?'Reached':'Left'} <b>${x.st}</b> ${mn(now-x.d)} ago`;}
-function nt33Html(){const now=Date.now(),A=NT33.on,ar=NT33.arch,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const act=A.length?`<ul class="nt-l">${A.map(x=>`<li class="nt-i ${x.ty}"><button type="button" data-q="${esc(x.q)}"><i aria-hidden="true"></i><span><em>${esc(x.qn)} · ${esc(x.rn)}${x.n>1?` · ${x.m==='road'?'trip':'lap'} ${x.lap} of ${x.n}`:''}</em><span class="nt-t">${nt33Txt(x,now)}</span></span></button></li>`).join('')}</ul>`
-    :`<p class="nt-e">${NT33.any?'No stations in the next 15 minutes.':'No international or Bharat Parikrama ride is running. Pick one in a quest to get station alerts.'}</p>`;
-  const arc=ar.length?`<details class="nt-a"><summary>Archived <i>${ar.length}</i></summary><ul class="nt-l">${ar.map(x=>`<li class="nt-i old"><span><em>${esc(x.qn)} · ${esc(x.rn)}</em><span class="nt-t">${x.last?'Reached':'Passed'} <b>${esc(x.st)}</b> <span>· ${new Date(x.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></span></span></li>`).join('')}</ul><button type="button" class="nt-clr">Clear archive</button></details>`:'';
-  return `<button class="tt-x" type="button" aria-label="Close alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt-b"><div class="tt-k">Station alerts</div><h2 id="ntH">${A.length?A.length+' active':'Nothing due'}</h2><p class="nt-s">International and Bharat Parikrama rides on all your quests. Alerts show 15 minutes before a station and move to the archive 5 minutes after departure.</p><div class="nt-live" aria-live="polite">${act}</div>${arc}</div>`;}
-function nt33Draw(){const b=$('#ntBell');const A=NT33.on,c=A.length;if(b){b.hidden=!(NT33.any||c||NT33.arch.length);const bd=b.querySelector('b');bd.textContent=c>9?'9+':String(c);bd.hidden=!c;b.classList.toggle('on',!!c);
-    b.setAttribute('aria-label',c?`Station alerts, ${c} active`:'Station alerts');}
+function nt33Html(){const now=Date.now(),fq=NT33.fq,A=NT33.on.filter(x=>!fq||x.q===fq),ar=NT33.arch.filter(x=>!fq||x.q===fq),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const nR=fq?NT33.any[fq]||0:Object.values(NT33.any).reduce((a,b)=>a+b,0),nQ=fq?1:Object.keys(NT33.any).length,qn=fq?((NT33.on.find(x=>x.q===fq)||NT33.arch.find(x=>x.q===fq)||{}).qn||(qdQ&&qdQ.id===fq?qdQ.name:'')):'';
+  const act=A.length?`<ul class="nt-l">${A.map(x=>`<li class="nt-i ${x.ty}"><button type="button" data-q="${esc(x.q)}" data-r="${esc(x.r)}" aria-label="${x.cur?'Watching':'Watch'} ${esc(x.rn)}${fq?'':' on '+esc(x.qn)}"><i aria-hidden="true"></i><span><em>${fq?'':esc(x.qn)+' · '}${esc(x.rn)}${x.n>1?` · ${x.m==='road'?'trip':'lap'} ${x.lap} of ${x.n}`:''}${x.cur?' <strong>Watching</strong>':''}</em><span class="nt-t">${nt33Txt(x,now)}</span></span></button></li>`).join('')}</ul>`
+    :`<p class="nt-e">${nR?'No stations in the next 15 minutes on any of these rides.':fq?'This quest has no international or Bharat Parikrama ride it can run.':'None of your quests can run an international or Bharat Parikrama ride right now.'}</p>`;
+  const AR=ar.slice(0,40),arc=ar.length?`<details class="nt-a"><summary>Archived <i>${ar.length}</i></summary>${ar.length>AR.length?`<p class="nt-s">Latest ${AR.length} shown.</p>`:''}<ul class="nt-l">${AR.map(x=>`<li class="nt-i old"><span><em>${fq?'':esc(x.qn)+' · '}${esc(x.rn)}</em><span class="nt-t">${x.last?'Reached':'Passed'} <b>${esc(x.st)}</b> <span>· ${new Date(x.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></span></span></li>`).join('')}</ul><button type="button" class="nt-clr">Clear archive</button></details>`:'';
+  const sub=nR?`Watching ${nR} international and Bharat Parikrama ${nR===1?'ride':'rides'}${fq?(qn?' this quest can run':''):` across ${nQ} ${nQ===1?'quest':'quests'}`}, whichever one is on screen. Alerts show 15 minutes before a station and move to the archive 5 minutes after departure. Tap one to watch that ride.`:'';
+  return `<button class="tt-x" type="button" aria-label="Close alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt-b"><div class="tt-k">Station alerts${fq&&qn?' · '+esc(qn):''}</div><h2 id="ntH">${A.length?A.length+' active':'Nothing due'}</h2>${sub?`<p class="nt-s">${sub}</p>`:''}<div class="nt-live" aria-live="polite">${act}</div>${arc}</div>`;}
+function nt33Badge(b,c,show){if(!b)return;b.hidden=!show;const bd=b.querySelector('b');bd.textContent=c>9?'9+':String(c);bd.hidden=!c;b.classList.toggle('on',!!c);b.setAttribute('aria-label',c?`Station alerts, ${c} active`:'Station alerts');}
+function nt33Draw(){const A=NT33.on;nt33Badge($('#ntBell'),A.length,!!(Object.keys(NT33.any).length||A.length||NT33.arch.length));
+  {const w=$('#stChips');let b=$('#ntQBell');const qid=qdQ&&qdQ.id;if(!b&&w){b=document.createElement('button');b.type='button';b.id='ntQBell';b.className='st-snd st-bell';b.title='Station alerts for this quest';b.hidden=true;
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg><b hidden>0</b>';b.addEventListener('click',ev=>{ev.stopPropagation();if(qdQ)nt33Open(qdQ.id);});w.insertBefore(b,w.firstChild);}
+    if(b){const c=qid?A.filter(x=>x.q===qid).length:0;nt33Badge(b,c,!!(qid&&(NT33.any[qid]||NT33.arch.some(x=>x.q===qid))));}}
   const d=NT33.el;if(d&&d.open){const op=!!d.querySelector('.nt-a[open]'),sc=d.querySelector('.tt-b').scrollTop;d.innerHTML=nt33Html();if(op){const a=d.querySelector('.nt-a');if(a)a.open=true;}d.querySelector('.tt-b').scrollTop=sc;}}
-function nt33Open(){let d=NT33.el;if(!d){d=document.createElement('dialog');d.className='tt14 nt33';d.setAttribute('aria-labelledby','ntH');document.body.appendChild(d);NT33.el=d;
-    d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('.tt-x')){d.close();return;}if(ev.target.closest('.nt-clr')){NT33.arch=[];nt33Save();nt33Draw();return;}
-      const qb=ev.target.closest('[data-q]');if(qb){d.close();if(qdFind(qb.dataset.q))openQD(qb.dataset.q);}});}
-  nt33Calc();d.innerHTML=nt33Html();d.showModal();}
-{const t=$('#hideBtn');if(t){const b=document.createElement('button');b.className='icon-btn nt-bell';b.id='ntBell';b.type='button';b.hidden=true;b.title='Station alerts';b.innerHTML='<svg class="i"><use href="#i-bell"/></svg><b hidden>0</b>';b.addEventListener('click',nt33Open);t.parentNode.insertBefore(b,t);}
+function nt33Open(fq){let d=NT33.el;if(!d){d=document.createElement('dialog');d.className='tt14 nt33';d.setAttribute('aria-labelledby','ntH');document.body.appendChild(d);NT33.el=d;
+    d.addEventListener('click',ev=>{if(ev.target===d||ev.target.closest('.tt-x')){d.close();return;}
+      if(ev.target.closest('.nt-clr')){const f=NT33.fq;NT33.arch=f?NT33.arch.filter(x=>x.q!==f):[];nt33Save();nt33Draw();return;}
+      const qb=ev.target.closest('[data-q]');if(!qb)return;const q=qb.dataset.q,r=qb.dataset.r;d.close();
+      try{localStorage.setItem('mq:pickq:'+q,r);}catch(_){}A20.t=0;if(qdQ&&qdQ.id===q)qdBuild(qdQ);else if(qdFind(q))openQD(q);setTimeout(()=>{try{nt33Calc();nt33Draw();}catch(e){}},300);});}
+  NT33.fq=typeof fq==='string'?fq:null;nt33Calc();d.innerHTML=nt33Html();d.showModal();}
+{const t=$('#hideBtn');if(t){const b=document.createElement('button');b.className='icon-btn nt-bell';b.id='ntBell';b.type='button';b.hidden=true;b.title='Station alerts, all quests';b.innerHTML='<svg class="i"><use href="#i-bell"/></svg><b hidden>0</b>';b.addEventListener('click',()=>nt33Open(null));t.parentNode.insertBefore(b,t);}
   const tk=()=>{try{nt33Calc();nt33Draw();}catch(e){}};setTimeout(tk,1500);setInterval(tk,15000);}
 fetchFx();setInterval(fetchFx,3600e3);
 })();
