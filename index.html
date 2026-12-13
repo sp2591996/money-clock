@@ -6231,7 +6231,7 @@ function bpos20(B,t){const P=B.P;let lo=0,hi=P.length-1;while(lo<hi){const m=(lo
   return {s:p.s0+p.v0*x+.5*p.a*x*x,v:Math.max(0,p.v0+p.a*x),ph:p.tr==='acc'?'acc':p.tr==='dec'?'dec':'run',tr:p.tr,rem:p.tr==='sig'?(p.dur-x)*3600:-1};}
 /* traffic around the bus while it is in slow traffic: a queue ahead (it creeps, then pulls away) and vehicles behind */
 const TQ20=[['car',60],['auto',40],['scoot',28],['truck',92],['car',60],['tempo',52]];
-function trf20(c,W,bx,by,sc,lit){const P=J9.Pf,o=J9.o;if(!P||!P.jm20||!o||o.t20==null||!J9.ppk)return;const t=o.t20,hr=3600,half=(J9.E.v==='lux'?58:55)*sc;
+function trf20(c,W,bx,by,sc,lit){const P=J9.Pf,o=J9.o;if(!P||!P.jm20||!o||o.t20==null||!J9.ppk)return;const t=o.t20,hr=3600,half=(J9.E.sk==='gt'?92:J9.E.v==='lux'?58:55)*sc;
   P.jm20.forEach(e=>{if(t<e.tB-60/hr||t>e.tJ1+30/hr)return;const nA=e.city?3:2,nB=e.city?2:1;let off=half;
     const one=(ty,L,km,k)=>{const x=bx+(km-J9.km)*J9.ppk;if(x<-120*sc||x>W+120*sc)return;veh20(c,ty,x,by,sc,lit,k);};
     for(let n=0;n<nA;n++){const q=TQ20[Math.floor(hs9(e.n*1.3+n*7.1)*TQ20.length)],L=q[1]*sc,g=(9+6*hs9(e.n+n))*sc;off+=g+L/2;const G=off/J9.ppk;off+=L/2;
