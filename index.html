@@ -1926,6 +1926,20 @@ html.privacy #qd .j9-n b{filter:none}
 .fs43-x svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
 .fs43-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #qd.fs43 .fs43-x{display:grid}
+/* v49: presentation (desktop): the quest's live card fills the whole screen, scaled evenly like a slide */
+#qd.pr49{overflow:hidden;background:#04050B}
+#qd.pr49 .qd-top,#qd.pr49 .qd-wrap>:not(.qd-stage),#qd.pr49 #stFx,#qd.pr49 .fs43-x{display:none!important}
+#qd.pr49 .qd-wrap{position:fixed;inset:0;z-index:60;max-width:none;width:auto;margin:0;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#04050B}
+#qd.pr49 .qd-stage{flex:none;width:var(--pw49,1180px);zoom:var(--pz49,1);margin:0;border-radius:0;box-shadow:none;cursor:default}
+.fs49-m{position:fixed;z-index:90;width:300px;padding:6px;border-radius:14px;background:#141A2A;color:#fff;box-shadow:0 14px 36px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.12);animation:fs49in .16s ease-out both}
+@keyframes fs49in{from{opacity:0;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.fs49-m{animation:none}}
+.fs49-m button{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fs49-m button:hover,.fs49-m button:focus-visible{background:rgba(255,255,255,.1);outline:none}
+.fs49-m button:focus-visible{box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.fs49-m svg{flex:none;width:20px;height:20px;margin-top:1px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fs49-m b{display:block;font-size:14px;font-weight:600}
+.fs49-m small{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:rgba(255,255,255,.7)}
 @media (min-width:761px){#qd.fs43{overflow:hidden;display:flex;flex-direction:column}#qd.fs43 .qd-top{position:relative;flex:none;width:var(--fsw);margin-left:auto;padding-left:12px;padding-right:12px;box-sizing:border-box}#qd.fs43 .qd-wrap{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}#qd.fs43 .qd-wrap>*{flex-shrink:0}
 #qd.fs43 .qd-top{gap:8px}#qd.fs43 .qd-back span,#qd.fs43 .qd-title .q-badge{display:none}#qd.fs43 .qd-back{padding:6px 10px;min-width:44px;justify-content:center}
 #qd.fs43 .qd-title{flex:1 1 0}#qd.fs43 .qd-title h1{font-size:15.5px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}#qd.fs43 .qd-nav{gap:2px;margin-left:0}
@@ -3285,6 +3299,32 @@ function jpStart42(d,i){const P=JPF42.P,f=JPF42.f,o=P&&P.U[i];if(!o||o.fit==='no
   const J={v:44,a:{n:N.lab[f.a]},z:{n:N.lab[f.z]},rt:f.rt,rx:f.rx,rb:f.rb,so:f.so,L:o.all.map(g=>({s:g.s,r:g.r,b:g.b,i0:g.i0,i1:g.i1,km0:g.km0,km1:g.km1,a:g.a,z:g.z,t0:g.t0,t1:g.t1,ts:g.ts,tl:g.tl,k:g.k,n:g.n})),end:o.end,made:Date.now(),me:ME43()};
   J.arc=qAt42(qid,J.end).t;const old=jpGet42(qid);if(old)jpFile42(qid,old,'replaced');jpPut42(qid,J);d.close();A20.t=0;
   if(qdQ&&qdQ.id===qid){qdBuild(qdQ);jpLive42(true);}else openQD(qid);renderQuests();}
+/* v49: on desktop the full-screen button offers two modes: the scene close-up (fs43) or a presentation of the whole card (pr49) */
+const FS49=()=>matchMedia('(min-width:761px) and (hover:hover) and (pointer:fine)').matches;
+function fsMenu49(b){if(document.getElementById('fs49m')){fsMx49();return;}
+  const m=document.createElement('div');m.id='fs49m';m.className='fs49-m';m.setAttribute('role','menu');m.setAttribute('aria-label','Full screen options');
+  m.innerHTML='<button type="button" role="menuitem" data-fs="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="14" rx="1.5"/><path d="M18 6h3M18 10h3M18 14h3M18 18h3"/></svg><span><b>Scene close-up</b><small>The ride fills the screen, quest details on the side</small></span></button>'
+   +'<button type="button" role="menuitem" data-fs="2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg><span><b>Presentation</b><small>This whole card fills the screen, like a slideshow. Esc to exit</small></span></button>';
+  document.body.appendChild(m);const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+8)+'px';m.style.left=Math.round(Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.left)))+'px';
+  b.setAttribute('aria-haspopup','menu');b.setAttribute('aria-expanded','true');
+  m.addEventListener('click',e=>{const t=e.target.closest('[data-fs]');if(!t)return;fsMx49();if(t.dataset.fs==='1')fs43(true);else pr49(true);});
+  m.addEventListener('keydown',e=>{const B=[...m.querySelectorAll('button')],i=B.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();B[(i+(e.key==='ArrowDown'?1:B.length-1)+B.length)%B.length].focus();}else if(e.key==='Tab')fsMx49();});
+  setTimeout(()=>document.addEventListener('pointerdown',fsOut49,true));m.querySelector('button').focus();}
+function fsOut49(e){const m=document.getElementById('fs49m');if(m&&!m.contains(e.target)&&!e.target.closest('#stFs'))fsMx49();}
+function fsMx49(){const m=document.getElementById('fs49m');if(m)m.remove();document.removeEventListener('pointerdown',fsOut49,true);const b=$('#stFs');if(b)b.setAttribute('aria-expanded','false');}
+function pz49(){const Q=$('#qd'),S=$('#qdStage');if(!Q||!S||!Q.classList.contains('pr49'))return;Q.style.setProperty('--pz49','1');
+  const w=parseFloat(Q.style.getPropertyValue('--pw49'))||1180,h=S.offsetHeight||660,z=Math.max(.5,Math.min(innerWidth/w,innerHeight/h));Q.style.setProperty('--pz49',z.toFixed(4));J9.zm49=z;}
+function pr49(on){const Q=$('#qd'),S=$('#qdStage');if(!Q||!S)return;const b=$('#stFs');
+  if(on){if(Q.classList.contains('pr49'))return;fs43(false);const w=Math.round(Math.max(960,Math.min(1240,S.offsetWidth||1180)));Q.style.setProperty('--pw49',w+'px');Q.classList.add('pr49');pz49();
+    const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen({navigationUI:'hide'}).catch(()=>{});
+    if(b){b.setAttribute('aria-label','Exit presentation');b.title='Exit presentation (Esc)';b.focus({preventScroll:true});}}
+  else{if(!Q.classList.contains('pr49'))return;Q.classList.remove('pr49');Q.style.removeProperty('--pz49');J9.zm49=1;if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+    if(b){b.setAttribute('aria-label','Full screen: watch this ride up close');b.title='Full screen';b.focus({preventScroll:true});}}}
+addEventListener('resize',()=>pz49());
+document.addEventListener('fullscreenchange',()=>{const Q=$('#qd');if(!document.fullscreenElement&&Q&&Q.classList.contains('pr49'))pr49(false);else pz49();});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.getElementById('fs49m')){e.preventDefault();e.stopImmediatePropagation();fsMx49();const b=$('#stFs');if(b)b.focus();return;}
+  const Q=$('#qd');if(Q&&Q.classList.contains('pr49')){e.preventDefault();e.stopImmediatePropagation();pr49(false);}},true);
 /* the live window: the quest page's own scene, made full screen, with the journey beside it (below it on phones) */
 function fs43(on){const Q=$('#qd');if(!Q)return;let x=Q.querySelector('.fs43-x');
   if(!x){x=document.createElement('button');x.type='button';x.className='fs43-x';x.setAttribute('aria-label','Close full screen');x.title='Close (Esc)';x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';x.addEventListener('click',()=>fs43(false));Q.appendChild(x);
@@ -6785,7 +6825,7 @@ function J10S(id,p){const T=TR10[id],RR=route10(T),len=RR.f.tot;return {id,name:
     J9.E=T;J9.N=p.n;J9.D=p.n*len;J9.lap=-1;J9.o39=dir39(q,id,p.n);J9.Rd=J9.o39?RR.b:RR.f;J9.hl=null;J9.spf=1;J9.Lh=Math.max(.25,(q.t-q.created)/36e5)/p.n;{const X=jx42(q,id);if(X){J9.Lh=X.Lh;J9.o39=0;J9.N=1;J9.D=len;}}J9.bd43=0;J9.rt=qKey(q)!=='nw';snBtn9(id);snStart9(id);$('#qdStage').style.setProperty('--gnd','#0B1026');if(qKey(q)==='nw')d.s0=netAt(new Date(q.created));},
   sec(q,p2,now,ik,d){if(qKey(q)==='nw'){const v=netAt(new Date(now));d.g=d.s0<0?clamp01((v-d.s0)/(-d.s0)):1;}},
   frame(q,pe,ie,d){const cv=J9.cv;if(!cv||!cv.isConnected)return;const now=performance.now(),dt=J9.last?Math.min(.05,(now-J9.last)/1000):0;J9.last=now;J9.t+=dt;
-    const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+    const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(3.5,Math.min(2,devicePixelRatio||1)*(J9.zm49||1));
     if(W!==J9.W||H!==J9.H||dpr!==J9.dpr){J9.W=W;J9.H=H;J9.dpr=dpr;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);J9.L={};}
     if(!W||!H)return;J9.mob=innerWidth<=640;J9.u=Math.max(.55,Math.min(1.15,H/330));J9.T=tod9();
     const jt=jt9(q,pe,d),X42=jx42(q,id);J9.X42=X42;if(X42){jt.done=false;if(Math.abs(X42.Lh-J9.Lh)>1e-9){J9.Lh=X42.Lh;J9.lap=-1;}jt.f=X42.lb+X42.vu;}J9.f=jt.f;J9.done=jt.done;let kt=J9.D*jt.f,lap=Math.min(J9.N-1,Math.floor(kt/len+1e-9)),pos=Math.min(len,kt-lap*len);if(X42){lap=X42.lb;pos=0;}
@@ -7972,7 +8012,7 @@ function sc8Build(q){const st=$('#qdStage'),bg=$('#stBg'),sc=$('#stScene'),P=s8P
   let b=$('#stShuf');{const h=$('#j9Hud');if(h&&!(P&&P.s.jr))h.remove();if(!(P&&P.s.jr)){snStop9();snBtn9('');}}if(!P){if(b)b.hidden=true;return;}
   S8.s=P.s;S8.i=P.i;S8.n=P.n;S8.k=qKey(q);{const g=grain9();if(g!=='x')st.style.setProperty('--grain',`url(${g})`);}
   bg.innerHTML=P.s.html?P.s.html(q,S8.d):`<svg class="p8 s8-${P.s.id}" viewBox="0 0 1000 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">${P.s.svg(q,S8.d)}</svg>`;sc.innerHTML='';S8.el=bg.firstElementChild;bg.style.opacity='';
-  if(!b){const w=document.createElement('div');w.className='st-chips';w.id='stChips';st.appendChild(w);const sn=document.createElement('button');sn.type='button';sn.id='stSnd';sn.className='st-snd';sn.hidden=true;sn.addEventListener('click',snToggle9);w.appendChild(sn);{const fb=document.createElement('button');fb.type='button';fb.id='stFs';fb.className='st-snd st-fs';fb.setAttribute('aria-label','Full screen: watch this ride up close');fb.title='Full screen';fb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';fb.addEventListener('click',e=>{e.stopPropagation();fs43(true);});w.appendChild(fb);}const pk=document.createElement('button');pk.type='button';pk.id='stPick';pk.className='st-snd st-pick';pk.setAttribute('aria-label','Choose a train, bus or truck');pk.title='Choose a train, bus or truck';pk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>';pk.addEventListener('click',pk15Open);w.appendChild(pk);b=document.createElement('button');b.type='button';b.id='stShuf';b.className='st-shuf';w.appendChild(b);b.addEventListener('click',s8Shuffle);}
+  if(!b){const w=document.createElement('div');w.className='st-chips';w.id='stChips';st.appendChild(w);const sn=document.createElement('button');sn.type='button';sn.id='stSnd';sn.className='st-snd';sn.hidden=true;sn.addEventListener('click',snToggle9);w.appendChild(sn);{const fb=document.createElement('button');fb.type='button';fb.id='stFs';fb.className='st-snd st-fs';fb.setAttribute('aria-label','Full screen: watch this ride up close');fb.title='Full screen';fb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';fb.addEventListener('click',e=>{e.stopPropagation();const Q=$('#qd');if(Q&&Q.classList.contains('pr49')){pr49(false);return;}if(Q&&Q.classList.contains('fs43')){fs43(false);return;}if(FS49())fsMenu49(fb);else fs43(true);});w.appendChild(fb);}const pk=document.createElement('button');pk.type='button';pk.id='stPick';pk.className='st-snd st-pick';pk.setAttribute('aria-label','Choose a train, bus or truck');pk.title='Choose a train, bus or truck';pk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>';pk.addEventListener('click',pk15Open);w.appendChild(pk);b=document.createElement('button');b.type='button';b.id='stShuf';b.className='st-shuf';w.appendChild(b);b.addEventListener('click',s8Shuffle);}
   b.hidden=P.n<2;{const pk=$('#stPick');if(pk)pk.hidden=!(P.n>1&&P.s.jr);}b.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><span>${P.s.name}</span>`;b.setAttribute('aria-label',`Scene: ${P.s.name}. Show another scene`);
   if(P.s.init)P.s.init(q,S8.d);}
 function s8Shuffle(e){e.stopPropagation();if(!S8.s||!qdQ)return;try{localStorage.removeItem('mq:pick:'+S8.k);localStorage.removeItem('mq:pickq:'+qdQ.id);localStorage.setItem('mq:scn:'+qdQ.id,JSON.stringify({d:iso(new Date()),i:(S8.i+1)%S8.n}));}catch(_){}A20.t=0;qdBuild(qdQ);}
