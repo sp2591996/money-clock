@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and updated on 16 Dec 2026 for **v51**.
 
 ---
 
@@ -25,20 +25,26 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole app: HTML, CSS (lines ~24–2004) and one big script (lines ~2327–8219). About 1.4 MB and 8,200 lines; many lines are very long. |
-| `sw.js` | Service worker. Network-first for the app, cache when offline; fonts cached; exchange rates (frankfurter.dev) always live. Cache name `money-quest-v1`. |
+| `index.html` | The whole app: HTML, CSS (lines ~24–2030) and one big script (lines ~2370–8350). About 1.4 MB and 8,350 lines; many lines are very long. Most of the size is ride data (hundreds of routes with every station in English and Marathi) and the scene-drawing code. It all loads once and is then cached, so it costs nothing on later opens. |
+| `sw.js` | Service worker. Network-first for the app, cache when offline; fonts cached; exchange rates (frankfurter.dev) always live. Cache name `money-quest-vNN` must match `MQV` in `index.html` (see section 9). Asks the site for a fresh copy every time (`cache: 'no-cache'`), and never caches `sw.js` itself. |
 | `manifest.webmanifest` | PWA manifest (standalone, portrait, theme `#151A35`). |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons. |
+| `tools/check.js` | Release check (v51). `node tools/check.js` checks scripts parse, no test hooks, no personal words, versions match, no stray test pages. |
+| `tools/install-hook.js` | Run once per clone: installs a git pre-commit hook that runs `tools/check.js` and refuses the commit if it fails. |
+| `.gitignore` | Keeps `.checkwords` out of the repo. |
+| `HANDOFF.md` | This document. |
 | `docs/route-terrain-map.md` | Generated table: terrain along every leg of the international routes, checked against the map. |
 
 ### In this folder (the working copy)
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v50. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v51. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
+| `tools/`, `sw.js`, `.gitignore` | Same as the repo. |
+| `.checkwords` | **Not in the repo.** The personal words `tools/check.js` searches for, one per line. Each clone needs its own copy; ask the owner for the words. |
 | `HANDOFF.md` | This document. |
 
 Later patch scripts and backups (v41–v50) were kept in a temporary scratch folder outside this one, and they may be gone. Nothing in them is needed: every change is already in `index.html` and in git history.
@@ -49,7 +55,7 @@ Later patch scripts and backups (v41–v50) were kept in a temporary scratch fol
 
 ## 3. Code map (`index.html`)
 
-Code is grouped by section comments. Many comments start with the version that added them (`/* v41: ... */`), so searching for `vNN:` finds any feature. Approximate line numbers at v50:
+Code is grouped by section comments. Many comments start with the version that added them (`/* v41: ... */`), so searching for `vNN:` finds any feature. Approximate line numbers at v50 (from v51 on, add ~45 lines before line 2375 and ~130 after it). v51 landmarks: `MQV` ~2375; battery, version notice and data sharing ~3340–3460; `qdTick` ~4197; home ticker ~8268.
 
 | Lines | Section |
 |---|---|
@@ -98,7 +104,7 @@ Code is grouped by section comments. Many comments start with the version that a
 
 ### Main state `S` (localStorage `moneyQuest:v1`)
 
-The fields are `salary`, `salCur`, `start`, `payday`, `bonuses[]`, `assets[]`, `liabs[]`, `exp`, `expCur`, `cur` (display currency), `quests[]`, `pins[]`, `streak`, `lastVisit`, `level`, `sound`, `theme`, `hide`.
+The fields are `salary`, `salCur`, `start`, `payday`, `bonuses[]`, `assets[]`, `liabs[]`, `exp`, `expCur`, `cur` (display currency), `quests[]`, `pins[]`, `streak`, `lastVisit`, `level`, `sound`, `theme`, `hide`, `saver` (v51: `'on'`, `'off'`, or absent for Auto).
 
 With empty storage the defaults are dummy values: salary 10000 and no assets, loans or quests. **Keep it that way.**
 
@@ -114,6 +120,9 @@ With empty storage the defaults are dummy values: salary 10000 and no assets, lo
 | `mq:scn:<q>`, `mq:shake:` | Scene state. |
 | `mq:snd` | Sound on or off. |
 | `mq:tapped`, `mq:ntf:seen`, `mq:ntf:arch` | Notifications and UI hints. |
+| `mq:undo51` | Copy of the data taken before the last "Load data from a file", for Undo. Never exported. |
+
+sessionStorage `mq:msg51` carries the "Data loaded" message across the reload after a load or undo.
 
 ---
 
@@ -191,6 +200,9 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **Full screen (v43, v49).** On phones the button gives the scene close-up. On desktop (fine pointer, ≥761 px) it offers a menu: **Scene close-up** or **Presentation** (the whole quest card scaled to fill the screen like a slide; Esc exits).
 - **Stops (v16, v45–v47).** Station types, meal halts, platform-1 buildings with stalls, door queues, and a bus-side stop platform. Halts freeze the scenery (`J9.v=0` while `halt>=0`).
 - **Scenery speed (v17).** Scenery moves at the true km/h on one fixed px-per-km scale per trip.
+- **Share or back up your data (v51).** Settings → *Share my data* writes `money-quest-data-<date>.json`: `{app:'money-quest',kind:'data',v:1,ver,at,S,mq:{every mq: key}}`. Phones get the share sheet (`navigator.share` with a file); computers download it. *Load data from a file* validates it, shows a summary, and offers **Add to my data** (adds assets, loans, quests and bonuses not already there; keeps salary and settings; `mq:` keys only where missing) or **Replace my data** (everything except theme, hide, sound and saver). Both snapshot first to `mq:undo51`; *Undo last load* (tap twice) restores it. Loading cleans bad entries (unknown asset types become cash). Code: `share51`, `read51`, `addData51`, `replaceData51`, `undo51`, `ask51`.
+- **New-version notice (v51).** `ver51()` fetches `sw.js` (4 s after load, every 10 min, and on return to the tab, at most every 5 min), reads `money-quest-vNN`, and if it differs from `MQV` shows a bar with **Refresh**. This only works if every release bumps both numbers.
+- **Battery (v51).** The quest scene used to redraw at the screen's full rate (60–120 fps) on two canvases at 2× density. Now `qdTick` is gated by `pwFps51()`: 30 fps on touch screens, 60 on computers, 1 fps while the scene is scrolled out of view (IntersectionObserver on `#qdStage`), 0 when the tab is hidden. `pwDpr51()` sets canvas density: 1.5× on phones, 2× on computers. The home ticker runs at 10/s only when visible, 1/s behind an open quest. With a quest open, the home screen and its blurred backdrop are hidden. **Battery saver** (Settings: Auto/On/Off): 15 fps, 1× density, no `backdrop-filter`, no backdrop, and infinite CSS animations paused through `document.getAnimations()`. Auto turns it on below 20% battery when not charging (`navigator.getBattery`, Chrome/Android only). Measured at phone size: drawing work fell to about half; with saver on, to about a quarter.
 - **Sound.** Everything is generated live with Web Audio and is off until the user turns it on. Announcements use the browser's speech voices.
 
 ---
@@ -238,6 +250,8 @@ Temporary test hooks (global variables like `window.__X`) were sometimes added t
 
 ## 9. Shipping checklist (do every time)
 
+Since v51 most of this is automatic: `node tools/check.js` covers steps 2–5 and the version match, and the pre-commit hook (`node tools/install-hook.js`, once per clone) runs it on every commit. **Every release must bump `MQV` in `index.html` and the cache name in `sw.js` together**, and commit `sw.js` with it. Otherwise the new-version notice never appears.
+
 1. In the test browser run `localStorage.clear()`, so nothing personal is cached and the dummy defaults show.
 2. There must be no test files (e.g. `zz-test.html`).
 3. `grep -c -i -E "<owner's real name or other personal words>" index.html` must return **0**. Ask the owner which words to check.
@@ -245,7 +259,7 @@ Temporary test hooks (global variables like `window.__X`) were sometimes added t
    - `grep -c '__F\|__J\|__T=\|__dl\|__pos12\|__ok16\|__horn\|__SN9\|__TR10\|__R10\|__hsr17\|__car\|__SEMU\|__RL\|window.__W\|__KM\|__NT\|__ST' index.html` must return **0**.
    - `grep -c -E "dbg45|ov46" index.html` must return **0**.
 5. Both scripts parse (command above).
-6. Copy `index.html` into the clone, commit as `vNN: <what changed, in plain words>`, and push to `main` **only when the owner says "Push it"**.
+6. Copy `index.html` (and `sw.js`, `tools/` if changed) into the clone, commit as `vNN: <what changed, in plain words>`, and push to `main` **only when the owner says "Push it"**.
 7. Check it is live: `curl -s https://sp2591996.github.io/money-clock/ | grep -c <a new function name>` until it returns ≥1 (usually under a minute).
 
 The owner reviews each version in the preview before saying "Push it".
@@ -268,7 +282,8 @@ The owner reviews each version in the preview before saying "Push it".
 | v45–v47 | Busy platforms, sleeper berths, coach doors with queues, bus-side stop platform, countdown fit. |
 | v48 | 3 daily picks by duration band, 3 re-rolls a day, picks carry over. |
 | v49 | Desktop full screen: scene close-up or presentation mode. |
-| **v50** | 10 corridors (Mumbai→Pune/Nashik/Karjat; Pune→Baramati/Lonavala/Indapur/Lonand/Nashik/Satara/Solapur): a non-stop shared jeep or 17/20-seater van each, plus a 4-car concept metro each with its own livery. Metros follow route terrain. |
+| v50 | 10 corridors (Mumbai→Pune/Nashik/Karjat; Pune→Baramati/Lonavala/Indapur/Lonand/Nashik/Satara/Solapur): a non-stop shared jeep or 17/20-seater van each, plus a 4-car concept metro each with its own livery. Metros follow route terrain. |
+| **v51** | Share or back up data (file export; load with add or replace, plus undo). New-version notice. Battery saving (frame cap, off-screen pause, lighter canvases, Battery saver setting). Release check script and pre-commit hook. The 87 kilometre-named metro stops now carry real village, phata and toll-plaza names. |
 
 `git log --oneline` in the repo has all 97 commits.
 
@@ -276,9 +291,10 @@ The owner reviews each version in the preview before saying "Push it".
 
 ## 11. Open items and known limits
 
-- **87 placeholder metro stops** on the v50 concept lines are named by kilometre ("Km 80 halt" / "कि.मी. ८० थांबा"). They were auto-inserted where real villages could not be placed with confidence: mostly Kurkumbh–Bhigwan and Indapur–Mohol (Pune–Solapur) and Pune–Nashik. The owner may supply real names. They are generated in the v50 block of `RT10`; search for `Km ` in the `cm_*` routes.
+- **v51 metro stop names** (the 87 formerly named "Km NN halt") are real villages, phatas and toll plazas on each stretch, placed from general knowledge. Their order along the road was not checked against a map; their kilometre values are the old ones. Owner corrections are welcome.
 - **Real fullscreen (`requestFullscreen`) is untested** in an actual desktop browser; only the in-page fallback was checked. Verify presentation mode on Chrome/Edge desktop.
-- **Service worker cache:** after a push a user may see the old version until one reload. The cache name has never been bumped.
+- **Battery API** exists only in Chromium browsers; on iPhone, Battery saver Auto never switches on by itself (On still works).
+- **Exported data files** contain real money figures. The help text warns about this; nothing is encrypted.
 - The preview console shows a harmless `ERR_NAME_NOT_RESOLVED` (an external resource offline).
 - **v50 ride ids:** metros are `cm_mp`, `cm_mn`, `cm_mk`, `cm_pb`, `cm_pl`, `cm_pi`, `cm_plo`, `cm_pn`, `cm_ps`, `cm_pso`. Jeeps/vans are `sj_` + the same suffix, and each route id equals its ride id. Don't reuse these prefixes.
 

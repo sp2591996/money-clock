@@ -1,0 +1,49 @@
+#!/usr/bin/env node
+/* Money Quest release check. Run before every commit:  node tools/check.js
+   The git pre-commit hook runs it too (see tools/install-hook.js) and stops the commit if anything fails.
+
+   Checks:
+   1. Both <script> blocks in index.html parse.
+   2. No test hooks were left behind (debug globals used while testing).
+   3. No personal words. Put one word per line in a file named .checkwords next to index.html
+      (your real name, employer, account numbers...). That file is git-ignored, so the words never reach GitHub.
+   4. The version in index.html (const MQV='vNN') matches the cache name in sw.js (money-quest-vNN).
+   5. No stray test pages (zz-*.html).
+   What it cannot check: that the browser you tested in had its storage cleared. Do that by hand (localStorage.clear()). */
+const fs = require('fs'), path = require('path');
+const root = path.resolve(__dirname, '..');
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const fails = [], notes = [];
+
+const html = read('index.html');
+
+// 1. scripts parse
+const re = /<script>([\s\S]*?)<\/script>/g; let m, i = 0;
+while ((m = re.exec(html))) { try { new Function(m[1]); } catch (e) { fails.push(`Script block ${i} does not parse: ${e.message}`); } i++; }
+if (i < 2) fails.push(`Expected 2 script blocks in index.html, found ${i}`);
+
+// 2. test hooks
+const hooks = ['__F', '__J', '__T=', '__dl', '__pos12', '__ok16', '__horn', '__SN9', '__TR10', '__R10', '__hsr17', '__car', '__SEMU', '__RL', 'window.__W', '__KM', '__NT', '__ST', 'dbg45', 'ov46', 'window.__'];
+for (const h of hooks) { const n = html.split(h).length - 1; if (n) fails.push(`Test hook "${h}" appears ${n}× in index.html`); }
+
+// 3. personal words
+const cw = path.join(root, '.checkwords');
+if (fs.existsSync(cw)) {
+  const words = fs.readFileSync(cw, 'utf8').split(/\r?\n/).map(w => w.trim()).filter(w => w && !w.startsWith('#'));
+  const files = ['index.html', 'sw.js', 'manifest.webmanifest', 'HANDOFF.md'].filter(f => fs.existsSync(path.join(root, f)));
+  for (const f of files) { const t = read(f).toLowerCase(); for (const w of words) if (t.includes(w.toLowerCase())) fails.push(`A word from .checkwords appears in ${f} (line ${t.slice(0, t.indexOf(w.toLowerCase())).split('\n').length})`); }
+  notes.push(`Checked ${words.length} personal word(s) from .checkwords`);
+} else notes.push('No .checkwords file, so personal words were NOT checked. Create it (one word per line).');
+
+// 4. versions match
+const v1 = (html.match(/const MQV='(v[\w.]+)'/) || [])[1], v2 = (read('sw.js').match(/money-quest-(v[\w.]+)/) || [])[1];
+if (!v1) fails.push("index.html has no const MQV='vNN'");
+else if (v1 !== v2) fails.push(`Version mismatch: index.html MQV is ${v1}, sw.js cache is money-quest-${v2}. Bump both.`);
+else notes.push(`Version ${v1} in index.html and sw.js`);
+
+// 5. stray test pages
+for (const f of fs.readdirSync(root)) if (/^zz-.*\.html$/i.test(f)) fails.push(`Remove the test page ${f}`);
+
+notes.forEach(n => console.log('  · ' + n));
+if (fails.length) { console.error('\nRelease check FAILED:\n' + fails.map(f => '  ✗ ' + f).join('\n') + '\n'); process.exit(1); }
+console.log('Release check passed. Remember: clear the test browser\'s storage (localStorage.clear()) before pushing.');

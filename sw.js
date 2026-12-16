@@ -1,6 +1,8 @@
 /* Money Quest service worker: lets the app open offline and be installed.
    The page is fetched fresh when online (so updates show up), and the cached copy is used offline. */
-const CACHE = 'money-quest-v1';
+// The version here must match MQV in index.html (tools/check.js checks it). Bump both for every release:
+// the page compares them to show its 'new version' bar, and a new name clears the old cache.
+const CACHE = 'money-quest-v51';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -35,8 +37,12 @@ self.addEventListener('fetch', e => {
 
   if (url.origin !== self.location.origin) return;
 
+  // The page's version check reads sw.js straight from the network; never cache it.
+  if (url.pathname.endsWith('/sw.js')) return;
+
   // The app itself: network first, cached copy when offline.
-  e.respondWith(fetch(req).then(res => {
+  // cache: 'no-cache' makes the browser check the site for a newer copy instead of reusing its own HTTP cache.
+  e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
     return res;
   }).catch(() => caches.match(req).then(hit => hit || caches.match('index.html'))));
