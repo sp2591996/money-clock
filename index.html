@@ -20,6 +20,7 @@
 <script>
 /* apply the saved theme before first paint */
 try{const s=JSON.parse(localStorage.getItem('moneyQuest:v1')||'{}');if(s.theme)document.documentElement.dataset.theme=s.theme;if(s.hide)document.documentElement.classList.add('privacy');}catch(e){}
+function microFields10(c,W,H){const z=microSeg10(J9.km||0);if(!z||z[2]!=='fields')return;const s=J9.u,h=H*.5,base=H*.83;c.save();c.fillStyle=C9('#BFE2F6');c.fillRect(0,h,W,base-h);c.fillStyle=C9('#78906A');c.beginPath();c.moveTo(0,h+70*s);c.lineTo(W*.2,h+40*s);c.lineTo(W*.4,h+78*s);c.lineTo(W*.62,h+48*s);c.lineTo(W,h+72*s);c.lineTo(W,base);c.lineTo(0,base);c.fill();c.fillStyle=C9('#7D9A4E');c.beginPath();c.moveTo(0,h+120*s);c.quadraticCurveTo(W*.3,h+90*s,W*.55,h+125*s);c.quadraticCurveTo(W*.8,h+98*s,W,h+132*s);c.lineTo(W,base);c.lineTo(0,base);c.fill();c.restore();}
 </script>
 <style>
 :root{
@@ -8392,6 +8393,7 @@ function nt33Open(fq){let d=NT33.el;if(!d){d=document.createElement('dialog');d.
   const tk=()=>{try{nt33Calc();nt33Draw();}catch(e){}};setTimeout(tk,1500);setInterval(tk,15000);}
 
 fetchFx();setInterval(fetchFx,3600e3);
+const _microLight10=microLight10;microLight10=function(c,W,H,base){microFields10(c,W,H);_microLight10(c,W,H,base);};
 })();
 </script>
 </body>
