@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 18 Dec 2026 for **v52**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 18 Dec 2026 for **v53**.
 
 ---
 
@@ -39,7 +39,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v52. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v53. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -204,6 +204,7 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **New-version notice (v51).** `ver51()` fetches `sw.js` (4 s after load, every 10 min, and on return to the tab, at most every 5 min), reads `money-quest-vNN`, and if it differs from `MQV` shows a bar with **Refresh**. This only works if every release bumps both numbers.
 - **Battery (v51).** The quest scene used to redraw at the screen's full rate (60–120 fps) on two canvases at 2× density. Now `qdTick` is gated by `pwFps51()`: 30 fps on touch screens, 60 on computers, 1 fps while the scene is scrolled out of view (IntersectionObserver on `#qdStage`), 0 when the tab is hidden. `pwDpr51()` sets canvas density: 1.5× on phones, 2× on computers. The home ticker runs at 10/s only when visible, 1/s behind an open quest. With a quest open, the home screen and its blurred backdrop are hidden. **Battery saver** (Settings: Auto/On/Off): 15 fps, 1× density, no `backdrop-filter`, no backdrop, and infinite CSS animations paused through `document.getAnimations()`. Auto turns it on below 20% battery when not charging (`navigator.getBattery`, Chrome/Android only). Measured at phone size: drawing work fell to about half; with saver on, to about a quarter.
 - **Suburban locals (v52).** `car52` draws every local coach; `LV52` holds the three liveries (`cl` maroon and cream, `bl` blue and white, `ac` white and purple) and `LOC52` maps route id to livery (default `cl`). `even52` spreads windows evenly between door frames. Doors stay at 27% and 73% of the coach because boarding, queues and `DO44` depend on it. MEMU, DEMU and metro trains have their own drawers.
+- **Coaches, wagons and buses (v53).** `coach53` draws Indian Railways coaches from the types in `CH53`: `sl` ICF sleeper, `gen` general with four open doorways, `pan` pantry car, `ac3` red LHB, `ac1` navy LHB, `cc` light-blue chair car, `vis` Vistadome, `dd` double-decker. `RK53` says which type runs at each position for `icf`, `mail`, `lhb`, `raj`, `shat`, `vista`, `jan`, `dd`; pantry cars appear only on routes of 700 km or more. `wag53` draws covered (`bcn`), hopper (`boxn`), tank (`tank`) and container (`ds`) wagons; `wagon10` still draws the car carrier, cement and parcel wagons. `bus53` draws four bodies: `ord`, `ac`, `ev`, `slp`; `ROAD10.bus/lux/ecity/msl` only choose the body, colours and label. Doors must keep calling `door46`/`rec46`, because boarding snaps to them.
 - **Sound.** Everything is generated live with Web Audio and is off until the user turns it on. Announcements use the browser's speech voices.
 
 ---
@@ -286,7 +287,8 @@ The owner reviews each version in the preview before saying "Push it".
 | v50 | 10 corridors (Mumbai→Pune/Nashik/Karjat; Pune→Baramati/Lonavala/Indapur/Lonand/Nashik/Satara/Solapur): a non-stop shared jeep or 17/20-seater van each, plus a 4-car concept metro each with its own livery. Metros follow route terrain. |
 | v51 | Share or back up data (file export; load with add or replace, plus undo). New-version notice. Battery saving (frame cap, off-screen pause, lighter canvases, Battery saver setting). Release check script and pre-commit hook. The 87 kilometre-named metro stops now carry real village, phata and toll-plaza names. |
 | (17 Dec) | Five terrain/horizon commits made with another tool were undone; the repo was set back to v51. |
-| **v52** | Suburban locals redrawn in three liveries (maroon and cream, blue and white, AC white and purple) with evenly spaced windows. |
+| v52 | Suburban locals redrawn in three liveries (maroon and cream, blue and white, AC white and purple) with evenly spaced windows. |
+| **v53** | Passenger coaches in eight types with realistic train make-up (general, sleeper, pantry, AC), four new goods wagons, and four new bus bodies (ordinary, AC seater, electric city, sleeper). |
 
 `git log --oneline` in the repo has all 97 commits.
 
