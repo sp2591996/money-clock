@@ -2372,7 +2372,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v51';
+const MQV='v52';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -5292,9 +5292,9 @@ function panto10(c,px,top,h){c.strokeStyle='#30333A';c.lineWidth=1.4;const wy=to
 /* one passenger car. S: g = gradient stops, bands, win 'strip'|'box', nose 0 none | 1 streamlined | 2 flat cab, doors */
 /* v20: a Mumbai local's wide doors stay open on both sides. Through the empty doorway you see the inside (roof, tube light,
    grab pole, floor) and, past the open door on the far side, whatever is beyond the train: the far track, platform or sky. */
-function seeDoor20(c,DR,h,i,lit){DR.forEach(([dx,dy,dw,dh],k)=>{
+function seeDoor20(c,DR,h,i,lit,leaf){DR.forEach(([dx,dy,dw,dh],k)=>{
   c.fillStyle=C9('#3B3F48');c.fillRect(dx,dy,dw,h*.08);c.fillStyle=lit>.25?`rgba(255,244,214,${.55+.4*lit})`:C9('#E8ECF0');c.fillRect(dx+dw*.12,dy+h*.05,dw*.76,h*.018);
-  c.fillStyle=C9('#7A2226');c.fillRect(dx+dw*.02,dy+h*.08,dw*.09,dh-h*.08);c.fillRect(dx+dw*.89,dy+h*.08,dw*.09,dh-h*.08);
+  c.fillStyle=C9(leaf||'#7A2226');c.fillRect(dx+dw*.02,dy+h*.08,dw*.09,dh-h*.08);c.fillRect(dx+dw*.89,dy+h*.08,dw*.09,dh-h*.08);
   c.fillStyle=C9('#55565E');c.fillRect(dx,dy+dh-h*.06,dw,h*.06);c.fillStyle=C9('#8A8D96');c.fillRect(dx,dy+dh-h*.06,dw,h*.012);
   c.fillStyle=C9('#C9CED6');c.fillRect(dx+dw*.47,dy+h*.08,dw*.06,dh-h*.14);c.fillStyle='rgba(255,255,255,.5)';c.fillRect(dx+dw*.47,dy+h*.08,dw*.02,dh-h*.14);
   c.fillStyle=C9('#D8DCE2');c.fillRect(dx-h*.025,dy-h*.01,h*.03,dh+h*.01);c.fillRect(dx+dw-h*.005,dy-h*.01,h*.03,dh+h*.01);c.fillRect(dx-h*.025,dy-h*.02,dw+h*.05,h*.025);
@@ -5384,7 +5384,6 @@ function steam10(c,x,y,h,col){const r=h*.2,bb=y-r*1.7,s=h;c.fillStyle='#141418';
 function smoke10(c,dt){J9.P=J9.P.filter(p=>(p.l-=dt)>0);for(const p of J9.P){if(!p.k)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy*=.98;const g=(p.k==='st'?3.2:2.4)-p.l,a=Math.min(1,p.l)*(p.k==='st'?.55:.3);c.fillStyle=p.k==='st'?`rgba(240,240,244,${a})`:`rgba(70,70,78,${a})`;c.beginPath();c.arc(p.x,p.y,p.s*(1+g*1.6),0,7);c.fill();}}
 const SVB={g:[[0,'#F4F6F8'],[.62,'#F4F6F8'],[.63,'#1F4FA8'],[.8,'#1F4FA8'],[.81,'#E8ECF0'],[1,'#C9CED6']],win:'strip',wy:.24,wh:.26,bands:[[.56,.04,'#F2C230']],panto:1};
 const SVBO={g:[[0,'#9AA0AA'],[.55,'#7C828C'],[.56,'#E8742A'],[.82,'#E8742A'],[.83,'#3A3E46'],[1,'#2A2E36']],win:'strip',wy:.22,wh:.26,bands:[[.54,.03,'#F4F6F8']],panto:1};
-const SEMU={g:[[0,'#EFE6CF'],[.55,'#EFE6CF'],[.56,'#8E2B2B'],[1,'#6E1E22']],win:'box',wy:.22,wh:.24,doors:1,see:1,panto:1,cab:'#F2C230'};
 const SRAJ={g:[[0,'#B8343A'],[.12,'#C23A40'],[1,'#7E2226']],win:'box',bands:[[.2,.04,'#E2B23A'],[.62,.04,'#E2B23A']]};
 const SLHB={g:[[0,'#B8343A'],[.12,'#B8343A'],[.13,'#C8C4BC'],[.6,'#C8C4BC'],[.61,'#8E2B30'],[1,'#7E2226']],win:'box'};
 const SDQ={g:[[0,'#2E5FA8'],[1,'#1E4280']],win:'box',bands:[[.18,.05,'#F2EFE6'],[.64,.08,'#F2EFE6'],[.72,.03,'#C0392B']]};
@@ -5392,12 +5391,63 @@ const SICF={g:[[0,'#2A4E8E'],[1,'#1C3A70']],win:'box',bands:[[.2,.05,'#EDE2C8'],
 const STOY={g:[[0,'#2E5FA8'],[.55,'#2E5FA8'],[.56,'#EDE2C8'],[1,'#D8CCAE']],win:'box',wy:.18,wh:.3};
 const STOYR={g:[[0,'#EDE2C8'],[.5,'#EDE2C8'],[.51,'#9A2E2A'],[1,'#7A2420']],win:'box',wy:.18,wh:.3};
 function chain10(c,fx,ty,h,first,Lf,Lc,gp,draw){let x=fx-Lf;first(x);for(let i=1;x>-Lc;i++){x-=Lc+gp;c.fillStyle='#22242A';c.fillRect(x+Lc-1,ty-h*1.15,gp+2,h*.6);draw(x,i);}}
-const SACL={g:[[0,'#F2F4F6'],[.6,'#F2F4F6'],[.61,'#1F4FA8'],[.78,'#1F4FA8'],[.79,'#C0392B'],[.84,'#C0392B'],[.85,'#D8DCE2'],[1,'#B8BEC6']],win:'strip',wy:.22,wh:.26,doors:1,panto:1,cab:'#1F4FA8'};
+/* ================= v52: suburban local trains =================
+   Three liveries on one body: classic maroon and cream, blue and white, and the AC set in white and purple.
+   Doors sit at 27% and 73% of every coach. Windows are all one size and are spread evenly between the door frames, with the same gap
+   beside a door as between two windows, so nothing touches or hides behind a door.
+   LOC52 picks the livery by route; anything not listed runs in maroon and cream. */
+const LV52={
+  cl:{top:'#F1E9D6',top2:'#E6DBC2',low:'#8A2A35',low2:'#6C1F29',line:'#F6EFDD',roof:'#A5A39C',door:'#4E1A22',see:1},
+  bl:{top:'#F6F8F8',top2:'#E4EAEC',low:'#2566AD',low2:'#1A4C86',line:'#FFFFFF',roof:'#B2BDC7',door:'#1C4E90',see:1},
+  ac:{top:'#F8F9FB',top2:'#E7EBF0',low:'#5E2E8C',low2:'#48226E',line:'#2E66B4',roof:'#AAB4C0',door:'#FAFBFD',ac:1}};
+const LOC52={local:'bl',f_wr:'bl',m_dhn:'bl',m_thb:'bl',m_pl:'bl',ac_wr:'ac',m_cr:'cl',m_kho:'cl',m_hbr:'cl',s_cr:'cl',f_cr:'cl'};
+/* n windows of width w spread evenly in a..b: every gap, including the two outer ones, is the same */
+function even52(a,b,n,w){const g=(b-a-n*w)/(n+1),o=[];for(let k=0;k<n;k++)o.push(a+g+k*(w+g));return o;}
+function car52(c,x,y,L,h,S,i,cab){const r=h*.17,bb=y-r*1.9,bt=bb-h,X=x+L,lit=lit10(),sw=J9.v>1?Math.sin(J9.t*7+i*1.7)*.45:0,fine=h>=24;
+  c.save();c.translate(0,sw);
+  /* underframe: equipment boxes hung between the bogies */
+  c.fillStyle=C9('#2B2E35');c.fillRect(x+h*.12,bb-1,L-h*.24,h*.07);
+  [[.315,.12,'#4B5058'],[.45,.14,'#646A73'],[.605,.085,'#4B5058']].forEach(([p,w,col])=>{c.fillStyle=C9(col);c.fillRect(x+L*p,bb+h*.04,L*w,h*.14);c.fillStyle='rgba(255,255,255,.14)';c.fillRect(x+L*p,bb+h*.04,L*w,Math.max(.6,h*.015));});
+  bog10(c,x,y,L,r);
+  /* roof with its equipment */
+  const re=cab?X-h*.34:X-h*.06;c.fillStyle=C9(S.roof);c.beginPath();c.moveTo(x+h*.06,bt+h*.12);c.lineTo(x+h*.22,bt-h*.05);c.lineTo(re-h*.16,bt-h*.05);c.lineTo(re,bt+h*.12);c.fill();
+  c.fillStyle=C9('#747A83');const pan=i%3===1;
+  if(S.ac)[.2,.8].forEach(p=>{const w=h*.62,q=x+L*p-w/2-(cab&&p>.5?h*.12:0);c.fillStyle=C9('#8D959F');c.fillRect(q,bt-h*.13,w,h*.085);if(fine){c.fillStyle='rgba(0,0,0,.28)';for(let k=1;k<5;k++)c.fillRect(q+w*k/5,bt-h*.115,Math.max(.5,h*.012),h*.055);}});
+  c.fillStyle=C9('#747A83');c.fillRect(x+L*.5-h*(pan?.55:.42),bt-h*(pan?.11:.09),h*(pan?1.1:.84),h*(pan?.065:.045));
+  if(pan)panto10(c,x+L*.5,bt-h*.1,h*.82);
+  /* body outline: rounded shoulders; the cab end leans back slightly and stays level along the bottom */
+  const rd=h*.1,y0=bt+h*.06;c.beginPath();c.moveTo(x,bb);c.lineTo(x,y0+rd);c.quadraticCurveTo(x,y0,x+rd,y0);
+  if(cab){c.lineTo(X-h*.3,y0);c.quadraticCurveTo(X-h*.16,y0,X-h*.13,y0+h*.12);c.lineTo(X,bb-h*.2);c.lineTo(X,bb);}else{c.lineTo(X-rd,y0);c.quadraticCurveTo(X,y0,X,y0+rd);c.lineTo(X,bb);}c.closePath();
+  const DC=[x+L*.27,x+L*.73],dw=h*.4,DR=DC.map(d=>[d-dw/2,bt+h*.17,dw,h*.79]);if(S.see)DR.forEach(([a,b,w,q])=>c.rect(a,b,w,q));
+  const by=bt+h*.62;let g=c.createLinearGradient(0,bt,0,bb);g.addColorStop(0,C9(S.top));g.addColorStop(.6,C9(S.top2));g.addColorStop(.62,C9(S.low));g.addColorStop(1,C9(S.low2));
+  c.fillStyle=g;c.fill('evenodd');c.save();c.clip('evenodd');
+  if(S.ac){c.fillStyle=C9(S.line);c.fillRect(x,by-h*.015,L,h*.075);c.fillRect(x,by+h*.2,L,h*.03);}
+  else{c.fillStyle=C9(S.line);c.fillRect(x,by+h*.03,L,h*.022);}
+  c.fillStyle='rgba(255,255,255,.3)';c.fillRect(x,y0+h*.02,L,h*.02);c.fillStyle='rgba(0,0,0,.28)';c.fillRect(x,bb-h*.03,L,h*.03);
+  /* windows */
+  const fr=dw/2+h*.035,ww=h*.33,wh=h*.28,wy=bt+h*.245,W=[];
+  even52(x+h*.02,DC[0]-fr,2,ww).forEach(v=>W.push(v));even52(DC[0]+fr,DC[1]-fr,3,ww).forEach(v=>W.push(v));
+  if(!cab)even52(DC[1]+fr,X-h*.02,2,ww).forEach(v=>W.push(v));
+  const bar=Math.max(.6,h*.016);W.forEach((wx,k)=>{c.fillStyle=C9('#26303C');c.fillRect(wx-h*.018,wy-h*.018,ww+h*.036,wh+h*.036);pax45(c,wx,wy,ww,wh,i*31+k,lit>.25&&hs9(i*31+k)<.88);
+    c.fillStyle=lit>.25?'rgba(40,44,52,.55)':'rgba(226,232,238,.6)';
+    if(S.ac)c.fillRect(wx+ww/2-bar/2,wy,bar,wh);
+    else if(fine){c.fillRect(wx,wy+wh*.34-bar/2,ww,bar);c.fillRect(wx,wy+wh*.67-bar/2,ww,bar);c.fillRect(wx+ww/2-bar/2,wy,bar,wh);}});
+  if(cab){/* driver's side window and wrap-round windscreen, then the coloured end panel */
+    const a=DC[1]+fr+h*.13,e=X-h*.1;c.fillStyle='#152034';c.beginPath();c.moveTo(a,wy-h*.02);c.lineTo(X-h*.15,wy-h*.02);c.lineTo(X-h*.065,wy+wh+h*.04);c.lineTo(a,wy+wh+h*.04);c.closePath();c.fill();
+    c.fillStyle='rgba(255,255,255,.2)';c.fillRect(a+h*.05,wy+h*.02,h*.2,h*.035);c.fillStyle=C9(S.top);c.fillRect(a+h*.36,wy-h*.02,h*.035,wh+h*.06);
+    c.fillStyle='rgba(0,0,0,.16)';c.fillRect(e,wy+wh+h*.04,h*.1,bb);}
+  c.restore();
+  /* doors: open doorways on the non-AC sets, sliding leaves on the AC set */
+  if(S.see){DC.forEach((d,k)=>rec46(c,d,bb,h,i*7+k));seeDoor20(c,DR,h,i,lit,S.door);DR.forEach(([a,b,w,q])=>{c.strokeStyle=C9(S.door);c.lineWidth=Math.max(1,h*.035);c.strokeRect(a,b,w,q);});}
+  else DC.forEach((d,k)=>door46(c,d,bt+h*.05,bb,h*.97,dw,J9.ds46||0,lit,C9(S.door),i*7+k));
+  if(cab){c.fillStyle=lit>.2?'#FFF6C8':'#F2EDD8';c.beginPath();c.arc(X-h*.07,bb-h*.27,h*.055,0,7);c.fill();c.fillStyle='#C0392B';c.beginPath();c.arc(X-h*.06,bb-h*.13,h*.03,0,7);c.fill();c.fillStyle=C9('#2A2D34');c.fillRect(X-h*.04,bb+h*.0,h*.16,h*.075);}
+  c.restore();}
+const loc52=k=>(c,fx,ty,h)=>{const S=LV52[k||LOC52[J9.E.r]||'cl'],L=h*4.2;chain10(c,fx,ty,h,x=>car52(c,x,ty,L,h,S,0,1),L,L,h*.1,(x,i)=>car52(c,x,ty,L,h,S,i,0));};
 const RAIL10={
   vb:(c,fx,ty,h)=>{const S=J9.E.cs||SVB;chain10(c,fx,ty,h,x=>car10(c,x,ty,h*5.2,h,S,0,1),h*5.2,h*4.8,h*.06,(x,i)=>car10(c,x,ty,h*4.8,h,S,i,0));},
   vbo:(c,fx,ty,h)=>{const S=J9.E.cs||SVBO;chain10(c,fx,ty,h,x=>car10(c,x,ty,h*5.2,h,S,0,1),h*5.2,h*4.8,h*.06,(x,i)=>car10(c,x,ty,h*4.8,h,S,i,0));},
-  acl:(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>car10(c,x,ty,h*4.2,h,SACL,0,2),h*4.2,h*4.2,h*.1,(x,i)=>car10(c,x,ty,h*4.2,h,SACL,i,0)),
-  emu:(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>car10(c,x,ty,h*4.2,h,SEMU,0,2),h*4.2,h*4.2,h*.1,(x,i)=>car10(c,x,ty,h*4.2,h,SEMU,i,0)),
+  acl:loc52('ac'),
+  emu:loc52(),
   raj:(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>loco10(c,x,ty,h*4.1,h,{g:[[0,'#E8E4DC'],[.42,'#E8E4DC'],[.43,'#C23A2E'],[1,'#8E2620']],bands:[[.58,.07,'#F2C230']]},0),h*4.1,h*4.7,h*.14,(x,i)=>car10(c,x,ty,h*4.7,h,SRAJ,i,0)),
   lhb:(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>coach9(c,x,ty,h*4.1,h,1,0),h*4.1,h*4.7,h*.14,(x,i)=>car10(c,x,ty,h*4.7,h,SLHB,i,0)),
   icf:(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>loco10(c,x,ty,h*4.4,h,{g:[[0,'#2A5AA8'],[.5,'#2A5AA8'],[.51,'#F2F0E8'],[.62,'#F2F0E8'],[.63,'#2A5AA8'],[1,'#1C3A70']],bands:[[.78,.08,'#F2C230']]},1),h*4.4,h*4.6,h*.14,(x,i)=>car10(c,x,ty,h*4.6,h,SICF,i,0)),

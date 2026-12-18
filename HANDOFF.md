@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and updated on 16 Dec 2026 for **v51**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 18 Dec 2026 for **v52**.
 
 ---
 
@@ -39,7 +39,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v51. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v52. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -203,6 +203,7 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **Share or back up your data (v51).** Settings → *Share my data* writes `money-quest-data-<date>.json`: `{app:'money-quest',kind:'data',v:1,ver,at,S,mq:{every mq: key}}`. Phones get the share sheet (`navigator.share` with a file); computers download it. *Load data from a file* validates it, shows a summary, and offers **Add to my data** (adds assets, loans, quests and bonuses not already there; keeps salary and settings; `mq:` keys only where missing) or **Replace my data** (everything except theme, hide, sound and saver). Both snapshot first to `mq:undo51`; *Undo last load* (tap twice) restores it. Loading cleans bad entries (unknown asset types become cash). Code: `share51`, `read51`, `addData51`, `replaceData51`, `undo51`, `ask51`.
 - **New-version notice (v51).** `ver51()` fetches `sw.js` (4 s after load, every 10 min, and on return to the tab, at most every 5 min), reads `money-quest-vNN`, and if it differs from `MQV` shows a bar with **Refresh**. This only works if every release bumps both numbers.
 - **Battery (v51).** The quest scene used to redraw at the screen's full rate (60–120 fps) on two canvases at 2× density. Now `qdTick` is gated by `pwFps51()`: 30 fps on touch screens, 60 on computers, 1 fps while the scene is scrolled out of view (IntersectionObserver on `#qdStage`), 0 when the tab is hidden. `pwDpr51()` sets canvas density: 1.5× on phones, 2× on computers. The home ticker runs at 10/s only when visible, 1/s behind an open quest. With a quest open, the home screen and its blurred backdrop are hidden. **Battery saver** (Settings: Auto/On/Off): 15 fps, 1× density, no `backdrop-filter`, no backdrop, and infinite CSS animations paused through `document.getAnimations()`. Auto turns it on below 20% battery when not charging (`navigator.getBattery`, Chrome/Android only). Measured at phone size: drawing work fell to about half; with saver on, to about a quarter.
+- **Suburban locals (v52).** `car52` draws every local coach; `LV52` holds the three liveries (`cl` maroon and cream, `bl` blue and white, `ac` white and purple) and `LOC52` maps route id to livery (default `cl`). `even52` spreads windows evenly between door frames. Doors stay at 27% and 73% of the coach because boarding, queues and `DO44` depend on it. MEMU, DEMU and metro trains have their own drawers.
 - **Sound.** Everything is generated live with Web Audio and is off until the user turns it on. Announcements use the browser's speech voices.
 
 ---
@@ -283,7 +284,9 @@ The owner reviews each version in the preview before saying "Push it".
 | v48 | 3 daily picks by duration band, 3 re-rolls a day, picks carry over. |
 | v49 | Desktop full screen: scene close-up or presentation mode. |
 | v50 | 10 corridors (Mumbai→Pune/Nashik/Karjat; Pune→Baramati/Lonavala/Indapur/Lonand/Nashik/Satara/Solapur): a non-stop shared jeep or 17/20-seater van each, plus a 4-car concept metro each with its own livery. Metros follow route terrain. |
-| **v51** | Share or back up data (file export; load with add or replace, plus undo). New-version notice. Battery saving (frame cap, off-screen pause, lighter canvases, Battery saver setting). Release check script and pre-commit hook. The 87 kilometre-named metro stops now carry real village, phata and toll-plaza names. |
+| v51 | Share or back up data (file export; load with add or replace, plus undo). New-version notice. Battery saving (frame cap, off-screen pause, lighter canvases, Battery saver setting). Release check script and pre-commit hook. The 87 kilometre-named metro stops now carry real village, phata and toll-plaza names. |
+| (17 Dec) | Five terrain/horizon commits made with another tool were undone; the repo was set back to v51. |
+| **v52** | Suburban locals redrawn in three liveries (maroon and cream, blue and white, AC white and purple) with evenly spaced windows. |
 
 `git log --oneline` in the repo has all 97 commits.
 
