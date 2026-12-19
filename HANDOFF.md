@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v59**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v60**.
 
 ---
 
@@ -29,7 +29,7 @@ Most of the work since v9 has gone into the journey simulator.
 | `sw.js` | Service worker. Network-first for the app, cache when offline; fonts cached; exchange rates (frankfurter.dev) always live. Cache name `money-quest-vNN` must match `MQV` in `index.html` (see section 9). Asks the site for a fresh copy every time (`cache: 'no-cache'`), and never caches `sw.js` itself. |
 | `manifest.webmanifest` | PWA manifest (standalone, portrait, theme `#151A35`). |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons. |
-| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57, v58), about 600 KB (about 160 KB compressed), three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
+| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v60), about 630 KB (about 160 KB compressed), three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
 | `3d/ride3d.src.js` | Source of the 3D ride view. Edit this, then run `tools/build-3d.js`. |
 | `tools/build-3d.js` | Builds `ride3d.js` from the source with three.js 0.187.0 and esbuild, which are installed in a folder outside the repo (steps at the top of the file). |
 | `tools/check.js` | Release check (v51, v57 also checks that `ride3d.js` was built from the current source). `node tools/check.js` checks scripts parse, no test hooks, no personal words, versions match, no stray test pages. |
@@ -42,7 +42,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v59. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v60. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -216,9 +216,9 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 
 ---
 
-### 3D ride view (v57 to v59)
+### 3D ride view (v57 to v60)
 
-- **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Vande Bharat rides only for now** (`can57`: `v:'vb'` or `'vbo'`, not semi high-speed or planned rides, and only when WebGL 2 works). The owner wants to try this first; locals, express trains and buses may follow.
+- **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Vande Bharat and, since v60, every express pulled by an engine** (`can57`: `v:'vb'` or `'vbo'`, or a type known to `rk60`; not semi high-speed, planned, Tejas, Amrit Bharat, DEMU/MEMU, locals or goods, and only when WebGL 2 works). The owner wants to try this first; locals, express trains and buses may follow.
 - **How it connects.** `open57()` imports `ride3d.js?v=MQV` and calls `open({get, livery, close, q})`. The view calls `get57()` on every frame for position, speed, stops, regions, bridges, doors, daylight and quest progress, so the ride is never simulated twice. `livery` is the ride's 2D colour scheme, so both views match. A new `key` (ride, lap, direction) makes the view rebuild its route.
 - **While it is open**, `PW51.r3` is set: the 2D journey keeps its timing but skips drawing, the engine runs at 30 fps (15 in Battery saver), the rest of the page is `inert`, and a history entry makes the phone's Back button close 3D only. Forward does not reopen it.
 - **Quality.** Computer 60 fps, phone 30, Battery saver 20 with no shadows, shorter view and fewer trees. Reduced motion: no camera glide.
@@ -229,6 +229,8 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **Light (v58).** Follows the real time of day by default; the button steps Live, Day, Night.
 - **Passengers (v58).** `folk()` places everyone from the seconds since the train stopped, so opening 3D in mid-halt shows the right moment. Order as in 2D: doors open, people get off, the queue boards one by one, doors close. Nobody gets off at the first stop or boards at the last. Battery saver uses every second door. The user's own named figure and the tea stall of the 2D view are not in 3D.
 - **Not there yet:** tunnels, weather, other trains, sounds beyond the app's own, real map terrain (the land follows the region names, not the true landscape).
+- **Trains pulled by an engine (v60).** `rake60(T)` in `index.html` lists the engine and coaches from the same tables as the 2D drawing (`LC54`, `CH53`, `RK53`, `LV55`/`van55`), so a change there shows in both views. In the source, `engine()` draws four body kinds (box, aero, hood, dual), `hcoach()` every coach type and the luggage and brake vans, `bellows()` the passage between coaches, and `hauled()` puts the train together with shared shapes.
+- **Coach spacing (v60).** The 3D track weaves, so route distance is not distance along the rails. Place anything attached to the train with `along(s, metres)`; plain `s + metres` opens gaps of up to 60 cm between coaches on bends. `HG` is the gap between coaches, `EG` the gap behind the engine (buffers touch).
 - **To change it:** edit `3d/ride3d.src.js`, run `node tools/build-3d.js <folder>`, then `node tools/check.js`.
 
 ## 7. Design conventions
@@ -317,6 +319,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v57** | "Ride in 3D" for Vande Bharat rides: four cameras, day and night, eight kinds of land, stations with name boards. Separate file, loaded on first use. |
 | **v58** | 3D ride: detailed train with turning wheels, orbit camera, trip details and timetable, live time of day by default, passengers getting on and off. |
 | **v59** | 3D ride: slim bottom strip and small details card instead of the large panel, tap to hide all controls, orbit stays clear of platform roofs. |
+| **v60** | 3D for all express trains pulled by an engine: engines, ICF and LHB coaches, double-decker, Vistadome, luggage and brake vans in each train's colours. Coaches join without gaps on bends, also on Vande Bharat. |
 
 `git log --oneline` in the repo has all commits.
 

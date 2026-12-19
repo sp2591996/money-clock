@@ -2375,7 +2375,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v59';
+const MQV='v60';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -7242,9 +7242,14 @@ function dir39(q,id,n){const T=TR10[id];if(!T||T.lp!=='shuttle'||!q||!(n>=1))ret
   let o=0;if(r&&r.c===q.created){o=r.o;if(r.n===n)return o;}else if(r&&r.c<q.created)o=(r.o+r.n)%2;
   try{localStorage.setItem(k,JSON.stringify({c:q.created,o,n}));}catch(e){}return o;}
 /* v57: "Ride in 3D". The view itself is ride3d.js, loaded on the first press; it asks get57() where the ride is on every frame.
-   While it is open the journey engine keeps running but skips its 2D drawing (PW51.r3). Vande Bharat rides only for now. */
+   While it is open the journey engine keeps running but skips its 2D drawing (PW51.r3). v60: Vande Bharat and every passenger train pulled by an engine.
+   rake60 lists the engine and coaches exactly as the 2D drawing uses them, so a change to LC54, CH53 or RK53 shows in both. */
+const HK60={raj:1,lhb:1,icf:1,mail:1,shat:1,jan:1,vista:1,dd:1},HS60=()=>({dq:[SDQ,'dq'],dur:[SDUR,'wap7'],garib:[SGR,'wap7'],hum:[SHUM,'wap5'],antyo:[SANT,'wap7']});
+const rk60=T=>{const k=T.sk||T.v;return HK60[k]||k in HS60()?k:'';};
+function rake60(T){const k=rk60(T);if(!k)return null;const N=n55(),X=HS60()[k],cars=[];for(let i=1;i<=N;i++){const v=van55(i,N);if(X)cars.push({...X[0],id:k+v,van:v});else{const q=v?LV55[k]+v:RK53[k](i);cars.push({...CH53[q],id:q});}}
+  return {name:T.name.split(/,| on the | from | via | with | to | in | round | \(/)[0],eng:LC54[X?X[1]:el54(k)],cars};}
 let gl57=null,tr57=0,lv57=false,kd57=[];
-function can57(id){const T=TR10[id];if(!T||T.m!=='rail'||!(T.v==='vb'||T.v==='vbo')||T.sk||T.sv||T.fut)return false;
+function can57(id){const T=TR10[id];if(!T||T.m!=='rail'||T.sv||T.fut||!((T.v==='vb'||T.v==='vbo')&&!T.sk||rk60(T)))return false;
   if(gl57===null)try{const g=document.createElement('canvas').getContext('webgl2');gl57=!!g;const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext();}catch(e){gl57=false;}return gl57;}
 function btn57(q){const b=$('#st3d');if(b)b.hidden=!(S8.s&&S8.s.jr&&qKey(q)!=='nw'&&can57(S8.s.jr));}
 function get57(id){const T=J9.E,R=J9.Rd,q=qdQ;if(!qdId||!q||!T||!R||TR10[id]!==T||!J9.cv||!J9.cv.isConnected)return null;const o=J9.o,hl=!J9.done&&o&&o.halt>=0?o.halt:-1;
@@ -7255,9 +7260,9 @@ function info57(T){const x=k=>{const e=document.getElementById(k);return e?e.tex
 async function open57(){const b=$('#st3d'),id=S8.s&&S8.s.jr;if(PW51.r3||!b||b.getAttribute('aria-busy')==='true'||!can57(id))return;const qid=qdId;b.setAttribute('aria-busy','true');
   try{const m=await import('./ride3d.js?v='+MQV+(tr57?'&r='+tr57:''));if(qdId!==qid||!S8.s||S8.s.jr!==id)return;
     if(!get57(id))throw Error('no ride');fs43(false);lv57=false;
-    PW51.r3=m.open({get:()=>get57(id),livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:(v=>v==null?null:v==='1')(localStorage.getItem('mq:r3dt')),onDetails:v=>{try{localStorage.setItem('mq:r3dt',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
+    PW51.r3=m.open({get:()=>get57(id),livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),rake:rake60(J9.E),close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:(v=>v==null?null:v==='1')(localStorage.getItem('mq:r3dt')),onDetails:v=>{try{localStorage.setItem('mq:r3dt',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
     kd57=[...document.body.children].filter(e=>e!==PW51.r3.el&&!e.inert);kd57.forEach(e=>{e.inert=true;});history.pushState({qd:qid,r3:1},'',location.href);
-  }catch(e){tr57++;console.error('3d',e);toast('x','3D could not open',navigator.onLine===false?'It needs the internet the first time. After that it works offline.':'Please try again. The 2D ride is still running.');}
+  }catch(e){tr57++;console.error('3d',e);if(!PW51.r3)document.querySelectorAll('.r3').forEach(x=>x.remove());toast('x','3D could not open',navigator.onLine===false?'It needs the internet the first time. After that it works offline.':'Please try again. The 2D ride is still running.');}
   finally{b.removeAttribute('aria-busy');}}
 function end57(){const v=PW51.r3;if(!v)return;PW51.r3=null;v.close();if(TT14.el&&TT14.el.open)TT14.el.close();kd57.forEach(e=>{e.inert=false;});kd57=[];const b=$('#st3d');if(b&&qdId)b.focus({preventScroll:true});}
 function shut57(why){if(!PW51.r3||lv57)return;lv57=true;if(why==='lost')toast('x','3D stopped','The device ran out of graphics memory. The 2D ride is still running.');if(history.state&&history.state.r3)history.back();else end57();}
