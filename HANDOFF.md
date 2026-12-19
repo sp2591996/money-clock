@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v60**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v64**.
 
 ---
 
@@ -29,7 +29,7 @@ Most of the work since v9 has gone into the journey simulator.
 | `sw.js` | Service worker. Network-first for the app, cache when offline; fonts cached; exchange rates (frankfurter.dev) always live. Cache name `money-quest-vNN` must match `MQV` in `index.html` (see section 9). Asks the site for a fresh copy every time (`cache: 'no-cache'`), and never caches `sw.js` itself. |
 | `manifest.webmanifest` | PWA manifest (standalone, portrait, theme `#151A35`). |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons. |
-| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v62), about 670 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
+| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v64), about 745 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
 | `3d/ride3d.src.js` | Source of the 3D ride view. Edit this, then run `tools/build-3d.js`. |
 | `tools/build-3d.js` | Builds `ride3d.js` from the source with three.js 0.187.0 and esbuild, which are installed in a folder outside the repo (steps at the top of the file). |
 | `tools/check.js` | Release check (v51, v57 also checks that `ride3d.js` was built from the current source). `node tools/check.js` checks scripts parse, no test hooks, no personal words, versions match, no stray test pages. |
@@ -42,7 +42,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v62. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v64. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -216,27 +216,34 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 
 ---
 
-### 3D ride view (v57 to v62)
+### 3D ride view (v57 to v64)
 
-- **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Every passenger train on rails since v62** (`can57`; not goods trains or road vehicles, and only when WebGL 2 works). The owner wants to try this first; locals, express trains and buses may follow.
+- **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Every ride since v64**: all trains, goods trains and road vehicles (`can57`; only when WebGL 2 works).
 - **How it connects.** `open57()` imports `ride3d.js?v=MQV` and calls `open({get, livery, close, q})`. The view calls `get57()` on every frame for position, speed, stops, regions, bridges, doors, daylight and quest progress, so the ride is never simulated twice. `livery` is the ride's 2D colour scheme, so both views match. A new `key` (ride, lap, direction) makes the view rebuild its route.
 - **While it is open**, `PW51.r3` is set: the 2D journey keeps its timing but skips drawing, the engine runs at 30 fps (15 in Battery saver), the rest of the page is `inert`, and a history entry makes the phone's Back button close 3D only. Forward does not reopen it.
 - **Quality.** Computer 60 fps, phone 30, Battery saver 20 with no shadows, shorter view and fewer trees. Reduced motion: no camera glide.
 - **Inside the source:** regions are in `RG` (city, plains, deccan, coast, hills, desert, south, east), the land is made in 120 m pieces around the train from seeded noise, so the same place looks the same each time. Everything is our own geometry; nothing is copied from other sites, and there are no image or model files.
 - **Train (v58).** `coach()`, `bogie()`, `wheelset()`, `gangway()` build the set. Wheels turn with the distance covered (`roll`), capped at .42 radian a frame so they never seem to stand still or run backwards.
-- **Cameras (v58).** Chase, front, side, aerial, orbit (keys 1-5). Orbit drifts until touched. Zoomed in, the side view aims at a bogie; at a station it shows two doors and sits above the panel (`lift`).
+- **Cameras (v58).** Chase, front, side, aerial, orbit (v64 added three, see below). Orbit drifts until touched. Zoomed in, the side view aims at a bogie; at a station it shows two doors and sits above the panel (`lift`).
 - **Screen layout (v59).** The scene comes first: one slim strip at the bottom (speed, next stop, progress line, cameras). Trip details (same figures as the 2D panel, read by `info57`) are a small card under the top-right buttons; open by default on windows wider than 900 px, closed on phones, remembered in `mq:r3dt`. A tap on the scene hides all controls; another tap, Esc or Tab brings them back (`clean`). "Timetable" opens the app's own dialog over 3D.
 - **Light (v58).** Follows the real time of day by default; the button steps Live, Day, Night.
 - **Passengers (v58).** `folk()` places everyone from the seconds since the train stopped, so opening 3D in mid-halt shows the right moment. Order as in 2D: doors open, people get off, the queue boards one by one, doors close. Nobody gets off at the first stop or boards at the last. Battery saver uses every second door. The user's own named figure and the tea stall of the 2D view are not in 3D.
-- **Not there yet:** tunnels, weather, other trains, sounds beyond the app's own, real map terrain (the land follows the region names, not the true landscape).
+- **Not there yet:** real map terrain (the land follows the region names, not the true landscape).
 - **Trains pulled by an engine (v60).** `rake60(T)` in `index.html` lists the engine and coaches from the same tables as the 2D drawing (`LC54`, `CH53`, `RK53`, `LV55`/`van55`), so a change there shows in both views. In the source, `engine()` draws four body kinds (box, aero, hood, dual), `hcoach()` every coach type and the luggage and brake vans, `bellows()` the passage between coaches, and `hauled()` puts the train together with shared shapes.
 - **Land that matches the trip (v61).** `WK61` in `index.html` lists named tunnels and viaducts by station and offset; `works61` adds them to `J9.F.tn` / `J9.F.br`, which 2D and 3D both draw. Regions are in `RG` (3D source), with `like` / `al` aliases for lands abroad.
-- **Locals and metros (v61).** `unit60(T)` hands the 2D livery to `ucar()` (one car) and `units()` (the set): 12-car locals, 3 or 4-car metros. `o.metro` sets `EV`, which lowers the ground so the metro runs on a viaduct with a road, moving traffic and raised stations. Still 2D only (after v62): goods trains and road vehicles.
+- **Locals and metros (v61).** `unit60(T)` hands the 2D livery to `ucar()` (one car) and `units()` (the set): 12-car locals, 3 or 4-car metros. `o.metro` sets `EV`, which lowers the ground so the metro runs on a viaduct with a road, moving traffic and raised stations.
 - **Tejas, Amrit Bharat, MEMU, DEMU (v62).** Tejas is a hauled rake (`HS60`). Amrit Bharat has an engine at each end: `rake60().rear` in 3D, `abh62` in 2D, engine colours in `LC54.abh`. MEMU and DEMU use `ucar()` with `kind:'mu'` (8 cars, yellow cab from `S.cab`; `diesel` means no pantograph and an exhaust on the roof).
 - **Bullet and semi-high-speed trains (v62).** `hsr62(T)` in `index.html` turns the 2D colours (`lv` over `HD18`, or `cs`) into a livery and names the nose. `NOSE` in the 3D source holds each nose as two curves (height and width along the length); `shape()` sets nose, car length and height before the train is built, and resets them for Vande Bharat. `o.hsr` puts the line on a viaduct like a metro, with full-length stations and a service track instead of the road.
 - **Checked (v62), on a desktop browser only:** all the trains above, all 16 nose shapes in use, two-level bullet train, a station halt with doors open, sea bridge, undersea tunnel and its mouth, night, phone-size layout, Vande Bharat unchanged. **Not tried:** a real phone.
 - **Checked (v61), on a desktop browser only:** white/blue, maroon and AC locals; Mumbai Line 1, Pune Purple and two concept metros; doors, night, phone-size layout, undersea tunnel, sea bridge, Dudhsagar, 2D tunnels. Inside metro stations the orbit and chase cameras are clamped between the walls. **Not tried:** a real phone, Nagpur and the other metros.
 - **Coach spacing (v60).** The 3D track weaves, so route distance is not distance along the rails. Place anything attached to the train with `along(s, metres)`; plain `s + metres` opens gaps of up to 60 cm between coaches on bends. `HG` is the gap between coaches, `EG` the gap behind the engine (buffers touch).
+- **Goods trains (v63).** Containers (also double-stack), coal, tank, covered and mixed wagons with a guard's van, in the 2D order and colours. `wagon()` in the source draws one wagon.
+- **Road vehicles (v64).** `road64(T)` in `index.html` turns the 2D colours into a livery and a `kind` (ord, city, ecity, sleeper, truck, container, tanker, vans and so on); `bus64`, `lorry64` and `motor64` in the source draw them. `RD` is set when the ride is on a road.
+- **Roads (v64).** `roads64()` sends the road types along the route (`rb`: city, highway, expressway, ghat, single lane, unpaved) and its flyovers, bridges and tunnels (`rx`). `prof` / `rd(s)` give the cross-section at a point and blend between types, `roadway()` builds road, median, rails, shops and lamps. `stK` decides what a stop is: bus stand, city stop, food stop, truck stop or toll plaza. A red light appears only when the 2D ride is stopped at one.
+- **More cameras (v64).** Window seat (press again for the other side), Wheels and Passing (you stand beside the track or road), eight in all, keys 1-8 in button order.
+- **Weather (v64).** The cloud button steps Auto, Clear, Rain, Fog. Auto uses `wx64(T)`, the weather the ride already has. It changes the picture and the rain sound only, never the ride.
+- **Sound follows the camera (v64).** The view reports camera, tunnel and rain about eight times a second through `o.cam`; `cam64` in `index.html` changes the volume and tone of the app's own sounds. `end57` puts them back.
+- **Checked (v64), on a desktop browser only:** every one of the 407 rides opens in 3D without an error; bus, truck, container, tanker, city bus and van seen from several cameras; bus stand with people, food stop, toll plaza, ghat road, tunnels, creek bridge, flyover, red light, rain, fog, night, phone-size layout. **Not tried:** a real phone, and the sound changes were checked as numbers, not by ear.
 - **To change it:** edit `3d/ride3d.src.js`, run `node tools/build-3d.js <folder>`, then `node tools/check.js`.
 
 ## 7. Design conventions
@@ -328,6 +335,8 @@ The owner reviews each version in the preview before saying "Push it".
 | **v60** | 3D for all express trains pulled by an engine: engines, ICF and LHB coaches, double-decker, Vistadome, luggage and brake vans in each train's colours. Coaches join without gaps on bends, also on Vande Bharat. |
 | **v61** | 3D land matches the trip (mountains, named tunnels, viaducts, Chenab arch, level crossings, regions); local trains and metros in 3D. |
 | **v62** | All remaining passenger trains in 3D: Tejas, Amrit Bharat (engine at both ends, also in 2D), MEMU, DEMU, bullet and semi-high-speed trains. |
+| **v63** | Goods trains in 3D: containers, double-stack, coal, tank, covered and mixed wagons, guard's van. |
+| **v64** | Road vehicles in 3D (buses, trucks, containers, tankers, cars, jeeps, vans) on city streets, highways, expressways and ghat roads with toll plazas and bus stands. Window seat, Wheels and Passing cameras, rain and fog, sound that follows the camera. |
 
 `git log --oneline` in the repo has all commits.
 
