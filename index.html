@@ -2375,7 +2375,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v58';
+const MQV='v59';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -7255,7 +7255,7 @@ function info57(T){const x=k=>{const e=document.getElementById(k);return e?e.tex
 async function open57(){const b=$('#st3d'),id=S8.s&&S8.s.jr;if(PW51.r3||!b||b.getAttribute('aria-busy')==='true'||!can57(id))return;const qid=qdId;b.setAttribute('aria-busy','true');
   try{const m=await import('./ride3d.js?v='+MQV+(tr57?'&r='+tr57:''));if(qdId!==qid||!S8.s||S8.s.jr!==id)return;
     if(!get57(id))throw Error('no ride');fs43(false);lv57=false;
-    PW51.r3=m.open({get:()=>get57(id),livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:localStorage.getItem('mq:r3det')!=='0',onDetails:v=>{try{localStorage.setItem('mq:r3det',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
+    PW51.r3=m.open({get:()=>get57(id),livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:(v=>v==null?null:v==='1')(localStorage.getItem('mq:r3dt')),onDetails:v=>{try{localStorage.setItem('mq:r3dt',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
     kd57=[...document.body.children].filter(e=>e!==PW51.r3.el&&!e.inert);kd57.forEach(e=>{e.inert=true;});history.pushState({qd:qid,r3:1},'',location.href);
   }catch(e){tr57++;console.error('3d',e);toast('x','3D could not open',navigator.onLine===false?'It needs the internet the first time. After that it works offline.':'Please try again. The 2D ride is still running.');}
   finally{b.removeAttribute('aria-busy');}}

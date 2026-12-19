@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v58**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v59**.
 
 ---
 
@@ -42,7 +42,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v58. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v59. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -216,7 +216,7 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 
 ---
 
-### 3D ride view (v57, v58)
+### 3D ride view (v57 to v59)
 
 - **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Vande Bharat rides only for now** (`can57`: `v:'vb'` or `'vbo'`, not semi high-speed or planned rides, and only when WebGL 2 works). The owner wants to try this first; locals, express trains and buses may follow.
 - **How it connects.** `open57()` imports `ride3d.js?v=MQV` and calls `open({get, livery, close, q})`. The view calls `get57()` on every frame for position, speed, stops, regions, bridges, doors, daylight and quest progress, so the ride is never simulated twice. `livery` is the ride's 2D colour scheme, so both views match. A new `key` (ride, lap, direction) makes the view rebuild its route.
@@ -225,7 +225,7 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **Inside the source:** regions are in `RG` (city, plains, deccan, coast, hills, desert, south, east), the land is made in 120 m pieces around the train from seeded noise, so the same place looks the same each time. Everything is our own geometry; nothing is copied from other sites, and there are no image or model files.
 - **Train (v58).** `coach()`, `bogie()`, `wheelset()`, `gangway()` build the set. Wheels turn with the distance covered (`roll`), capped at .42 radian a frame so they never seem to stand still or run backwards.
 - **Cameras (v58).** Chase, front, side, aerial, orbit (keys 1-5). Orbit drifts until touched. Zoomed in, the side view aims at a bogie; at a station it shows two doors and sits above the panel (`lift`).
-- **Details panel (v58).** Same figures as the 2D trip panel, read from it by `info57`. "Timetable" opens the app's own dialog over 3D. The Details toggle is remembered in `mq:r3det`.
+- **Screen layout (v59).** The scene comes first: one slim strip at the bottom (speed, next stop, progress line, cameras). Trip details (same figures as the 2D panel, read by `info57`) are a small card under the top-right buttons; open by default on windows wider than 900 px, closed on phones, remembered in `mq:r3dt`. A tap on the scene hides all controls; another tap, Esc or Tab brings them back (`clean`). "Timetable" opens the app's own dialog over 3D.
 - **Light (v58).** Follows the real time of day by default; the button steps Live, Day, Night.
 - **Passengers (v58).** `folk()` places everyone from the seconds since the train stopped, so opening 3D in mid-halt shows the right moment. Order as in 2D: doors open, people get off, the queue boards one by one, doors close. Nobody gets off at the first stop or boards at the last. Battery saver uses every second door. The user's own named figure and the tea stall of the 2D view are not in 3D.
 - **Not there yet:** tunnels, weather, other trains, sounds beyond the app's own, real map terrain (the land follows the region names, not the true landscape).
@@ -316,6 +316,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v56** | Six new private shared vehicles (three vans, three buses) on 20 rides, with open doors, visible seats and boarding at the real door. |
 | **v57** | "Ride in 3D" for Vande Bharat rides: four cameras, day and night, eight kinds of land, stations with name boards. Separate file, loaded on first use. |
 | **v58** | 3D ride: detailed train with turning wheels, orbit camera, trip details and timetable, live time of day by default, passengers getting on and off. |
+| **v59** | 3D ride: slim bottom strip and small details card instead of the large panel, tap to hide all controls, orbit stays clear of platform roofs. |
 
 `git log --oneline` in the repo has all commits.
 
