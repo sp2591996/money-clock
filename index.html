@@ -2375,7 +2375,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v60';
+const MQV='v61';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -4803,7 +4803,7 @@ function amb15(a,T){const R=J9.Rd,o=J9.o;if(!R||!T||J9.E!==T||J9.done)return a==
     case 'city':return inR('city','rcity')?1:halt?.5:0;
     case 'coast':return inR('coast','kerala','cape','rcoast')?1:0;
     case 'ghat':return inR('hills','rghat','kashmir')?1:0;
-    case 'tunnel':return !halt&&inR('hills','rghat','kashmir')?1:0;
+    case 'tunnel':return J9.F&&J9.F.tn.length&&J9.E.m==='rail'?(J9.F.tn.some(q=>J9.km>=q[0]&&J9.km<=q[1])?1:0):!halt&&inR('hills','rghat','kashmir')?1:0;
     case 'forest':return inR('hills','rforest','kerala','south','rghat','rtemple')?1:0;
     default:return 1;}}
 /* one-shot sounds, also used for the second tap */
@@ -5056,7 +5056,7 @@ const S28=Math.tan(4.5*Math.PI/180);
 function rgi28(g,km){let lo=0,hi=g.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(g[m][0]<=km+1e-9)lo=m;else hi=m-1;}return lo;}
 function elPrep28(){const R=J9.Rd,g=R.rg,sp=[];
   g.forEach((r,i)=>{const G=TRG[r[1]];if(G&&G.tun){const a=r[0],b=i+1<g.length?g[i+1][0]:R.tot,l=sp[sp.length-1];if(l&&l[2]<0&&Math.abs(l[1]-a)<1e-6)l[1]=b;else sp.push([a,b,-1]);}});
-  ((J9.kf&&J9.F)?J9.F.br.filter(b=>b[2]):[]).forEach(b=>sp.push([b[0]-b[1],b[0]+b[1],1]));
+  if(J9.kf&&J9.F){J9.F.br.filter(b=>b[2]).forEach(b=>sp.push([b[0]-b[1],b[0]+b[1],1]));J9.F.tn.forEach(b=>sp.push([b[0],b[1],-1,b[2]]));}
   sp.sort((x,y)=>x[0]-y[0]);J9.EL=sp;J9.ELr=R;J9.ELf=J9.F;J9.ELkf=J9.kf;}
 function elFrame28(W,fx,h){if(J9.ELr!==J9.Rd||J9.ELf!==J9.F||J9.ELkf!==J9.kf)elPrep28();J9.E28=h*.62;J9.D28=h*1.25;J9.FX=fx;
   const ppk=Math.max(1e-6,J9.ppk),Lm=J9.D28*Math.PI/2/S28+h*6,k0=J9.km-(fx+Lm)/ppk,k1=J9.km+(W-fx+Lm)/ppk;J9.ELn=J9.EL.filter(s=>s[1]>=k0&&s[0]<=k1);}
@@ -5100,22 +5100,23 @@ function portal28(c,W,H,ty,h,fx,G,back){const L=J9.ELn;if(!L)return;
     /* concrete portal ring and wing wall */
     c.strokeStyle=C9('#B9B2A4');c.lineWidth=h*.14;c.beginPath();c.moveTo(ax,aT+h*.35);c.quadraticCurveTo(px-d*aw*.5,aT-h*.32,px,aT+h*.35);c.lineTo(px,yb);c.stroke();
     c.fillStyle=C9('#A8A194');c.fillRect(Math.min(ax,px)-h*.05,aT-h*.32,aw+h*.1,h*.12);
-    c.fillStyle=C9('#4A4A4A');c.font=`700 ${Math.max(6,h*.16)}px 'IBM Plex Sans',sans-serif`;c.textAlign='center';c.fillText(G.sea?'SUBSEA TUNNEL':'TUNNEL',px-d*aw*.5,aT-h*.38);}}}
+    c.fillStyle=C9('#4A4A4A');c.font=`700 ${Math.max(6,h*.16)}px 'IBM Plex Sans',sans-serif`;c.textAlign='center';c.fillText(s[3]?s[3].toUpperCase():G.sea?'SUBSEA TUNNEL':'TUNNEL',px-d*aw*.5,aT-h*.38);}}}
 /* major bridge with its deck lifted on the approach ramps; minor culverts and bridges stay level */
 function brg13(c,W,H,ty,h,fx){const u=J9.u,EV=J9.ELn&&J9.ELn.length,Y=x=>EV?ty28(ty,x):ty;
   J9.F.br.forEach(b=>{const xs=X13(fx,b[0]-b[1]),xe=X13(fx,b[0]+b[1]);if(xe<-40*u||xs>W+40*u)return;const xa=Math.max(-20,xs),xb=Math.min(W+20,xe),y0=ty+6*u,wy=y0+(H-y0)*.3;
     c.fillStyle=C9('#6E8A5A');c.fillRect(xa,y0,xb-xa,wy-y0);const wg=c.createLinearGradient(0,wy,0,H);wg.addColorStop(0,C9('#5E9AB8'));wg.addColorStop(1,C9('#1E4E6E'));c.fillStyle=wg;c.fillRect(xa,wy,xb-xa,H-wy);
     c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=1;for(let k=0;k<Math.min(60,(xb-xa)/24);k++){const rx=xa+((hs9(k*1.7)*(xb-xa)+J9.t*12*u)%(xb-xa)),ry=wy+4*u+(H-wy)*hs9(k*3.1);c.beginPath();c.moveTo(rx,ry);c.lineTo(rx+12*u,ry);c.stroke();}
-    const sp=b[2]?150*u:Math.max(50*u,(xe-xs)/2);c.fillStyle=C9('#8A8478');for(let p=xs+sp;p<xe-4*u;p+=sp)if(p>-20&&p<W+20){const yp=Y(p);c.fillRect(p-7*u,yp+7*u,14*u,H-yp);c.fillStyle=C9('#9C968A');c.fillRect(p-10*u,yp+6*u,20*u,4*u);c.fillStyle=C9('#8A8478');}
+    const via=b[3]&&b[3]!=='Chenab Bridge';if(via){c.fillStyle=C9('#58803F');c.fillRect(xa,y0,xb-xa,H-y0);}const sp=via?64*u:b[2]?150*u:Math.max(50*u,(xe-xs)/2);c.fillStyle=C9('#8A8478');for(let p=xs+sp;p<xe-4*u;p+=sp)if(p>-20&&p<W+20){const yp=Y(p);c.fillRect(p-7*u,yp+7*u,14*u,H-yp);c.fillStyle=C9('#9C968A');c.fillRect(p-10*u,yp+6*u,20*u,4*u);c.fillStyle=C9('#8A8478');}
     c.fillStyle=C9('#3E4652');if(!EV)c.fillRect(xa,ty+1,xb-xa,6*u);else{c.beginPath();c.moveTo(xa,Y(xa)+1);for(let x=xa;x<=xb;x+=6)c.lineTo(x,Y(x)+1);c.lineTo(xb,Y(xb)+1);for(let x=xb;x>=xa;x-=6)c.lineTo(x,Y(x)+7*u);c.lineTo(xa,Y(xa)+7*u);c.fill();}
     c.fillStyle=C9('#A39C8E');[[xs,-1],[xe,1]].forEach(([p,d])=>{if(p<-40*u||p>W+40*u)return;const yp=Y(p);c.beginPath();c.moveTo(p,yp);c.lineTo(p+d*18*u,yp);c.lineTo(p+d*34*u,H);c.lineTo(p-d*6*u,H);c.fill();});
-    if(b[2]&&b[1]>.1){c.save();c.beginPath();c.rect(xs,0,xe-xs,H);c.clip();c.strokeStyle=C9('#4E5866');c.lineWidth=1.8*u;const tw=60*u,hh=h*1.7;c.beginPath();
+    if(b[2]&&b[1]>.1&&!via){c.save();c.beginPath();c.rect(xs,0,xe-xs,H);c.clip();c.strokeStyle=C9('#4E5866');c.lineWidth=1.8*u;const tw=60*u,hh=h*1.7;c.beginPath();
       for(let x=xs+Math.floor((xa-xs)/tw)*tw;x<xb+tw;x+=tw){const y1=Y(x),y2=Y(x+tw);c.moveTo(x,y1);c.lineTo(x,y1-hh);c.lineTo(x+tw,y2);c.moveTo(x,y1-hh);c.lineTo(x+tw,y2-hh);}c.stroke();c.restore();}});}
 DRAW10.rail=function(c,W,H,dt,km,rg){const u=J9.u,hz=H*.5,ty=H*(J9.mob?.79:.83),mid=hz+(ty-hz)*.42,fx=W*(J9.mob?.94:.9),h=H*.13,R=J9.Rd,g=R.rg,ppk=Math.max(1e-6,J9.ppk);
   const L0=J9.L,r0=J9.rk;J9.L=J9.LS||(J9.LS={});J9.rk='s|'+W;
   try{elFrame28(W,fx,h);const EV=J9.ELn.length>0,TY=x=>EV?ty28(ty,x):ty;
   const i=rgi28(g,km),end=j=>j+1<g.length?g[j+1][0]:R.tot,G0=TRG[rg]||TRG.plains;let rx=rg,inT=0;
   if(G0.tun){const a=g[i][0],b=end(i);if((km-a)*ppk>fx+h*3.4&&km<b)inT=1;else{const j=(km-a)<(b-km)?i-1:i+1;rx=g[Math.max(0,Math.min(g.length-1,j))][1];if(!TRG[rx]||TRG[rx].tun)rx='plains';}}
+  if(J9.kf)for(const s of J9.F.tn)if((km-s[0])*ppk>fx+h*3.4&&km<s[1])inT=1;
   const G=TRG[rx]||TRG.plains;
   J9.tA=(J9.tA==null||reduced)?inT:J9.tA+(inT-J9.tA)*Math.min(1,dt*3.2);if(Math.abs(J9.tA-inT)<.01)J9.tA=inT;
   const h1=H*.13,wy=ty-h1-h1*.17*1.9-h1*.55,Ll=h1*4.1,br=J9.kf?null:R.br.find(b=>Math.abs(km-b[0])<b[1]);
@@ -7248,19 +7249,22 @@ const HK60={raj:1,lhb:1,icf:1,mail:1,shat:1,jan:1,vista:1,dd:1},HS60=()=>({dq:[S
 const rk60=T=>{const k=T.sk||T.v;return HK60[k]||k in HS60()?k:'';};
 function rake60(T){const k=rk60(T);if(!k)return null;const N=n55(),X=HS60()[k],cars=[];for(let i=1;i<=N;i++){const v=van55(i,N);if(X)cars.push({...X[0],id:k+v,van:v});else{const q=v?LV55[k]+v:RK53[k](i);cars.push({...CH53[q],id:q});}}
   return {name:T.name.split(/,| on the | from | via | with | to | in | round | \(/)[0],eng:LC54[X?X[1]:el54(k)],cars};}
+/* v61: local trains and metros. unit60 hands over the livery the 2D drawing uses: LV52 for locals, mcol13 / md for metros */
+function unit60(T){if(T.v!=='emu')return null;if(T.sv==='metro'){const m=T.md||{};return {kind:'metro',n:/^m_pm/.test(T.r)?3:4,c:mcol13(),s:m.s,f:m.f,b:m.b};}
+  if(T.sv||T.sk&&T.sk!=='acl')return null;return {kind:'emu',n:12,S:LV52[T.sk==='acl'?'ac':LOC52[T.r]||'cl']};}
 let gl57=null,tr57=0,lv57=false,kd57=[];
-function can57(id){const T=TR10[id];if(!T||T.m!=='rail'||T.sv||T.fut||!((T.v==='vb'||T.v==='vbo')&&!T.sk||rk60(T)))return false;
+function can57(id){const T=TR10[id];if(!T||T.m!=='rail'||T.fut||!(T.v==='emu'?T.sv==='metro'||!T.sv&&(!T.sk||T.sk==='acl'):!T.sv&&((T.v==='vb'||T.v==='vbo')&&!T.sk||rk60(T))))return false;
   if(gl57===null)try{const g=document.createElement('canvas').getContext('webgl2');gl57=!!g;const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext();}catch(e){gl57=false;}return gl57;}
 function btn57(q){const b=$('#st3d');if(b)b.hidden=!(S8.s&&S8.s.jr&&qKey(q)!=='nw'&&can57(S8.s.jr));}
 function get57(id){const T=J9.E,R=J9.Rd,q=qdQ;if(!qdId||!q||!T||!R||TR10[id]!==T||!J9.cv||!J9.cv.isConnected)return null;const o=J9.o,hl=!J9.done&&o&&o.halt>=0?o.halt:-1;
-  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,br:R.br,halt:hl,left:hl>=0?o.left:0,wait:hl>=0?(o.wt!=null?o.wt:J9.Pf?J9.Pf.w:0):0,stops:J9.ST?J9.ST.map(x=>x!=='pass'):null,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,info:info57(T),
+  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,br:J9.F?J9.F.br:[],tn:J9.F?J9.F.tn:[],gt:J9.F?J9.F.g:[],land:tn30(J9.rg),halt:hl,left:hl>=0?o.left:0,wait:hl>=0?(o.wt!=null?o.wt:J9.Pf?J9.Pf.w:0):0,stops:J9.ST?J9.ST.map(x=>x!=='pass'):null,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,info:info57(T),
     pct:q.done?1:clamp01((Date.now()-q.created)/Math.max(1,q.t-q.created))};}
 /* v58: the trip panel's own figures, word for word, for the details in the 3D view */
 function info57(T){const x=k=>{const e=document.getElementById(k);return e?e.textContent:'';},l=$('#j9Hud .j9-l');return {done:x('j9A'),left:x('j9B'),all:x('j9T'),trip:l&&l.id!=='j9T'?l.textContent:'',status:x('j9X'),max:T.vmx||VMAX15[T.sv||T.v]||120};}
 async function open57(){const b=$('#st3d'),id=S8.s&&S8.s.jr;if(PW51.r3||!b||b.getAttribute('aria-busy')==='true'||!can57(id))return;const qid=qdId;b.setAttribute('aria-busy','true');
   try{const m=await import('./ride3d.js?v='+MQV+(tr57?'&r='+tr57:''));if(qdId!==qid||!S8.s||S8.s.jr!==id)return;
     if(!get57(id))throw Error('no ride');fs43(false);lv57=false;
-    PW51.r3=m.open({get:()=>get57(id),livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),rake:rake60(J9.E),close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:(v=>v==null?null:v==='1')(localStorage.getItem('mq:r3dt')),onDetails:v=>{try{localStorage.setItem('mq:r3dt',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
+    PW51.r3=m.open({get:()=>get57(id),livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),rake:rake60(J9.E),unit:unit60(J9.E),metro:J9.E.sv==='metro',close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:(v=>v==null?null:v==='1')(localStorage.getItem('mq:r3dt')),onDetails:v=>{try{localStorage.setItem('mq:r3dt',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
     kd57=[...document.body.children].filter(e=>e!==PW51.r3.el&&!e.inert);kd57.forEach(e=>{e.inert=true;});history.pushState({qd:qid,r3:1},'',location.href);
   }catch(e){tr57++;console.error('3d',e);if(!PW51.r3)document.querySelectorAll('.r3').forEach(x=>x.remove());toast('x','3D could not open',navigator.onLine===false?'It needs the internet the first time. After that it works offline.':'Please try again. The 2D ride is still running.');}
   finally{b.removeAttribute('aria-busy');}}
@@ -7994,7 +7998,27 @@ function feat13(T,RR,rev){const F=RR.f,tot=F.tot,k=T.sv||T.v,st=F.st.map(s=>s[2]
   const near=(x,g)=>st.some(s=>Math.abs(s-x)<g),br=F.br.map(b=>[b[0],b[1],1]),nb=x=>br.some(b=>Math.abs(b[0]-x)<b[1]+.6),g=[];
   if(T.m==='road'||(T.m==='rail'&&k!=='metro'&&T.v!=='emu'&&!(T.fut&&T.v!=='toyr'))){const a=T.m==='road'?28:5,b=T.m==='road'?50:9;for(let x=1.5+sd*a,i=0;x<tot-1&&i<500;i++){if(!near(x,1.4)&&!nb(x))g.push(x);x+=a+hs9(i*3.7+sd*11)*b;}}
   if(T.m!=='sea'&&k!=='metro')for(let x=4+sd*15,i=0;x<tot-2&&i<500;i++){if(!near(x,1.6)&&!nb(x)&&!g.some(y=>Math.abs(y-x)<.8))br.push([x,.01+hs9(i*5.1+sd)*.02,0]);x+=14+hs9(i*2.3+sd*7)*30;}
-  const m=x=>rev?tot-x:x;return {g:g.map(m),br:br.map(b=>[m(b[0]),b[1],b[2]])};}
+  const m=x=>rev?tot-x:x,O={g:g.map(m),br:br.map(b=>[m(b[0]),b[1],b[2]]),tn:[]};if(T.m==='rail'&&!T.fut&&k!=='metro')works61(T,rev?RR.b:RR.f,O);return O;}
+/* v61: tunnels and viaducts on the rail lines, one list for the 2D view and the 3D ride. Each group hangs on a station: [[station, km to add]...] (the first one
+   the trip knows is used), the stations that lie on the far side, then [km from the station, length in km, name, 't' tunnel | 'v' viaduct].
+   Lengths of the named ones are the real ones; where exactly the unnamed ghat tunnels sit is a fair guess. */
+const WK61=[
+  [[['Lonavala',0],['Pune',64],['Shivajinagar',61]],['Karjat','Kalyan','Panvel','Thane','Dadar','Mumbai CSMT'],[[4.6,.3],[6.3,.6],[8.1,.25],[9.9,.45],[11.6,.24,'Bhor Ghat viaduct','v'],[13.2,.8],[15.8,.35],[18,.5],[20.6,.3]],'Bhor Ghat tunnel'],
+  [[['Igatpuri',0],['Nashik Road',50]],['Kasara','Kalyan','Thane','Mumbai CSMT'],[[2.4,.4],[4.2,.28],[6,.23,'Ehegaon viaduct','v'],[7.8,.5],[9.6,.3],[11.4,.25]],'Thull Ghat tunnel'],
+  [[['Thane',0]],['Diva','Kalyan','Panvel','Dombivli'],[[3.6,1.3,'Parsik tunnel']],'',1],
+  [[['Khed',0]],['Veer','Mangaon','Roha','Panvel'],[[11.5,4.4,'Nathuwadi tunnel']]],
+  [[['Chiplun',0]],['Sangameshwar','Ratnagiri'],[[15,3.4,'Savarde tunnel']]],
+  [[['Ratnagiri',0]],['Sangameshwar','Chiplun','Khed'],[[15,6.5,'Karbude tunnel']]],
+  [[['Ratnagiri',0]],['Rajapur Road','Vaibhavwadi','Kankavli','Kankavali','Kudal','Thivim','Madgaon'],[[5,.42,'Panval viaduct','v'],[10.5,4.1,'Tike tunnel'],[30,4,'Berdewadi tunnel']]],
+  [[['Castle Rock',0],['Londa',24]],['Kulem','Sanvordem','Madgaon','Vasco da Gama'],[[3.5,.35],[6.2,.25],[9.4,.4],[12.6,.2,'Dudhsagar viaduct','v'],[14.6,.3],[17.8,.25]],'Braganza Ghat tunnel'],
+  [[['Banihal',0]],['Srinagar'],[[9,11.2,'Pir Panjal tunnel']]],
+  [[['Banihal',0]],['Sangaldan'],[[12,9.8,'T49 tunnel'],[31,12.8,'T50 tunnel']]]];
+function works61(T,R,O){const st={},S0=RT10[T.r].st,bk=R.st[0][0]!==S0[0][0];S0.forEach(s=>{if(!(s[0] in st))st[s[0]]=bk?R.tot-s[2]:s[2];});const L=[],add=(k,len,n,t)=>{const h=Math.max(.1,len/2);
+    if(R.st.some(s=>Math.abs(s[2]-k)<h+.45)||k-h<.5||k+h>R.tot-.5||O.br.some(b=>b[2]&&Math.abs(b[0]-k)<h+b[1]+.4)||L.some(q=>Math.abs(q[0]-k)<h+q[1]+.4))return;L.push([k,h,n,t]);};
+  if(T.sv!=='metro')WK61.forEach(([A,far,list,nm,mail])=>{if(mail&&(T.v==='emu'||T.v==='toyr'))return;const a=A.find(x=>x[0] in st);if(!a)return;const k0=st[a[0]],f=far.filter(x=>x in st).map(x=>st[x]).sort((x,y)=>Math.abs(x-k0)-Math.abs(y-k0))[0];if(f==null||f===k0)return;
+    const d=Math.sign(f-k0);list.forEach(([k,len,n,t])=>{if(k+a[1]<Math.abs(f-k0))add(k0+d*(k+a[1]),len,n||nm,t||'t');});});
+  for(const q of L){const[k,h,n,t]=q,off=x=>Math.abs(x-k)>h+.3;O.g=O.g.filter(off);O.br=O.br.filter(b=>b[2]||off(b[0]));if(t==='t')O.tn.push([k-h,k+h,n]);else O.br.push([k,h,1,n]);}
+  const c=O.br.find(b=>b[2]&&st.Katra!=null&&st.Sangaldan!=null&&(b[0]-st.Katra)*(b[0]-st.Sangaldan)<0);if(c)c[3]='Chenab Bridge';O.tn.sort((a,b)=>a[0]-b[0]);}
 /* v17: on-screen speed follows real km/h. One fixed scale per trip (px per km), chosen so top speed reads fast but stays watchable;
    repeating patterns blur instead of strobing once they move more than a quarter of their spacing per frame. */
 function pp17(T){const k=T.sv||T.v,vm=T.cap||CAP15[k]||VMAX15[k]||100;return 3.6*Math.pow(vm,.9)*3600/vm;}
