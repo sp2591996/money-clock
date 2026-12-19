@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v57**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v58**.
 
 ---
 
@@ -29,7 +29,7 @@ Most of the work since v9 has gone into the journey simulator.
 | `sw.js` | Service worker. Network-first for the app, cache when offline; fonts cached; exchange rates (frankfurter.dev) always live. Cache name `money-quest-vNN` must match `MQV` in `index.html` (see section 9). Asks the site for a fresh copy every time (`cache: 'no-cache'`), and never caches `sw.js` itself. |
 | `manifest.webmanifest` | PWA manifest (standalone, portrait, theme `#151A35`). |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons. |
-| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57), about 580 KB (about 155 KB compressed), three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
+| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57, v58), about 600 KB (about 160 KB compressed), three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
 | `3d/ride3d.src.js` | Source of the 3D ride view. Edit this, then run `tools/build-3d.js`. |
 | `tools/build-3d.js` | Builds `ride3d.js` from the source with three.js 0.187.0 and esbuild, which are installed in a folder outside the repo (steps at the top of the file). |
 | `tools/check.js` | Release check (v51, v57 also checks that `ride3d.js` was built from the current source). `node tools/check.js` checks scripts parse, no test hooks, no personal words, versions match, no stray test pages. |
@@ -42,7 +42,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v57. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v58. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -93,7 +93,7 @@ Code is grouped by section comments. Many comments start with the version that a
 | 6805–6849 | v38 longer halts if a ride doesn't fit; v39 direction carry-over between quest windows. |
 | 6850–7023 | Stop types and halts. **`PKP16`** (big private pickup points), **`sty16(T,R,i)`** (what kind of stop station *i* is for ride *T*). |
 | 7023–7073 | Terrain-aware speed zones. |
-| 7244–7263 | **3D ride hook (v57):** `can57`, `btn57`, `get57`, `open57`, `shut57`, `end57`. |
+| 7244–7263 | **3D ride hook (v57):** `can57`, `btn57`, `get57`, `info57` (v58, the trip panel's figures), `open57`, `shut57`, `end57`. |
 | 7286–7563 | Buses on the road, bus skins, private shared vans and buses (`shr56`, v56). |
 | 7585–7793 | Scenery placed by real distance: stations, platforms, level crossings, bridges, signals, city roads, **elevated metro** (`mcar13`, `metro13`, v50 `stp50` liveries). |
 | 7794–7873 | Spoken announcements; trip timetable. |
@@ -216,13 +216,18 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 
 ---
 
-### 3D ride view (v57)
+### 3D ride view (v57, v58)
 
 - **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Vande Bharat rides only for now** (`can57`: `v:'vb'` or `'vbo'`, not semi high-speed or planned rides, and only when WebGL 2 works). The owner wants to try this first; locals, express trains and buses may follow.
 - **How it connects.** `open57()` imports `ride3d.js?v=MQV` and calls `open({get, livery, close, q})`. The view calls `get57()` on every frame for position, speed, stops, regions, bridges, doors, daylight and quest progress, so the ride is never simulated twice. `livery` is the ride's 2D colour scheme, so both views match. A new `key` (ride, lap, direction) makes the view rebuild its route.
 - **While it is open**, `PW51.r3` is set: the 2D journey keeps its timing but skips drawing, the engine runs at 30 fps (15 in Battery saver), the rest of the page is `inert`, and a history entry makes the phone's Back button close 3D only. Forward does not reopen it.
 - **Quality.** Computer 60 fps, phone 30, Battery saver 20 with no shadows, shorter view and fewer trees. Reduced motion: no camera glide.
 - **Inside the source:** regions are in `RG` (city, plains, deccan, coast, hills, desert, south, east), the land is made in 120 m pieces around the train from seeded noise, so the same place looks the same each time. Everything is our own geometry; nothing is copied from other sites, and there are no image or model files.
+- **Train (v58).** `coach()`, `bogie()`, `wheelset()`, `gangway()` build the set. Wheels turn with the distance covered (`roll`), capped at .42 radian a frame so they never seem to stand still or run backwards.
+- **Cameras (v58).** Chase, front, side, aerial, orbit (keys 1-5). Orbit drifts until touched. Zoomed in, the side view aims at a bogie; at a station it shows two doors and sits above the panel (`lift`).
+- **Details panel (v58).** Same figures as the 2D trip panel, read from it by `info57`. "Timetable" opens the app's own dialog over 3D. The Details toggle is remembered in `mq:r3det`.
+- **Light (v58).** Follows the real time of day by default; the button steps Live, Day, Night.
+- **Passengers (v58).** `folk()` places everyone from the seconds since the train stopped, so opening 3D in mid-halt shows the right moment. Order as in 2D: doors open, people get off, the queue boards one by one, doors close. Nobody gets off at the first stop or boards at the last. Battery saver uses every second door. The user's own named figure and the tea stall of the 2D view are not in 3D.
 - **Not there yet:** tunnels, weather, other trains, sounds beyond the app's own, real map terrain (the land follows the region names, not the true landscape).
 - **To change it:** edit `3d/ride3d.src.js`, run `node tools/build-3d.js <folder>`, then `node tools/check.js`.
 
@@ -310,8 +315,9 @@ The owner reviews each version in the preview before saying "Push it".
 | **v55** | Brake van last on every hauled train, luggage van near the end on long ones, one colour family per train, and matching couplings between engine, coaches and wagons. |
 | **v56** | Six new private shared vehicles (three vans, three buses) on 20 rides, with open doors, visible seats and boarding at the real door. |
 | **v57** | "Ride in 3D" for Vande Bharat rides: four cameras, day and night, eight kinds of land, stations with name boards. Separate file, loaded on first use. |
+| **v58** | 3D ride: detailed train with turning wheels, orbit camera, trip details and timetable, live time of day by default, passengers getting on and off. |
 
-`git log --oneline` in the repo has all 97 commits.
+`git log --oneline` in the repo has all commits.
 
 ---
 

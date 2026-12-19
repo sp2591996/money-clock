@@ -2375,7 +2375,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v57';
+const MQV='v58';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -7248,16 +7248,18 @@ function can57(id){const T=TR10[id];if(!T||T.m!=='rail'||!(T.v==='vb'||T.v==='vb
   if(gl57===null)try{const g=document.createElement('canvas').getContext('webgl2');gl57=!!g;const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext();}catch(e){gl57=false;}return gl57;}
 function btn57(q){const b=$('#st3d');if(b)b.hidden=!(S8.s&&S8.s.jr&&qKey(q)!=='nw'&&can57(S8.s.jr));}
 function get57(id){const T=J9.E,R=J9.Rd,q=qdQ;if(!qdId||!q||!T||!R||TR10[id]!==T||!J9.cv||!J9.cv.isConnected)return null;const o=J9.o,hl=!J9.done&&o&&o.halt>=0?o.halt:-1;
-  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,br:R.br,halt:hl,left:hl>=0?o.left:0,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,
+  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,br:R.br,halt:hl,left:hl>=0?o.left:0,wait:hl>=0?(o.wt!=null?o.wt:J9.Pf?J9.Pf.w:0):0,stops:J9.ST?J9.ST.map(x=>x!=='pass'):null,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,info:info57(T),
     pct:q.done?1:clamp01((Date.now()-q.created)/Math.max(1,q.t-q.created))};}
+/* v58: the trip panel's own figures, word for word, for the details in the 3D view */
+function info57(T){const x=k=>{const e=document.getElementById(k);return e?e.textContent:'';},l=$('#j9Hud .j9-l');return {done:x('j9A'),left:x('j9B'),all:x('j9T'),trip:l&&l.id!=='j9T'?l.textContent:'',status:x('j9X'),max:T.vmx||VMAX15[T.sv||T.v]||120};}
 async function open57(){const b=$('#st3d'),id=S8.s&&S8.s.jr;if(PW51.r3||!b||b.getAttribute('aria-busy')==='true'||!can57(id))return;const qid=qdId;b.setAttribute('aria-busy','true');
   try{const m=await import('./ride3d.js?v='+MQV+(tr57?'&r='+tr57:''));if(qdId!==qid||!S8.s||S8.s.jr!==id)return;
     if(!get57(id))throw Error('no ride');fs43(false);lv57=false;
-    PW51.r3=m.open({get:()=>get57(id),livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),close:shut57,q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
+    PW51.r3=m.open({get:()=>get57(id),livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:localStorage.getItem('mq:r3det')!=='0',onDetails:v=>{try{localStorage.setItem('mq:r3det',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
     kd57=[...document.body.children].filter(e=>e!==PW51.r3.el&&!e.inert);kd57.forEach(e=>{e.inert=true;});history.pushState({qd:qid,r3:1},'',location.href);
   }catch(e){tr57++;console.error('3d',e);toast('x','3D could not open',navigator.onLine===false?'It needs the internet the first time. After that it works offline.':'Please try again. The 2D ride is still running.');}
   finally{b.removeAttribute('aria-busy');}}
-function end57(){const v=PW51.r3;if(!v)return;PW51.r3=null;v.close();kd57.forEach(e=>{e.inert=false;});kd57=[];const b=$('#st3d');if(b&&qdId)b.focus({preventScroll:true});}
+function end57(){const v=PW51.r3;if(!v)return;PW51.r3=null;v.close();if(TT14.el&&TT14.el.open)TT14.el.close();kd57.forEach(e=>{e.inert=false;});kd57=[];const b=$('#st3d');if(b&&qdId)b.focus({preventScroll:true});}
 function shut57(why){if(!PW51.r3||lv57)return;lv57=true;if(why==='lost')toast('x','3D stopped','The device ran out of graphics memory. The 2D ride is still running.');if(history.state&&history.state.r3)history.back();else end57();}
 addEventListener('popstate',e=>{if(!PW51.r3){if(e.state&&e.state.r3){e.stopImmediatePropagation();history.back();}return;} // Forward does not reopen 3D
   end57();if(e.state&&e.state.qd===qdId)e.stopImmediatePropagation();},true);
