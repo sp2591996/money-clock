@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v55**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v56**.
 
 ---
 
@@ -39,7 +39,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v55. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v56. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -90,7 +90,7 @@ Code is grouped by section comments. Many comments start with the version that a
 | 6802–6846 | v38 longer halts if a ride doesn't fit; v39 direction carry-over between quest windows. |
 | 6847–7020 | Stop types and halts. **`PKP16`** (big private pickup points), **`sty16(T,R,i)`** (what kind of stop station *i* is for ride *T*). |
 | 7020–7070 | Terrain-aware speed zones. |
-| 7263–7540 | Buses on the road, bus skins, v41 small vehicles (jeep, tempo, van, minibus). |
+| 7263–7540 | Buses on the road, bus skins, private shared vans and buses (`shr56`, v56). |
 | 7562–7770 | Scenery placed by real distance: stations, platforms, level crossings, bridges, signals, city roads, **elevated metro** (`mcar13`, `metro13`, v50 `stp50` liveries). |
 | 7771–7850 | Spoken announcements; trip timetable. |
 | 7851–8010 | Route maps (international, Parikrama, routes over 300 km). |
@@ -149,7 +149,7 @@ RT10.myroute = {
 | `m` | Mode: `'rail'`, `'road'`, `'sea'`, … |
 | `v` | Vehicle kind: `emu`, `bus`, `truck`, `bullet`, … |
 | `sv` | Sub-kind, e.g. `'metro'`. |
-| `sk` | Skin, e.g. `jeep`, `urb` (van), `tmp` (tempo), `mb` (minibus) for small vehicles. |
+| `sk` | Skin, e.g. `tmp` (classic van), `tvan` (touring van), `evan` (electric van), `mb` (minibus), `midi` (midi bus), `tbus` (touring bus) for private shared rides. |
 | `r` | Route id in `RT10`. |
 | `u` | Unit, `'km'`. |
 | `vr` | Speed range; recomputed from `rh`. |
@@ -179,7 +179,7 @@ Real end-to-end time. It must be set **before** the RH15 merge (≈ line 6671). 
 - `cat16(id)` returns `[group, subgroup]`. For example, metros return `[1, T.cm?3:2]` (group "Mumbai and Pune locals", subgroups Metro / Concept metro), and private road rides return `[4, …]` by length.
 - Groups are split into pages of 5–6, longest first.
 
-The picker currently holds **386 rides**: about 125 long-distance trains, 28 locals and metros (10 concept), 24 MSRTC, 60 city buses, 49 private (incl. 10 v50 jeeps/vans), 11 freight, 17 trucks, 43 domestic high-speed, and 29 international.
+The picker currently holds **386 rides**: about 125 long-distance trains, 28 locals and metros (10 concept), 24 MSRTC, 60 city buses, 49 private (incl. 20 shared vans and buses), 11 freight, 17 trucks, 43 domestic high-speed, and 29 international.
 
 ### Recipe: adding a corridor (exactly how v50 did it)
 
@@ -207,6 +207,7 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **Coaches, wagons and buses (v53).** `coach53` draws Indian Railways coaches from the types in `CH53`: `sl` ICF sleeper, `gen` general with four open doorways, `ac3` red LHB, `cc` light-blue chair car, `vis` Vistadome, `dd` double-decker. `RK53` says which type runs at each position for `icf`, `mail`, `lhb`, `raj`, `shat`, `vista`, `jan`, `dd`. `wag53` draws covered (`bcn`), hopper (`boxn`), tank (`tank`) and container (`ds`) wagons; `wagon10` still draws the car carrier, cement and parcel wagons. `bus53` draws four bodies: `ord`, `ac`, `ev`, `slp`; `ROAD10.bus/lux/ecity/msl` only choose the body, colours and label. Doors must keep calling `door46`/`rec46`, because boarding snaps to them.
 - **Locomotives (v54).** `loco54` draws main-line engines from `LC54`: `wap7` (white and blue, flat front), `wap5` (white and blue, rounded nose), `wag` (navy with a yellow line), `wdm` (maroon and cream diesel, one cab), `wdp` (blue, white and yellow diesel, two cabs), plus `dq` and `ody`, which keep those trains' own colours. `el54` picks the engine for a ride: ordinary blue trains get a diesel (`wdm` under 350 km, `wdp` above), goods trains go by route. `DO44` holds the boarding-door distance and must match the engine length (4.9h). The small toy-train engines still use `loco10` or their own drawing. The steam engine in the reference picture was left out at the owner's request.
 - **Train make-up and couplings (v55).** Hauled trains have a fixed length (`n55`): 5 coaches or 7 wagons, and 8 or 12 on routes of 350 km or more. `van55` puts the guard's brake van last on every train and a luggage van just ahead of it on the long ones; the owner does not want vans or pantry cars in the middle, so the v53 pantry car was removed. Each train keeps one colour family (`RK53` for coaches, `LV55` for its vans). Goods wagons of one kind run together and `brk55` draws the goods brake van. `cpl55` draws buffers, coupling, air hose and (between coaches) the gangway bellows; `tail55` draws the tail lamp and LV board. The gap `GP55` is part of the `DO44` boarding distances. Locals, MEMU/DEMU, Tejas, Vande Bharat and bullet-train sets have no brake van but do have couplers. Metros are unchanged.
+- **Private shared vans and buses (v56).** One drawer, `shr56`, with sizes in `SH56`, draws six vehicles from the owner's picture: classic van, touring van, electric van, minibus, midi bus and touring bus. They replace the v41 tempo, jeep, van and minibus on all 20 private shared rides (`s_*` and `sj_*`; ride ids are unchanged, names were updated). The owner asked to leave out the autos in that picture. The two shared vans and the minibus run with the door open; the electric van, midi and touring bus open theirs only at stops (`J9.ds46`). `dr56` gives the door position, so people board at the real door. The electric van has no exhaust and uses the electric sound.
 - **Sound.** Everything is generated live with Web Audio and is off until the user turns it on. Announcements use the browser's speech voices.
 
 ---
@@ -293,6 +294,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v53** | Passenger coaches in eight types with realistic train make-up (general, sleeper, pantry, AC), four new goods wagons, and four new bus bodies (ordinary, AC seater, electric city, sleeper). |
 | **v54** | New locomotives: three electric and two diesel designs, matched to passenger and goods trains; boarding lines up with the first coach door on these trains. |
 | **v55** | Brake van last on every hauled train, luggage van near the end on long ones, one colour family per train, and matching couplings between engine, coaches and wagons. |
+| **v56** | Six new private shared vehicles (three vans, three buses) on 20 rides, with open doors, visible seats and boarding at the real door. |
 
 `git log --oneline` in the repo has all 97 commits.
 
