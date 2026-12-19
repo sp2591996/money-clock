@@ -29,7 +29,7 @@ Most of the work since v9 has gone into the journey simulator.
 | `sw.js` | Service worker. Network-first for the app, cache when offline; fonts cached; exchange rates (frankfurter.dev) always live. Cache name `money-quest-vNN` must match `MQV` in `index.html` (see section 9). Asks the site for a fresh copy every time (`cache: 'no-cache'`), and never caches `sw.js` itself. |
 | `manifest.webmanifest` | PWA manifest (standalone, portrait, theme `#151A35`). |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons. |
-| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v64), about 745 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
+| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v65), about 750 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
 | `3d/ride3d.src.js` | Source of the 3D ride view. Edit this, then run `tools/build-3d.js`. |
 | `tools/build-3d.js` | Builds `ride3d.js` from the source with three.js 0.187.0 and esbuild, which are installed in a folder outside the repo (steps at the top of the file). |
 | `tools/check.js` | Release check (v51, v57 also checks that `ride3d.js` was built from the current source). `node tools/check.js` checks scripts parse, no test hooks, no personal words, versions match, no stray test pages. |
@@ -42,7 +42,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v64. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v65. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -216,7 +216,7 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 
 ---
 
-### 3D ride view (v57 to v64)
+### 3D ride view (v57 to v65)
 
 - **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Every ride since v64**: all trains, goods trains and road vehicles (`can57`; only when WebGL 2 works).
 - **How it connects.** `open57()` imports `ride3d.js?v=MQV` and calls `open({get, livery, close, q})`. The view calls `get57()` on every frame for position, speed, stops, regions, bridges, doors, daylight and quest progress, so the ride is never simulated twice. `livery` is the ride's 2D colour scheme, so both views match. A new `key` (ride, lap, direction) makes the view rebuild its route.
@@ -244,6 +244,9 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **Weather (v64).** The cloud button steps Auto, Clear, Rain, Fog. Auto uses `wx64(T)`, the weather the ride already has. It changes the picture and the rain sound only, never the ride.
 - **Sound follows the camera (v64).** The view reports camera, tunnel and rain about eight times a second through `o.cam`; `cam64` in `index.html` changes the volume and tone of the app's own sounds. `end57` puts them back.
 - **Checked (v64), on a desktop browser only:** every one of the 407 rides opens in 3D without an error; bus, truck, container, tanker, city bus and van seen from several cameras; bus stand with people, food stop, toll plaza, ghat road, tunnels, creek bridge, flyover, red light, rain, fog, night, phone-size layout. **Not tried:** a real phone, and the sound changes were checked as numbers, not by ear.
+- **People on footpaths (v65).** `walk64()` moves walkers, runners and people eating as they walk along town footpaths; `stall64(k)` places snack carts (drawn in `roadway`) with a vendor and three people eating. Nobody on the footpath is drawn standing idle any more. People waiting at a bus stop are still `folk(rt)`.
+- **Slow traffic fills the road (v65).** `jam65()` in `index.html` sends the current queue (`J9.Pf.jm20`) to 3D as `jam`; `fill64` / `jam64` pack every lane on both sides, and `cars64` hides its normal cars there. In 2D `trf20` fills our lane across the screen and the oncoming lane too (`J9.jmX` is that stretch; the normal oncoming cars skip it).
+- **Windmills (v65).** The blades are a separate mesh per windmill (`THING.rotor`, list `c.T` of each chunk) and turn twice a minute; the 2D `turbine` and `windmill` use the same speed (`J9.t*.2094`).
 - **To change it:** edit `3d/ride3d.src.js`, run `node tools/build-3d.js <folder>`, then `node tools/check.js`.
 
 ## 7. Design conventions
@@ -337,6 +340,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v62** | All remaining passenger trains in 3D: Tejas, Amrit Bharat (engine at both ends, also in 2D), MEMU, DEMU, bullet and semi-high-speed trains. |
 | **v63** | Goods trains in 3D: containers, double-stack, coal, tank, covered and mixed wagons, guard's van. |
 | **v64** | Road vehicles in 3D (buses, trucks, containers, tankers, cars, jeeps, vans) on city streets, highways, expressways and ghat roads with toll plazas and bus stands. Window seat, Wheels and Passing cameras, rain and fog, sound that follows the camera. |
+| **v65** | People on footpaths walk, run or eat, with snack carts; the road is full on both sides whenever the ride is braking for or crawling in slow traffic (2D and 3D); windmills turn at 2 rotations a minute |
 
 `git log --oneline` in the repo has all commits.
 
