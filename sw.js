@@ -2,7 +2,7 @@
    The page is fetched fresh when online (so updates show up), and the cached copy is used offline. */
 // The version here must match MQV in index.html (tools/check.js checks it). Bump both for every release:
 // the page compares them to show its 'new version' bar, and a new name clears the old cache.
-const CACHE = 'money-quest-v56';
+const CACHE = 'money-quest-v57';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -45,7 +45,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
     return res;
-  }).catch(() => caches.match(req).then(hit => hit || caches.match('index.html'))));
+  }).catch(() => caches.match(req).then(hit => hit || caches.match(req, { ignoreSearch: true })).then(hit => hit || caches.match('index.html'))));
 });
 
 // Tapping a payment reminder opens (or focuses) the app.

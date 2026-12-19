@@ -1985,7 +1985,10 @@ html.pw-saver .sky{display:none}
 #qd.fs43 .qd-hero,#qd.fs43 .qd-money,#qd.fs43 .qd-cols,#qd.fs43 .qd-rec-g{grid-template-columns:1fr}#qd.fs43 .qd-rec{padding:14px 16px}
 #qd.fs43 .qd-rec-hd{flex-wrap:wrap}}
 .st-fs svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#qd.jp-live .st-fs{display:none}
+#qd.jp-live .st-fs,#qd.fs43 .st-3d,#qd.pr49 .st-3d{display:none}
+#qd .st-3d{display:inline-flex;align-items:center;gap:6px;width:auto;padding:0 12px 0 10px;background:#fff;color:#10172e;font:inherit;font-size:13px;font-weight:700;white-space:nowrap}#qd .st-3d[hidden]{display:none}
+#qd .st-3d svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}#qd .st-3d i{font-style:normal}#qd .st-3d:hover{background:#e9edf8}#qd .st-3d[aria-busy=true]{opacity:.7;cursor:progress}#qd .st-3d[aria-busy=true] svg{animation:r3w 1s linear infinite}@keyframes r3w{to{transform:rotate(1turn)}}
+@media (max-width:640px){#qd .st-3d i{display:none}}@media (prefers-reduced-motion:reduce){#qd .st-3d[aria-busy=true] svg{animation:none}}
 @media (max-width:760px){#qd.fs43 .qd-top{display:none}#qd.fs43 .qd-stage .st-bg{right:0;bottom:auto;height:52dvh}#qd.fs43 .qd-wrap{width:auto;margin:0;padding-top:calc(52dvh + 12px)}}
 #qd.jp-live .st-fg{visibility:hidden}
 #qd.jp-live .qd-stage .st-bg::after{display:none}
@@ -2372,7 +2375,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v56';
+const MQV='v57';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -3346,7 +3349,7 @@ function jpStart42(d,i){const P=JPF42.P,f=JPF42.f,o=P&&P.U[i];if(!o||o.fit==='no
    Now it draws at most 30 times a second on phones (60 on computers), once a second while the scene is scrolled out of view,
    not at all in the background, and at 1.5× density on phones. Battery saver (Settings) goes further: 15 frames a second,
    1× density, no blur effects, no looping decorations. On Auto it switches itself on below 20% battery when not charging. */
-function pwFps51(){if(document.hidden)return 0;const Q=$('#qd'),big=Q&&(Q.classList.contains('fs43')||Q.classList.contains('pr49'));if(!PW51.vis&&!big)return 1;return PW51.saver?15:PH51?30:60;}
+function pwFps51(){if(document.hidden)return 0;if(PW51.r3)return PW51.saver?15:30;const Q=$('#qd'),big=Q&&(Q.classList.contains('fs43')||Q.classList.contains('pr49'));if(!PW51.vis&&!big)return 1;return PW51.saver?15:PH51?30:60;}
 function pwDpr51(){const d=window.devicePixelRatio||1;return PW51.saver?1:PH51?Math.min(1.5,d):Math.min(2,d);}
 function pwApply51(){const was=PW51.saver;PW51.saver=S.saver==='on'||(S.saver!=='off'&&PW51.low);document.documentElement.classList.toggle('pw-saver',PW51.saver);
   if(was!==PW51.saver){try{J9.dpr=0;FX.w=0;}catch(e){}if(!PW51.saver)document.getAnimations().forEach(a=>{try{const t=a.effect&&a.effect.getTiming(),el=a.effect&&a.effect.target;if(a.playState==='paused'&&t&&t.iterations===Infinity&&!(el&&el.closest&&el.closest('.sky')))a.play();}catch(e){}});}
@@ -7238,6 +7241,26 @@ function dir39(q,id,n){const T=TR10[id];if(!T||T.lp!=='shuttle'||!q||!(n>=1))ret
   if(!REP20[q.kind]||q.kind==='fix')return 0;const k='mq:dir:'+q.id+'|'+id;let r=null;try{r=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}
   let o=0;if(r&&r.c===q.created){o=r.o;if(r.n===n)return o;}else if(r&&r.c<q.created)o=(r.o+r.n)%2;
   try{localStorage.setItem(k,JSON.stringify({c:q.created,o,n}));}catch(e){}return o;}
+/* v57: "Ride in 3D". The view itself is ride3d.js, loaded on the first press; it asks get57() where the ride is on every frame.
+   While it is open the journey engine keeps running but skips its 2D drawing (PW51.r3). Vande Bharat rides only for now. */
+let gl57=null,tr57=0,lv57=false,kd57=[];
+function can57(id){const T=TR10[id];if(!T||T.m!=='rail'||!(T.v==='vb'||T.v==='vbo')||T.sk||T.sv||T.fut)return false;
+  if(gl57===null)try{const g=document.createElement('canvas').getContext('webgl2');gl57=!!g;const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext();}catch(e){gl57=false;}return gl57;}
+function btn57(q){const b=$('#st3d');if(b)b.hidden=!(S8.s&&S8.s.jr&&qKey(q)!=='nw'&&can57(S8.s.jr));}
+function get57(id){const T=J9.E,R=J9.Rd,q=qdQ;if(!qdId||!q||!T||!R||TR10[id]!==T||!J9.cv||!J9.cv.isConnected)return null;const o=J9.o,hl=!J9.done&&o&&o.halt>=0?o.halt:-1;
+  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,br:R.br,halt:hl,left:hl>=0?o.left:0,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,
+    pct:q.done?1:clamp01((Date.now()-q.created)/Math.max(1,q.t-q.created))};}
+async function open57(){const b=$('#st3d'),id=S8.s&&S8.s.jr;if(PW51.r3||!b||b.getAttribute('aria-busy')==='true'||!can57(id))return;const qid=qdId;b.setAttribute('aria-busy','true');
+  try{const m=await import('./ride3d.js?v='+MQV+(tr57?'&r='+tr57:''));if(qdId!==qid||!S8.s||S8.s.jr!==id)return;
+    if(!get57(id))throw Error('no ride');fs43(false);lv57=false;
+    PW51.r3=m.open({get:()=>get57(id),livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),close:shut57,q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
+    kd57=[...document.body.children].filter(e=>e!==PW51.r3.el&&!e.inert);kd57.forEach(e=>{e.inert=true;});history.pushState({qd:qid,r3:1},'',location.href);
+  }catch(e){tr57++;console.error('3d',e);toast('x','3D could not open',navigator.onLine===false?'It needs the internet the first time. After that it works offline.':'Please try again. The 2D ride is still running.');}
+  finally{b.removeAttribute('aria-busy');}}
+function end57(){const v=PW51.r3;if(!v)return;PW51.r3=null;v.close();kd57.forEach(e=>{e.inert=false;});kd57=[];const b=$('#st3d');if(b&&qdId)b.focus({preventScroll:true});}
+function shut57(why){if(!PW51.r3||lv57)return;lv57=true;if(why==='lost')toast('x','3D stopped','The device ran out of graphics memory. The 2D ride is still running.');if(history.state&&history.state.r3)history.back();else end57();}
+addEventListener('popstate',e=>{if(!PW51.r3){if(e.state&&e.state.r3){e.stopImmediatePropagation();history.back();}return;} // Forward does not reopen 3D
+  end57();if(e.state&&e.state.qd===qdId)e.stopImmediatePropagation();},true);
 function J10S(id,p){const T=TR10[id],RR=route10(T),len=RR.f.tot;return {id,name:T.name,jr:id,gnd:'#0B1026',
   html:()=>'<canvas class="j9" aria-hidden="true"></canvas>',
   init(q,d){J9.cv=$('#stBg canvas.j9');J9.c=J9.cv.getContext('2d');J9.L={};J9.LS=null;J9.LL=null;J9.tA=null;J9.ELr=null;J9.P=[];J9.W=0;J9.H=0;J9.rg='';J9.err=0;J9.cam=hs9(dN8())*5e4;J9.v=0;J9.last=0;J9.rk='';
@@ -7253,7 +7276,7 @@ function J10S(id,p){const T=TR10[id],RR=route10(T),len=RR.f.tot;return {id,name:
     J9.o=o;J9.spf=spf;if(o&&o.vk)J9.vk=o.vk;J9.kf=J9.rt&&!reduced&&T.m!=='sea';J9.ppk=J9.Pf?9770*J9.u*ps43():T.sp*J9.u*3600/Math.max(1e-9,len/J9.Lh);J9.dopen=0;if(o&&o.halt>=0&&J9.Pf){const ti=((o.wt!=null?o.wt:J9.Pf.w)-o.left)*3600,tl=o.left*3600;J9.dopen=clamp01((ti-2)/1.5)*clamp01((tl-4)/1.5);}if(SN9.kind===id)SN9.spd=jt.done?0:spf;if(J9.hl!==null&&hl!==J9.hl&&!jt.done){if(hl>=0&&J9.hl<0){snEv12(id,'arr');vo13(id,T,'arr',hl);}else if(hl<0&&J9.hl>=0){snEv12(id,'dep');vo13(id,T,'dep',J9.hl);}}J9.hl=hl;if(o&&o.ph==='dec'&&J9.ap!==o.bi&&!jt.done){J9.ap=o.bi;vo13(id,T,'next',o.bi);}
     const kt2=lap*len+km;J9.km=km;J9.kt=kt2;const rg=J9.Rd.rg.filter(r=>r[0]<=km+1e-9).pop()[1];if(rg!==J9.rg){J9.rg=rg;J9.rk=rg+'|'+J9.W;J9.L={};}
     const vt=(jt.done||reduced)?0:(J9.Pf&&J9.vk?J9.ppk*J9.vk/3600:T.sp*J9.u)*ease3(ie)*spf;if(J9.kf&&J9.Pf&&!jt.done&&!J9.mv0)J9.v=vt;else J9.v+=(vt-J9.v)*Math.min(1,dt*(jt.done?.8:.6));if(o&&o.halt>=0)J9.v=0;J9.cam+=J9.v*dt;
-    const c=J9.c,sh17=reduced||!J9.Pf?0:Math.max(0,Math.min(1,((+SN9.kmh||0)-140)/200))*Math.sin(J9.t*41)*.6*J9.u;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);c.setTransform(dpr,0,0,dpr,0,sh17*dpr);try{vd43();J9.ax43=J9.gy43=J9.do43=null;(T.sv==='metro'?metro13:DRAW10[T.m])(c,W,H,dt,km,rg,q);tv43(c,W,H,0,dt);q46(c,W,H);spd17(c,W,H);if(o&&!J9.kf)board12(c,W,H,J9.Rd.st[o.bi],o.halt>=0?1:1-o.spf,T.m==='road');}catch(e){if(!J9.err){J9.err=1;console.error('j10',e);}}
+    const c=J9.c,sh17=reduced||!J9.Pf?0:Math.max(0,Math.min(1,((+SN9.kmh||0)-140)/200))*Math.sin(J9.t*41)*.6*J9.u;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);c.setTransform(dpr,0,0,dpr,0,sh17*dpr);if(!PW51.r3)try{vd43();J9.ax43=J9.gy43=J9.do43=null;(T.sv==='metro'?metro13:DRAW10[T.m])(c,W,H,dt,km,rg,q);tv43(c,W,H,0,dt);q46(c,W,H);spd17(c,W,H);if(o&&!J9.kf)board12(c,W,H,J9.Rd.st[o.bi],o.halt>=0?1:1-o.spf,T.m==='road');}catch(e){if(!J9.err){J9.err=1;console.error('j10',e);}}
     hud10(T,J9.Rd,km,X42?km:kt2,jt.done,qKey(q)==='nw'?0:p.v);if(X42)hx42(X42,T);},
   amb(){},
   tap(x,y,e,q){snHorn9(T.v);const s=jStop9(J9.Rd,J9.km),last=J9.Rd.st[J9.Rd.st.length-1];fxPop(x,y-14,J9.done?`Arrived: ${last[0]}`:`${s.nx[1]||s.nx[0]} · ${fD9(s.nx[2]-J9.km,3)} ${T.u} away`);}};}
@@ -8421,11 +8444,11 @@ function asg20(){const now=Date.now();if(A20.m&&now-A20.t<20000)return A20.m;con
 function s8Pick(q){{const J=jpRide42(q);if(J)return J;}{const a=q&&q.id!=null?asg20()[q.id]:null;if(a)return {i:a.i,n:a.n,s:a.L[a.i]};}const k=qKey(q),L=typeof SC8[k]==='function'?SC8[k](q):SC8[k];if(!L||!L.length)return null;const n=L.length,sv=s8Saved(k),pid=pk15Get(k),j=pid?L.findIndex(x=>x.id===pid):-1,i=j>=0?j:sv!=null?sv%n:(dN8()+k.length)%Math.min(n,24);return {i,n,s:L[i]};}
 let G9='';function grain9(){if(G9)return G9;try{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),im=x.createImageData(160,160);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}x.putImageData(im,0,0);G9=c.toDataURL();}catch(e){G9='x';}return G9;}
 function sc8Build(q){const st=$('#qdStage'),bg=$('#stBg'),sc=$('#stScene'),P=s8Pick(q);S8.s=null;S8.el=null;S8.q=q;mpBtn26(false);S8.d={};st.classList.toggle('v8',!!P);
-  let b=$('#stShuf');{const h=$('#j9Hud');if(h&&!(P&&P.s.jr))h.remove();if(!(P&&P.s.jr)){snStop9();snBtn9('');}}if(!P){if(b)b.hidden=true;return;}
+  let b=$('#stShuf');{const h=$('#j9Hud');if(h&&!(P&&P.s.jr))h.remove();if(!(P&&P.s.jr)){snStop9();snBtn9('');}}if(!P){if(b)b.hidden=true;btn57(q);return;}
   S8.s=P.s;S8.i=P.i;S8.n=P.n;S8.k=qKey(q);{const g=grain9();if(g!=='x')st.style.setProperty('--grain',`url(${g})`);}
   bg.innerHTML=P.s.html?P.s.html(q,S8.d):`<svg class="p8 s8-${P.s.id}" viewBox="0 0 1000 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">${P.s.svg(q,S8.d)}</svg>`;sc.innerHTML='';S8.el=bg.firstElementChild;bg.style.opacity='';
-  if(!b){const w=document.createElement('div');w.className='st-chips';w.id='stChips';st.appendChild(w);const sn=document.createElement('button');sn.type='button';sn.id='stSnd';sn.className='st-snd';sn.hidden=true;sn.addEventListener('click',snToggle9);w.appendChild(sn);{const fb=document.createElement('button');fb.type='button';fb.id='stFs';fb.className='st-snd st-fs';fb.setAttribute('aria-label','Full screen: watch this ride up close');fb.title='Full screen';fb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';fb.addEventListener('click',e=>{e.stopPropagation();const Q=$('#qd');if(Q&&Q.classList.contains('pr49')){pr49(false);return;}if(Q&&Q.classList.contains('fs43')){fs43(false);return;}if(FS49())fsMenu49(fb);else fs43(true);});w.appendChild(fb);}const pk=document.createElement('button');pk.type='button';pk.id='stPick';pk.className='st-snd st-pick';pk.setAttribute('aria-label','Choose a train, bus or truck');pk.title='Choose a train, bus or truck';pk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>';pk.addEventListener('click',pk15Open);w.appendChild(pk);b=document.createElement('button');b.type='button';b.id='stShuf';b.className='st-shuf';w.appendChild(b);b.addEventListener('click',s8Shuffle);}
-  b.hidden=P.n<2;{const pk=$('#stPick');if(pk)pk.hidden=!(P.n>1&&P.s.jr);}b.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><span>${P.s.name}</span>`;b.setAttribute('aria-label',`Scene: ${P.s.name}. Show another scene`);
+  if(!b){const w=document.createElement('div');w.className='st-chips';w.id='stChips';st.appendChild(w);const sn=document.createElement('button');sn.type='button';sn.id='stSnd';sn.className='st-snd';sn.hidden=true;sn.addEventListener('click',snToggle9);w.appendChild(sn);{const fb=document.createElement('button');fb.type='button';fb.id='stFs';fb.className='st-snd st-fs';fb.setAttribute('aria-label','Full screen: watch this ride up close');fb.title='Full screen';fb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';fb.addEventListener('click',e=>{e.stopPropagation();const Q=$('#qd');if(Q&&Q.classList.contains('pr49')){pr49(false);return;}if(Q&&Q.classList.contains('fs43')){fs43(false);return;}if(FS49())fsMenu49(fb);else fs43(true);});w.appendChild(fb);}{const tb=document.createElement('button');tb.type='button';tb.id='st3d';tb.className='st-snd st-3d';tb.hidden=true;tb.setAttribute('aria-label','Ride in 3D');tb.title='Ride in 3D';tb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span><i>Ride in </i>3D</span>';tb.addEventListener('click',e=>{e.stopPropagation();open57();});w.insertBefore(tb,w.firstChild);}const pk=document.createElement('button');pk.type='button';pk.id='stPick';pk.className='st-snd st-pick';pk.setAttribute('aria-label','Choose a train, bus or truck');pk.title='Choose a train, bus or truck';pk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>';pk.addEventListener('click',pk15Open);w.appendChild(pk);b=document.createElement('button');b.type='button';b.id='stShuf';b.className='st-shuf';w.appendChild(b);b.addEventListener('click',s8Shuffle);}
+  btn57(q);b.hidden=P.n<2;{const pk=$('#stPick');if(pk)pk.hidden=!(P.n>1&&P.s.jr);}b.innerHTML=`<svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><span>${P.s.name}</span>`;b.setAttribute('aria-label',`Scene: ${P.s.name}. Show another scene`);
   if(P.s.init)P.s.init(q,S8.d);}
 function s8Shuffle(e){e.stopPropagation();if(!S8.s||!qdQ)return;try{localStorage.removeItem('mq:pick:'+S8.k);localStorage.removeItem('mq:pickq:'+qdQ.id);localStorage.setItem('mq:scn:'+qdQ.id,JSON.stringify({d:iso(new Date()),i:(S8.i+1)%S8.n}));}catch(_){}A20.t=0;qdBuild(qdQ);}
 function pk15Get(k){try{return localStorage.getItem('mq:pick:'+k);}catch(e){return null;}}

@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v56**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v57**.
 
 ---
 
@@ -29,7 +29,10 @@ Most of the work since v9 has gone into the journey simulator.
 | `sw.js` | Service worker. Network-first for the app, cache when offline; fonts cached; exchange rates (frankfurter.dev) always live. Cache name `money-quest-vNN` must match `MQV` in `index.html` (see section 9). Asks the site for a fresh copy every time (`cache: 'no-cache'`), and never caches `sw.js` itself. |
 | `manifest.webmanifest` | PWA manifest (standalone, portrait, theme `#151A35`). |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons. |
-| `tools/check.js` | Release check (v51). `node tools/check.js` checks scripts parse, no test hooks, no personal words, versions match, no stray test pages. |
+| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57), about 580 KB (about 155 KB compressed), three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
+| `3d/ride3d.src.js` | Source of the 3D ride view. Edit this, then run `tools/build-3d.js`. |
+| `tools/build-3d.js` | Builds `ride3d.js` from the source with three.js 0.187.0 and esbuild, which are installed in a folder outside the repo (steps at the top of the file). |
+| `tools/check.js` | Release check (v51, v57 also checks that `ride3d.js` was built from the current source). `node tools/check.js` checks scripts parse, no test hooks, no personal words, versions match, no stray test pages. |
 | `tools/install-hook.js` | Run once per clone: installs a git pre-commit hook that runs `tools/check.js` and refuses the commit if it fails. |
 | `.gitignore` | Keeps `.checkwords` out of the repo. |
 | `HANDOFF.md` | This document. |
@@ -39,11 +42,11 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v56. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v57. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
-| `tools/`, `sw.js`, `.gitignore` | Same as the repo. |
+| `tools/`, `3d/`, `ride3d.js`, `sw.js`, `.gitignore` | Same as the repo. |
 | `.checkwords` | **Not in the repo.** The personal words `tools/check.js` searches for, one per line. Each clone needs its own copy; ask the owner for the words. |
 | `HANDOFF.md` | This document. |
 
@@ -60,43 +63,44 @@ Code is grouped by section comments. Many comments start with the version that a
 | Lines | Section |
 |---|---|
 | 20–23 | Pre-paint script: applies saved theme and privacy mode before render. |
-| 24–2004 | CSS. Base layout, then layers per version (`v3` masthead … `v43` full-screen close-up, `v49` presentation). |
-| 2005–2326 | HTML body, SVG icon sprite (`#i-*`), dialogs. |
-| 2327 | Main script: one IIFE, `"use strict"`. Helpers `$`, `esc`, `icon`, `DAY`, `YEAR`. |
-| 2336 | Storage. `store.get/set`, main state `S` under localStorage key `moneyQuest:v1`. Also migrates the old Money Clock and Chronos keys. |
-| 2380–2460 | FX rates, formatting, salary maths. |
-| 2460–2730 | Assets, liabilities, EMIs, net worth, break-even. |
-| 2732 | Quests: `nextPayday`, `workView` (Workday/Workweek, 09:30–18:30 Mon–Fri), `fixView` (One day / One week / 15 days; ids `fx-day`, `fx-week`, `fx-15`), `questView` (the ordered list). |
-| 2766–2830 | Daily ride picks: v41 base, v48 duration bands (`rcGen41`, `bands48`, `cat48`, key `mq:rec48`). |
-| 2829–2960 | Journey planner (v42/v43): RAPTOR route search over each quest's "world", saved journeys `mq:jp42:<quest>`. |
-| 2958–3110 | Live journey view, coach doors (v46), bus-side stop platform (v47). |
-| 3302–3340 | Full screen: `fsMenu49`, `pr49` (presentation), `fs43` (scene close-up). |
-| 3491–3690 | Greeting, main loop, settings, sounds, toasts, boot. |
-| 3684–3890 | History/trend/recap, payment reminders, hide amounts, install prompt. |
-| 3886–4515 | Quest detail page: scenes, postcards, movers. |
-| 4515 | **`J9`**: the journey engine state for the open quest page (vehicle, route, km, speed, camera, halts). |
-| 4562–4855 | Sound (Web Audio, generated live, off by default). |
-| 4855–5520 | Drawing kit, the train, ships, motorbike, rail stock and front ends, wagons, road fleet and liveries. |
-| 4892 | **`TRG`**: terrain palettes and scenery by region key (`city`, `mumbai`, `plains`, `deccan`, `hills`, `coast`, `desert`, `east`, …). |
-| 5343 | **`RRG10`**: road region code → `TRG` key. |
-| 5516 | v41 road formats (lane counts, highway kinds per route). |
-| 5721 | **`RT10`**: routes (stations and terrain). |
-| 5758 | **`TR10`**: rides (vehicles running on routes). The catalog grows in blocks per version down to ~6700. |
-| 5986 | **`RHX`**: real journey hours for later-added rides. |
-| 6121–6155 | v41 small private vehicles (`SV41`, helper `P`), then the **v50 corridors**. |
-| 6533 | **`RH15`**: real journey hours (older rides). Merged with `RHX` and applied to every ride shortly after (`T.rh`, and `T.vr` derived from it). |
-| 6672 | v22: rides sharing a line get their own stopping pattern (`ss`). |
-| 6708 | v40 Grand Tour sleeper coaches. |
-| 6802–6846 | v38 longer halts if a ride doesn't fit; v39 direction carry-over between quest windows. |
-| 6847–7020 | Stop types and halts. **`PKP16`** (big private pickup points), **`sty16(T,R,i)`** (what kind of stop station *i* is for ride *T*). |
-| 7020–7070 | Terrain-aware speed zones. |
-| 7263–7540 | Buses on the road, bus skins, private shared vans and buses (`shr56`, v56). |
-| 7562–7770 | Scenery placed by real distance: stations, platforms, level crossings, bridges, signals, city roads, **elevated metro** (`mcar13`, `metro13`, v50 `stp50` liveries). |
-| 7771–7850 | Spoken announcements; trip timetable. |
-| 7851–8010 | Route maps (international, Parikrama, routes over 300 km). |
-| 8009–8120 | Engine: corridor exclusivity between quests, trucks, **picker** (`PK16` groups, `cat16` categoriser, favourites, sort). |
-| 8122 | UAE workdays and holidays. |
-| 8139+ | Parikrama scenery and map data. |
+| 24–2007 | CSS. Base layout, then layers per version (`v3` masthead … `v43` full-screen close-up, `v49` presentation). |
+| 2008–2329 | HTML body, SVG icon sprite (`#i-*`), dialogs. |
+| 2330 | Main script: one IIFE, `"use strict"`. Helpers `$`, `esc`, `icon`, `DAY`, `YEAR`. |
+| 2339 | Storage. `store.get/set`, main state `S` under localStorage key `moneyQuest:v1`. Also migrates the old Money Clock and Chronos keys. |
+| 2383–2463 | FX rates, formatting, salary maths. |
+| 2463–2733 | Assets, liabilities, EMIs, net worth, break-even. |
+| 2735 | Quests: `nextPayday`, `workView` (Workday/Workweek, 09:30–18:30 Mon–Fri), `fixView` (One day / One week / 15 days; ids `fx-day`, `fx-week`, `fx-15`), `questView` (the ordered list). |
+| 2769–2833 | Daily ride picks: v41 base, v48 duration bands (`rcGen41`, `bands48`, `cat48`, key `mq:rec48`). |
+| 2832–2963 | Journey planner (v42/v43): RAPTOR route search over each quest's "world", saved journeys `mq:jp42:<quest>`. |
+| 2961–3113 | Live journey view, coach doors (v46), bus-side stop platform (v47). |
+| 3305–3343 | Full screen: `fsMenu49`, `pr49` (presentation), `fs43` (scene close-up). |
+| 3494–3693 | Greeting, main loop, settings, sounds, toasts, boot. |
+| 3687–3893 | History/trend/recap, payment reminders, hide amounts, install prompt. |
+| 3889–4518 | Quest detail page: scenes, postcards, movers. |
+| 4518 | **`J9`**: the journey engine state for the open quest page (vehicle, route, km, speed, camera, halts). |
+| 4565–4858 | Sound (Web Audio, generated live, off by default). |
+| 4858–5523 | Drawing kit, the train, ships, motorbike, rail stock and front ends, wagons, road fleet and liveries. |
+| 4895 | **`TRG`**: terrain palettes and scenery by region key (`city`, `mumbai`, `plains`, `deccan`, `hills`, `coast`, `desert`, `east`, …). |
+| 5346 | **`RRG10`**: road region code → `TRG` key. |
+| 5519 | v41 road formats (lane counts, highway kinds per route). |
+| 5724 | **`RT10`**: routes (stations and terrain). |
+| 5761 | **`TR10`**: rides (vehicles running on routes). The catalog grows in blocks per version down to ~6700. |
+| 5989 | **`RHX`**: real journey hours for later-added rides. |
+| 6124–6158 | v41 small private vehicles (`SV41`, helper `P`), then the **v50 corridors**. |
+| 6536 | **`RH15`**: real journey hours (older rides). Merged with `RHX` and applied to every ride shortly after (`T.rh`, and `T.vr` derived from it). |
+| 6675 | v22: rides sharing a line get their own stopping pattern (`ss`). |
+| 6711 | v40 Grand Tour sleeper coaches. |
+| 6805–6849 | v38 longer halts if a ride doesn't fit; v39 direction carry-over between quest windows. |
+| 6850–7023 | Stop types and halts. **`PKP16`** (big private pickup points), **`sty16(T,R,i)`** (what kind of stop station *i* is for ride *T*). |
+| 7023–7073 | Terrain-aware speed zones. |
+| 7244–7263 | **3D ride hook (v57):** `can57`, `btn57`, `get57`, `open57`, `shut57`, `end57`. |
+| 7286–7563 | Buses on the road, bus skins, private shared vans and buses (`shr56`, v56). |
+| 7585–7793 | Scenery placed by real distance: stations, platforms, level crossings, bridges, signals, city roads, **elevated metro** (`mcar13`, `metro13`, v50 `stp50` liveries). |
+| 7794–7873 | Spoken announcements; trip timetable. |
+| 7874–8033 | Route maps (international, Parikrama, routes over 300 km). |
+| 8032–8143 | Engine: corridor exclusivity between quests, trucks, **picker** (`PK16` groups, `cat16` categoriser, favourites, sort). |
+| 8145 | UAE workdays and holidays. |
+| 8162+ | Parikrama scenery and map data. |
 
 ---
 
@@ -212,6 +216,16 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 
 ---
 
+### 3D ride view (v57)
+
+- **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Vande Bharat rides only for now** (`can57`: `v:'vb'` or `'vbo'`, not semi high-speed or planned rides, and only when WebGL 2 works). The owner wants to try this first; locals, express trains and buses may follow.
+- **How it connects.** `open57()` imports `ride3d.js?v=MQV` and calls `open({get, livery, close, q})`. The view calls `get57()` on every frame for position, speed, stops, regions, bridges, doors, daylight and quest progress, so the ride is never simulated twice. `livery` is the ride's 2D colour scheme, so both views match. A new `key` (ride, lap, direction) makes the view rebuild its route.
+- **While it is open**, `PW51.r3` is set: the 2D journey keeps its timing but skips drawing, the engine runs at 30 fps (15 in Battery saver), the rest of the page is `inert`, and a history entry makes the phone's Back button close 3D only. Forward does not reopen it.
+- **Quality.** Computer 60 fps, phone 30, Battery saver 20 with no shadows, shorter view and fewer trees. Reduced motion: no camera glide.
+- **Inside the source:** regions are in `RG` (city, plains, deccan, coast, hills, desert, south, east), the land is made in 120 m pieces around the train from seeded noise, so the same place looks the same each time. Everything is our own geometry; nothing is copied from other sites, and there are no image or model files.
+- **Not there yet:** tunnels, weather, other trains, sounds beyond the app's own, real map terrain (the land follows the region names, not the true landscape).
+- **To change it:** edit `3d/ride3d.src.js`, run `node tools/build-3d.js <folder>`, then `node tools/check.js`.
+
 ## 7. Design conventions
 
 - **Font:** IBM Plex Sans (https://fonts.google.com/specimen/IBM+Plex+Sans).
@@ -295,6 +309,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v54** | New locomotives: three electric and two diesel designs, matched to passenger and goods trains; boarding lines up with the first coach door on these trains. |
 | **v55** | Brake van last on every hauled train, luggage van near the end on long ones, one colour family per train, and matching couplings between engine, coaches and wagons. |
 | **v56** | Six new private shared vehicles (three vans, three buses) on 20 rides, with open doors, visible seats and boarding at the real door. |
+| **v57** | "Ride in 3D" for Vande Bharat rides: four cameras, day and night, eight kinds of land, stations with name boards. Separate file, loaded on first use. |
 
 `git log --oneline` in the repo has all 97 commits.
 
@@ -302,6 +317,7 @@ The owner reviews each version in the preview before saying "Push it".
 
 ## 11. Open items and known limits
 
+- **The 3D view has not been tried on a real phone** (speed, heat, memory). On the test PC a frame takes about 10 ms.
 - **v51 metro stop names** (the 87 formerly named "Km NN halt") are real villages, phatas and toll plazas on each stretch, placed from general knowledge. Their order along the road was not checked against a map; their kilometre values are the old ones. Owner corrections are welcome.
 - **Real fullscreen (`requestFullscreen`) is untested** in an actual desktop browser; only the in-page fallback was checked. Verify presentation mode on Chrome/Edge desktop.
 - **Battery API** exists only in Chromium browsers; on iPhone, Battery saver Auto never switches on by itself (On still works).
