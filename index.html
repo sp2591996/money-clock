@@ -2375,7 +2375,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v61';
+const MQV='v62';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -3020,7 +3020,7 @@ function vx43(X,len){const P=J9.Pf,R=J9.Rd,n=R.st.length,cam=X.cam,ck=cam==null?
   J9.vk43=vk;J9.ck43=ck;
   if(cam==null)return {km:vk!=null?vk:0,o,spf:o?o.spf:0,hl:o?o.halt:-1};
   return {km:ck,o:vk!=null?o:null,spf:0,hl:J9.hl==null?-1:J9.hl};}
-const DO44={vb:3.8,vbo:3.8,acl:3.07,emu:3.07,raj:5.72,lhb:5.72,icf:5.72,toy:2.38,mail:5.72,shat:5.72,jan:5.72,vista:5.72,dd:5.72,dq:5.62,ody:5.62,dur:5.62,garib:5.62,hum:5.62,antyo:5.62};
+const DO44={vb:3.8,vbo:3.8,acl:3.07,emu:3.07,raj:5.72,lhb:5.72,icf:5.72,toy:2.38,mail:5.72,shat:5.72,jan:5.72,vista:5.72,dd:5.72,dq:5.62,ody:5.62,dur:5.62,garib:5.62,hum:5.62,antyo:5.62,tejas:5.62,abh:5.62};
 function vd43(){ds46();J9.sl45=sl45();J9.me45=J9.me45n==null?null:J9.me45n;J9.me45n=null;J9.mw45=null;J9.mb45=null;ap45(J9.X42);const X=J9.X42,p0=J9.vdx||0,t=performance.now(),dt=Math.max(.001,(t-(J9.vdt||t-16))/1000);J9.vdt=t;
   if(J9.ax43!=null&&J9.do43!=null){J9.dn44=J9.ax43+J9.do43;J9.rl44p=J9.rl44;}J9.cs43=null;J9.hh44=null;J9.rl44=0;
   if(!X||X.cam==null){J9.vh=0;J9.vdr44=(J9.vdr44||0)*Math.exp(-dt/1.2);if(Math.abs(J9.vdr44)<.5)J9.vdr44=0;J9.vdx=J9.vdr44;J9.vdv=0;J9.vdo44=0;return;}
@@ -5556,6 +5556,7 @@ const LC54={
   wap5:{k:'aero',body:'#F1F0EC',low:'#1D57B8',s1:'#2A6FD6',s2:'#FFFFFF',rail:'#D8C27A'},
   wag:{k:'box',lou:1,body:'#2E4A86',low:'#263E72',s1:'#F2BE1E',s2:'#263E72',rail:'#F2BE1E'},
   dq:{k:'aero',body:'#2E5FA8',low:'#B8352A',s1:'#F2EFE6',s2:'#F2EFE6',rail:'#E8C86A'},
+  abh:{k:'aero',body:'#E8742A',low:'#3A3E46',s1:'#F4F6F8',s2:'#3A3E46',rail:'#F2C230'},
   ody:{k:'box',body:'#6E1A2A',low:'#4E1220',s1:'#D4AF37',s2:'#4E1220',rail:'#D4AF37'},
   wdm:{k:'hood',body:'#8A2A3C',band:'#F0E2B4',deck:'#74202F',rail:'#F2BE1E'},
   wdp:{k:'dual',body:'#2A5CAA',cab:'#F1F0EC',w:'#F1F0EC',ye:'#F4C021',deck:'#234C90',rail:'#F2BE1E'}};
@@ -7245,15 +7246,20 @@ function dir39(q,id,n){const T=TR10[id];if(!T||T.lp!=='shuttle'||!q||!(n>=1))ret
 /* v57: "Ride in 3D". The view itself is ride3d.js, loaded on the first press; it asks get57() where the ride is on every frame.
    While it is open the journey engine keeps running but skips its 2D drawing (PW51.r3). v60: Vande Bharat and every passenger train pulled by an engine.
    rake60 lists the engine and coaches exactly as the 2D drawing uses them, so a change to LC54, CH53 or RK53 shows in both. */
-const HK60={raj:1,lhb:1,icf:1,mail:1,shat:1,jan:1,vista:1,dd:1},HS60=()=>({dq:[SDQ,'dq'],dur:[SDUR,'wap7'],garib:[SGR,'wap7'],hum:[SHUM,'wap5'],antyo:[SANT,'wap7']});
+const HK60={raj:1,lhb:1,icf:1,mail:1,shat:1,jan:1,vista:1,dd:1},HS60=()=>({dq:[SDQ,'dq'],dur:[SDUR,'wap7'],garib:[SGR,'wap7'],hum:[SHUM,'wap5'],antyo:[SANT,'wap7'],tejas:[STEJ,'wap7'],abh:[SABH,'abh']});
 const rk60=T=>{const k=T.sk||T.v;return HK60[k]||k in HS60()?k:'';};
 function rake60(T){const k=rk60(T);if(!k)return null;const N=n55(),X=HS60()[k],cars=[];for(let i=1;i<=N;i++){const v=van55(i,N);if(X)cars.push({...X[0],id:k+v,van:v});else{const q=v?LV55[k]+v:RK53[k](i);cars.push({...CH53[q],id:q});}}
-  return {name:T.name.split(/,| on the | from | via | with | to | in | round | \(/)[0],eng:LC54[X?X[1]:el54(k)],cars};}
+  return {name:T.name.split(/,| on the | from | via | with | to | in | round | \(/)[0],eng:LC54[X?X[1]:el54(k)],cars,rear:k==='abh'};}
 /* v61: local trains and metros. unit60 hands over the livery the 2D drawing uses: LV52 for locals, mcol13 / md for metros */
-function unit60(T){if(T.v!=='emu')return null;if(T.sv==='metro'){const m=T.md||{};return {kind:'metro',n:/^m_pm/.test(T.r)?3:4,c:mcol13(),s:m.s,f:m.f,b:m.b};}
+function unit60(T){if(T.sk==='demu'||T.sk==='memu')return {kind:'mu',n:8,S:T.sk==='demu'?SDEMU:SMEMU,diesel:T.sk==='demu'};if(T.v!=='emu')return null;if(T.sv==='metro'){const m=T.md||{};return {kind:'metro',n:/^m_pm/.test(T.r)?3:4,c:mcol13(),s:m.s,f:m.f,b:m.b};}
   if(T.sv||T.sk&&T.sk!=='acl')return null;return {kind:'emu',n:12,S:LV52[T.sk==='acl'?'ac':LOC52[T.r]||'cl']};}
+/* v62: bullet and semi-high-speed trains. hsr62 turns the colours hsr17 paints with (lv over HD18) into a livery, and names the nose */
+function hsr62(T){if(T.sv==='smh'){const S=T.cs||SSMH;return {semi:1,nose:S.nz||'dome',line:S.cab||S.bands[0][2],livery:S};}if(T.v!=='hsr')return null;
+  const D=Object.assign({},HD18,T.lv||{}),dd=!!D.dd,sk=dd?.8:.66,g=[];for(let i=0;i<=10;i++){const f=i/10;g.push([f,f<.55?mixH(D.g[0],D.g[1],f/.55):mixH(D.g[1],D.g[2],(f-.55)/.45)]);}
+  const bands=[[sk,1,D.b],[sk-.06,.035,D.s]];if(D.s2)bands.push([sk-.11,.02,D.s2]);if(D.rf)bands.push([0,.1,D.rf]);
+  return {nose:D.n,dd,text:D.t,line:D.b,livery:{g,bands,win:D.w==='box'?'box':'strip',rf:D.rf,wy:dd?.16:.24,wh:dd?.17:.2,wy2:dd?.48:undefined}};}
 let gl57=null,tr57=0,lv57=false,kd57=[];
-function can57(id){const T=TR10[id];if(!T||T.m!=='rail'||T.fut||!(T.v==='emu'?T.sv==='metro'||!T.sv&&(!T.sk||T.sk==='acl'):!T.sv&&((T.v==='vb'||T.v==='vbo')&&!T.sk||rk60(T))))return false;
+function can57(id){const T=TR10[id];if(!T||T.m!=='rail'||T.fut&&!hsr62(T)||!(T.fut||T.sk==='demu'||T.sk==='memu'||(T.v==='emu'?T.sv==='metro'||!T.sv&&(!T.sk||T.sk==='acl'):!T.sv&&((T.v==='vb'||T.v==='vbo')&&!T.sk||rk60(T)))))return false;
   if(gl57===null)try{const g=document.createElement('canvas').getContext('webgl2');gl57=!!g;const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext();}catch(e){gl57=false;}return gl57;}
 function btn57(q){const b=$('#st3d');if(b)b.hidden=!(S8.s&&S8.s.jr&&qKey(q)!=='nw'&&can57(S8.s.jr));}
 function get57(id){const T=J9.E,R=J9.Rd,q=qdQ;if(!qdId||!q||!T||!R||TR10[id]!==T||!J9.cv||!J9.cv.isConnected)return null;const o=J9.o,hl=!J9.done&&o&&o.halt>=0?o.halt:-1;
@@ -7264,7 +7270,7 @@ function info57(T){const x=k=>{const e=document.getElementById(k);return e?e.tex
 async function open57(){const b=$('#st3d'),id=S8.s&&S8.s.jr;if(PW51.r3||!b||b.getAttribute('aria-busy')==='true'||!can57(id))return;const qid=qdId;b.setAttribute('aria-busy','true');
   try{const m=await import('./ride3d.js?v='+MQV+(tr57?'&r='+tr57:''));if(qdId!==qid||!S8.s||S8.s.jr!==id)return;
     if(!get57(id))throw Error('no ride');fs43(false);lv57=false;
-    PW51.r3=m.open({get:()=>get57(id),livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),rake:rake60(J9.E),unit:unit60(J9.E),metro:J9.E.sv==='metro',close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:(v=>v==null?null:v==='1')(localStorage.getItem('mq:r3dt')),onDetails:v=>{try{localStorage.setItem('mq:r3dt',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
+    const H=hsr62(J9.E);PW51.r3=m.open({get:()=>get57(id),hsr:H,livery:H?H.livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),rake:rake60(J9.E),unit:unit60(J9.E),metro:J9.E.sv==='metro',close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:(v=>v==null?null:v==='1')(localStorage.getItem('mq:r3dt')),onDetails:v=>{try{localStorage.setItem('mq:r3dt',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
     kd57=[...document.body.children].filter(e=>e!==PW51.r3.el&&!e.inert);kd57.forEach(e=>{e.inert=true;});history.pushState({qd:qid,r3:1},'',location.href);
   }catch(e){tr57++;console.error('3d',e);if(!PW51.r3)document.querySelectorAll('.r3').forEach(x=>x.remove());toast('x','3D could not open',navigator.onLine===false?'It needs the internet the first time. After that it works offline.':'Please try again. The 2D ride is still running.');}
   finally{b.removeAttribute('aria-busy');}}
@@ -7983,12 +7989,15 @@ const SANT={g:[[0,'#2A3F8E'],[1,'#1C2E6E']],win:'box',bands:[[.56,.05,'#F28C28']
 const SDEMU={g:[[0,'#F2EEE2'],[.5,'#F2EEE2'],[.51,'#2F7D4B'],[1,'#1E5E36']],win:'box',doors:1,cab:'#F2C230',bands:[[.47,.03,'#E8742A']]};
 const SMEMU={g:[[0,'#F4F6F8'],[.52,'#F4F6F8'],[.53,'#2A5AA8'],[1,'#1C3E7E']],win:'box',doors:1,panto:1,cab:'#F2C230',bands:[[.5,.03,'#C0392B']]};
 const hauled16=(S,e)=>(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>loco54(c,x,ty,h*4.9,h,LC54[e||'wap7']),h*4.9,h*4.7,h*GP55,(x,i)=>car55(c,x,ty,h,S,i),n55());
+/* v62: Amrit Bharat, push-pull: an engine at each end, so no guard's lamp on the last coach */
+const abh62=(c,fx,ty,h)=>{const N=n55(),L=h*4.9,e=fx-L-N*h*(4.7+GP55)-h*GP55;chain10(c,fx,ty,h,x=>loco54(c,x,ty,L,h,LC54.abh),L,h*4.7,h*GP55,(x,i)=>{const v=van55(i,N),k='v55'+v;car10(c,x,ty,h*4.7,h,v?SABH[k]||(SABH[k]={...SABH,van:v}):SABH,i,0);},N);
+  if(!off55(e-L,L)){cpl55(c,e,e+h*GP55,ty,h,0);c.save();c.translate(2*e-L,0);c.scale(-1,1);loco54(c,e-L,ty,L,h,LC54.abh);c.restore();}};
 const set16=(S,F)=>(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>{car10(c,x,ty,h*4.4,h,F||S,0,F&&F.win==='strip'?1:2);if(S===SDEMU&&!reduced&&J9.v>1&&Math.random()<.3)J9.P.push({x:x+h*.8,y:ty-h*1.4,vx:-J9.v*.5-15,vy:-20,l:2,s:h*.08,k:'sm'});},h*4.4,h*4.4,h*.08,(x,i)=>car10(c,x,ty,h*4.4,h,S,i,0));
 Object.assign(RAIL10,{
   dur:hauled16(SDUR),garib:hauled16(SGR),hum:hauled16(SHUM,'wap5'),antyo:hauled16(SANT),
   jan:haul53('jan',eng54('jan'),4.9),vista:haul53('vista',eng54('vista'),4.9),
   dd:haul53('dd',eng54('dd'),4.9),
-  tejas:set16(STEJ,STEJL),abh:set16(SABH,SABL),demu:set16(SDEMU),memu:set16(SMEMU)
+  tejas:hauled16(STEJ),abh:abh62,demu:set16(SDEMU),memu:set16(SMEMU)
 });
 const SODY={g:[[0,'#6E1A2A'],[1,'#4E1220']],win:'box',bands:[[.16,.04,'#D4AF37'],[.66,.05,'#D4AF37'],[.74,.02,'#D4AF37']]};
 

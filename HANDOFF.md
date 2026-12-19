@@ -29,7 +29,7 @@ Most of the work since v9 has gone into the journey simulator.
 | `sw.js` | Service worker. Network-first for the app, cache when offline; fonts cached; exchange rates (frankfurter.dev) always live. Cache name `money-quest-vNN` must match `MQV` in `index.html` (see section 9). Asks the site for a fresh copy every time (`cache: 'no-cache'`), and never caches `sw.js` itself. |
 | `manifest.webmanifest` | PWA manifest (standalone, portrait, theme `#151A35`). |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons. |
-| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v61), about 630 KB (about 160 KB compressed), three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
+| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v62), about 670 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
 | `3d/ride3d.src.js` | Source of the 3D ride view. Edit this, then run `tools/build-3d.js`. |
 | `tools/build-3d.js` | Builds `ride3d.js` from the source with three.js 0.187.0 and esbuild, which are installed in a folder outside the repo (steps at the top of the file). |
 | `tools/check.js` | Release check (v51, v57 also checks that `ride3d.js` was built from the current source). `node tools/check.js` checks scripts parse, no test hooks, no personal words, versions match, no stray test pages. |
@@ -42,7 +42,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v61. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v62. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -216,9 +216,9 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 
 ---
 
-### 3D ride view (v57 to v61)
+### 3D ride view (v57 to v62)
 
-- **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Vande Bharat and, since v60, every express pulled by an engine** (`can57`: `v:'vb'` or `'vbo'`, or a type known to `rk60`; not semi high-speed, planned, Tejas, Amrit Bharat, DEMU/MEMU, locals or goods, and only when WebGL 2 works). The owner wants to try this first; locals, express trains and buses may follow.
+- **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Every passenger train on rails since v62** (`can57`; not goods trains or road vehicles, and only when WebGL 2 works). The owner wants to try this first; locals, express trains and buses may follow.
 - **How it connects.** `open57()` imports `ride3d.js?v=MQV` and calls `open({get, livery, close, q})`. The view calls `get57()` on every frame for position, speed, stops, regions, bridges, doors, daylight and quest progress, so the ride is never simulated twice. `livery` is the ride's 2D colour scheme, so both views match. A new `key` (ride, lap, direction) makes the view rebuild its route.
 - **While it is open**, `PW51.r3` is set: the 2D journey keeps its timing but skips drawing, the engine runs at 30 fps (15 in Battery saver), the rest of the page is `inert`, and a history entry makes the phone's Back button close 3D only. Forward does not reopen it.
 - **Quality.** Computer 60 fps, phone 30, Battery saver 20 with no shadows, shorter view and fewer trees. Reduced motion: no camera glide.
@@ -231,7 +231,10 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **Not there yet:** tunnels, weather, other trains, sounds beyond the app's own, real map terrain (the land follows the region names, not the true landscape).
 - **Trains pulled by an engine (v60).** `rake60(T)` in `index.html` lists the engine and coaches from the same tables as the 2D drawing (`LC54`, `CH53`, `RK53`, `LV55`/`van55`), so a change there shows in both views. In the source, `engine()` draws four body kinds (box, aero, hood, dual), `hcoach()` every coach type and the luggage and brake vans, `bellows()` the passage between coaches, and `hauled()` puts the train together with shared shapes.
 - **Land that matches the trip (v61).** `WK61` in `index.html` lists named tunnels and viaducts by station and offset; `works61` adds them to `J9.F.tn` / `J9.F.br`, which 2D and 3D both draw. Regions are in `RG` (3D source), with `like` / `al` aliases for lands abroad.
-- **Locals and metros (v61).** `unit60(T)` hands the 2D livery to `ucar()` (one car) and `units()` (the set): 12-car locals, 3 or 4-car metros. `o.metro` sets `EV`, which lowers the ground so the metro runs on a viaduct with a road, moving traffic and raised stations. Still 2D only: MEMU/DEMU, Tejas, Amrit Bharat, goods, road vehicles, bullet trains.
+- **Locals and metros (v61).** `unit60(T)` hands the 2D livery to `ucar()` (one car) and `units()` (the set): 12-car locals, 3 or 4-car metros. `o.metro` sets `EV`, which lowers the ground so the metro runs on a viaduct with a road, moving traffic and raised stations. Still 2D only (after v62): goods trains and road vehicles.
+- **Tejas, Amrit Bharat, MEMU, DEMU (v62).** Tejas is a hauled rake (`HS60`). Amrit Bharat has an engine at each end: `rake60().rear` in 3D, `abh62` in 2D, engine colours in `LC54.abh`. MEMU and DEMU use `ucar()` with `kind:'mu'` (8 cars, yellow cab from `S.cab`; `diesel` means no pantograph and an exhaust on the roof).
+- **Bullet and semi-high-speed trains (v62).** `hsr62(T)` in `index.html` turns the 2D colours (`lv` over `HD18`, or `cs`) into a livery and names the nose. `NOSE` in the 3D source holds each nose as two curves (height and width along the length); `shape()` sets nose, car length and height before the train is built, and resets them for Vande Bharat. `o.hsr` puts the line on a viaduct like a metro, with full-length stations and a service track instead of the road.
+- **Checked (v62), on a desktop browser only:** all the trains above, all 16 nose shapes in use, two-level bullet train, a station halt with doors open, sea bridge, undersea tunnel and its mouth, night, phone-size layout, Vande Bharat unchanged. **Not tried:** a real phone.
 - **Checked (v61), on a desktop browser only:** white/blue, maroon and AC locals; Mumbai Line 1, Pune Purple and two concept metros; doors, night, phone-size layout, undersea tunnel, sea bridge, Dudhsagar, 2D tunnels. Inside metro stations the orbit and chase cameras are clamped between the walls. **Not tried:** a real phone, Nagpur and the other metros.
 - **Coach spacing (v60).** The 3D track weaves, so route distance is not distance along the rails. Place anything attached to the train with `along(s, metres)`; plain `s + metres` opens gaps of up to 60 cm between coaches on bends. `HG` is the gap between coaches, `EG` the gap behind the engine (buffers touch).
 - **To change it:** edit `3d/ride3d.src.js`, run `node tools/build-3d.js <folder>`, then `node tools/check.js`.
@@ -324,6 +327,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v59** | 3D ride: slim bottom strip and small details card instead of the large panel, tap to hide all controls, orbit stays clear of platform roofs. |
 | **v60** | 3D for all express trains pulled by an engine: engines, ICF and LHB coaches, double-decker, Vistadome, luggage and brake vans in each train's colours. Coaches join without gaps on bends, also on Vande Bharat. |
 | **v61** | 3D land matches the trip (mountains, named tunnels, viaducts, Chenab arch, level crossings, regions); local trains and metros in 3D. |
+| **v62** | All remaining passenger trains in 3D: Tejas, Amrit Bharat (engine at both ends, also in 2D), MEMU, DEMU, bullet and semi-high-speed trains. |
 
 `git log --oneline` in the repo has all commits.
 
