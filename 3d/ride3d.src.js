@@ -873,7 +873,7 @@ export function open(o){
   /* how deep route point q is inside a tunnel: 0 outside, 1 well inside */
   const deep=q=>{const t=tunAt(q,12);return t?smooth(-12,6,Math.min(q-t[0],t[1]-q)):0;};
   let cut=0; // the aerial and orbit views follow the train into the bore once all of it is inside, and go back out just before it leaves
-  function pose(m){const r0=pose1(m===3&&cut?0:m),q=s-r0.p.z,k=m===1?0:deep(q);if(EV&&(m===0||m===4&&orb[4].d<60)){const t=stS.reduce((u,x)=>Math.min(u,Math.abs(x.s-q)),1e9),w=1-smooth(PLH-6,PLH+14,t),o=wp(q,0,0);if(w){r0.p.x=lerp(r0.p.x,o.x+clamp(r0.p.x-o.x,-7.6,12.2),w);r0.p.y=lerp(r0.p.y,clamp(r0.p.y,2,4.3),w);}}/* inside a metro station, not behind its walls */if(!k)return r0;const p=r0.p,o=wp(q,0,0),x=p.x-o.x;
+  function pose(m){const r0=pose1(m===3&&cut?0:m),q=s-r0.p.z,k=m===1?0:deep(q);if(EV&&(m===0||m===4&&orb[4].d<60)){const t=stS.reduce((u,x)=>Math.min(u,Math.abs(x.s-q)),1e9),w=1-smooth(PLH+16,PLH+50,t),o=wp(q,0,0);if(w){r0.p.x=lerp(r0.p.x,o.x+clamp(r0.p.x-o.x,-7.6,12.2),w);r0.p.y=lerp(r0.p.y,clamp(r0.p.y,2,4.3),w);}}/* inside a metro station, not behind its walls */if(!k)return r0;const p=r0.p,o=wp(q,0,0),x=p.x-o.x;
     if(m===2){const a=wp(q-6,-2.55,2.7),t=wp(q+30,-1.7,2.2);p.lerp(a,k);r0.t.lerp(t,k);r0.f=lerp(r0.f,62,k);return r0;}
     p.x=lerp(p.x,o.x+clamp(x,-2.5,6.8),k);p.y=lerp(p.y,clamp(p.y,.9,5.6),k);return r0;}
   function pose1(m){const nose=along(s,TL/2),port=W<Hh,k0=nearSt();let O=orb[m];
