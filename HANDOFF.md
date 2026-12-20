@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 19 Dec 2026 for **v65**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 20 Dec 2026 for **v66**.
 
 ---
 
@@ -29,7 +29,7 @@ Most of the work since v9 has gone into the journey simulator.
 | `sw.js` | Service worker. Network-first for the app, cache when offline; fonts cached; exchange rates (frankfurter.dev) always live. Cache name `money-quest-vNN` must match `MQV` in `index.html` (see section 9). Asks the site for a fresh copy every time (`cache: 'no-cache'`), and never caches `sw.js` itself. |
 | `manifest.webmanifest` | PWA manifest (standalone, portrait, theme `#151A35`). |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons. |
-| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v65), about 750 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
+| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v66), about 750 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
 | `3d/ride3d.src.js` | Source of the 3D ride view. Edit this, then run `tools/build-3d.js`. |
 | `tools/build-3d.js` | Builds `ride3d.js` from the source with three.js 0.187.0 and esbuild, which are installed in a folder outside the repo (steps at the top of the file). |
 | `tools/check.js` | Release check (v51, v57 also checks that `ride3d.js` was built from the current source). `node tools/check.js` checks scripts parse, no test hooks, no personal words, versions match, no stray test pages. |
@@ -42,7 +42,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v65. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v66. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -210,13 +210,13 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **Suburban locals (v52).** `car52` draws every local coach; `LV52` holds the three liveries (`cl` maroon and cream, `bl` blue and white, `ac` white and purple) and `LOC52` maps route id to livery (default `cl`). `even52` spreads windows evenly between door frames. Doors stay at 27% and 73% of the coach because boarding, queues and `DO44` depend on it. MEMU, DEMU and metro trains have their own drawers.
 - **Coaches, wagons and buses (v53).** `coach53` draws Indian Railways coaches from the types in `CH53`: `sl` ICF sleeper, `gen` general with four open doorways, `ac3` red LHB, `cc` light-blue chair car, `vis` Vistadome, `dd` double-decker. `RK53` says which type runs at each position for `icf`, `mail`, `lhb`, `raj`, `shat`, `vista`, `jan`, `dd`. `wag53` draws covered (`bcn`), hopper (`boxn`), tank (`tank`) and container (`ds`) wagons; `wagon10` still draws the car carrier, cement and parcel wagons. `bus53` draws four bodies: `ord`, `ac`, `ev`, `slp`; `ROAD10.bus/lux/ecity/msl` only choose the body, colours and label. Doors must keep calling `door46`/`rec46`, because boarding snaps to them.
 - **Locomotives (v54).** `loco54` draws main-line engines from `LC54`: `wap7` (white and blue, flat front), `wap5` (white and blue, rounded nose), `wag` (navy with a yellow line), `wdm` (maroon and cream diesel, one cab), `wdp` (blue, white and yellow diesel, two cabs), plus `dq` and `ody`, which keep those trains' own colours. `el54` picks the engine for a ride: ordinary blue trains get a diesel (`wdm` under 350 km, `wdp` above), goods trains go by route. `DO44` holds the boarding-door distance and must match the engine length (4.9h). The small toy-train engines still use `loco10` or their own drawing. The steam engine in the reference picture was left out at the owner's request.
-- **Train make-up and couplings (v55).** Hauled trains have a fixed length (`n55`): 5 coaches or 7 wagons, and 8 or 12 on routes of 350 km or more. `van55` puts the guard's brake van last on every train and a luggage van just ahead of it on the long ones; the owner does not want vans or pantry cars in the middle, so the v53 pantry car was removed. Each train keeps one colour family (`RK53` for coaches, `LV55` for its vans). Goods wagons of one kind run together and `brk55` draws the goods brake van. `cpl55` draws buffers, coupling, air hose and (between coaches) the gangway bellows; `tail55` draws the tail lamp and LV board. The gap `GP55` is part of the `DO44` boarding distances. Locals, MEMU/DEMU, Tejas, Vande Bharat and bullet-train sets have no brake van but do have couplers. Metros are unchanged.
+- **Train make-up and couplings (v55).** Hauled trains have a fixed length (`n55`): since v66 14 coaches or 24 wagons, and 20 or 40 on routes of 350 km or more. `van55` puts the guard's brake van last on every train and a luggage van just ahead of it on the long ones; the owner does not want vans or pantry cars in the middle, so the v53 pantry car was removed. Each train keeps one colour family (`RK53` for coaches, `LV55` for its vans). Goods wagons of one kind run together and `brk55` draws the goods brake van. `cpl55` draws buffers, coupling, air hose and (between coaches) the gangway bellows; `tail55` draws the tail lamp and LV board. The gap `GP55` is part of the `DO44` boarding distances. Locals, MEMU/DEMU, Tejas, Vande Bharat and bullet-train sets have no brake van but do have couplers. Metros are unchanged.
 - **Private shared vans and buses (v56).** One drawer, `shr56`, with sizes in `SH56`, draws six vehicles from the owner's picture: classic van, touring van, electric van, minibus, midi bus and touring bus. They replace the v41 tempo, jeep, van and minibus on all 20 private shared rides (`s_*` and `sj_*`; ride ids are unchanged, names were updated). The owner asked to leave out the autos in that picture. The two shared vans and the minibus run with the door open; the electric van, midi and touring bus open theirs only at stops (`J9.ds46`). `dr56` gives the door position, so people board at the real door. The electric van has no exhaust and uses the electric sound.
 - **Sound.** Everything is generated live with Web Audio and is off until the user turns it on. Announcements use the browser's speech voices.
 
 ---
 
-### 3D ride view (v57 to v65)
+### 3D ride view (v57 to v66)
 
 - **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Every ride since v64**: all trains, goods trains and road vehicles (`can57`; only when WebGL 2 works).
 - **How it connects.** `open57()` imports `ride3d.js?v=MQV` and calls `open({get, livery, close, q})`. The view calls `get57()` on every frame for position, speed, stops, regions, bridges, doors, daylight and quest progress, so the ride is never simulated twice. `livery` is the ride's 2D colour scheme, so both views match. A new `key` (ride, lap, direction) makes the view rebuild its route.
@@ -247,6 +247,9 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **People on footpaths (v65).** `walk64()` moves walkers, runners and people eating as they walk along town footpaths; `stall64(k)` places snack carts (drawn in `roadway`) with a vendor and three people eating. Nobody on the footpath is drawn standing idle any more. People waiting at a bus stop are still `folk(rt)`.
 - **Slow traffic fills the road (v65).** `jam65()` in `index.html` sends the current queue (`J9.Pf.jm20`) to 3D as `jam`; `fill64` / `jam64` pack every lane on both sides, and `cars64` hides its normal cars there. In 2D `trf20` fills our lane across the screen and the oncoming lane too (`J9.jmX` is that stretch; the normal oncoming cars skip it).
 - **Windmills (v65).** The blades are a separate mesh per windmill (`THING.rotor`, list `c.T` of each chunk) and turn twice a minute; the 2D `turbine` and `windmill` use the same speed (`J9.t*.2094`).
+- **Longer trains (v66).** 2D: `n55`, DEMU/MEMU 12 cars, locals 15, metros 6. 3D: Vande Bharat and bullet trains have 16 cars; other trains take the 2D count. `PLH` (half the platform length) grows with the train but never past 0.4 of the smallest gap between two stations.
+- **Back view (v66).** Camera mode 8 (`CAMS`, `pose1`): from the last coach, looking back down the line. The last vehicle is hidden and more of the land behind is kept (`AH` / `BH` swap in `setCam`).
+- **Ten lands around Mumbai and Pune (v66).** `creek`, `bhorghat`, `maval`, `fort`, `cane`, `vine`, `onion`, `jambha`, `cotton`, `works`; road versions have an `r` in front. Nobody types them into routes: `land66(R)` works out where each km of a route is from its station coordinates and swaps the general land for one of these inside the zones in `ZN66`. The original list stays in `R.rg0`, and `BS66` gives the older land each one behaves like (speed, sound). 2D drawings are the `TRG` entries plus the `K9.*66` pieces; 3D is `RG`, `THING` and `EXQ` (room, distance) in `3d/ride3d.src.js`. To add a land: one `TRG`, one `BS66`, one zone, one `RG`, one `RN` line. `RTX10` routes are made while the page loads and each ride keeps that object, so change them in place, never delete them.
 - **To change it:** edit `3d/ride3d.src.js`, run `node tools/build-3d.js <folder>`, then `node tools/check.js`.
 
 ## 7. Design conventions
@@ -341,6 +344,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v63** | Goods trains in 3D: containers, double-stack, coal, tank, covered and mixed wagons, guard's van. |
 | **v64** | Road vehicles in 3D (buses, trucks, containers, tankers, cars, jeeps, vans) on city streets, highways, expressways and ghat roads with toll plazas and bus stands. Window seat, Wheels and Passing cameras, rain and fog, sound that follows the camera. |
 | **v65** | People on footpaths walk, run or eat, with snack carts; the road is full on both sides whenever the ride is braking for or crawling in slow traffic (2D and 3D); windmills turn at 2 rotations a minute |
+| **v66** | Longer trains (2D and 3D) with longer platforms, ten new landscapes on routes around Mumbai and Pune, and a Back camera in 3D |
 
 `git log --oneline` in the repo has all commits.
 
