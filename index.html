@@ -6588,7 +6588,7 @@ Object.assign(TR10,{
   demu_ph:{name:'Pune–Phaltan DEMU',m:'rail',v:'icf',sk:'demu',u:'km',r:'d_phal',vr:[1,2],lp:'shuttle',sp:240,amb:['station'],tx:'whistle'},
   odyssey:{name:'Deccan Odyssey, round Maharashtra from Mumbai',m:'rail',v:'ody',u:'km',r:'odyssey',vr:[1,2],lp:'circuit',sp:300,amb:['coast','bridge'],tx:'chime'},
   k_coast:{name:'Konkan Coast Metro, Alibag to Ratnagiri (concept)',m:'rail',v:'emu',sv:'metro',cm:1,u:'km',r:'k_coast',vr:[1,2],lp:'shuttle',sp:240,dw:.5,amb:['coast'],tx:'chime',md:{c:['#0E8FA3','#F47C5C'],s:'wave',f:'#0B3A48',nm:'Konkan Coast'}},
-  ashta:{name:'Ashtavinayak Metro, eight Ganpati temples from Pune (concept)',m:'rail',v:'emu',sv:'metro',cm:1,u:'km',r:'ashta',vr:[1,2],lp:'circuit',sp:240,dw:.7,amb:['city'],tx:'chime',md:{c:['#E8611C','#F4B82E'],s:'band',b:['#FFF8EA','#F3E4C6','#D8C39A'],f:'#7A1F16',nm:'Ashtavinayak'}}
+  ashta:{name:'Ashtavinayak Metro, eight Ganpati temples from Pune (concept)',m:'rail',v:'emu',sv:'metro',cm:1,u:'km',r:'ashta',vr:[1,2],lp:'circuit',sp:240,dw:2,cap:120,amb:['city'],tx:'chime',md:{c:['#E8611C','#F4B82E'],s:'band',b:['#FFF8EA','#F3E4C6','#D8C39A'],f:'#7A1F16',nm:'Ashtavinayak'}}
 });
 Object.assign(RHX,{demu_ph:3.6,odyssey:46,k_coast:5,ashta:8.2});
 /* v68: Three Capitals Metro, Sahyadri rack train, Maharajas' Express */
@@ -7768,7 +7768,7 @@ function prof12(T,R,Lh){if(!(T.m==='rail'||T.v==='bus'||T.v==='lux'||T.v==='truc
   const k=T.sv||T.v,ty=stys16(T,R),S=[],TZ=tz16(T,R);ty.forEach((t,i)=>{if(i===0||i===n-1||t!=='pass')S.push(i);});const ns=S.length;
   let w=(T.dw!=null?T.dw:(DW12[k]||2))/60;const wt=S.map((i,j)=>j===0||j===ns-1?.5:(DWM16[ty[i]]||1)),fm=S.map((i,j)=>j===0||j===ns-1?0:fixm16(T,ty[i])/60);
   const sw=wt.reduce((a,b)=>a+b,0),sf=fm.reduce((a,b)=>a+b,0),wf=T.wf||.5;let cap=Lh*wf;const cp=T.cap||CAP15[k];if(cp)cap=Math.min(cap,Lh-TZ.W/(cp*.8));
-  const Wt=w*sw+sf,sc=Wt>cap?Math.max(0,cap)/Wt:1,xd=!!(XD38.get(T)||{has:()=>0}).has(xk38(Lh)),ws=wt.map((x,j)=>{const h=(w*x+fm[j])*sc;return !xd?h:j===0||j===ns-1?h+5/60:xh38(h);}),M=Lh-ws.reduce((a,b)=>a+b,0),A=(AC12[k]||2.5)/60,seg=[];let t=ws[0];
+  const Wt=w*sw+sf;/* v69: a short trip still halts at every stop: at least 6% of it is halt time */cap=Math.max(cap,Lh*.06);const sc=Wt>cap?cap/Wt:1,xd=!!(XD38.get(T)||{has:()=>0}).has(xk38(Lh)),ws=wt.map((x,j)=>{const h=(w*x+fm[j])*sc;return !xd?h:j===0||j===ns-1?h+5/60:xh38(h);}),M=Lh-ws.reduce((a,b)=>a+b,0),A=(AC12[k]||2.5)/60,seg=[];let t=ws[0];
   for(let j=0;j<ns-1;j++){const i=S[j],i2=S[j+1],d=st[i2]-st[i],W0=tzW16(TZ,st[i]),dW=tzW16(TZ,st[i2])-W0,dur=M*dW/TZ.W,a=Math.min(dur*.4,A);const rr=dur>0?a/dur:0,vc=dur>0?dW/dur/(1-rr):0,fx=tzMax16(TZ,st[i],st[i2]),Am=Math.max(0,Math.min(MA15[k]!=null?MA15[k]:.3,cp&&vc?cp/(vc*fx)-1:.3));seg.push({t0:t,w0:ws[j],W0,dW,dur,r:rr,k0:st[i],d,i,j:i2,k:d>=12?Math.max(1,Math.round(d/70)):0,A:Am,fx});t+=dur+ws[j+1];}
   const sg20=[],jm20=[];if(T.m==='road'&&(T.v==='bus'||T.v==='lux'))seg.forEach((g,j)=>{const B=cyc20(g,T,cp,j);g.bc=B;if(B){B.SG.forEach(x=>sg20.push({km:g.k0+x.s,tB:g.t0+x.tB,t0:g.t0+x.t0,t1:g.t0+x.t1}));B.JM.forEach(x=>jm20.push({s:g.k0+x.s,tB:g.t0+x.tB,tJ0:g.t0+x.tJ0,tJ1:g.t0+x.tJ1,vj:x.vj,city:x.city,n:x.n}));}});
   return {seg,Lh,w,ty,wl:ws[ns-1],TZ,sg20,jm20,xd};}

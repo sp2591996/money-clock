@@ -351,7 +351,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v66** | Longer trains (2D and 3D) with longer platforms, ten new landscapes on routes around Mumbai and Pune, and a Back camera in 3D |
 | **v67** | Pune–Phaltan DEMU, Deccan Odyssey, Konkan Coast Metro and Ashtavinayak Metro, with five new landscapes in 2D and 3D |
 | **v68** | Three Capitals Metro with fort-style stations, Sahyadri rack train and Maharajas' Express, with five new landscapes in 2D and 3D |
-| **v69** | Fort hills in 3D no longer reach the railway: they stand at least 128 m beyond the line's edge and their slopes follow the ground (`o.gy` in `THING.fort`) |
+| **v69** | Fort hills in 3D no longer reach the railway: they stand at least 128 m beyond the line's edge and their slopes follow the ground (`o.gy` in `THING.fort`). Every ride halts at its stops even on a short countdown: `prof12` keeps at least 6% of the trip as halt time (before, a squeezed trip lost all its halts). Ashtavinayak Metro halts 2 minutes at each temple |
 
 `git log --oneline` in the repo has all commits.
 
