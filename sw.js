@@ -2,7 +2,7 @@
    The page is fetched fresh when online (so updates show up), and the cached copy is used offline. */
 // The version here must match MQV in index.html (tools/check.js checks it). Bump both for every release:
 // the page compares them to show its 'new version' bar, and a new name clears the old cache.
-const CACHE = 'money-quest-v66';
+const CACHE = 'money-quest-v67';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
