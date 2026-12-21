@@ -42,7 +42,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v74. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v75. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -365,6 +365,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v72** | Real Vande Bharat designs in 2D and 3D: white and blue, saffron and grey, and the saffron, black and grey sleeper (used by every Vande Bharat sleeper ride). |
 | **v73** | Return trips mirror the scenery left and right. Stations the train passes without stopping are drawn (found from other routes that list every station). Stations have kinds (small halt, mid, big junction, terminus) and local styles (city, coastal, hill, desert, colonial, CSMT gothic). Mid and bigger stations have loop lines and island platforms; a stopping train crosses over to the platform line and back out, a passing train stays on the through line. Food stalls (tea, vada pav, fruit, juice, snacks, books) with vendors and people eating; big crowds board at the first stop and get off at the last. Rural bus stops are a set-back ST stand the bus turns into and out of. |
 | **v74** | Orbit can circle any coach (Look at picker) and zoom from close up to high in the sky. Window can turn round to look along the coach, which now has people sitting in it. Road traffic no longer drives through itself: cars wait behind slower ones or change lane, and the bus overtakes when the next lane is clear. |
+| **v75** | Route search matches each typed word anywhere in the name, the stations, the route id or the kind (train, bus, metro, flight), in any order. Punctuation and accents are ignored, and words written together still match (`nq75`). |
 
 `git log --oneline` in the repo has all commits.
 

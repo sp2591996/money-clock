@@ -2375,7 +2375,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v74';
+const MQV='v75';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -5713,7 +5713,7 @@ function wag53(c,x,y,L,h,t,i){const r=h*.16,bb=y-r*1.9,e=h*.2,a=x+e,b=x+L-e,W=b-
     for(let k=0;k<3;k++){const g0=x+L*(.31+k*.19);c.fillStyle=C9('#6A5B52');c.fillRect(g0-h*.14,bb+h*.0,h*.28,h*.13);c.fillStyle=C9('#A89A8E');c.beginPath();c.arc(g0,bb+h*.065,h*.04,0,7);c.fill();}
     c.fillStyle=C9('#E9B622');c.fillRect(a+h*.03,bt+h*.28,h*.22,h*.045);c.fillRect(b-h*.25,bt+h*.28,h*.22,h*.045);
     lb('BOBRN',a+w+h*.09,bt+h*.19,'rgba(255,255,255,.88)');lb(no,a+w*3+h*.09,bt+h*.17,'rgba(255,255,255,.7)',600,.75);}}
-const RAIL10={
+function nq75(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0900-\u097f]+/g,' ').replace(/ +/g,' ').trim();}const RAIL10={
   vb:(c,fx,ty,h)=>{const S=J9.E.cs||SVB;chain10(c,fx,ty,h,x=>car10(c,x,ty,h*5.2,h,S,0,1),h*5.2,h*4.8,h*.06,(x,i)=>car10(c,x,ty,h*4.8,h,S,i,0));},
   vbo:(c,fx,ty,h)=>{const S=J9.E.cs||SVBO;chain10(c,fx,ty,h,x=>car10(c,x,ty,h*5.2,h,S,0,1),h*5.2,h*4.8,h*.06,(x,i)=>car10(c,x,ty,h*4.8,h,S,i,0));},
   acl:loc52('ac'),
@@ -8667,10 +8667,10 @@ function pk15Open(e){if(e)e.stopPropagation();if(!qdQ||!S8.k)return;fav20Prune()
   let d=$('#pk15');if(!d){d=document.createElement('dialog');d.id='pk15';d.className='pk15';d.setAttribute('aria-labelledby','pkH');document.body.appendChild(d);
     d.addEventListener('click',ev=>{if(bd41(ev,d)){d.close();return;}const ea=ev.target.closest('.pk-ea');if(ea){const on=ea.getAttribute('aria-pressed')!=='true';d.querySelectorAll('details').forEach(x=>x.open=on);ea.setAttribute('aria-pressed',String(on));ea.textContent=on?'Collapse all':'Expand all';return;}
       const so=ev.target.closest('[data-sort]');if(so){if(so.getAttribute('aria-pressed')!=='true'){pk33Set(d.dataset.q,so.dataset.sort);pk15Open();}return;}const fb=ev.target.closest('[data-fav]');if(fb){fav20Tog(d,fb.dataset.fav);return;}const r=ev.target.closest('[data-id]');if(!r)return;try{localStorage.setItem('mq:pickq:'+d.dataset.q,r.dataset.id);}catch(_){}A20.t=0;d.close();if(qdQ)qdBuild(qdQ);});
-    d.addEventListener('input',ev=>{if(!ev.target.matches('.pk-q'))return;const v=ev.target.value.trim().toLowerCase();d.querySelectorAll('.pk-row').forEach(r=>{r.hidden=!!v&&!r.dataset.s.includes(v);});d.querySelectorAll('.pk-g,.pk-s2').forEach(g=>{if(g.classList.contains('pk-fv')&&!g.querySelector('.pk-row'))return;const any=!!g.querySelector('.pk-row:not([hidden])');g.hidden=!any;if(v)g.open=any;});d.querySelectorAll('.pk-sec').forEach(x=>{x.hidden=!x.querySelector('.pk-row:not([hidden])');});});}
+    d.addEventListener('input',ev=>{if(!ev.target.matches('.pk-q'))return;const v=nq75(ev.target.value).trim(),W=v?v.split(' '):[];d.querySelectorAll('.pk-row').forEach(r=>{const h=r.dataset.s,hj=r.dataset.j||(r.dataset.j=h.replace(/ /g,''));r.hidden=!!v&&!W.every(w=>h.includes(w)||hj.includes(w));});d.querySelectorAll('.pk-g,.pk-s2').forEach(g=>{if(g.classList.contains('pk-fv')&&!g.querySelector('.pk-row'))return;const any=!!g.querySelector('.pk-row:not([hidden])');g.hidden=!any;if(v)g.open=any;});d.querySelectorAll('.pk-sec').forEach(x=>{x.hidden=!x.querySelector('.pk-row:not([hidden])');});});}
   const qv0=d.open?(d.querySelector('.pk-q')||{}).value||'':'';d.dataset.q=q.id;const G={},RW={},star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.75.85-4.15 4.05.98 5.7L12 16.7l-5.13 2.7.98-5.7L3.7 9.65l5.75-.85z"/></svg>';
   L.forEach(x=>{const T=TR10[x.id];if(!T)return;const st=RT10[T.r].st,a=st[0][0],b=st[st.length-1][0],n=x.pp?x.pp.n:1,h=hrs/n,km=st[st.length-1][2],sp=km/h,on=x.id===cur,fv=FV.includes(x.id),nm=T.name.replace(/"/g,'');
-    const row=`<div class="pk-row" data-h="${h}" data-s="${(T.name+' '+st.map(s=>s[0]).join(' ')).toLowerCase().replace(/"/g,'')}"><button type="button" class="pk-r${on?' on':''}" data-id="${x.id}"${on?' aria-current="true"':''}><span><b>${T.name}</b><small>${a} → ${b} · ${fD9(km,0)} km · avg ${fD9(sp,0)} km/h</small></span><em>${n>1?n+' trips · ':''}${pk15Dur(h)}${n>1?' each':''}</em></button><button type="button" class="pk-fav" data-fav="${x.id}" data-n="${nm}" aria-pressed="${fv}" aria-label="${fv?'Remove from favourites: ':'Add to favourites: '}${nm}" title="Favourite for this quest">${star}</button></div>`;
+    const row=`<div class="pk-row" data-h="${h}" data-s="${nq75(T.name+' '+st.map(s=>s[0]).join(' ')+' '+x.id+' '+({rail:'train rail',road:'bus road',metro:'metro',air:'flight plane'}[T.m]||T.m||''))}"><button type="button" class="pk-r${on?' on':''}" data-id="${x.id}"${on?' aria-current="true"':''}><span><b>${T.name}</b><small>${a} → ${b} · ${fD9(km,0)} km · avg ${fD9(sp,0)} km/h</small></span><em>${n>1?n+' trips · ':''}${pk15Dur(h)}${n>1?' each':''}</em></button><button type="button" class="pk-fav" data-fav="${x.id}" data-n="${nm}" aria-pressed="${fv}" aria-label="${fv?'Remove from favourites: ':'Add to favourites: '}${nm}" title="Favourite for this quest">${star}</button></div>`;
     RW[x.id]=[h,row,km,sp];const c=cat16(x.id),gk=c[0]*10+c[1],rg=c[0]===0?reg20(T):'';((G[gk]=G[gk]||{})[rg]=G[gk][rg]||[]).push([h,on,row,km,sp]);});
   const fr=FV.filter(id=>RW[id]).sort((x,y)=>(SK==='spd'?RW[y][3]-RW[x][3]:RW[y][2]-RW[x][2])).map(id=>RW[id][1]);
   const anyOn=Object.values(G).some(o=>Object.values(o).some(rs=>rs.some(r=>r[1])));let first=!anyOn&&!fr.length;
