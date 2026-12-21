@@ -2375,7 +2375,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v75';
+const MQV='v76';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -4453,7 +4453,12 @@ function daySec(q,p,now,ik,d){const s=S8.s,sv=S8.el;if(!sv)return;const L=s8Ligh
   const g=s.pal[s.gk];$('#qdStage').style.setProperty('--gnd',mixH(mixH(g[2],g[0],L.d),'#000000',.4));
   if(s.sec2)s.sec2(q,p,now,d);}
 function dayFrame(q,pe,ie,d){const x=470+500*pe,y=300-205*Math.sin(Math.PI*pe);s8Set('o8','transform',`translate(${n1(x)} ${n1(y)})`);d.sun=[x,y];if(S8.s.fr)S8.s.fr(q,pe,ie,d);}
-function dayWx(k){const m=new Date().getMonth(),v=(dN8()*5+3)%9;if(k==='kashmir'&&(m>10||m<2))return 'snow';return v===0?'rain':v===1?'fog':v===2?'rainbow':'';}
+/* v76: weather follows the season. Monsoon (Jun-Sep) rains most days, some heavy; Oct is the retreating monsoon; Nov-Feb has morning fog; Mar-May is dry */
+function sea76(){const m=new Date().getMonth();return m>=5&&m<=8?'monsoon':m===9?'post':m>=10||m<=1?'winter':'summer';}
+function dayWx(k){const d=new Date(),m=d.getMonth(),h=d.getHours(),v=(dN8()*5+3)%9,S=sea76();if(k==='kashmir'&&(m>10||m<2))return 'snow';
+  if(S==='monsoon')return v<=5?'rain':v===6?'fog':v===7?'rainbow':'';if(S==='post')return v<=1?'rain':v===2?'rainbow':'';
+  if(S==='winter')return v<=3&&h<10?'fog':v===4?'fog':'';return v===0&&m===4?'rain':'';}
+function heavy76(){return sea76()==='monsoon'&&(dN8()*7+1)%4<2;}
 function dayWrap(q,s,d){const R=r8(s.seed),on=!!q.on;d.wx=dayWx(s.id);
   const rb=d.wx==='rainbow'&&on?`<g opacity=".32" fill="none" stroke-width="7">${['#FF5A5A','#FFA24A','#FFE15A','#6CD67A','#5AB0FF','#7A6CFF'].map((c,i)=>`<circle cx="760" cy="330" r="${250-i*7}" stroke="${c}"/>`).join('')}</g>`:'';
   return `<defs><radialGradient id="sun8"><stop offset="0" stop-color="#FFF6D5"/><stop offset=".22" stop-color="#FFE39A" stop-opacity=".85"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient>
@@ -4650,7 +4655,7 @@ const nz9=(x,s)=>Math.sin(x*1.13+s)*.5+Math.sin(x*2.71+s*1.7)*.27+Math.sin(x*5.9
 const hs9=n=>{n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n);};
 const rgba9=(h,a)=>{const v=hx(h);return `rgba(${v[0]},${v[1]},${v[2]},${a})`;};
 /* real local daylight: dl 0 night .. 1 day, gw golden hour, fr fraction of the day */
-function tod9(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,sr=6.6,ss=17.9;
+function tod9(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,mo=d.getMonth()+d.getDate()/31,sr=6.65+.55*Math.cos((mo-.3)/12*2*Math.PI),ss=18.62-.6*Math.cos((mo+.4)/12*2*Math.PI);
   const dl=clamp01((h-(sr-.5))/1.1)*clamp01(((ss+.5)-h)/1.1),gw=clamp01(Math.max(1-Math.abs(h-sr-.3)/1.2,1-Math.abs(h-ss+.2)/1.2));
   return {dl,gw,fr:clamp01((h-sr)/(ss-sr)),h};}
 const C9=h=>{const T=J9.T;let c=mixH('#0B1030',h,.16+.84*T.dl);if(T.gw>0)c=mixH(c,'#FF9A60',T.gw*.26);return c;};
@@ -7348,7 +7353,7 @@ function roads64(){const R=J9.Rd,RF=J9.RF,key=J9.lap+'|'+J9.rv+'|'+R.tot;if(J9.R
   const q=[...new Set(p)].filter(k=>k>=0&&k<L).sort((a,b)=>a-b),rb=[];q.forEach((a,i)=>{const m=(a+(q[i+1]||L))/2;let t=null;for(let j=S.length-1;j>=0&&!t;j--)if(m>=S[j][0]&&m<S[j][1]&&!OV.test(S[j][2]))t=S[j][2];if(!t)t=base41(RF,rgAt16(m),m);if(!rb.length||rb[rb.length-1][1]!==t)rb.push([a,t]);});
   const rx=S.filter(x=>OV.test(x[2])).map(x=>x.slice());(R.br||[]).forEach(b=>{const a=b[0]-b[1],e=b[0]+b[1];if(!rx.some(x=>x[0]<e+.3&&x[1]>a-.3))rx.push([a,e,'bridge',typeof b[2]==='string'?b[2]:'']);});return J9.R64={key,rb,rx};}
 /* the weather the 3D view starts with: rain on rides that have it, else the day's own weather */
-const wx64=T=>(T.amb||[]).includes('rain')?'rain':(w=>w==='rain'||w==='fog'?w:'')(dayWx(tn30(J9.rg)));
+const wx64=T=>{const w=(T.amb||[]).includes('rain')?'rain':(w=>w==='rain'||w==='fog'?w:'')(dayWx(tn30(J9.rg)));return w==='rain'&&heavy76()?'heavy':w;};
 /* slow traffic for the 3D view, from the same plan as the 2D queue: a..b the stretch (km), x the gap still open ahead of us, y the gap behind (km) */
 function jam65(){const P=J9.Pf,o=J9.o;if(!P||!P.jm20||!o||o.t20==null||J9.done)return null;const t=o.t20,h=3600,e=P.jm20.find(e=>t>=e.tB-60/h&&t<=e.tJ1+14/h);if(!e)return null;const a=Math.max(0,t-e.tJ1),b=Math.max(0,e.tB-t);
   return {id:Math.round(e.n*7+e.s*100),a:e.s,b:e.s+e.vj*(e.tJ1-e.tJ0),x:a?4.5*h*a*a:Math.max(0,e.s+e.vj*(t-e.tJ0)-J9.km),y:b?7*h*b*b:1.5*h*a*a};}
@@ -7358,7 +7363,7 @@ function can57(id){const T=TR10[id],rd=T&&T.m==='road'&&/^(truck|bus|lux)$/.test
 function btn57(q){const b=$('#st3d');if(b)b.hidden=!(S8.s&&S8.s.jr&&qKey(q)!=='nw'&&can57(S8.s.jr));}
 let IX73=null;function all73(R){if(!IX73){IX73={};for(const k in RT10){const S=RT10[k]&&RT10[k].st;if(S)S.forEach((x,n)=>{(IX73[x[0]]=IX73[x[0]]||[]).push([S,n]);});}}const st=R.st,o=[];for(let n=1;n<st.length;n++){const A=st[n-1],B=st[n],g=B[2]-A[2];if(g<1.5)continue;let best=null;for(const[S,p]of IX73[A[0]]||[]){const q=S.findIndex(x=>x[0]===B[0]);if(q>=0&&Math.abs(q-p)>1&&(!best||Math.abs(q-p)>best.length+1)){const d=q>p?1:-1,m=[];for(let i=p+d;i!==q;i+=d)m.push(S[i]);const k0=S[p][2],k1=S[q][2];if(k1===k0)continue;best=m.map(x=>[x[0],x[1],A[2]+g*(x[2]-k0)/(k1-k0)]).filter(x=>x[2]>A[2]+.4&&x[2]<B[2]-.4);}}if(best)o.push(...best);}return o;}
 function get57(id){const T=J9.E,R=J9.Rd,q=qdQ;if(!qdId||!q||!T||!R||TR10[id]!==T||!J9.cv||!J9.cv.isConnected)return null;const o=J9.o,hl=!J9.done&&o&&o.halt>=0?o.halt:-1;
-  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,rv:!!J9.rv,pass:T.m==='rail'?(R.p73||(R.p73=all73(R))):[],...(T.m==='road'?roads64():{}),red:!!o&&!J9.done&&(o.sig>=0||o.tr==='sig'),jam:jam65(),wx:wx64(T),br:J9.F?J9.F.br:[],tn:J9.F?J9.F.tn:[],gt:J9.F?J9.F.g:[],land:tn30(J9.rg),halt:hl,left:hl>=0?o.left:0,wait:hl>=0?(o.wt!=null?o.wt:J9.Pf?J9.Pf.w:0):0,stops:J9.ST?J9.ST.map(x=>x!=='pass'):null,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,info:info57(T),
+  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,rv:!!J9.rv,pass:T.m==='rail'?(R.p73||(R.p73=all73(R))):[],...(T.m==='road'?roads64():{}),red:!!o&&!J9.done&&(o.sig>=0||o.tr==='sig'),jam:jam65(),sea:sea76(),wx:wx64(T),br:J9.F?J9.F.br:[],tn:J9.F?J9.F.tn:[],gt:J9.F?J9.F.g:[],land:tn30(J9.rg),halt:hl,left:hl>=0?o.left:0,wait:hl>=0?(o.wt!=null?o.wt:J9.Pf?J9.Pf.w:0):0,stops:J9.ST?J9.ST.map(x=>x!=='pass'):null,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,info:info57(T),
     pct:q.done?1:clamp01((Date.now()-q.created)/Math.max(1,q.t-q.created))};}
 /* v58: the trip panel's own figures, word for word, for the details in the 3D view */
 function info57(T){const x=k=>{const e=document.getElementById(k);return e?e.textContent:'';},l=$('#j9Hud .j9-l');return {done:x('j9A'),left:x('j9B'),all:x('j9T'),trip:l&&l.id!=='j9T'?l.textContent:'',status:x('j9X'),max:T.vmx||VMAX15[T.sv||T.v]||120};}
