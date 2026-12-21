@@ -985,7 +985,7 @@ const CSS=`.r3{position:fixed;inset:0;z-index:80;background:#0b1026;color:#fff;f
 .r3-v{flex:none;min-width:92px;display:flex;align-items:baseline;gap:5px}.r3-v b{font-size:28px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.r3-v small{font-size:13px;color:rgba(255,255,255,.8)}
 .r3-n{flex:1;min-width:0}.r3-n small{display:block;font-size:12px;line-height:1.35;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r3-n b{display:block;font-size:15px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r3-g{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.2)}.r3-g i{position:absolute;left:0;top:0;bottom:0;background:#ffc94d}.r3-g u{position:absolute;top:0;width:2px;height:4px;margin-left:-1px;background:rgba(255,255,255,.75)}
-.r3-c{flex:none;display:grid;grid-template-columns:repeat(9,62px);gap:2px}.r3 .r3-c button{min-height:44px;padding:0;border-radius:12px;background:transparent;font-weight:600;font-size:13px;color:rgba(255,255,255,.88)}.r3 .r3-c button:hover{background:rgba(255,255,255,.1)}.r3 .r3-c button[aria-pressed=true]{background:#fff;color:#10172e}
+.r3-fl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}.r3-fl[hidden]{display:none}.r3-foc{min-height:44px;border-radius:12px;padding:0 10px;font:inherit;background:rgba(255,255,255,.12);color:inherit;border:1px solid rgba(255,255,255,.25)}.r3-foc option{color:#111}.r3-c{flex:none;display:grid;grid-template-columns:repeat(9,62px);gap:2px}.r3 .r3-c button{min-height:44px;padding:0;border-radius:12px;background:transparent;font-weight:600;font-size:13px;color:rgba(255,255,255,.88)}.r3 .r3-c button:hover{background:rgba(255,255,255,.1)}.r3 .r3-c button[aria-pressed=true]{background:#fff;color:#10172e}
 .r3-x{right:calc(14px + env(safe-area-inset-right));top:calc(74px + env(safe-area-inset-top));width:290px;max-width:calc(100% - 28px);box-sizing:border-box;border-radius:16px;padding:12px 14px;font-size:13px;font-variant-numeric:tabular-nums}.r3-x[hidden]{display:none}.r3-x p{margin:0 0 8px;line-height:1.4;color:#ffd88a;font-weight:600}.r3-x p:empty{display:none}
 .r3-k{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:rgba(255,255,255,.88)}.r3-k span{flex:1}.r3-k div{text-align:right}.r3-k small{display:block;font-size:12px;color:rgba(255,255,255,.8)}.r3-k b{font-size:16px}
 .r3 .r3-m{flex:none;width:58px;height:32px;stroke-width:9;stroke:rgba(255,255,255,.22)}.r3 .r3-m [data-g]{stroke:#ffd88a}.r3 .r3-m line{stroke:#fff;stroke-width:4;transform-origin:60px 60px}.r3 .r3-m circle{fill:#fff;stroke:none}
@@ -1070,7 +1070,7 @@ export function open(o){
    <div class="r3-p r3-x" data-dt><p data-st></p><div class="r3-k"><svg class="r3-m" viewBox="0 0 120 66" aria-hidden="true"><path d="M10 60A50 50 0 0 1 110 60"/><path data-g d="M10 60A50 50 0 0 1 110 60" pathLength="100" stroke-dasharray="0 100"/><line data-h x1="60" y1="60" x2="60" y2="22"/><circle cx="60" cy="60" r="5"/></svg><span data-mx></span><div><small>Quest done</small><b data-q></b></div></div>
     <div class="r3-e"><span data-a></span><span data-b></span></div><div class="r3-e"><span data-tr></span></div><div class="r3-e"><span data-al></span></div><div class="r3-e"><span>Passing</span><span data-ld></span></div><button type="button" data-tt><span>Timetable, every stop</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
    <div class="r3-p r3-b"><div class="r3-g" aria-hidden="true"><i data-f></i><span data-tk></span></div><div class="r3-v"><b data-v>0</b><small>km/h</small></div><div class="r3-n"><small data-nl></small><b data-nx></b></div>
-    <div class="r3-c" role="group" aria-label="Camera">${CAMS.map(([i,n,t])=>`<button type="button" data-c="${i}" aria-pressed="${!i}" title="${t}">${n}</button>`).join('')}</div></div>
+    <div class="r3-c" role="group" aria-label="Camera">${CAMS.map(([i,n,t])=>`<button type="button" data-c="${i}" aria-pressed="${!i}" title="${t}">${n}</button>`).join('')}</div><label class="r3-fl" hidden>Look at <select class="r3-foc" aria-label="Which coach Orbit and Window look at"></select></label></div>
    <div class="r3-h" aria-hidden="true">${Q.phone?'Tap':'Click'} again to show the controls</div>
    <div class="r3-l" role="status">${o.road?'Building the road…':'Building the line…'}</div>`;
   document.body.appendChild(root);const $=s=>root.querySelector(s),cv=$('canvas');
@@ -1117,7 +1117,7 @@ export function open(o){
   if(!Q.saver){const e=envTex();mTrain.envMap=mGlass.envMap=e;mTrain.roughness=.34;}
 
   /* ---- route ---- */
-  let rbs=[[-1e9,'nh2']],mSide=null,rtT='',key='',M=1000,stS=[],psS=[],LNS=null,MR=0,SW73=[],rg=[],br=[],tn=[],gt=[],marks=[],seed=0;
+  let rbs=[[-1e9,'nh2']],mSide=null,rtT='',key='',M=1000,stS=[],OVX=0,OVT=0,psS=[],LNS=null,MR=0,SW73=[],rg=[],br=[],tn=[],gt=[],marks=[],seed=0;
   /* M: 3D metres for one app km. 1000, unless the quest is so short that the ride runs faster than a real train could. */
   /* v73 station kinds: a small halt, a mid station with a loop line, a big junction and a terminus with more lines and an island platform */
   const GN73=/Mumbai|CSMT|Pune|Delhi|Howrah|Kolkata|Chennai|Bengaluru|Bangalore|Hyderabad|Secunderabad|Ahmedabad|Nagpur|Lucknow|Kanpur|Jaipur|Bhopal|Surat|Vadodara|Patna|Varanasi|Prayagraj|Agra|Thane|Dadar|Kalyan|Nashik|Solapur|Madgaon|Guwahati|Indore|Vijayawada|Itarsi|Jhansi|Gwalior|Ludhiana|Amritsar|Chandigarh|Coimbatore|Madurai|Ernakulam|Mangaluru|Bhubaneswar|Junction|Central|Terminus/;
@@ -1520,6 +1520,13 @@ export function open(o){
     pH=mkI(part(b=>{cylY(b,0,0,1.46,1.66,.105,8,W1);cylY(b,0,.02,1.6,1.73,.115,8,[.09,.07,.07]);}),PN()),
     pL=mkI(part(b=>b.box(ID,-.075,.075,-.8,.02,-.085,.085,W1)),PN()*2),pA=mkI(part(b=>{b.box(ID,-.05,.05,-.56,0,-.06,.06,W1);}),PN()*2),
     pG=mkI(part(b=>{b.box(ID,-.17,.17,.1,.62,-.11,.11,W1);b.box(ID,-.1,.1,.62,.95,-.02,.02,[.4,.4,.4]);}),PN()),pAll=[pB,pH,pL,pA,pG];trash.push(mP);
+  /* v74: people sitting inside the coach you look out of, so turning round in Window shows a full coach */
+  const sB=mkI(part(b=>{b.box(ID,-.21,.21,0,.62,-.13,.13,W1);b.box(ID,-.06,.06,.6,.68,-.06,.06,[.7,.6,.5]);}),60),sH=mkI(part(b=>{cylY(b,0,0,.66,.88,.105,8,W1);cylY(b,0,.02,.82,.93,.115,8,[.09,.07,.07]);}),60),sL=mkI(part(b=>{b.box(ID,-.19,.19,-.06,.08,-.5,.05,W1);b.box(ID,-.17,.17,-.5,.0,-.55,-.4,W1);}),60),sAll=[sB,sH,sL];let sT=-1;const sM=new Matrix4(),sN=new Matrix4();
+  function sit74(){const on=mode===5&&!(RK&&RK.goods);for(const m of sAll)m.visible=on;if(!on)return;const c=wc,HL=RD?TL/2-2.4:(US?UL:RK?KL:CL)/2-1.6,yS=WY-1.2,cols=RD?[-(WX-.45),-(WX-1),WX-1,WX-.45]:[-(WX-.45),-(WX-1),WX-1.05,WX-.5],ex=sd*(WX-.5);let n=0;c.g.updateMatrixWorld();const ce=new Color(),C=h=>{const k=col(h);return ce.setRGB(k[0],k[1],k[2]);},nw=sT!==cars.indexOf(c);
+    for(let z=-HL+.8;z<HL-.4&&n<60;z+=1.7)for(const x of cols){if(n>=60)break;const R=j=>hash(n*13+(z*10|0)+cars.indexOf(c)*101,j);if(Math.abs(z-WZ)<1&&Math.sign(x)===Math.sign(ex)||R(1)<.18){for(const m of sAll)m.setMatrixAt(n,mz);n++;continue;}
+      if(nw){sB.setColorAt(n,C(SHIRT[R(2)*SHIRT.length|0]));sH.setColorAt(n,C(SKIN[R(3)*SKIN.length|0]));sL.setColorAt(n,C(['#2b3240','#3d3a36','#4a5568','#6a3a4a'][R(4)*4|0]));}
+      const nod=Math.sin(tm*(.6+R(5))+n)*.04;sN.makeRotationY(Math.PI+(R(6)-.5)*.3).setPosition(x,yS,z);sM.multiplyMatrices(c.g.matrixWorld,sN);sB.setMatrixAt(n,sM);sL.setMatrixAt(n,sM);sN.makeRotationX(nod);sM.multiply(sN);sH.setMatrixAt(n,sM);n++;}
+    for(;n<60;n++)for(const m of sAll)m.setMatrixAt(n,mz);sT=cars.indexOf(c);for(const m of sAll){m.instanceMatrix.needsUpdate=true;if(nw)m.instanceColor.needsUpdate=true;}}
   const PY=RD?.16:.82;let cw={i:-1,ti:-1e3,T:0},mh=new Matrix4(),mz=new Matrix4().makeScale(0,0,0),tint=-1;
   function folk(rt){
     /* which station, and how long since we stopped there */
@@ -1576,9 +1583,27 @@ export function open(o){
       const own2=k>=N,fw=own2||k%5>2;road.push({m:g,ty,own:own2?k-N+1:0,fw,j:k%3+(k%7===3?1:0),v:(fw?1:-1)*((ty==='auto'||ty==='scoot'?9:ty==='truck'||ty==='bus'?13:18)+hash(k,4)*5),q:hash(k,9)*700,gap:0});}}
   else if(o.metro){const mv=new MeshLambertMaterial({vertexColors:true}),R2=k=>{let j=0;return()=>hash(k*13+7,++j);};trash.push(mv);for(let k=0;k<(Q.saver?8:18);k++){const b=new B();motor(b,{...ID},R2(k));const m=new Mesh(bin(b.geo()),mv),fw=k%2===0;m.castShadow=true;sc.add(m);road.push({m,x:(fw?[-7.8,-4.5,-1.2]:[5.8,9.2,12.5])[(k>>1)%3],v:(fw?1:-1)*(8+hash(k,4)*6),q:hash(k,9)*640});}}
   /* everybody else on the road: oncoming on the right, faster ones passing on dual carriageways, and a few ahead of us that never get too close */
-  function cars64(rt){const J=jS&&G.jam,stop=G.halt>=0||G.done||v<1.5;for(const c of road){let d,x;if(c.own){if(J){c.m.visible=false;c.gap=420;c.back=220;continue;}if(c.own===3)c.back=Math.max(0,(c.back||0)-5*rt);const b=[0,62,128,-70][c.own]+18*Math.sin(tm*.045+c.own*2);if(c.own<3){c.gap=clamp(c.gap+(stop?10:-3)*rt,0,420);d=TL/2+b+c.gap;}else d=-TL/2+b-(c.back||0);x=0;const q=rd(s+d);if(c.gap>300||c.own===3&&nearSt()>.2||q.A===RT64.kaccha){c.m.visible=false;continue;}}
-      else{c.q+=c.v*rt;d=(((c.q-s)%700)+700)%700-240;if(J&&(d>J.x*M-8&&d<jRa+30||d<8-J.y*M&&d>-jRb-30||!c.fw&&s+d>J.a*M-40&&s+d<J.b*M+jRa))c.hid=1;else if(Math.abs(d)>200)c.hid=0;if(c.hid){c.m.visible=false;continue;}const q=rd(s+d),n=q.A.n,tl=/auto|scoot/.test(c.ty)&&!/city|state|pukka|single|semi|nh2|kaccha/.test(q.ty);if(tl||c.fw&&(n<2||q.t>.2)||!c.fw&&c.j>=n){c.m.visible=false;continue;}x=c.fw?q.L+q.w*(1.5+c.j%(n-1)):q.OL+q.w*(n-1-c.j+.5);}
+  function cars64(rt){const J=jS&&G.jam,stop=G.halt>=0||G.done||v<1.5;over74(rt);for(const c of road){let d,x;if(c.own){if(J){c.m.visible=false;c.gap=420;c.back=220;continue;}if(c.own===3)c.back=Math.max(0,(c.back||0)-5*rt);const b=[0,62,128,-70][c.own]+18*Math.sin(tm*.045+c.own*2);if(c.own<3){c.gap=clamp(c.gap+(stop?10:-3)*rt,0,420);d=TL/2+b+c.gap;}else d=-TL/2+b-(c.back||0);x=0;const q=rd(s+d);if(c.gap>300||c.own===3&&nearSt()>.2||q.A===RT64.kaccha){c.m.visible=false;continue;}}
+      else{if(c.cv==null)c.cv=c.v;c.q+=c.cv*rt;d=(((c.q-s)%700)+700)%700-240;if(J&&(d>J.x*M-8&&d<jRa+30||d<8-J.y*M&&d>-jRb-30||!c.fw&&s+d>J.a*M-40&&s+d<J.b*M+jRa))c.hid=1;else if(Math.abs(d)>200)c.hid=0;if(c.hid){c.m.visible=false;continue;}const q=rd(s+d),n=q.A.n,tl=/auto|scoot/.test(c.ty)&&!/city|state|pukka|single|semi|nh2|kaccha/.test(q.ty);if(tl||c.fw&&(n<2||q.t>.2)||!c.fw&&c.j>=n){c.m.visible=false;continue;}if(c.k==null||c.k>=n)c.k=c.fw?1+c.j%(n-1):c.j;x=c.fw?q.L+q.w*(c.k+.5):q.OL+q.w*(n-1-c.k+.5);c.xo=c.xo==null||Math.abs(c.xo-x)>6?x:c.xo+clamp(x-c.xo,-1.7*rt,1.7*rt);x=c.xo;c.dd=d;c.n=n;c.lw=q.w;c.lL=c.fw?q.L:q.OL;}
       const p=wp(s+d,x,0),a=wp(s+d+4,x,0);c.m.visible=true;c.m.position.copy(p);c.m.rotation.y=Math.atan2(-(a.z-p.z),a.x-p.x)+(c.fw?0:Math.PI);}}
+  /* v74: no driving through each other. A car that catches up with a slower one changes lane when the next lane is clear, otherwise it slows down behind it.
+     Our own bus does the same: it pulls out to pass a slow lorry and moves back when the lane is clear. */
+  const LEN74={truck:10,bus:12,van:5,jeep:4.6,car:4.6,auto:3,scoot:2.2};
+  function over74(rt){const W=road.filter(c=>!c.own&&c.m.visible&&c.dd!=null&&c.xo!=null);
+    for(const c of W){const dir=Math.sign(c.v)||1,sp=Math.abs(c.v),len=LEN74[c.ty]||5,safe=len/2+6+sp*.8;let ob=null,og=1e9;
+      for(const o of W)if(o!==c&&o.fw===c.fw&&Math.abs(o.xo-c.xo)<1.9){const g=(o.dd-c.dd)*dir-(LEN74[o.ty]||5)/2;if(g>-len/2&&g<og){og=g;ob=o;}}
+      if(c.fw&&dir>0&&Math.abs(c.xo-OVX)<1.9){const g=-c.dd-TL/2;if(g>-len/2&&g<og){og=g;ob={cv:v,us:1};}}
+      const ov=ob?Math.abs(ob.cv):sp;
+      if(ob&&og<safe*1.8&&ov<sp-.4&&c.n>1&&!c.chg){const xk=k=>c.fw?c.lL+c.lw*(k+.5):c.lL+c.lw*(c.n-1-k+.5);for(const k of[c.k+1,c.k-1]){if(k<0||k>=c.n)continue;const X=xk(k);let ok=!W.some(o=>o!==c&&o.fw===c.fw&&Math.abs(o.xo-X)<1.9&&(o.dd-c.dd)*dir>-len-8&&(o.dd-c.dd)*dir<safe+10);if(ok&&c.fw&&Math.abs(X-OVX)<1.9&&Math.abs(c.dd)<TL/2+len+10)ok=false;if(ok){c.k=k;c.chg=3;break;}}}
+      if(c.chg)c.chg=Math.max(0,c.chg-rt);
+      c.cv=dir*(ob&&og<safe?Math.max(0,Math.min(sp,ov*(og<safe*.45?.5:.95))):Math.min(sp,Math.abs(c.cv||0)+2.5*rt));}
+    /* our bus */
+    const q=rd(s),n=q.A.n;if(n<2||nearSt()>.05)OVT=0;else{const slow=W.find(c=>c.fw&&Math.abs(c.xo-OVX)<1.9&&c.dd>TL/2&&c.dd<TL/2+45&&c.cv<v-1);const free=x=>!W.some(c=>c.fw&&Math.abs(c.xo-x)<1.9&&Math.abs(c.dd)<TL/2+(LEN74[c.ty]||5)/2+12);
+      const ahead=(x,r)=>W.find(c=>c.fw&&Math.abs(c.xo-x)<1.9&&c.dd>0&&c.dd-(LEN74[c.ty]||5)/2-TL/2<r&&Math.abs(c.cv)<v+.5);
+      if(slow&&OVT===0&&free(q.w)&&!ahead(q.w,110))OVT=q.w;else if(OVT&&(!W.some(c=>c.fw&&Math.abs(c.xo)<1.9&&c.dd>-TL/2-14&&c.dd<TL/2+30)||ahead(OVX,30))&&free(0))OVT=0;}
+    /* still something just ahead of us in our lane (can't go back yet): it gets out of the way, moving over or speeding up */
+    for(const c of W)if(c.fw&&Math.abs(c.xo-OVX)<2.2&&c.dd>0&&c.dd-(LEN74[c.ty]||5)/2-TL/2<22){if(c.n>1&&!c.chg){const k=c.k===0?1:c.k-1,X=c.lL+c.lw*(k+.5);if(Math.abs(X-OVT)>1.9&&!W.some(o=>o!==c&&o.fw&&Math.abs(o.xo-X)<1.9&&Math.abs(o.dd-c.dd)<14)){c.k=k;c.chg=3;continue;}}c.cv=Math.max(c.cv,v+1.5);}
+    OVX+=clamp(OVT-OVX,-1.1*rt,1.1*rt);}
   /* slow traffic: while the ride is held up (G.jam, the same queue the 2D view draws) every lane on both sides is packed. a..b is the stretch in km, x the gap still open ahead of us, y the gap behind */
   const JV=[],jRa=Q.saver?95:190,jRb=Q.saver?45:85,JC=Q.saver?14:28;let jS=null,jId=null,jO=0,jQ=0;
   if(RD){const mv=new MeshLambertMaterial({vertexColors:true});trash.push(mv);['car','auto','scoot','bus','car','van','truck','jeep','car','auto','scoot','truck','bus','car','van','scoot','car','bus','jeep','truck'].forEach((ty,k)=>{let j=0;const b=new B(),h=new B(),f=motor64(b,{...ID},()=>++j<4?(k*.381+j*.13+.07)%1:hash(k*29+5,j),ty);for(const z of f[1]?[f[1],-f[1]]:[0])h.box(ID,f[0],f[0]+.03,f[2],f[2]+.14,z-.12,z+.12,[1,1,1]);
@@ -1604,7 +1629,7 @@ export function open(o){
   /* ---- cameras: 0 chase, 1 front, 2 side, 3 aerial, 4 orbit ---- */
   let s=0,v=0,doors=0,mode=0,bl=1,from=null,dn='auto',dl=null,gw=0,last=0,raf=0,dead=false,hudT=0,tm=0,W=0,Hh=0,dp=0,first=true,shM=-1,sPrev=0,idle=0,pH0=0,lift=0;
   const DEF=[{yaw:.5,pit:.21,d:27},{yaw:0,pit:0,d:0},{yaw:0,pit:0,d:1},{yaw:.62,pit:.62,d:170},{yaw:2.5,pit:.13,d:30},{yaw:0,pit:0,d:1},{yaw:0,pit:0,d:1},{yaw:0,pit:0,d:1}];DEF.push({yaw:0,pit:0,d:0});if(!RD)DEF[3].d=Math.max(170,TL*.5);if(RD){DEF[0].d=TL*1.15+6;DEF[3].d=95;DEF[4].d=TL*1.1+5;}const orb=DEF.map(q=>({...q}));
-  const wp=(q,x,y)=>{const d=Cd(q),n=Math.hypot(1,d);return new Vector3(Cx(q)-Cx(s)+x/n,y,-(q-s)+x*d/n);},wl=(q,x,y)=>wp(q,x+LN(q),y);
+  const wp=(q,x,y)=>{const d=Cd(q),n=Math.hypot(1,d);return new Vector3(Cx(q)-Cx(s)+x/n,y,-(q-s)+x*d/n);},wl=(q,x,y)=>wp(q,x+LN(q)+(RD?OVX:0),y);
   const nearSt=()=>{let q=1e9;for(const t of stS)if(!RD||stK(t)!=='toll')q=Math.min(q,Math.abs(t.s-s));return RD?1-smooth(45,130,q):1-smooth(120,340,q);}; // 1 at a station, 0 away from one
   /* how deep route point q is inside a tunnel: 0 outside, 1 well inside */
   const nearStQ=q=>{let d=1e9;for(const t of stS)if(!RD||stK(t)==='bus')d=Math.min(d,Math.abs(t.s-q));return d<PLH-4?1:0;};
@@ -1613,7 +1638,7 @@ export function open(o){
   /* the turning cameras pass over the train, not through it: beside it when the bore leaves no room above */
   const RT=RD?RD.K.H+.3:HI?6.45:4.35;
   /* window seat: our coach is hidden and this piece of its inside shown in its place. sd: which side of the coach we sit on */
-  const wc=RD||RK&&RK.goods?cars[0]:cars[Math.min(2,cars.length-1)],WX=RD?RD.K.W:RK&&RK.goods?1.5:1.6,WY=RD?(RD.K.truck?RD.K.ey:(RD.K.wy[0]+RD.K.wy[1])/2+.1):FY+1.28,WZ=RD?RD.K.truck?-wc.off*0-(RD.K.tr?6.1:TL)/2+1.15:-TL*.12:RK&&RK.goods?-5:2.2;let sd=0,wdt70=0;
+  const wc0=RD||RK&&RK.goods?cars[0]:cars[Math.min(2,cars.length-1)];let wc=wc0,FOC=-1;const WX=RD?RD.K.W:RK&&RK.goods?1.5:1.6,WY=RD?(RD.K.truck?RD.K.ey:(RD.K.wy[0]+RD.K.wy[1])/2+.1):FY+1.28,WZ=RD?RD.K.truck?-wc.off*0-(RD.K.tr?6.1:TL)/2+1.15:-TL*.12:RK&&RK.goods?-5:2.2;let sd=0,wdt70=0;
   const mCab=new MeshBasicMaterial({vertexColors:true,side:2,fog:false}),mPane=new MeshBasicMaterial({vertexColors:true,side:2,transparent:true,opacity:.1,blending:AdditiveBlending,depthWrite:false,fog:false}),mDrop=mPane.clone(),seat=new Group(),drops=[];trash.push(mCab,mPane,mDrop);let dropH=1;
   {const bars=RD?RD.K.bars:RK&&!RK.goods&&RK.cars.some(c=>/sl|gs|mail|icf/i.test(c.id||'')),ck=RD?RD.truck?'cab':bars?'bus':/city/.test(RD.kind)?'cbus':'coach':RK?RK.goods?'cab':bars?'slp':'ac':o.unit?o.unit.kind==='metro'?'metro':'emu':'vb',K=cab70(ck,WX,WY,RD&&!RD.K.truck?RD.K.wy:null),gb=bin(K.b.geo()),gg=K.g.empty?null:bin(K.g.geo()),gd=K.d.empty?null:bin(K.d.geo());dropH=K.H;
     for(const k of[1,-1]){const u=new Group();u.add(new Mesh(gb,mCab));if(gg){u.add(new Mesh(gg,mPane));const w=new Mesh(gd,mDrop);drops.push(w);u.add(w);}u.scale.x=k;seat.add(u);}seat.visible=false;sc.add(seat);}
@@ -1636,7 +1661,7 @@ export function open(o){
     if(m===1){const a=wl(nose-.2,0,3.05),b=wl(nose+70,0,2.2-O.pit*40),h=Math.atan2(b.x-a.x,a.z-b.z)+O.yaw;return{p:a,t:new Vector3(a.x+Math.sin(h)*70,b.y,a.z-Math.cos(h)*70),f:port?72:58};}
     if(m===2){const k=1-k0,n=clamp(O.d),c=s+lerp(US?TL/2-UL-HG-3.4:RK?TL/2-LE-KG-KL-KG-(RK.goods?2.9:1.12*UH)-1.5:TL/2-53,lerp(US?TL/2-UL*1.5-HG-(US.me?2:0):RK?TL/2-LE-KG*1.5-KL-1:TL/2-2*CL-1.5*CG-1,TL*(port?.36:.28),k),smooth(.25,.9,O.d)); // at a station: two doors side by side; close up: a bogie
       return{p:wl(c+lerp(2,lerp(-2.5,4,k),n),-Math.max(3.4,lerp(6.3,17,k)*O.d),lerp(1.5,lerp(2.75,3.3,k),n)),t:wl(c+lerp(2,lerp(1.2,port?1:8,k),n)+O.yaw*40,0,lerp(1.2,1.9,n)-O.pit*14),f:port?lerp(74,66,k):lerp(66,52,k)};}
-    const inn=m===4&&deep(nose-10);if(inn>.01)O={...O,d:lerp(O.d,Math.min(O.d,26),inn)};const tg=m===3?wl(s+TL*.18,0,0):RD?wl(m===4?s:nose-Math.min(13,TL*.5),0,m===4?1.7:1.3):m===4?wl(lerp(nose-10,s,smooth(60,230,O.d)),0,1.9):wl(nose-13,0,2.4),h=Math.atan2(Cd(nose-13),1)+O.yaw+Math.PI,d=O.d*(port?m===3?1.25:1.12:1),cp=Math.cos(O.pit);
+    const inn=m===4&&deep(nose-10);if(inn>.01)O={...O,d:lerp(O.d,Math.min(O.d,26),inn)};const tg=m===3?wl(s+TL*.18,0,0):RD?wl(m===4?s:nose-Math.min(13,TL*.5),0,m===4?1.7:1.3):m===4?(FOC>=0&&cars[FOC]?wl(along(s,cars[FOC].off),0,1.9):wl(lerp(nose-10,s,smooth(60,230,O.d)),0,1.9)):wl(nose-13,0,2.4),h=Math.atan2(Cd(nose-13),1)+O.yaw+Math.PI,d=O.d*(port?m===3?1.25:1.12:1),cp=Math.cos(O.pit);
     const p=new Vector3(tg.x+Math.sin(h)*cp*d,tg.y+Math.sin(O.pit)*d,tg.z-Math.cos(h)*cp*d),cs=s-p.z;p.y=Math.max(p.y,(m!==3&&tunAt(cs,0)?-9:H(cs,p.x+Cx(s)-Cx(cs)))+1.6,k0>.5&&m===4?2.6:.75); // stay above the ground
     if(m===0){tg.y+=1.2;const f=RD?4:7;tg.x-=Math.sin(h)*f*cp;tg.z+=Math.cos(h)*f*cp;}tg.y-=d*(port?.12:.05);return{p,t:tg,f:port?60:48};}
   const cT=new Vector3(),C1=new Color(),C2=new Color();
@@ -1682,7 +1707,8 @@ export function open(o){
     b.innerHTML=(dn==='auto'?CLK:dn==='day'?SUN:MOON)+`<span>${dn==='auto'?'Live '+c:dn==='day'?'Day':'Night'}</span>`;b.title=dn==='auto'?'Light follows the real time of day':dn==='day'?'Always day':'Always night';
     b.setAttribute('aria-label',(dn==='auto'?`Light: live time, ${c}. Switch to day`:dn==='day'?'Light: day. Switch to night':'Light: night. Switch to live time'));}
   let tlC=null;const tailC=()=>tlC||(tlC=cars.reduce((a,c)=>c.off<a.off?c:a,cars[0]));
-  function setCam(m){idle=3;AH=m===8?BH0+60:AH0+(TL>300?120:0);BH=m===8?AH0+(TL>300?120:0):BH0;if(m===5&&(mode===5||!sd))sd=sd?-sd:of(regAt(s),'sea')>.4&&!(EV&&!RD)?1:-1;if(m===6)pq=null;if(m===mode){Object.assign(orb[m],DEF[m]);return;}from={p:cam.position.clone(),t:cT.clone(),f:cam.fov};bl=Q.reduced?1:0;mode=m;if(m>4&&bl<1&&m!==6)bl=1;if(m===4&&nearSt()>.5){orb[4].yaw=2.86;orb[4].pit=.06;}root.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===m));}
+  function setCam(m){idle=3;AH=m===8?BH0+60:AH0+(TL>300?120:0);BH=m===8?AH0+(TL>300?120:0):BH0;if(m===5&&(mode===5||!sd))sd=sd?-sd:of(regAt(s),'sea')>.4&&!(EV&&!RD)?1:-1;if(m===6)pq=null;if(m===mode){Object.assign(orb[m],DEF[m]);return;}from={p:cam.position.clone(),t:cT.clone(),f:cam.fov};bl=Q.reduced?1:0;mode=m;if(m>4&&bl<1&&m!==6)bl=1;if(m===4&&nearSt()>.5){orb[4].yaw=2.86;orb[4].pit=.06;}root.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===m));foc74();}
+  function foc74(){const L=root.querySelector('.r3-fl'),S=root.querySelector('.r3-foc');if(!L||!S)return;if(!S.options.length){const o=[['-1',RD?'Whole bus':'Whole train']];if(!RD)cars.forEach((c,i)=>o.push([i,i===0?(RK?'Engine':'Front coach'):i===cars.length-1?'Last coach':'Coach '+(i+1)]));S.innerHTML=o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');S.onchange=()=>{FOC=+S.value;wc=FOC>=0&&cars[FOC]?cars[FOC]:wc0;idle=0;if(mode===4&&FOC>=0)orb[4].d=Math.min(orb[4].d,22);};}L.hidden=RD||!(mode===4||mode===5);}
   function size(){const w=root.clientWidth,h=root.clientHeight,d=Q.dpr();if(!w||!h||w===W&&h===Hh&&d===dp)return;W=w;Hh=h;dp=d;R.setPixelRatio(d);R.setSize(w,h,false);cam.aspect=w/h;}
 
   /* ---- each frame ---- */
@@ -1696,7 +1722,7 @@ export function open(o){
     for(const c of chunks.values())c.g.position.set(c.cx-Cx(s),0,s-c.s0);
     doors+=((G.halt>=0?G.doors:G.done&&cw.in&&cw.ti>2&&cw.ti<60?1:0)-doors)*Math.min(1,dt*6);
     for(const c of cars){const u=along(s,c.off),hh=c.h||8,a=wl(u+hh,0,0),b=wl(u-hh,0,0);c.g.position.set((a.x+b.x)/2,v>1?Math.sin(tm*6+c.off)*.012:0,(a.z+b.z)/2);c.g.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);if(c.sl){c.sl[0].position.z=-doors*US.DH*.94;c.sl[1].position.z=doors*US.DH*.94;}else if(c.d)c.d.position.z=doors*1.24;else if(c.leaf)for(const x of c.leaf)x.rotation.y=doors*1.45*(x.userData.k||1);}
-    roll(s-sPrev);sPrev=s;for(const c of chunks.values())for(const m of c.T)m.rotation.z=m.userData.a+tm*.2094;folk(rt);if(o.metro)traffic(rt);if(!RD&&SA73)walk64();if(RD){walk64();jam64(rt);cars64(rt);signal();brake();}
+    roll(s-sPrev);sPrev=s;for(const c of chunks.values())for(const m of c.T)m.rotation.z=m.userData.a+tm*.2094;folk(rt);sit74();if(o.metro)traffic(rt);if(!RD&&SA73)walk64();if(RD){walk64();jam64(rt);cars64(rt);signal();brake();}
     if(mode===4){idle+=rt;if(!Q.reduced&&!pts.size&&idle>(nearSt()>.5?15:3)){const O=orb[4],k=nearSt(),e=Math.min(1,rt*1.2)*k;O.yaw+=rt*.16*smooth(3,5,idle)*(1-k)+(Math.round((O.yaw-2.86)/6.2832)*6.2832+2.86-O.yaw)*e;O.pit+=(.06-O.pit)*e;}} // drifts round the train until you take over, and again 3 s after you let go; at a station 15 s, and it waits in front, clear of the platform roofs
     {const t=tunAt(s+TL/2,0),c=mode===3&&t&&s-TL/2>t[0]+10&&s+TL/2<t[1]-70?1:0;if(c!==cut){cut=c;bl=1;}}
     const want=pose(mode);if(bl<1&&from){bl=Math.min(1,bl+rt/1.3);const k=bl*bl*(3-2*bl);cam.position.lerpVectors(from.p,want.p,k);cT.lerpVectors(from.t,want.t,k);cam.fov=lerp(from.f,want.f,k);}else{cam.position.copy(want.p);cT.copy(want.t);cam.fov=want.f;}
@@ -1709,8 +1735,8 @@ export function open(o){
 
   /* ---- input ---- */
   const pts=new Map();let pd=0,tap=null;const orbit=()=>mode===0||mode===3||mode===4;
-  const turn=(yaw,pit)=>{const O=orb[mode];idle=0;if(orbit()){O.yaw+=yaw;O.pit=clamp(O.pit+pit,mode===3?.2:mode===4?-.04:.03,1.5);}else if(mode===5){O.yaw=clamp(O.yaw-yaw*.5,-1.1,1.1);O.pit=clamp(O.pit-pit*.4,-.3,.3);}else{O.yaw=clamp(O.yaw-yaw*.5,-.9,.9);O.pit=clamp(O.pit-pit*.4,-.16,.14);}};
-  const zoom=f=>{const O=orb[mode];idle=0;if(mode===0)O.d=clamp(O.d*f,9,90);else if(mode===4)O.d=clamp(O.d*f,6.5,260);else if(mode===6)O.d=clamp(O.d*f,.5,2);else if(mode===2)O.d=clamp(O.d*f,.24,1.8);else if(mode===3)O.d=clamp(O.d*f,RD?35:70,Math.max(330,TL*1.1));};
+  const turn=(yaw,pit)=>{const O=orb[mode];idle=0;if(orbit()){O.yaw+=yaw;O.pit=clamp(O.pit+pit,mode===3?.2:mode===4?-.04:.03,1.5);}else if(mode===5){O.yaw=clamp(O.yaw-yaw*.5,-2.7,2.7);O.pit=clamp(O.pit-pit*.4,-.3,.3);}else{O.yaw=clamp(O.yaw-yaw*.5,-.9,.9);O.pit=clamp(O.pit-pit*.4,-.16,.14);}};
+  const zoom=f=>{const O=orb[mode];idle=0;if(mode===0)O.d=clamp(O.d*f,9,90);else if(mode===4)O.d=clamp(O.d*f,FOC>=0?3:6.5,1500);else if(mode===6)O.d=clamp(O.d*f,.5,2);else if(mode===2)O.d=clamp(O.d*f,.24,1.8);else if(mode===3)O.d=clamp(O.d*f,RD?35:70,Math.max(330,TL*1.1));};
   cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(_){}pts.set(e.pointerId,[e.clientX,e.clientY]);pd=0;tap=pts.size===1&&e.button===0?[e.clientX,e.clientY,e.timeStamp]:null;});
   cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
     if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(pd/d);pd=d;}else turn(dx*.006,dy*.005);});
