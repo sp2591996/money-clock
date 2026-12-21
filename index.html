@@ -2375,7 +2375,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v72';
+const MQV='v73';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -7356,8 +7356,9 @@ let gl57=null,tr57=0,lv57=false,kd57=[];
 function can57(id){const T=TR10[id],rd=T&&T.m==='road'&&/^(truck|bus|lux)$/.test(T.v);if(!T||!rd&&(T.m!=='rail'||T.fut&&!hsr62(T)||!(T.fut||T.sk==='demu'||T.sk==='memu'||T.sk==='rack'||(T.v==='emu'?T.sv==='metro'||!T.sv&&(!T.sk||T.sk==='acl'):!T.sv&&((T.v==='vb'||T.v==='vbo')&&!T.sk||T.v==='goods'||T.v==='frt'||rk60(T))))))return false;
   if(gl57===null)try{const g=document.createElement('canvas').getContext('webgl2');gl57=!!g;const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext();}catch(e){gl57=false;}return gl57;}
 function btn57(q){const b=$('#st3d');if(b)b.hidden=!(S8.s&&S8.s.jr&&qKey(q)!=='nw'&&can57(S8.s.jr));}
+let IX73=null;function all73(R){if(!IX73){IX73={};for(const k in RT10){const S=RT10[k]&&RT10[k].st;if(S)S.forEach((x,n)=>{(IX73[x[0]]=IX73[x[0]]||[]).push([S,n]);});}}const st=R.st,o=[];for(let n=1;n<st.length;n++){const A=st[n-1],B=st[n],g=B[2]-A[2];if(g<1.5)continue;let best=null;for(const[S,p]of IX73[A[0]]||[]){const q=S.findIndex(x=>x[0]===B[0]);if(q>=0&&Math.abs(q-p)>1&&(!best||Math.abs(q-p)>best.length+1)){const d=q>p?1:-1,m=[];for(let i=p+d;i!==q;i+=d)m.push(S[i]);const k0=S[p][2],k1=S[q][2];if(k1===k0)continue;best=m.map(x=>[x[0],x[1],A[2]+g*(x[2]-k0)/(k1-k0)]).filter(x=>x[2]>A[2]+.4&&x[2]<B[2]-.4);}}if(best)o.push(...best);}return o;}
 function get57(id){const T=J9.E,R=J9.Rd,q=qdQ;if(!qdId||!q||!T||!R||TR10[id]!==T||!J9.cv||!J9.cv.isConnected)return null;const o=J9.o,hl=!J9.done&&o&&o.halt>=0?o.halt:-1;
-  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,...(T.m==='road'?roads64():{}),red:!!o&&!J9.done&&(o.sig>=0||o.tr==='sig'),jam:jam65(),wx:wx64(T),br:J9.F?J9.F.br:[],tn:J9.F?J9.F.tn:[],gt:J9.F?J9.F.g:[],land:tn30(J9.rg),halt:hl,left:hl>=0?o.left:0,wait:hl>=0?(o.wt!=null?o.wt:J9.Pf?J9.Pf.w:0):0,stops:J9.ST?J9.ST.map(x=>x!=='pass'):null,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,info:info57(T),
+  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,rv:!!J9.rv,pass:T.m==='rail'?(R.p73||(R.p73=all73(R))):[],...(T.m==='road'?roads64():{}),red:!!o&&!J9.done&&(o.sig>=0||o.tr==='sig'),jam:jam65(),wx:wx64(T),br:J9.F?J9.F.br:[],tn:J9.F?J9.F.tn:[],gt:J9.F?J9.F.g:[],land:tn30(J9.rg),halt:hl,left:hl>=0?o.left:0,wait:hl>=0?(o.wt!=null?o.wt:J9.Pf?J9.Pf.w:0):0,stops:J9.ST?J9.ST.map(x=>x!=='pass'):null,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,info:info57(T),
     pct:q.done?1:clamp01((Date.now()-q.created)/Math.max(1,q.t-q.created))};}
 /* v58: the trip panel's own figures, word for word, for the details in the 3D view */
 function info57(T){const x=k=>{const e=document.getElementById(k);return e?e.textContent:'';},l=$('#j9Hud .j9-l');return {done:x('j9A'),left:x('j9B'),all:x('j9T'),trip:l&&l.id!=='j9T'?l.textContent:'',status:x('j9X'),max:T.vmx||VMAX15[T.sv||T.v]||120};}
