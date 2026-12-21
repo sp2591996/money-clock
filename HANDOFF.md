@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 20 Dec 2026 for **v71**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 20 Dec 2026 for **v72**.
 
 ---
 
@@ -29,7 +29,7 @@ Most of the work since v9 has gone into the journey simulator.
 | `sw.js` | Service worker. Network-first for the app, cache when offline; fonts cached; exchange rates (frankfurter.dev) always live. Cache name `money-quest-vNN` must match `MQV` in `index.html` (see section 9). Asks the site for a fresh copy every time (`cache: 'no-cache'`), and never caches `sw.js` itself. |
 | `manifest.webmanifest` | PWA manifest (standalone, portrait, theme `#151A35`). |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons. |
-| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v71), about 750 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
+| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v72), about 750 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
 | `3d/ride3d.src.js` | Source of the 3D ride view. Edit this, then run `tools/build-3d.js`. |
 | `tools/build-3d.js` | Builds `ride3d.js` from the source with three.js 0.187.0 and esbuild, which are installed in a folder outside the repo (steps at the top of the file). |
 | `tools/check.js` | Release check (v51, v57 also checks that `ride3d.js` was built from the current source). `node tools/check.js` checks scripts parse, no test hooks, no personal words, versions match, no stray test pages. |
@@ -42,7 +42,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v71. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v72. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -216,7 +216,7 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 
 ---
 
-### 3D ride view (v57 to v71)
+### 3D ride view (v57 to v72)
 
 - **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Every ride since v64**: all trains, goods trains and road vehicles (`can57`; only when WebGL 2 works).
 - **How it connects.** `open57()` imports `ride3d.js?v=MQV` and calls `open({get, livery, close, q})`. The view calls `get57()` on every frame for position, speed, stops, regions, bridges, doors, daylight and quest progress, so the ride is never simulated twice. `livery` is the ride's 2D colour scheme, so both views match. A new `key` (ride, lap, direction) makes the view rebuild its route.
@@ -259,6 +259,7 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **Shadows (v71).** `sun` draws the sharp shadow of the train every frame (75 m to each side, 210 m along the track). `far71` is a second shadow picture of everything that stands still, 600 m each way, redrawn by `wide71` only after 45 m of travel, new land or a turn of the sun. A patch to `ShaderChunk.lights_fragment_begin` joins them; after a three.js upgrade the build throws "v71 shadow join" on opening 3D if that text changed. Battery saver has no shadows. In 2D, `metro13` paints a strip under the viaduct.
 - **Halt length (v71).** `mh` on a ride is its longest halt in minutes. With it, halts stay between 3 and `mh` minutes unless the whole trip is short (then they shrink in step). Used by `odyssey` (`mh:5`).
 - **Deccan Odyssey (v71).** The railhead for Ajanta is Jalgaon, not a stop called Ajanta Caves Road. The loop is 2,352 km and ends at CSMT. Stations between the tour stops are places it passes; the real train's path between them varies.
+- **v72 Vande Bharat.** `SVB`, `SVBO` and `SVBS` in `index.html` carry `vb:1` and a painter `pt` (`pt72`) that draws one side of a car: 146 units = body height, nose tip at x 22. `car72` uses it in 2D; `ride3d` wraps the same picture round the 3D cars, so change colours or shapes in `pt72` and both follow. The 3D nose is `NOSE.vb`; windscreen, lights, lettering, badge, emblem and train number are placed in the same units inside `coach()`.
 - **To change it:** edit `3d/ride3d.src.js`, run `node tools/build-3d.js <folder>`, then `node tools/check.js`.
 
 ## 7. Design conventions
@@ -359,6 +360,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v69** | Fort hills in 3D no longer reach the railway: they stand at least 128 m beyond the line's edge and their slopes follow the ground (`o.gy` in `THING.fort`). Every ride halts at its stops even on a short countdown: `prof12` keeps at least 6% of the trip as halt time (before, a squeezed trip lost all its halts). Ashtavinayak Metro halts 2 minutes at each temple |
 | **v70** | New window view in 3D: a proper interior for each kind of train, metro, bus and lorry |
 | **v71** | Ten Indian hill landscapes and ten kinds of city (train side and street side) in 2D and 3D, Deccan Odyssey route corrected with 3 to 5 minute halts, bridge shadows along the whole visible bridge |
+| **v72** | Real Vande Bharat designs in 2D and 3D: white and blue, saffron and grey, and the saffron, black and grey sleeper (used by every Vande Bharat sleeper ride). |
 
 `git log --oneline` in the repo has all commits.
 

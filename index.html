@@ -2375,7 +2375,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v71';
+const MQV='v72';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -5304,7 +5304,7 @@ const NZ24={
   chin:{f:1.05,p:(c,X,bt,bb,h)=>{c.lineTo(X-h*.55,bt);c.quadraticCurveTo(X-h*.25,bt+h*.02,X-h*.2,bt+h*.5);c.lineTo(X,bb-h*.2);c.lineTo(X,bb);},
     g:(c,X,bt,bb,h,S)=>{c.fillStyle='#152034';c.beginPath();c.moveTo(X-h*.85,bt+h*.12);c.lineTo(X-h*.45,bt+h*.12);c.quadraticCurveTo(X-h*.3,bt+h*.2,X-h*.27,bt+h*.48);c.lineTo(X-h*.85,bt+h*.48);c.fill();c.fillStyle=C9(S.cab||'#F2C230');c.beginPath();c.moveTo(X-h*.2,bt+h*.56);c.lineTo(X,bb-h*.2);c.lineTo(X,bb-h*.1);c.lineTo(X-h*.24,bb-h*.1);c.fill();}}
 };
-function car10(c,x,y,L,h,S,i,nose){J9.bl45=L*1.95/23;J9.bx45=x+L*.06;const r=h*.17,bb=y-r*1.9,bt=bb-h,lit=lit10(),sw=J9.v>1?Math.sin(J9.t*7+i*1.7)*.45:0;c.save();c.translate(0,sw);bog10(c,x,y,L,r);
+function car10(c,x,y,L,h,S,i,nose){J9.bl45=L*1.95/23;J9.bx45=x+L*.06;const r=h*.17,bb=y-r*1.9,bt=bb-h,lit=lit10(),sw=J9.v>1?Math.sin(J9.t*7+i*1.7)*.45:0;c.save();c.translate(0,sw);bog10(c,x,y,L,r);if(S.vb){[L*.17,L*.83].forEach(b=>[-1.25,1.25].forEach(w=>{const wx=x+b+w*r,wy=y-r,a=(J9.cam+(J9.vdx||0))/r;[['#8b949d',.68],['#33383f',.27]].forEach(([k,q])=>{c.fillStyle=C9(k);c.beginPath();c.arc(wx,wy,r*q,0,7);c.fill();});c.strokeStyle=C9('#5b636c');c.lineWidth=Math.max(1,r*.09);c.beginPath();c.moveTo(wx+Math.cos(a)*r*.62,wy+Math.sin(a)*r*.62);c.lineTo(wx-Math.cos(a)*r*.62,wy-Math.sin(a)*r*.62);c.stroke();}));car72(c,x,L,h,S,i,nose,bt,lit);if(i%3===1)panto10(c,x+L*.5,bt,h);c.restore();return;}
   const NZ=nose===1&&S.nz?S.nz:null,FL=NZ?NZ24[NZ].f*h:h*1.9;
   c.beginPath();if(NZ){c.moveTo(x,bt+h*.08);c.quadraticCurveTo(x,bt,x+h*.2,bt);NZ24[NZ].p(c,x+L,bt,bb,h);c.lineTo(x,bb);}
   else if(nose===1){c.moveTo(x,bt+h*.08);c.quadraticCurveTo(x,bt,x+h*.2,bt);c.lineTo(x+L-h*1.7,bt);c.bezierCurveTo(x+L-h*.6,bt,x+L,bt+h*.55,x+L,bb-h*.05);c.lineTo(x+L,bb);c.lineTo(x,bb);}
@@ -5374,8 +5374,46 @@ function steam10(c,x,y,h,col){const r=h*.2,bb=y-r*1.7,s=h;c.fillStyle='#141418';
   c.fillStyle=lit10()>.2?'#FFF6C8':'#D8D4C4';c.beginPath();c.arc(x+s*1.74,bb-s*.3,s*.07,0,7);c.fill();
   if(!reduced&&J9.v>1&&Math.random()<.6)J9.P.push({x:x+s*1.53,y:bb-s*1,vx:-J9.v*.7-10,vy:-26-Math.random()*16,l:2.6,s:s*.1,k:'st'});return s*1.8;}
 function smoke10(c,dt){J9.P=J9.P.filter(p=>(p.l-=dt)>0);for(const p of J9.P){if(!p.k)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy*=.98;const g=(p.k==='st'?3.2:2.4)-p.l,a=Math.min(1,p.l)*(p.k==='st'?.55:.3);c.fillStyle=p.k==='st'?`rgba(240,240,244,${a})`:`rgba(70,70,78,${a})`;c.beginPath();c.arc(p.x,p.y,p.s*(1+g*1.6),0,7);c.fill();}}
-const SVB={g:[[0,'#F4F6F8'],[.62,'#F4F6F8'],[.63,'#1F4FA8'],[.8,'#1F4FA8'],[.81,'#E8ECF0'],[1,'#C9CED6']],win:'strip',wy:.24,wh:.26,bands:[[.56,.04,'#F2C230']],panto:1};
-const SVBO={g:[[0,'#9AA0AA'],[.55,'#7C828C'],[.56,'#E8742A'],[.82,'#E8742A'],[.83,'#3A3E46'],[1,'#2A2E36']],win:'strip',wy:.22,wh:.26,bands:[[.54,.03,'#F4F6F8']],panto:1};
+/* v72: the real Vande Bharat trainsets. S.vb marks them; S.pt paints one side in drawing units (146 = body height, y 60 roof to 206 floor, nose tip at x 22),
+   for this 2D view and for the picture wrapped round the 3D train, so both always match. lead: the car with the cab; XR: where the car ends; D: door centres. */
+const P72=(()=>{const m={};return d=>m[d]||(m[d]=new Path2D(d));})();
+function pt72(c,S,lead,XR,D,dw,C){const f=(k,d)=>{c.fillStyle=C(k);c.fill(P72(d));},r=(k,a,b,w,h)=>{c.fillStyle=C(k);c.fillRect(a,b,w,h);};
+  const pg=(k,P)=>{c.fillStyle=C(k);c.beginPath();P.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.fill();};
+  r(S.body,-5,40,XR+10,180);
+  if(S.saf){if(lead){f(S.dk,'M330 78H560L510 206H280z');f(S.dk,'M130 206L190 112L262 78H300L250 206z');pg(S.dk,[[XR-180,78],[XR+5,78],[XR+5,206],[XR-230,206]]);}
+    else pg(S.dk,[[36,78],[XR-60,78],[XR-110,206],[-14,206]]);}
+  r(S.roof,lead?230:-5,40,XR+10,S.saf?38:lead?27:28);
+  if(lead){f(S.nose,'M0 210V50H96V124C104 150 92 180 86 210z');
+    f(S.sweep,S.saf?'M250 40L236 74C195 80 150 104 118 126C98 142 88 160 82 206H104C106 172 150 142 185 118C215 98 262 84 336 58V40z':'M250 40L236 74C195 80 150 104 118 126C98 142 88 160 82 206H134C130 172 150 142 185 118C215 98 262 80 336 58V40z');
+    if(S.saf){f(S.line,'M104 206C112 178 150 162 230 158C300 156 420 166 880 166V178C420 178 300 174 230 176C170 178 140 190 132 206z');if(XR>879)r(S.line,879,166,XR-870,12);}
+    else{r(S.line,330,165,XR,6);f(S.skirt,'M40 196C60 200 90 199 140 199V208H40z');}
+    f('#121a22','M240 60C185 62 132 94 94 126L116 128C150 104 195 80 238 74z');
+    f('#10161d','M196 118L228 90H262V126H200z');c.globalAlpha=.6;f('#5d7686','M204 116L230 94H242L222 118z');c.globalAlpha=1;
+    f(S.lh,'M88 134L120 128L112 144L86 148z');}
+  else r(S.line,-5,S.saf?166:165,XR+10,S.saf?12:6);
+  if(!S.saf)D.forEach(d=>r(S.edge,d-dw/2-5,60,5,146));}
+/* one car of the 2D train, front to the right */
+function car72(c,x,L,h,S,i,nose,bt,lit){const k=h/146,lead=nose===1,x0=lead?22:0,XR=x0+L/k,X=u=>x+L-(u-x0)*k,Y=v=>bt+(v-60)*k,D=lead?[313,XR-57]:[35,XR-57],wl=q=>lit>.25&&hs9(i*31+q)<.88;
+  c.save();c.translate(x+L,bt);c.scale(-k,k);c.translate(-x0,-60);
+  c.fillStyle=C9('#9aa3ab');(lead?[[270,70],[380,110],[XR-200,120]]:[[60,80],[XR/2+60,110],[XR-140,80]]).forEach(([a,w])=>c.fillRect(a,51,w,10));
+  if(lead){c.fillStyle=C9('#3b4148');c.fill(P72('M34 205H100L93 224H50z'));}
+  c.save();c.beginPath();
+  if(lead){c.moveTo(XR,60);c.lineTo(250,60);c.bezierCurveTo(190,60,130,92,88,128);c.bezierCurveTo(50,140,26,150,22,172);c.bezierCurveTo(20,192,34,204,52,206);c.lineTo(XR,206);c.closePath();}else c.rect(0,60,XR,146);
+  c.clip();pt72(c,S,lead,XR,D,34,C9);
+  const g=c.createLinearGradient(0,60,0,206);[[0,'rgba(255,255,255,.25)'],[.25,'rgba(255,255,255,0)'],[.8,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.22)']].forEach(q=>g.addColorStop(...q));c.fillStyle=g;c.fillRect(0,50,XR,160);
+  if(lead){c.strokeStyle='#8fb0c4';c.globalAlpha=.6;c.lineWidth=3;c.stroke(P72('M200 74C170 84 140 104 118 122'));c.globalAlpha=1;c.fillStyle=lit>.2?'#FFF6C8':'#fff';c.fill(P72('M92 137L113 132L108 140z'));}
+  c.restore();
+  const a=lead?(S.slp?440:400):76,b=XR-110;c.fillStyle='#10161d';c.beginPath();c.roundRect?c.roundRect(a,S.slp?96:92,b-a,S.slp?38:46,6):c.rect(a,S.slp?96:92,b-a,46);c.fill();
+  if(lead&&S.saf){c.fillStyle=C9('#f4f1ec');c.beginPath();c.arc(372,122,17,0,7);c.fill();c.fillStyle='#26272b';c.fill(P72('M362 125q4-9 12-7l7-2 1 8-3 5h-14z'));}
+  c.restore();
+  const w=S.slp?44:54,p=S.slp?68:62,y=S.slp?100:97,hh=S.slp?30:36,n=Math.floor((b-a-(S.slp?10:4)+(p-w))/p),o=(b-a-n*p+p-w)/2;for(let j=0;j<n;j++)pax45(c,X(a+o+j*p+w),Y(y),w*k,hh*k,i*31+j,wl(j));
+  const ds=J9.ds46||0;D.forEach((d,j)=>{if(ds>.02){door46(c,X(d),bt,bt+h,h,40*k,ds,lit,C9(S.door),i*7+j);return;}
+    const q=X(d+17);c.fillStyle=C9(S.saf?'#2b2b2e':'#aab2bb');c.fillRect(q-k*1.5,Y(80.5),37*k,121*k);c.fillStyle=C9(S.door);c.fillRect(q,Y(82),34*k,118*k);rr28(c,q+9*k,Y(94),16*k,42*k,6*k);c.fillStyle=lit>.25?'rgba(255,226,160,.92)':'#10161d';c.fill();});
+  if(lead&&k*15>4.5){c.fillStyle=C9(S.txt);c.textAlign='center';const tx=X(S.saf?226:206);c.font=`700 ${15*k}px 'Nirmala UI','Noto Sans Devanagari',sans-serif`;c.fillText('वंदे भारत',tx,Y(S.saf?194:184));c.font=`600 ${7*k}px 'IBM Plex Sans',sans-serif`;c.fillText('E X P R E S S',tx,Y(S.saf?203:193));c.textAlign='left';}}
+const V72=o=>({vb:1,pt:pt72,win:o.slp?'box':'strip',wy:o.slp?.274:.253,wh:o.slp?.205:.247,panto:1,g:[[0,o.roof],[.12,o.roof],[.13,o.body],[1,o.body]],bands:[],...o});
+const SVB=V72({body:'#fbfcfd',roof:'#eceff2',sweep:'#1d3a86',nose:'#fbfcfd',line:'#1d3a86',door:'#f3f5f7',edge:'#1d3a86',txt:'#1d3a86',skirt:'#1d3a86',lh:'#1d2430'});
+const SVBO=V72({saf:1,body:'#6f665f',roof:'#ee6320',sweep:'#ee6320',nose:'#ee6320',line:'#ee6320',door:'#ee6320',edge:'#ee6320',txt:'#ffffff',skirt:'#5b5550',lh:'#1b1c20',dk:'#24252a'});
+const SVBS=V72({saf:1,slp:1,body:'#8a7c6d',roof:'#ee6a2c',sweep:'#ee6a2c',nose:'#26272b',line:'#ee6a2c',door:'#ee6a2c',edge:'#ee6a2c',txt:'#ffffff',skirt:'#8a7c6d',lh:'#0f1013',dk:'#26272b'});
 const SRAJ={g:[[0,'#B8343A'],[.12,'#C23A40'],[1,'#7E2226']],win:'box',bands:[[.2,.04,'#E2B23A'],[.62,.04,'#E2B23A']]};
 const SLHB={g:[[0,'#B8343A'],[.12,'#B8343A'],[.13,'#C8C4BC'],[.6,'#C8C4BC'],[.61,'#8E2B30'],[1,'#7E2226']],win:'box'};
 const SDQ={g:[[0,'#2E5FA8'],[1,'#1E4280']],win:'box',bands:[[.18,.05,'#F2EFE6'],[.64,.08,'#F2EFE6'],[.72,.03,'#C0392B']]};
@@ -6720,15 +6758,16 @@ Object.assign(TR10,{
 const VS23=(b,w,st,sk)=>({g:[[0,b],[.6,b],[.61,w],[.8,w],[.81,sk],[1,sk]],win:'strip',wy:.22,wh:.27,bands:[[.55,.035,st]],panto:1});
 /* semi-high-speed layouts: 0 light body with coloured skirt, 1 coloured roof and window belt, 2 coloured body with light stripes */
 const VS24=(b,w,st,sk,k,nz)=>Object.assign(k===1?{g:[[0,w],[.16,w],[.17,b],[1,b]],win:'strip',wy:.24,wh:.26,bands:[[.2,.38,w],[.66,.05,st],[.86,.14,sk]],panto:1}:k===2?{g:[[0,w],[1,sk]],win:'strip',wy:.22,wh:.27,bands:[[.08,.04,b],[.58,.06,b],[.7,.025,st]],panto:1}:VS23(b,w,st,sk),{nz,cab:st});
-Object.assign(TR10.x_mjsm,{cs:VS23('#F3E6C8','#A8501E','#E2B23A','#7A3A16')});
-Object.assign(TR10.x_mbsb,{cs:VS23('#FFF4E6','#C2551E','#7A1E12','#5A2A1A')});
-Object.assign(TR10.x_mjat,{cs:VS23('#F1F4F8','#1E3A6E','#D72638','#2A2E36')});
-Object.assign(TR10.x_mgau,{cs:VS23('#EEF5EA','#2E6B3A','#F2C230','#1F3A24')});
-Object.assign(TR10.x_pnzm,{cs:VS23('#F4F6F8','#6A1B4D','#E2B23A','#3A1030')});
-Object.assign(TR10.x_ppnb,{cs:VS23('#FBF6EE','#0F6E6A','#E8742A','#0B3F3C')});
-Object.assign(TR10.x_pcape,{cs:VS23('#F0F7FA','#0B7FA8','#F2C230','#08465E')});
-Object.assign(TR10.x_pjp,{cs:VS23('#FCEFF3','#C2185B','#F2C230','#6A0E33')});
-Object.assign(TR10.x_pviz,{cs:VS23('#F2F2F6','#3B3F8F','#3CC0B0','#22244F')});
+Object.assign(TR10.l_vbs,{cs:SVBS});
+Object.assign(TR10.x_mjsm,{cs:SVBS});
+Object.assign(TR10.x_mbsb,{cs:SVBS});
+Object.assign(TR10.x_mjat,{cs:SVBS});
+Object.assign(TR10.x_mgau,{cs:SVBS});
+Object.assign(TR10.x_pnzm,{cs:SVBS});
+Object.assign(TR10.x_ppnb,{cs:SVBS});
+Object.assign(TR10.x_pcape,{cs:SVBS});
+Object.assign(TR10.x_pjp,{cs:SVBS});
+Object.assign(TR10.x_pviz,{cs:SVBS});
 Object.assign(RHX,{x_mjsm:13.6,x_mbsb:16.5,x_mjat:21.6,x_mgau:30.5,x_mind:3.45,x_mlko:6.3,x_mnnd:3.6,x_pnzm:17.2,x_pind:3.95,x_padi:2.8,x_ppnb:19.5,x_pcape:18.6,x_pgoa:3.25,x_pngp:3.3,x_pjp:14.2,x_pviz:14.4,x_plko:6.2});
 /* v24: five very long corridors, each run by a bullet train and a semi-high-speed train (concepts) */
 Object.assign(RT10,{
