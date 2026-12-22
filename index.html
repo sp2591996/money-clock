@@ -1579,6 +1579,8 @@ html.privacy #qd .nw-tip b{filter:blur(6px)}
 #qd .st-shuf[hidden]{display:none}
 /* v9 journeys */
 #qd .qd-stage.v8 .st-bg canvas.j9{position:absolute;inset:0;width:100%;height:100%;display:block;animation:p8in .9s var(--spring,ease-out) both}
+#qdMap{min-height:38px;white-space:nowrap;flex:none;text-transform:none}#qdMap i{font-style:normal}#qdMap[aria-busy=true]{opacity:.6}
+@media (max-width:640px){#qdMap,#qdEdit{min-height:44px;padding:0 10px}#qd .qd-title h1{font-size:14px;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#qdMap i{display:none}#qdMap span::first-letter{text-transform:uppercase}#qdMap span{display:inline-block}#qd .qd-top{gap:8px}#qd .qd-top .q-badge{display:none}#qd .qd-title{flex:1 1 0;min-width:0}#qdEdit{font-size:0;gap:0;width:44px;padding:0;justify-content:center;flex:none}}
 #qd .st-chips{position:absolute;right:12px;top:12px;z-index:4;display:flex;gap:8px;align-items:center}
 #qd .st-chips .st-shuf{position:relative;right:auto;top:auto}
 #qd .st-snd{position:relative;display:inline-grid;place-items:center;width:34px;height:34px;border:0;border-radius:999px;background:rgba(10,12,30,.38);color:#fff;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
@@ -2282,6 +2284,7 @@ html.pw-saver .sky{display:none}
   <div class="qd-top">
     <button class="qd-back" id="qdBack" aria-label="Back"><svg class="i"><use href="#i-left"/></svg><span>Back</span></button>
     <div class="qd-title"><h1 id="qdName"></h1><span class="q-badge" id="qdBadge"></span></div>
+    <button class="btn mini ghost" id="qdMap" aria-label="Live map"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><i>Live </i>map</span></button>
     <button class="btn mini ghost" id="qdEdit" hidden><svg class="i"><use href="#i-pencil"/></svg>Edit</button>
     <div class="qd-nav"><button class="icon-btn" id="qdPrev" aria-label="Previous quest"><svg class="i"><use href="#i-left"/></svg></button><small id="qdPos"></small><button class="icon-btn" id="qdNext" aria-label="Next quest"><svg class="i"><use href="#i-right"/></svg></button></div>
   </div>
@@ -2372,7 +2375,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v81';
+const MQV='v82';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -4196,7 +4199,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&qdId){e.preventDefault();qdL
 
 function qdTick(){
   if(!qdId)return;qdRaf=requestAnimationFrame(qdTick);
-  {const t=performance.now(),f=pwFps51();if(!f||t-PW51.last<1000/f-3)return;PW51.last=t;}
+  {const t=performance.now(),f=LM82.v?Math.min(10,pwFps51()):pwFps51();if(!f||t-PW51.last<1000/f-3)return;PW51.last=t;}
   const now=Date.now();
   if(now-qdQAt>=1000){const f=qdFind(qdId);qdQAt=now;
     if(!f){closeQD();if(location.hash.startsWith('#q-'))history.replaceState(null,'',location.pathname+location.search);return;}
@@ -7391,6 +7394,26 @@ async function open57(){const b=$('#st3d'),id=S8.s&&S8.s.jr;if(PW51.r3||!b||b.ge
     kd57=[...document.body.children].filter(e=>e!==PW51.r3.el&&!e.inert);kd57.forEach(e=>{e.inert=true;});history.pushState({qd:qid,r3:1},'',location.href);
   }catch(e){tr57++;console.error('3d',e);if(!PW51.r3)document.querySelectorAll('.r3').forEach(x=>x.remove());toast('x','3D could not open',navigator.onLine===false?'It needs the internet the first time. After that it works offline.':'Please try again. The 2D ride is still running.');}
   finally{b.removeAttribute('aria-busy');}}
+/* v82: the live map (livemap.js + map.js, loaded on first use). Every ride this quest can run, at its real place now; a tap leads to the ride. */
+const LM82={m:null,v:null,skip:0,then:null};
+async function open82(){const b=$('#qdMap'),qid=qdId;if(!qid||!qdQ||LM82.v||b.getAttribute('aria-busy')==='true')return;b.setAttribute('aria-busy','true');
+  try{const[c,d]=await Promise.all([import('./livemap.js?v='+MQV+(LM82.t?'&r='+LM82.t:'')),import('./map.js?v='+MQV+(LM82.t?'&r='+LM82.t:'')),ST80?0:import('./stations.js?v='+MQV).then(x=>{ST80=x;},()=>{})]);if(qdId!==qid||LM82.v)return;
+    const q=qdQ,k=qKey(q),L=SC8[k](q),free=k==='nw',seen={},rides=[];L.forEach(s=>{if(!TR10[s.id]||seen[s.id])return;seen[s.id]=1;const n=s.pp?s.pp.n:1;rides.push({id:s.id,n,o:dir39(q,s.id,n)});});
+    fs43(false);LM82.m=c;LM82.v=c.open({q,rides,free,f:()=>J9.f||0,T:id=>TR10[id],route:r=>RT10[r],dir:route10,prof:prof12,pos:pos12,world:mpRoute26,land:mpLand26,y:mpY26,tab:tab77,pic:pic77,can3d:can57,pass:pass80,norm:nq75,num:fD9,dur:pk15Dur,esc,reduced,
+      running:t=>!q.done&&(free||t<q.t),
+      cur:id=>{if(!S8.s||S8.s.jr!==id||J9.E!==TR10[id]||!J9.Rd||J9.km==null)return null;const X=J9.X42,Lh=J9.Lh,R=J9.Rd;return {R,P:J9.Pf,km:J9.done?R.tot:J9.km,o:J9.done?null:J9.o,lap:J9.lap<0?0:J9.lap,n:J9.N,Lh,v:J9.vs,base:X?Date.now()-X.vu*Lh*36e5:free?null:q.created+Math.max(0,J9.lap)*Lh*36e5};},
+      go:(id,d3)=>{const go=()=>{if(!S8.s||S8.s.jr!==id){try{localStorage.setItem('mq:pickq:'+q.id,id);localStorage.setItem('mq:rec77',JSON.stringify([id,...rec77().filter(x=>x!==id)].slice(0,6)));}catch(_){}A20.t=0;qdBuild(qdQ);}$('#qd').scrollTop=0;
+          if(d3){const t0=Date.now(),w=()=>{if(!S8.s||S8.s.jr!==id||qdId!==qid)return;if(J9.E===TR10[id]&&J9.cv&&J9.cv.isConnected&&J9.Rd&&J9.lap>=0)open57();else if(Date.now()-t0<4000)setTimeout(w,60);};w();}else $('#qdMap').focus({preventScroll:true});};
+        LM82.v.close();shut82(go);},
+      closed:()=>shut82()},d);
+    history.pushState({...(history.state||{}),lm:1},'');
+  }catch(e){LM82.t=(LM82.t||0)+1;console.error('map',e);toast('x','The map could not open',navigator.onLine===false?'It needs the internet the first time. After that it works offline.':'Please try again. Your ride is still running.');}
+  finally{b.removeAttribute('aria-busy');}}
+function shut82(then){LM82.v=null;if(!then)$('#qdMap').focus({preventScroll:true});if(history.state&&history.state.lm){LM82.skip=1;LM82.then=then||null;history.back();}else if(then)then();}
+/* the phone's Back button closes the list or the ride's card first, then the map */
+addEventListener('popstate',e=>{if(LM82.skip){LM82.skip=0;e.stopImmediatePropagation();const f=LM82.then;LM82.then=null;if(f)f();return;}if(!LM82.v)return;e.stopImmediatePropagation();
+  if(LM82.m.back(true))history.pushState({...(history.state||{}),lm:1},'');else{LM82.v.close();LM82.v=null;$('#qdMap').focus({preventScroll:true});}},true);
+$('#qdMap').onclick=open82;
 /* the 3D camera sets how the ride sounds: muffled indoors, faint from the air, rising and falling as it passes */
 function cam64(c){const f=1/(1+c.away*c.away/5200),m=[[1,1,1],[.85,.5,.45],[.9,.9,1],[.4,.45,.6],[1,1,1],[.55,.3,.4],[1.1*f,.25+.75*f,1],[1.2,1.2,.6],[.8,.8,.7]][c.mode]||[1,1,1];SN9.cg=m[0];SN9.cf=m[1]*(1-.35*c.fog);SN9.ca=m[2];SN9.rn=c.rain*(c.mode===1||c.mode===5||c.mode===8?.6:1);}
 function end57(){const v=PW51.r3;if(!v)return;PW51.r3=null;SN9.cg=SN9.cf=SN9.ca=null;SN9.rn=0;v.close();if(TT14.el&&TT14.el.open)TT14.el.close();kd57.forEach(e=>{e.inert=false;});kd57=[];const b=$('#st3d');if(b&&qdId)b.focus({preventScroll:true});}
