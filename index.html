@@ -2372,7 +2372,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v77';
+const MQV='v78';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -4864,6 +4864,8 @@ function kit16(H){const ac=H.ac,D=ac.createGain();D.gain.value=1;D.connect(SN9.m
   K.tn=(t,f,dur,v,type='sine',f2,pan=0,lp)=>{const o=K.o(type,f),g=K.g(0);if(f2)o.frequency.linearRampToValueAtTime(f2,t+dur);let x=o;if(lp){const b=H.filt('lowpass',lp);o.connect(b);x=b;}x.connect(g);K.out(g,pan);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.08,dur*.3));g.gain.setValueAtTime(v,t+dur*.7);g.gain.linearRampToValueAtTime(0,t+dur);o.start(t);o.stop(t+dur+.05);};
   K.babble=v=>{const gs=[[380,1],[950,.7],[2300,.35]].map(([f,w],i)=>{const [b,g]=K.chain(H.noise(),K.f('bandpass',f,2.5),K.g(v*w));const l=K.o('sine',2.2+i*1.4),lg=K.g(v*w*.8);l.connect(lg);lg.connect(g.gain);l.start();const l2=K.o('sine',.5+i*.3),lg2=K.g(f*.25);l2.connect(lg2);lg2.connect(b.frequency);l2.start();SN9.nodes.push(l,lg,l2,lg2);return [g,v*w];});return x=>gs.forEach(([g,b])=>K.set(g.gain,b*x,.6));};
   return K;}
+/* v78: trains that cross us are 5 to 10 km apart, never closer. MT78 remembers the last one; p: its sound is still to be played */
+let MT78={e:null,a:0,g:0,p:0};const far78=()=>MT78.e!==J9.E||Math.abs(J9.km-MT78.a)>=MT78.g,met78=p=>{MT78={e:J9.E,a:J9.km,g:5+4.4*Math.random(),p};};
 /* a passing vehicle: whoosh, its own engine or clatter, sometimes a horn with doppler */
 function pass16(K,t,d,o){const ac=K.ac,s=K.H.noise(),b=K.f('bandpass',300,.6),g=K.g(0),p=ac.createStereoPanner?ac.createStereoPanner():null;s.connect(b);b.connect(g);if(p){g.connect(p);p.connect(K.D);p.pan.setValueAtTime(o.p0,t);p.pan.linearRampToValueAtTime(-o.p0,t+d);}else g.connect(K.D);
   b.frequency.setValueAtTime(260,t);b.frequency.linearRampToValueAtTime(o.f||900,t+d*.45);b.frequency.linearRampToValueAtTime(280,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.v,t+d*.4);g.gain.linearRampToValueAtTime(o.v*.8,t+d*.6);g.gain.linearRampToValueAtTime(0,t+d);s.start(t);s.stop(t+d+.1);
@@ -4897,7 +4899,7 @@ function rail16(H,T,c){const K=kit16(H),ac=K.ac;
     if(v<.8||c.nojt)S.nx=Math.max(S.nx,now+.3);else if(beat){if(S.nx<now)S.nx=now+.05;while(S.nx<lim){const pts=M.near<.7&&k<75;tuck(S.nx,v,bv*(pts?1.2:1)*(.6+.4*x));S.nx+=(pts?rnd11(7,11):RL*rnd11(.98,1.02))/v;}}else{if(S.nx<now)S.nx=now+.05;while(S.nx<lim){const pts=M.near<.7&&k<75,sp=pts?rnd11(5,11):c.jt?13:rnd11(90,260);joint(S.nx,v,(pts?1.2:c.jt?1:.5)*(.55+.45*x));S.nx+=sp/v;}}
     if(k>6&&k<65&&(/hills|ghat/.test(M.rg)||M.near<.6)&&Math.random()<.012*c.squeal)squeal(now+.1);
     if(M.halt&&tr!=='metro'&&now>S.cmp){S.cmp=now+rnd11(28,55);const n=Math.floor(rnd11(40,80));for(let i=0;i<n;i++){const t=now+.3+i/6.5;K.tk(t,95,.1,.09,1.5);K.tk(t,1100,.04,.025,4);}}
-    if(tr!=='metro'&&!M.halt&&k>30&&M.near>1.5&&now>S.pn){S.pn=now+rnd11(80,200);const d=rnd11(4,7),fr=Math.random()<.3;pass16(K,now+.2,d,{p0:.9,v:.22,f:900,clat:fr?.16:.12,horn:Math.random()<.6?(fr?[277,330,392]:[311,392]):null,hv:.02});}
+    const in3=!!(PW51.r3);if(in3?MT78.p:tr!=='metro'&&!M.halt&&k>30&&M.near>1.5&&now>S.pn&&far78()){if(in3)MT78.p=0;else met78(0);S.pn=now+rnd11(80,200);const d=rnd11(4,7),fr=Math.random()<.3;pass16(K,now+.2,d,{p0:.9,v:.22,f:900,clat:fr?.16:.12,horn:Math.random()<.6?(fr?[277,330,392]:[311,392]):null,hv:.02});}
     if(J9.F&&J9.F.g&&!M.halt){const gk=J9.F.g.find(g=>Math.abs(g-M.km)<.25);if(gk!=null&&now>S.bell){const d=gk-M.km;for(let t=now;t<lim;t+=1/9){const q=1-Math.abs(d)/.25;K.tk(t,2300,.07,.03*q,8,d>0?.6:-.6);}S.bell=lim;}}
     if(SN9.rv)K.set(SN9.rv.gain,M.halt?.2:/hills|tunnel|ghat/.test(M.rg)?.18:/city/.test(M.rg)?.1:.06,.8);});}
 function road16(H,T,c){const K=kit16(H),ac=K.ac;
@@ -7365,14 +7367,14 @@ function can57(id){const T=TR10[id],rd=T&&T.m==='road'&&/^(truck|bus|lux)$/.test
 function btn57(q){const b=$('#st3d');if(b)b.hidden=!(S8.s&&S8.s.jr&&qKey(q)!=='nw'&&can57(S8.s.jr));}
 let IX73=null;function all73(R){if(!IX73){IX73={};for(const k in RT10){const S=RT10[k]&&RT10[k].st;if(S)S.forEach((x,n)=>{(IX73[x[0]]=IX73[x[0]]||[]).push([S,n]);});}}const st=R.st,o=[];for(let n=1;n<st.length;n++){const A=st[n-1],B=st[n],g=B[2]-A[2];if(g<1.5)continue;let best=null;for(const[S,p]of IX73[A[0]]||[]){const q=S.findIndex(x=>x[0]===B[0]);if(q>=0&&Math.abs(q-p)>1&&(!best||Math.abs(q-p)>best.length+1)){const d=q>p?1:-1,m=[];for(let i=p+d;i!==q;i+=d)m.push(S[i]);const k0=S[p][2],k1=S[q][2];if(k1===k0)continue;best=m.map(x=>[x[0],x[1],A[2]+g*(x[2]-k0)/(k1-k0)]).filter(x=>x[2]>A[2]+.4&&x[2]<B[2]-.4);}}if(best)o.push(...best);}return o;}
 function get57(id){const T=J9.E,R=J9.Rd,q=qdQ;if(!qdId||!q||!T||!R||TR10[id]!==T||!J9.cv||!J9.cv.isConnected)return null;const o=J9.o,hl=!J9.done&&o&&o.halt>=0?o.halt:-1;
-  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,rv:!!J9.rv,pass:T.m==='rail'?(R.p73||(R.p73=all73(R))):[],...(T.m==='road'?roads64():{}),red:!!o&&!J9.done&&(o.sig>=0||o.tr==='sig'),jam:jam65(),sea:sea76(),wx:wx64(T),br:J9.F?J9.F.br:[],tn:J9.F?J9.F.tn:[],gt:J9.F?J9.F.g:[],land:tn30(J9.rg),halt:hl,left:hl>=0?o.left:0,wait:hl>=0?(o.wt!=null?o.wt:J9.Pf?J9.Pf.w:0):0,stops:J9.ST?J9.ST.map(x=>x!=='pass'):null,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,info:info57(T),
+  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,rv:!!J9.rv,pass:T.m==='rail'?(R.p73||(R.p73=all73(R))):[],...(T.m==='road'?roads64():{}),xo:far78(),sg:J9.Pf&&J9.Pf.sg20?J9.Pf.sg20.map(x=>x.km):[],red:!!o&&!J9.done&&(o.sig>=0||o.tr==='sig'),jam:jam65(),sea:sea76(),wx:wx64(T),br:J9.F?J9.F.br:[],tn:J9.F?J9.F.tn:[],gt:J9.F?J9.F.g:[],land:tn30(J9.rg),halt:hl,left:hl>=0?o.left:0,wait:hl>=0?(o.wt!=null?o.wt:J9.Pf?J9.Pf.w:0):0,stops:J9.ST?J9.ST.map(x=>x!=='pass'):null,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,info:info57(T),
     pct:q.done?1:clamp01((Date.now()-q.created)/Math.max(1,q.t-q.created))};}
 /* v58: the trip panel's own figures, word for word, for the details in the 3D view */
 function info57(T){const x=k=>{const e=document.getElementById(k);return e?e.textContent:'';},l=$('#j9Hud .j9-l');return {done:x('j9A'),left:x('j9B'),all:x('j9T'),trip:l&&l.id!=='j9T'?l.textContent:'',status:x('j9X'),max:T.vmx||VMAX15[T.sv||T.v]||120};}
 async function open57(){const b=$('#st3d'),id=S8.s&&S8.s.jr;if(PW51.r3||!b||b.getAttribute('aria-busy')==='true'||!can57(id))return;const qid=qdId;b.setAttribute('aria-busy','true');
   try{const m=await import('./ride3d.js?v='+MQV+(tr57?'&r='+tr57:''));if(qdId!==qid||!S8.s||S8.s.jr!==id)return;
     if(!get57(id))throw Error('no ride');fs43(false);lv57=false;
-    const H=hsr62(J9.E);PW51.r3=m.open({get:()=>get57(id),hsr:H,livery:H?H.livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),rake:rake60(J9.E),unit:unit60(J9.E),road:road64(J9.E),oth:oth77(J9.E),cam:cam64,metro:J9.E.sv==='metro',close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:(v=>v==null?null:v==='1')(localStorage.getItem('mq:r3dt')),onDetails:v=>{try{localStorage.setItem('mq:r3dt',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
+    const H=hsr62(J9.E);PW51.r3=m.open({get:()=>get57(id),hsr:H,livery:H?H.livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),rake:rake60(J9.E),unit:unit60(J9.E),road:road64(J9.E),oth:oth77(J9.E),cam:cam64,met:()=>met78(1),metro:J9.E.sv==='metro',close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:(v=>v==null?null:v==='1')(localStorage.getItem('mq:r3dt')),onDetails:v=>{try{localStorage.setItem('mq:r3dt',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
     kd57=[...document.body.children].filter(e=>e!==PW51.r3.el&&!e.inert);kd57.forEach(e=>{e.inert=true;});history.pushState({qd:qid,r3:1},'',location.href);
   }catch(e){tr57++;console.error('3d',e);if(!PW51.r3)document.querySelectorAll('.r3').forEach(x=>x.remove());toast('x','3D could not open',navigator.onLine===false?'It needs the internet the first time. After that it works offline.':'Please try again. The 2D ride is still running.');}
   finally{b.removeAttribute('aria-busy');}}
