@@ -45,7 +45,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v82. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v83. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -266,6 +266,12 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **v81 turning back at the end of the line.** `prof12` gives shuttles a long last halt (`wl`, up to 100 s) and a short first one. In `3d/ride3d.src.js`: `ends81` marks the ends (`TE` = where the rails stop, `DEAD81` = names of dead-end stations, `HE81` = engine length that must go round), `head81` draws buffers, concourse and head building, `turn81` drives everything in the last halt (`T81`: engine run-round, driver changing ends, bus U-turn on `path81`), `swap81` changes the lamps, `ex81` keeps the ground clear. No turn on the last trip of a quest for road vehicles (`fin`).
 - **v81 locals.** `sub81` in `index.html` gives the Mumbai suburban kilometres of a route; inside them `pick81` makes 5 of every 6 other trains a local.
 
+### Cameras and bus turnarounds (v83)
+- Cameras: `orb[m]` is where the user wants the view, `eye[m]` glides to it (`aim`), `held[m]` = the user set it, so nothing moves it until its button is pressed again. Ground clearance is `H83` and tunnels `deep83`: both start early, so the camera never jumps.
+- Every view takes a coach (`FOC`, `coach83`, `step83`, `ord83`; Front and Back lean out at that coach's door, `lean83`). The picker is hidden for road vehicles. Zoom buttons: `data-zm`.
+- End of a bus route: `BIG83` names the big bus stations. There (`yt83`) the bus turns inside the yard round an island platform. City buses and roadside stops (`op83`) have a stop on both sides: down on this side, U-turn, board on the other. Path `path81`, times `tl83`, boarding spot `load83`.
+- Other vehicles never go faster than they can brake from (`over74`).
+
 ### Live map (v82)
 - Button `#qdMap` on every quest; `open82` in `index.html` loads `livemap.js` and `map.js` and hands over the ride clockwork (`route10`, `prof12`, `pos12`, `dir39`), so the map and the ride view show the same place. The ride on screen uses `J9` directly.
 - `livemap.js`: `where(r, now)` gives a ride's place; `line(T)` joins `map.js` legs into one line with timetable kilometres; `labels` decides which names show at which zoom (`need`, `lim`); `drawTop` draws icons, number circles and ride names. The base picture is drawn 140 px larger than the screen and slid (`slide`) to stay smooth.
@@ -389,6 +395,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v80** | Real stations: trains now pass the true stations between their stops, in the true order and at the true distance along the track (new `stations.js`). Stop distances of all real rail routes corrected to the track. |
 | **v81** | The end of the line: at dead-end stations the track stops at buffers with the station building behind; the engine uncouples, runs round and couples at the other end; locals, metros and Vande Bharats start from the other cab; buses and lorries take a U-turn. Mostly locals on the Mumbai suburban lines. No wall across side tracks. Invented stops removed from the two concept metros beside the Central line. |
 | **v82** | Live map on every quest: all its trains, metros, buses and trucks as moving icons on real tracks and roads, names that appear as you zoom, search, ride card with next stop and times, and buttons to go to the ride or open it in 3D. |
+| **v83** | Steady cameras (no jumps near tunnels and hills, gentle zoom, zoom buttons, your view stays put), a coach choice in every view, buses board on the other side of the road after the U-turn, and big bus stations where the bus turns back inside. |
 
 `git log --oneline` in the repo has all commits.
 
