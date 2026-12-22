@@ -29,7 +29,7 @@ Most of the work since v9 has gone into the journey simulator.
 | `sw.js` | Service worker. Network-first for the app, cache when offline; fonts cached; exchange rates (frankfurter.dev) always live. Cache name `money-quest-vNN` must match `MQV` in `index.html` (see section 9). Asks the site for a fresh copy every time (`cache: 'no-cache'`), and never caches `sw.js` itself. |
 | `manifest.webmanifest` | PWA manifest (standalone, portrait, theme `#151A35`). |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons. |
-| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v78), about 865 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
+| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v79), about 865 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
 | `3d/ride3d.src.js` | Source of the 3D ride view. Edit this, then run `tools/build-3d.js`. |
 | `tools/build-3d.js` | Builds `ride3d.js` from the source with three.js 0.187.0 and esbuild, which are installed in a folder outside the repo (steps at the top of the file). |
 | `tools/check.js` | Release check (v51, v57 also checks that `ride3d.js` was built from the current source). `node tools/check.js` checks scripts parse, no test hooks, no personal words, versions match, no stray test pages. |
@@ -42,7 +42,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v78. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v79. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -216,7 +216,7 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 
 ---
 
-### 3D ride view (v57 to v78)
+### 3D ride view (v57 to v79)
 
 - **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Every ride since v64**: all trains, goods trains and road vehicles (`can57`; only when WebGL 2 works).
 - **How it connects.** `open57()` imports `ride3d.js?v=MQV` and calls `open({get, livery, close, q})`. The view calls `get57()` on every frame for position, speed, stops, regions, bridges, doors, daylight and quest progress, so the ride is never simulated twice. `livery` is the ride's 2D colour scheme, so both views match. A new `key` (ride, lap, direction) makes the view rebuild its route.
@@ -372,6 +372,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v76** | Weather follows the season (monsoon rain, some heavy with lightning; winter morning fog; dry summers), and ghats have their own fog. Sunrise and sunset change through the year. Fields change colour by season. Puddles appear in fields and on the road, raindrops run down the window, and people carry umbrellas. Optional track-clacking sound. Famous sights near the stations they belong to. |
 | **v77** | New route finder (from, to, search, type tabs). Page starts lighter: scenery is built when needed and the 3D file is kept on the device. Track sound removed. Lifelike seated and walking people. Smooth track joints. Forts, hills and landmarks sit on the ground. Busy stations with standing, crossing and overtaking trains, arrivals on other platforms, and bus stands with several real buses. Traffic steers when overtaking, never overlaps, and all wheels turn. Highway buses and lorries pull off the road at their stops. Long valley viaducts about 100 m high on hill railways. |
 | **v78** | City buses drive through real junctions (chowks): left and right turns and straight crossings, with signals, zebra crossings, side streets, waiting traffic and corner buildings. The bus slows for turns and waits at the stop line on red. Trains that cross us are now 5 to 10 km apart. |
+| **v79** | Fix: in Window view, coaches picked with "Look at" stayed invisible afterwards (only their wheels showed). Every coach is now shown again each frame, except the one the camera sits in. |
 
 `git log --oneline` in the repo has all commits.
 
