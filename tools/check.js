@@ -31,8 +31,8 @@ for (const h of hooks) { const n = html.split(h).length - 1; if (n) fails.push(`
 const cw = path.join(root, '.checkwords');
 if (fs.existsSync(cw)) {
   const words = fs.readFileSync(cw, 'utf8').split(/\r?\n/).map(w => w.trim()).filter(w => w && !w.startsWith('#'));
-  const files = ['index.html', 'sw.js', 'manifest.webmanifest', 'HANDOFF.md', 'ride3d.js', '3d/ride3d.src.js', 'tools/build-3d.js'].filter(f => fs.existsSync(path.join(root, f)));
-  for (const f of files) { const t = read(f).toLowerCase(); for (const w of words) if (t.includes(w.toLowerCase())) fails.push(`A word from .checkwords appears in ${f} (line ${t.slice(0, t.indexOf(w.toLowerCase())).split('\n').length})`); }
+  const files = ['index.html', 'sw.js', 'manifest.webmanifest', 'HANDOFF.md', 'ride3d.js', 'stations.js', '3d/ride3d.src.js', 'tools/build-3d.js'].filter(f => fs.existsSync(path.join(root, f)));
+  for (const f of files) { const t = read(f).toLowerCase(); for (const w of words) if (f === 'stations.js' ? t.split(/[^\p{L}\p{M}\d]+/u).includes(w.toLowerCase()) /* place names can contain a word by chance: whole words only */ : t.includes(w.toLowerCase())) fails.push(`A word from .checkwords appears in ${f} (line ${t.slice(0, t.indexOf(w.toLowerCase())).split('\n').length})`); }
   notes.push(`Checked ${words.length} personal word(s) from .checkwords`);
 } else notes.push('No .checkwords file, so personal words were NOT checked. Create it (one word per line).');
 
