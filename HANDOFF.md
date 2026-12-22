@@ -29,7 +29,7 @@ Most of the work since v9 has gone into the journey simulator.
 | `sw.js` | Service worker. Network-first for the app, cache when offline; fonts cached; exchange rates (frankfurter.dev) always live. Cache name `money-quest-vNN` must match `MQV` in `index.html` (see section 9). Asks the site for a fresh copy every time (`cache: 'no-cache'`), and never caches `sw.js` itself. |
 | `manifest.webmanifest` | PWA manifest (standalone, portrait, theme `#151A35`). |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | App icons. |
-| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v80), about 865 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
+| `ride3d.js` | **Built file, do not edit.** The 3D ride view (v57 to v81), about 880 KB, three.js included. Loaded only when someone opens 3D; `sw.js` then keeps it for offline use. |
 | `3d/ride3d.src.js` | Source of the 3D ride view. Edit this, then run `tools/build-3d.js`. |
 | `stations.js` | **Built data, do not edit.** v80: 4,048 real stations and their distance along the track for every pair of stops on the real rail routes, 238 KB (87 KB compressed). Loaded together with `ride3d.js` for trains only; `sw.js` keeps it for offline use. |
 | `tools/build-3d.js` | Builds `ride3d.js` from the source with three.js 0.187.0 and esbuild, which are installed in a folder outside the repo (steps at the top of the file). |
@@ -43,7 +43,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v80. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v81. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -217,7 +217,7 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 
 ---
 
-### 3D ride view (v57 to v80)
+### 3D ride view (v57 to v81)
 
 - **What it is.** A "Ride in 3D" button in the scene's chip row (`#st3d`, just "3D" on phones) opens a full-screen 3D view of the same ride. 2D stays the default. **Every ride since v64**: all trains, goods trains and road vehicles (`can57`; only when WebGL 2 works).
 - **How it connects.** `open57()` imports `ride3d.js?v=MQV` and calls `open({get, livery, close, q})`. The view calls `get57()` on every frame for position, speed, stops, regions, bridges, doors, daylight and quest progress, so the ride is never simulated twice. `livery` is the ride's 2D colour scheme, so both views match. A new `key` (ride, lap, direction) makes the view rebuild its route.
@@ -261,6 +261,8 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **Halt length (v71).** `mh` on a ride is its longest halt in minutes. With it, halts stay between 3 and `mh` minutes unless the whole trip is short (then they shrink in step). Used by `odyssey` (`mh:5`).
 - **Deccan Odyssey (v71).** The railhead for Ajanta is Jalgaon, not a stop called Ajanta Caves Road. The loop is 2,352 km and ends at CSMT. Stations between the tour stops are places it passes; the real train's path between them varies.
 - **v72 Vande Bharat.** `SVB`, `SVBO` and `SVBS` in `index.html` carry `vb:1` and a painter `pt` (`pt72`) that draws one side of a car: 146 units = body height, nose tip at x 22. `car72` uses it in 2D; `ride3d` wraps the same picture round the 3D cars, so change colours or shapes in `pt72` and both follow. The 3D nose is `NOSE.vb`; windscreen, lights, lettering, badge, emblem and train number are placed in the same units inside `coach()`.
+- **v81 turning back at the end of the line.** `prof12` gives shuttles a long last halt (`wl`, up to 100 s) and a short first one. In `3d/ride3d.src.js`: `ends81` marks the ends (`TE` = where the rails stop, `DEAD81` = names of dead-end stations, `HE81` = engine length that must go round), `head81` draws buffers, concourse and head building, `turn81` drives everything in the last halt (`T81`: engine run-round, driver changing ends, bus U-turn on `path81`), `swap81` changes the lamps, `ex81` keeps the ground clear. No turn on the last trip of a quest for road vehicles (`fin`).
+- **v81 locals.** `sub81` in `index.html` gives the Mumbai suburban kilometres of a route; inside them `pick81` makes 5 of every 6 other trains a local.
 - **v80 real stations and distances.** `stations.js` exports `S` (names), `P` (stretches: length, then station and km pairs) and `V` (stretches per route, minus = reversed, 0 = no data). `KM80` in `index.html` holds the corrected km of each stop and moves scenery and bridges with them. If a stop is added to or removed from a real rail route, `KM80` for that route no longer fits and is skipped, and `V` must be rebuilt. Source: OpenStreetMap stations and track (shortest path along the rails between two stops), datameet/railways, Wikidata names. The OpenStreetMap credit in the 3D details panel is a licence condition: keep it. No data: planned lines, metros, concept lines, rides abroad, Pen to Dolvi, and the parts of Bharat Parikrama without a railway; there only the route's own skipped stops are passed.
 - **v73 stations.** `pass80(T,R)` in `index.html` (v80, replaces `all73`) gives `pass` (stations between stops) to the 3D view, with `rv`. In `3d/ride3d.src.js`: `tp73` sets each station's kind, `PL73`/`LX73` its platforms and extra lines, `th73` its style, `bld73` its building, `stalls73`/`stall73` the stalls. `LN(q)` is the train's sideways shift onto a loop line; `wl()` is `wp()` plus that shift and is used for the train, cameras and passengers. `MR` flips `H()` for return trips. The ST stand is in `roadway()`; its bus shift is also in `LN`.
 - **v74 cameras, seated passengers, traffic.** A "Look at" picker (`.r3-foc`, `foc74`) shows in Orbit and Window: `FOC` picks the coach Orbit circles, and `wc` the coach Window sits in. Orbit zoom goes 3 m to 1500 m. Window can turn to 2.7 rad to look down the coach. `sit74` draws up to 60 seated people (instanced) in the Window coach. `over74` runs before `cars64`: cars keep their own lane index `k` and speed `cv`. A car behind a slower one changes lane if the next one is clear, otherwise it slows down. Our bus (`OVX`, added to `wl` for road) pulls out only when the passing lane is clear 110 m ahead and pulls back early if blocked. Cars just ahead of it in its lane move over or speed up.
@@ -376,6 +378,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v78** | City buses drive through real junctions (chowks): left and right turns and straight crossings, with signals, zebra crossings, side streets, waiting traffic and corner buildings. The bus slows for turns and waits at the stop line on red. Trains that cross us are now 5 to 10 km apart. |
 | **v79** | Fix: in Window view, coaches picked with "Look at" stayed invisible afterwards (only their wheels showed). Every coach is now shown again each frame, except the one the camera sits in. |
 | **v80** | Real stations: trains now pass the true stations between their stops, in the true order and at the true distance along the track (new `stations.js`). Stop distances of all real rail routes corrected to the track. |
+| **v81** | The end of the line: at dead-end stations the track stops at buffers with the station building behind; the engine uncouples, runs round and couples at the other end; locals, metros and Vande Bharats start from the other cab; buses and lorries take a U-turn. Mostly locals on the Mumbai suburban lines. No wall across side tracks. Invented stops removed from the two concept metros beside the Central line. |
 
 `git log --oneline` in the repo has all commits.
 
