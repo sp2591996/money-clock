@@ -2,11 +2,11 @@
    The page is fetched fresh when online (so updates show up), and the cached copy is used offline. */
 // The version here must match MQV in index.html (tools/check.js checks it). Bump both for every release:
 // the page compares them to show its 'new version' bar, and a new name clears the old cache.
-const CACHE = 'money-quest-v76';
+const CACHE = 'money-quest-v77';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -40,12 +40,25 @@ self.addEventListener('fetch', e => {
   // The page's version check reads sw.js straight from the network; never cache it.
   if (url.pathname.endsWith('/sw.js')) return;
 
-  // The app itself: network first, cached copy when offline.
+  // The 3D view's address carries the version, so a saved copy is always the right one.
+  if (url.pathname.endsWith('/ride3d.js') && url.searchParams.has('v') && url.hostname !== 'localhost') {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    })));
+    return;
+  }
+
+  // The app itself: network first, cached copy when offline or when the network has not answered in 1.2 seconds.
   // cache: 'no-cache' makes the browser check the site for a newer copy instead of reusing its own HTTP cache.
-  e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
+  const saved = () => caches.match(req).then(hit => hit || caches.match(req, { ignoreSearch: true }));
+  const live = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
     return res;
-  }).catch(() => caches.match(req).then(hit => hit || caches.match(req, { ignoreSearch: true })).then(hit => hit || caches.match('index.html'))));
+  });
+  e.waitUntil(live.catch(() => {}));
+  e.respondWith(Promise.race([live, new Promise(r => setTimeout(r, 1200)).then(saved).then(hit => hit || live)])
+    .catch(() => saved().then(hit => hit || caches.match('index.html'))));
 });
 
 // Tapping a payment reminder opens (or focuses) the app.
