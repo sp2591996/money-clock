@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 20 Dec 2026 for **v72**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 26 Dec 2026 for **v84**.
 
 ---
 
@@ -33,6 +33,8 @@ Most of the work since v9 has gone into the journey simulator.
 | `livemap.js` | The live map screen (v82), hand-written, about 50 KB. Loaded only when someone opens the map. |
 | `map.js` | **Built data, do not edit.** Track, road, coast, border, lake and place data for the live map, about 425 KB (250 KB sent). OpenStreetMap, ODbL: the credit on the map must stay. |
 | `3d/ride3d.src.js` | Source of the 3D ride view. Edit this, then run `tools/build-3d.js`. |
+| `vehicles/*.glb` | **Built models, do not edit.** v84: light 3D models of engines, coaches, train sets, buses and vans, each under 1 MB, made with Blender outside this repo. `ride3d.js` loads only the ones the open ride needs; `sw.js` keeps them for offline use. Battery saver uses the older drawn vehicles. |
+| `3d/insides.src.js` | v84: source of the coach and bus insides. Built into `ride3d.js` with `3d/ride3d.src.js`. |
 | `stations.js` | **Built data, do not edit.** v80: 4,048 real stations and their distance along the track for every pair of stops on the real rail routes, 238 KB (87 KB compressed). Loaded together with `ride3d.js` for trains only; `sw.js` keeps it for offline use. |
 | `tools/build-3d.js` | Builds `ride3d.js` from the source with three.js 0.187.0 and esbuild, which are installed in a folder outside the repo (steps at the top of the file). |
 | `tools/check.js` | Release check (v51, v57 also checks that `ride3d.js` was built from the current source). `node tools/check.js` checks scripts parse, no test hooks, no personal words, versions match, no stray test pages. |
@@ -45,7 +47,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v83. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v84. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -266,6 +268,12 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - **v81 turning back at the end of the line.** `prof12` gives shuttles a long last halt (`wl`, up to 100 s) and a short first one. In `3d/ride3d.src.js`: `ends81` marks the ends (`TE` = where the rails stop, `DEAD81` = names of dead-end stations, `HE81` = engine length that must go round), `head81` draws buffers, concourse and head building, `turn81` drives everything in the last halt (`T81`: engine run-round, driver changing ends, bus U-turn on `path81`), `swap81` changes the lamps, `ex81` keeps the ground clear. No turn on the last trip of a quest for road vehicles (`fin`).
 - **v81 locals.** `sub81` in `index.html` gives the Mumbai suburban kilometres of a route; inside them `pick81` makes 5 of every 6 other trains a local.
 
+### Vehicle models and duty roles (v84)
+- Models are in `vehicles/`. Wheels roll with the speed and doors open at halts. The 6 high-speed trains, goods wagons and trucks still use the drawn versions.
+- Duty roles are on every quest: `DU5` names the six roles. Rosters come only from the core timetable (`core51`, `duDep`); `duReal` checks each trip against it. Never invent departure times.
+- `duGet(q, role)` keeps a roster filled to the end of the day after tomorrow. `duDays` draws the three days, `duTag` the Now / Next card in 2D and 3D, `duCard` the card on the quest page.
+- `trp57(id)` gives trips done and total for a ride on this quest; 3D shows it next to the quest percentage (4 decimals).
+
 ### Cameras and bus turnarounds (v83)
 - Cameras: `orb[m]` is where the user wants the view, `eye[m]` glides to it (`aim`), `held[m]` = the user set it, so nothing moves it until its button is pressed again. Ground clearance is `H83` and tunnels `deep83`: both start early, so the camera never jumps.
 - Every view takes a coach (`FOC`, `coach83`, `step83`, `ord83`; Front and Back lean out at that coach's door, `lean83`). The picker is hidden for road vehicles. Zoom buttons: `data-zm`.
@@ -396,6 +404,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v81** | The end of the line: at dead-end stations the track stops at buffers with the station building behind; the engine uncouples, runs round and couples at the other end; locals, metros and Vande Bharats start from the other cab; buses and lorries take a U-turn. Mostly locals on the Mumbai suburban lines. No wall across side tracks. Invented stops removed from the two concept metros beside the Central line. |
 | **v82** | Live map on every quest: all its trains, metros, buses and trucks as moving icons on real tracks and roads, names that appear as you zoom, search, ride card with next stop and times, and buttons to go to the ride or open it in 3D. |
 | **v83** | Steady cameras (no jumps near tunnels and hills, gentle zoom, zoom buttons, your view stays put), a coach choice in every view, buses board on the other side of the road after the U-turn, and big bus stations where the bus turns back inside. |
+| **v84** | New 3D vehicle models (engines, coaches, train sets, buses, vans) with rolling wheels, opening doors and passengers in the doors. Six duty roles on every quest with a three-day roster from the core timetable, live in 2D and 3D. New 3D dashboard with trips done and a live quest percentage. Coach lights follow the hour. The rack train ride is removed. |
 
 `git log --oneline` in the repo has all commits.
 

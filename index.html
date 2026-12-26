@@ -1001,7 +1001,7 @@ html.privacy .hspark-l b{filter:blur(6px)}
 .ebar .bar i,.payoff .bar i{background:var(--sage)}
 
 /* compact quest rows: details live on the detail screen */
-.qlist .quest{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"top top" "cd prog" "bar bar" "rec rec" "jp jp";align-items:center;column-gap:12px;padding:12px 14px 14px 18px;box-shadow:inset 3px 0 0 var(--qc)}
+.qlist .quest{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"top top" "cd prog" "bar bar" "rec rec" "jp jp" "du du";align-items:center;column-gap:12px;padding:12px 14px 14px 18px;box-shadow:inset 3px 0 0 var(--qc)}
 @media (hover:hover){.qlist .quest:hover{box-shadow:inset 3px 0 0 var(--qc),0 2px 8px -3px rgba(17,19,24,.12)}}
 .qlist .q-top{grid-area:top}
 .qlist .q-cd{grid-area:cd;border:0;border-radius:0;margin:4px 0 0;gap:12px;overflow:visible;flex-wrap:wrap}
@@ -1044,7 +1044,7 @@ html.privacy .hspark-l b{filter:blur(6px)}
   .streak{height:44px}
   .seg-ctl.cur-ctl button{min-height:38px}
   .del,.pin{width:40px;height:40px}
-  .qlist .quest{grid-template-areas:"top top" "cd cd" "bar bar" "prog prog" "rec rec" "jp jp";padding:12px 12px 12px 16px}
+  .qlist .quest{grid-template-areas:"top top" "cd cd" "bar bar" "prog prog" "rec rec" "jp jp" "du du";padding:12px 12px 12px 16px}
   .qlist .q-prog{justify-content:flex-start;margin-top:8px}
   .qlist .seg b{font-size:17px}
   .nextup{flex-wrap:nowrap;overflow-x:auto;margin:14px -16px 0;padding:0 16px 2px;scrollbar-width:none}
@@ -1838,6 +1838,37 @@ html.privacy #qd .j9-n b{filter:none}
 .rct.on button{background:var(--lav);color:var(--on-accent);border-color:var(--lav)}
 @media (max-width:560px){.qd-rec-g{grid-template-columns:1fr}.qd-rec{padding:14px}}
 /* v42: journey planner */
+/* v84: duty roles */
+.q-du{grid-area:du;display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 10px;border-radius:11px;background:var(--lav-soft);border:1px solid color-mix(in srgb,var(--lav) 28%,transparent);min-width:0}
+.q-du svg,.qd-du h2 svg,.du-r svg,.du-ic svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--lav);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.q-du span{display:flex;flex-direction:column;min-width:0}.q-du b{font-size:12.5px;font-weight:600;color:var(--ink)}.q-du small{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.du-r{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:44px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--raise);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .18s,background-color .18s}
+.du-r:hover{border-color:var(--line-2)}.du-r b{font-size:13.5px;font-weight:600;line-height:1.3}.du-r small{font-size:12px;line-height:1.4;color:var(--muted)}
+.du-r em{margin-top:auto;padding-top:4px;font-style:normal;font-size:12px;font-weight:600;color:var(--lav)}
+.du-r[aria-pressed=true]{border-color:var(--lav);background:var(--lav-soft)}.du-r:focus-visible,.du-c button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.du-cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:12px;align-items:start}.du-cs:empty{display:none}
+.du-c{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--raise);min-width:0}
+.du-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--muted)}.du-h i{width:8px;height:8px;border-radius:50%;background:var(--sage);flex:none}.du-h i.w{background:var(--line-2)}.du-h span{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.du-m b{display:block;font-size:17px;line-height:1.3;font-weight:600;color:var(--ink);overflow-wrap:anywhere}.du-m p{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.du-b{height:6px;border-radius:99px;background:var(--tint);overflow:hidden}.du-b u{display:block;height:100%;background:var(--sage);text-decoration:none}
+.du-t{display:flex;justify-content:space-between;gap:10px;margin-top:5px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}.du-t b{color:var(--ink);font-weight:600}
+.du-n{padding:9px 11px;border-radius:11px;background:var(--tint);font-size:13px;line-height:1.45;color:var(--muted)}.du-n b{color:var(--ink);font-weight:600}
+.du-d{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}.du-d b{color:var(--ink)}
+.du-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.du-a .btn{margin:0;min-height:40px}.du-a .rcr{min-height:40px}
+.du-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.du-l li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.4}.du-l li:last-child{border-bottom:0}
+.du-l time{color:var(--muted);font-variant-numeric:tabular-nums}.du-l b{display:block;font-weight:600;color:var(--ink);overflow-wrap:anywhere}.du-l small{font-size:12px;color:var(--muted)}.du-l .d{opacity:.6}.du-l .r b{color:var(--sage)}
+.du-tag{position:absolute;z-index:6;left:calc(14px + env(safe-area-inset-left));top:14px;box-sizing:border-box;width:330px;max-width:calc(100% - 28px);padding:4px 12px 10px;border-radius:14px;background:rgba(12,17,34,.8);color:#fff;font-size:13px;line-height:1.4;transition:opacity .25s;font-variant-numeric:tabular-nums}
+.du-tag .du-th{display:flex;align-items:center;gap:8px;width:100%;min-height:34px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:14px;text-align:left;position:relative}.du-tag button.du-th{cursor:pointer}.du-tag button.du-th:after{content:'';position:absolute;inset:-5px -6px}.du-th>b{flex:1;min-width:0;font-weight:700}.du-ro{display:flex;align-items:center;gap:4px;font-weight:600;font-size:13px;color:rgba(255,255,255,.9)}.du-tag svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.du-tag button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
+.du-tag i{flex:none;width:9px;height:9px;border-radius:50%;background:#5BD38A}.du-tag i.w{background:#FFC24D}.du-tag dl,.du-tag dd{margin:0}.du-tag dl>div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;padding:3px 0}.du-tag dt{font-weight:700;color:#8BE3AE}.du-tag .nx dt{color:#FFD27A}.du-tag dd{overflow-wrap:anywhere}
+.du-dy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.du-dy button,.du-rl button{min-height:44px;padding:5px 6px;border-radius:11px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font:inherit;font-size:13px;line-height:1.3;cursor:pointer}.du-dy b,.du-dy small{display:block}.du-dy b{font-weight:600}.du-dy small{font-size:12px;color:var(--muted)}.du-dy button[aria-pressed=true]{border-color:var(--lav);background:var(--lav-tint,var(--tint));box-shadow:inset 0 0 0 1px var(--lav)}.du-fn{margin:10px 0 0!important}.du-dy+.du-l,.du-fn+.du-l{margin-top:10px}.du-al{min-height:44px;width:100%;border:0;background:none;color:var(--lav);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.r3>.du-tag{left:calc(16px + env(safe-area-inset-left));top:calc(62px + env(safe-area-inset-top));max-width:calc(100% - 32px);max-height:calc(100% - 170px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column}.r3>.du-tag:has(.du-pn){background:rgba(12,17,34,.94);width:370px}.r3 .du-tag>*{flex:none}.r3 .du-tag .du-pn{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;color-scheme:dark;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent;margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
+.du-pn .du-dy button,.du-pn .du-rl button{background:rgba(255,255,255,.1);border-color:transparent;color:#fff}.du-pn .du-dy small,.du-pn .du-l small,.du-pn .du-l time,.du-pn .du-d{color:rgba(255,255,255,.8)}.du-pn .du-dy button[aria-pressed=true],.du-pn .du-rl button[aria-pressed=true]{background:#fff;color:#12182b;box-shadow:none}.du-pn .du-dy button[aria-pressed=true] small{color:#4a526b}.du-pn .du-l{border-color:rgba(255,255,255,.14)}.du-pn .du-l li{border-color:rgba(255,255,255,.14)}.du-pn .du-l b{color:#fff}.du-pn .du-l .r b{color:#8BE3AE}.du-rl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.du-rl button{flex:1 1 auto;padding:5px 12px}
+@media (max-width:760px){.st-scene>.du-tag{top:auto;bottom:8px;left:10px;width:max-content;padding:0 14px 0 12px}.st-scene>.du-tag dl{display:none}/* one line only: the panel or the duty card below says the rest */}@media (max-width:700px){.r3:has(.r3-x:not([hidden]))>.du-tag,.r3:has(.r3-c:not([hidden])) .du-pn{display:none}}@media (max-height:480px){.r3>.du-tag{top:calc(56px + env(safe-area-inset-top));max-height:calc(100% - 128px)}.r3>.du-tag:has(.du-pn) dl{display:none}}
+.du-l .dy{display:block;padding:10px 0 4px;font-size:12px;font-weight:600;color:var(--muted);border-bottom:0}
+.du-st b{white-space:normal!important;overflow:visible!important;font-size:14px!important;line-height:1.3}.jp-fit+.du-l,.jp-fit+.du-dy{margin-top:10px}
+@media (max-width:900px){.du-rs{grid-template-columns:1fr 1fr}}@media (max-width:480px){.du-a .btn,.du-a .rcr{min-height:44px}.du-rs{grid-template-columns:1fr}.du-r{display:grid;grid-template-columns:20px 1fr auto;column-gap:8px;align-items:center}.du-r small{grid-column:2/4}.du-r em{grid-column:3;grid-row:1;margin:0;padding:0}}
+@media (prefers-reduced-motion:reduce){.du-r{transition:none}}
 .q-jp{grid-area:jp;display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 10px;border-radius:11px;background:color-mix(in srgb,var(--sage) 10%,transparent);border:1px solid color-mix(in srgb,var(--sage) 30%,transparent);min-width:0}
 .q-jp svg,.qd-jp h2 svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--sage-deep,var(--sage));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .q-jp span{display:flex;flex-direction:column;min-width:0}
@@ -2302,6 +2333,7 @@ html.pw-saver .sky{display:none}
     </section>
     <section class="card qd-rec" id="qdRec" aria-labelledby="qdRecH" hidden></section>
 <section class="card qd-rec qd-jp" id="qdJp" aria-labelledby="qdJpH" hidden></section>
+<section class="card qd-rec qd-du" id="qdDu" aria-labelledby="qdDuH" hidden></section>
     <section class="card qd-facts" id="qdFacts" aria-label="Key facts"></section>
     <details class="card qd-more" id="qdMore"><summary>Time in other units</summary>
       <table class="qd-ut"><thead><tr><th scope="col">Unit</th><th scope="col">Passed</th><th scope="col">Remaining</th></tr></thead><tbody id="qdUnits"></tbody></table></details>
@@ -2375,7 +2407,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v83';
+const MQV='v84';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -2936,12 +2968,14 @@ function off43(id,b,Lh){const k=id+'|'+b+'|'+Lh.toFixed(6);let O=W43.O.get(k);if
   O={a,d};W43.O.set(k,O);return O;}
 /* direction of the first trip of cycle c: trips made since a fixed Monday, so a ride starts each cycle where the last one ended */
 function dirW43(w,id,c,n){const T=TR10[id];if(!T||T.lp!=='shuttle')return 0;if(c.kind==='fix')return dir39(c,id,n);
+  if(w==='nw')return dir39(qAt42('fx-week',c.created+1000),id,n);
+  if(!/^work/.test(w)){const q=qdFind(w);if(!q)return 0;if(Math.abs(q.created-c.created)<1000)return dir39(q,id,n);/* the quest's next round starts where this one ends */const p=pl43(id,(q.t-q.created)/36e5);return c.created>q.created&&p?(dir39(q,id,p.n)+p.n)%2:0;}
   const key=w+'|'+id;let D=W43.D.get(key);if(!D){const e=new Date(2026,0,5);e.setHours(WK_S[0],WK_S[1],0,0);const E=+e,wk=7*864e5,L=[];let x=qAt42(w,E+1000),g=0;
     while(x&&x.created<E+wk&&g<40){g++;const p=pl43(id,(x.t-x.created)/36e5);L.push([x.created-E,p?p.n:0]);x=qAt42(w,x.t+1000);}D={E,wk,L,S:L.reduce((a,y)=>a+y[1],0)};W43.D.set(key,D);}
   const dt=c.created-D.E,wi=Math.floor(dt/D.wk),rm=dt-wi*D.wk;let p=((wi%2)*(D.S%2)%2+2)%2;D.L.forEach(([o,m])=>{if(o<rm-1000)p+=m;});return p%2;}
 /* the first trip of pattern p (one ride, one direction) leaving its stop j at or after time t, in world w */
 function nd43(w,p,j,t,lim){const T=TR10[p.id],i=p.st[j].i,sh=T.lp==='shuttle';if(p.b&&!sh)return null;let c=qAt42(w,t),g=0;
-  while(c&&c.created<lim&&g<60){g++;const hrs=(c.t-c.created)/36e5,P=pl43(p.id,hrs);
+  while(c&&c.created<lim&&g<(/^(fx|work)/.test(w)?60:3)){g++;const hrs=(c.t-c.created)/36e5,P=pl43(p.id,hrs);
     if(P){const L=hrs/P.n*36e5,O=off43(p.id,p.b,hrs/P.n),dj=O.d[i]*36e5,o=sh?dirW43(w,p.id,c,P.n):0;let k=Math.max(0,Math.ceil((t-c.created-dj)/L-1e-9));
       if(sh&&(k+o)%2!==p.b)k++;if(k<P.n)return {ts:c.created+k*L,tl:L,O,k,n:P.n};}
     c=qAt42(w,c.t+1000);}
@@ -2984,7 +3018,20 @@ function jpPut42(id,J){try{if(J)localStorage.setItem('mq:jp42:'+id,JSON.stringif
 function jpArc42(id){try{return JSON.parse(localStorage.getItem('mq:jpa42:'+id)||'[]');}catch(_){return [];}}
 function jpFile42(id,J,why){const A=jpArc42(id);A.unshift({a:J.a,z:J.z,rt:J.rt,rx:J.rx,rb:J.rb,so:J.so,t0:J.L[0].t0,t1:J.end,n:J.L.length,why});
   try{localStorage.setItem('mq:jpa42:'+id,JSON.stringify(A.slice(0,10)));}catch(_){}jpPut42(id,null);}
-function qAt42(id,t){const d=new Date(t);return (id.startsWith('fx-')?fixView(+d):workView(d)).find(x=>x.id===id);}
+function qAt42(id,t){const d=new Date(t);if(id==='nw')id='fx-week';/* that quest has no end date, so its rides follow the week's timetable */if(id.startsWith('fx-')||id==='workday'||id==='workweek')return (id.startsWith('fx-')?fixView(+d):workView(d)).find(x=>x.id===id);
+  if(id==='pay'){const n=nextPayday(d);return {id,kind:'pay',created:+prevMonthSame(n,S.payday),t:+n};}
+  if(id.startsWith('emi-')){const l=S.liabs.find(x=>'emi-'+x.id===id);if(!l)return null;const n=emiAfter(l,d);return {id,kind:'emi',created:+prevMonthSame(n,l.day),t:+n};}
+  const q=qdFind(id);if(!q)return null;const n=q.t-q.created;if(!(n>0))return null;const c=Math.max(0,Math.floor((t-q.created)/n));return {id,kind:q.kind,created:q.created+c*n,t:q.t+c*n};}
+/* v84: THE timetable. Every ride of a quest is one vehicle that runs its trips one after another, there and back. This says which trip it is on at time t, and
+   core51.at gives its place on it. The flat view, 3D, the trip panel, planned journeys and duty roles all read it here; nothing makes up a time or a place of its own */
+const CR51=new Map();
+function core51(w,id,t){const key=w+'|'+id,m=CR51.get(key);if(m&&t>=m.ts&&t<m.te)return m;const T=TR10[id],c=T&&RT10[T.r]?qAt42(w,t):null;if(!c||!(c.t>c.created))return null;const hrs=(c.t-c.created)/36e5,P=pl43(id,hrs);if(!P)return null;
+  const L=hrs/P.n*36e5,sh=T.lp==='shuttle',k=Math.max(0,Math.min(P.n-1,Math.floor((t-c.created)/L))),b=sh?(k+dirW43(w,id,c,P.n))%2:0,RR=route10(T),R=b?RR.b:RR.f,ts=c.created+k*L;let Pf=null;try{Pf=reduced?null:prof12(T,R,L/36e5);}catch(_){}
+  const o={id,w,k,n:P.n,b,ts,te:ts+L,L,Lh:L/36e5,R,P:Pf,c0:c.created};CR51.set(key,o);return o;}
+core51.at=(C,t)=>{const u=clamp01((t-C.ts)/C.L);return C.P?pos12(C.P,u):{km:u*C.R.tot,spf:1,halt:-1,left:0};};
+/* where the vehicle of X's ride is now, measured from the stop where we stand: d km away (along the line), to: coming towards us, at: the stop it stands at or the last one it left */
+function far51(X,t){const C=core51(qdQ.id,X.g.r,t);if(!C)return null;const o=core51.at(C,t),n=C.R.st.length,own=Math.abs(C.ts-X.g.ts)<6e4,ck=J9.ck43==null?0:J9.ck43,k=C.b===(X.g.b?1:0)?o.km:C.R.tot-o.km,h=o.halt;let i=h;if(i<0){i=0;C.R.st.forEach((s,j)=>{if(s[2]<=o.km+1e-6&&(!C.ty||C.ty[j]!=='pass'))i=j;});}
+  return {C,o,own,k,d:Math.abs(k-ck),h,at:C.R.st[Math.min(n-1,i)][0],to:C.b===(X.g.b?1:0)?k<ck:k>ck};}
 function cyN42(c){return c.kind==='work'?c.unit+(c.on?'':' off'):c.name;}
 /* the latest a journey may end: the end of the cycle after the one it leaves in */
 function dl42(id,t){const c=qAt42(id,t),n=qAt42(id,c.t+1000);return {c,n,end:n.t};}
@@ -2997,7 +3044,8 @@ function js42(J,t){const L=J.L;for(let i=0;i<L.length;i++){const g=L[i];
     if(t<g.t0){const rest=i&&g.s==='back'&&L[i-1].s==='out';return {st:i?(rest?'rest':'change'):'start',i,at:g.a};}
     if(t<=g.t1)return {st:'ride',i,fr:(t-g.t0)/Math.max(1,g.t1-g.t0)};}
   return {st:'done',i:L.length-1,at:L[L.length-1].z};}
-function jpCur42(q){if(!jpOk42(q))return null;const J=jpGet42(q.id);if(!J)return null;const s=js42(J,Date.now());return {J,s,g:J.L[s.i]};}
+function jpCur42(q){return duCur(q)||jpCurP(q);}
+function jpCurP(q){if(!jpOk42(q))return null;const J=jpGet42(q.id);if(!J)return null;const s=js42(J,Date.now());return {J,s,g:J.L[s.i]};}
 /* the live scene: which ride to show, and where on it */
 const jpOn42=()=>{const Q=$('#qd');return !!Q&&!Q.hidden&&Q.classList.contains('jp-live');};
 /* v43: what the live view shows at time t. Riding: the camera rides with the vehicle. Otherwise the camera stands at a stop:
@@ -3005,6 +3053,7 @@ const jpOn42=()=>{const Q=$('#qd');return !!Q&&!Q.hidden&&Q.classList.contains('
    vehicle comes in on its own timetable, stops, opens its doors and the traveller boards. */
 function vw43(J,t){const L=J.L,s=js42(J,t),WK=5*6e4;let g,cam=null,tv=null;
   if(s.st==='ride')g=L[s.i];
+  else if(s.st==='change'&&duStay(L[s.i]))g=t<L[s.i].ts?L[s.i-1]:L[s.i];/* we stay on the train while it turns round */
   else if(s.st==='start'){g=L[0];cam=g.i0;tv={ph:'wait'};}
   else if(s.st==='done'){g=L[L.length-1];const e=t-g.t1;cam=g.i1;if(e<90e3)tv={ph:'out',f:e/90e3};}
   else{const p=L[s.i-1],n=L[s.i],wk=Math.min((n.t0-p.t1)*.5,WK),aT=Math.min(45e3,wk/3),e=t-p.t1;
@@ -3015,8 +3064,9 @@ function jx42(q,id){if(!jpOn42())return null;const C=jpCur42(q);if(!C)return nul
 /* where the vehicle is, and the camera: returns the km to draw the scene at */
 function vx43(X,len){const P=J9.Pf,R=J9.Rd,n=R.st.length,cam=X.cam,ck=cam==null?null:R.st[cam][2],u=X.vu,Lms=X.Lh*36e5;let vk=null,o=null;
   if(u>=0&&u<=1){o=P?pos12(P,u):{km:u*len,spf:1,halt:-1};vk=o.km;}
-  else if(cam===0&&u<0&&-u*Lms<120e3){const f=-u*Lms/120e3;vk=-f*f*1.5;o={km:vk,spf:Math.min(1,f*2),halt:-1};}
-  else if(cam===n-1&&u>1&&(u-1)*Lms<180e3){vk=len;o={km:len,spf:0,halt:-1};}
+  else if(u<0&&cam===0){/* before our trip the same vehicle is still on its trip before: it comes in at the end of that one, stands here while it turns back, and then takes us */const now=Date.now(),lf=-u*X.Lh+(P?P.seg[0].t0:0),C=core51(qdQ.id,X.g.r,now),c=C&&core51.at(C,now),near=C&&Math.abs(C.te-X.g.ts)<6e4&&(C.b!==(X.g.b?1:0)||J9.E.lp!=='shuttle'),d=near?C.R.tot-c.km:0;
+    if(near&&d>1e-6){if(d<3){vk=-d;o={km:vk,spf:c.spf,halt:-1};}}else if(near||!C||C.te>=X.g.ts-6e4){vk=0;o={km:0,spf:0,halt:0,left:lf,bi:0,wt:near&&C.P?C.P.wl+(P?P.seg[0].t0:0):lf+1};}}
+  else if(cam===n-1&&u>1){/* after our trip it goes back the way it came */const now=Date.now(),C=core51(qdQ.id,X.g.r,now),c=C&&core51.at(C,now);if(C&&Math.abs(C.ts-X.g.ts-Lms)<6e4){if(c.halt===0){vk=len;o={km:len,spf:0,halt:n-1,left:c.left,bi:n-1,wt:c.wt};}else if(c.km<3){vk=len+c.km;o={km:vk,spf:c.spf,halt:-1};}}}
   J9.vk43=vk;J9.ck43=ck;
   if(cam==null)return {km:vk!=null?vk:0,o,spf:o?o.spf:0,hl:o?o.halt:-1};
   return {km:ck,o:vk!=null?o:null,spf:0,hl:J9.hl==null?-1:J9.hl};}
@@ -3099,7 +3149,7 @@ function lie45(c,bx,ty,bl,th,k,f,ov){const r=Math.min(th*.3,bl*.065),hx=f?bx+bl-
   c.fillStyle=ov?ov.col:PC45[Math.floor(hs9(k*7.1)*PC45.length)];rr28(c,b0,cy-r*.85,b1-b0,r*1.9,r*.8);c.fill();c.fillStyle='rgba(0,0,0,.12)';c.fillRect(b0,cy+r*.6,b1-b0,r*.3);}
 /* a sleeper window: berths run along the whole coach, each 1.95 m (J9.bl45 px, set by the coach drawer from its real length), so a window shows only the slice of the row of sleepers behind it.
    Upper and lower berth; at night adults lie head to toe asleep, by day the lower berth is a bench (one person per 0.6 m) */
-function slp45(c,x,y,w,h,k,on,m,dx){const lit=1-J9.T.dl,nt=lit>.45,bg=nt?(on?'#46588F':'#34416B'):on?'rgb(255,236,184)':'#7C8794',bl=Math.max(4,J9.bl45||h*2.4),pl=Math.max(.8,h*.05),ox=J9.bx45||0,th=h*.38;
+function slp45(c,x,y,w,h,k,on,m,dx){const lit=1-J9.T.dl,nt=!!J9.T.sl,bg=nt?(on?'#46588F':'#34416B'):on?'rgb(255,236,184)':'#7C8794',bl=Math.max(4,J9.bl45||h*2.4),pl=Math.max(.8,h*.05),ox=J9.bx45||0,th=h*.38;
   c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=bg;c.fillRect(x,y,w,h);
   if(nt&&on){const g=c.createRadialGradient(x+w/2,y,0,x+w/2,y,h);g.addColorStop(0,'rgba(120,150,255,.35)');g.addColorStop(1,'rgba(120,150,255,0)');c.fillStyle=g;c.fillRect(x,y,w,h);}
   c.fillStyle=nt?'#5A6A98':'#5B6B86';c.fillRect(x,y+h*.45,w,pl);c.fillRect(x,y+h*.95,w,pl);
@@ -3165,7 +3215,7 @@ function me45(c,u,me,hh){const M=J9.mw45;if(!M||J9.mb45>hh*2.4*M.m.a)return;cons
   c.save();c.setTransform(M.m);c.beginPath();c.rect(M.x,M.y,M.w,M.h);c.clip();c.fillStyle=M.bg;c.fillRect(sx,M.y,sw,M.h);c.fillStyle=M.D[2];rr28(c,sx+sw*.12,M.y+M.h*.4,sw*.76,M.h*.7,Math.min(2,sw*.1));c.fill();
   sit45(c,sx+sw/2,M.y,M.h,r,0,{col:me.col,sk:'#A66B45',f:!!me.f});c.restore();
   c.save();c.setTransform(M.m);c.strokeStyle=me.col;c.lineWidth=1.5;c.strokeRect(sx+.75,M.y+.75,sw-1.5,M.h-1.5);tag44(c,sx+sw/2,M.y-2*u,u,me);c.restore();}
-function sl45(){const E=J9.E||{};if(E.m!=='rail')return 0;const k=E.sk||E.v||'';if(/^(emu|acl|demu|memu|toy|metro|shat|tejas|frt|goods|hyp|h2)$/.test(k))return 0;const R=J9.Rd,L=R&&R.st?R.st[R.st.length-1][2]:0;return L>=800||(J9.Lh||0)>=8?1:0;}
+function sl45(){const E=J9.E||{};if(E.m!=='rail')return 0;const k=E.sk||E.v||'';if(/^vbo?$/.test(k)&&!/sleeper/i.test(E.name))return 0;/* seats, no berths */if(/^(emu|acl|demu|memu|toy|metro|shat|tejas|frt|goods|hyp|h2)$/.test(k))return 0;const R=J9.Rd,L=R&&R.st?R.st[R.st.length-1][2]:0;return L>=800||(J9.Lh||0)>=7?1:0;}
 function berth45(c,x,y,w,h,k,ov){if(!ov&&hs9(k*3.7+.2)>.85)return;const r=h*.24,hx=x+w*.16,by=y+h*.62;c.fillStyle=ov?ov.sk:SK45[Math.floor(hs9(k*2.9)*4)];c.beginPath();c.arc(hx,by-r*.2,r,0,7);c.fill();c.fillStyle="#22180F";c.beginPath();c.arc(hx-r*.3,by-r*.3,r,Math.PI*.5,Math.PI*1.5);c.fill();c.fillStyle=ov?ov.col:PC45[Math.floor(hs9(k*7.1)*PC45.length)];rr28(c,hx+r*.9,by-r*.9,w*.72,r*1.9,r*.8);c.fill();c.fillStyle="rgba(255,255,255,.75)";c.fillRect(x+w*.02,by+r*.6,w*.25,r*.6);}
 const sst45=f=>f*f*(3-2*f);
 /* the train you wait for: a rumble that grows as it comes closer, a brake squeal as it slows, rhythm that follows its speed */
@@ -3242,7 +3292,7 @@ function hx42(X,T){const C=X.C,J=C.J,g=X.g,s=X.s,S=(id,v)=>{const e=document.get
     else if(J9.sn44&&J9.sn44.ph!=='have'){const I=it44(J9.sn44.k);m=J9.sn44.ph==='go'?`Walking to the stall for a ${I.n}`:J9.sn44.ph==='buy'?`Buying a ${I.n} · ₹${I.p}`:`Walking back with your ${I.n}`;}
     else if(!J9.vh&&J9.vk43!=null&&J9.vk43<J9.ck43-.02)m=`${tn} is coming in · ${J9.ck43-J9.vk43<1?Math.max(10,Math.round((J9.ck43-J9.vk43)*100)*10)+" m":fD9(J9.ck43-J9.vk43,1)+" km"} away · leaves ${tm42(nx.t0)}`;
     else if(!J9.vh&&J9.vk43!=null&&Math.abs(J9.vk43-J9.ck43)<=.02)m=`${tn} is at the ${pl} · leaves ${tm42(nx.t0)} (in ${dur42(nx.t0-now)})`;
-    else m=(s.st==='rest'?'Resting at ':'Waiting at ')+`${nx.a} · the ${pl} is empty · ${tn} leaves ${tm42(nx.t0)} (in ${dur42(nx.t0-now)})`;}
+    else{const F=far51(X,now),kd=F&&(F.d<1?Math.max(10,Math.round(F.d*100)*10)+' m':fD9(F.d,F.d<10?1:0)+' km');m=(s.st==='rest'?'Resting at ':'Waiting at ')+`${nx.a} · `+(F&&F.d>.02?`${tn} is ${F.h>=0?'at':'past'} ${F.at}, ${kd} away${F.own||F.to?'':', going the other way first'}`:`the ${pl} is empty · ${tn}`)+` · leaves ${nx.a} at ${tm42(nx.t0)} (in ${dur42(nx.t0-now)})`;}}
   else if(s.st==='done')m=`Arrived at ${J.L[J.L.length-1].z} at ${tm42(J.end)}`;
   if(m)S('j9X',m);sn44UI(X,nx,now);}
 const JPS42={};
@@ -3270,7 +3320,7 @@ function jpFitTxt42(o,D,z){const ar=o.back?o.end:o.arr;
   if(o.fit==='carry')return `${o.back?'Back':'Reaches '+esc42(z)} by ${tm42(ar)}. Runs on into ${cyN42(D.n)}, ${dur42(D.end-o.end)} before it ends.`;
   return `${o.back?'Back':'Reaches '+esc42(z)} by ${tm42(ar)}, ${dur42(D.c.t-o.end)} before ${cyN42(D.c)} ends.`;}
 function jpDet42(q){const el=$('#qdJp');if(!el)return;if(!jpOk42(q)){el.hidden=true;el.innerHTML='';return;}el.hidden=false;jpPaint42(q);}
-function jpPaint42(q){const el=$('#qdJp');if(!el||el.hidden)return;const C=jpCur42(q),A=jpArc42(q.id).slice(0,3),now=Date.now();
+function jpPaint42(q){const el=$('#qdJp');if(!el||el.hidden)return;const C=jpCurP(q),A=jpArc42(q.id).slice(0,3),now=Date.now();
   const hd=(t,p,b)=>`<div class="qd-rec-hd"><div><h2 id="qdJpH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6.5 14.5C9 9 15 15 17.5 9.5"/></svg>${t}</h2><p>${p}</p></div>${b||''}</div>`;
   const arc=A.length?`<div class="jp-arc"><small>Recent journeys</small>${A.map((x,i)=>`<div class="jp-ar"><span><b>${esc42(x.a.n)} → ${esc42(x.z.n)}</b><small>${x.rt?'There and back':'One way'} · ${dur42(x.t1-x.t0)} · ${x.n} ${x.n===1?'ride':'rides'}</small></span><button type="button" class="rcr" data-jpa="${i}">Again</button><button type="button" class="rcr" data-jpr="${i}">Reverse</button></div>`).join('')}</div>`:'';
   let h;if(!C){h=hd('Plan a journey','Pick two stops and a time. We find up to 5 ways there on our trains, buses and metros, fastest first.','<button type="button" class="btn mini" data-jpn="1">Plan</button>')+arc;}
@@ -3283,7 +3333,7 @@ function jpPaint42(q){const el=$('#qdJp');if(!el||el.hidden)return;const C=jpCur
     h=hd(`${esc42(J.a.n)} → ${esc42(J.z.n)}${J.rt?' and back':''}`,`<span id="jpLine">${line}</span>`,'<button type="button" class="btn mini" data-jpw="1">Watch live</button>')
       +`<div class="jp-bar" aria-hidden="true"><i style="width:${pct.toFixed(2)}%"></i></div><p class="jp-fit in">${fit}</p>${jpLegs42(J.L,J.L[0].t0)}<div class="jp-act">${s.st==='done'?`<button type="button" class="btn mini" data-jpr="c">Plan the way back</button><button type="button" class="btn mini ghost" data-jpn="1">New journey</button>`:''}<button type="button" class="btn mini ghost" data-jpx="1">${s.st==='done'?'Archive now':'End journey'}</button></div>`;}
   if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;}}
-function jpCard42(q){try{if(!jpOk42(q))return '';const C=jpCur42(q);if(!C)return '';const J=C.J,s=C.s,g=C.g;
+function jpCard42(q){try{if(!jpOk42(q))return '';const C=jpCurP(q);if(!C)return '';const J=C.J,s=C.s,g=C.g;
   const t=s.st==='done'?`Arrived at ${esc42(J.L[J.L.length-1].z)}`:s.st==='ride'?`To ${esc42(g.z)} · arrives ${tm42(g.t1)}`:`${s.st==='start'?'Leaves':'Next ride'} ${esc42(g.a)} ${tm42(g.t0)}`;
   return `<div class="q-jp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6.5 14.5C9 9 15 15 17.5 9.5"/></svg><span><b>${esc42(J.a.n)} → ${esc42(J.z.n)}${J.rt?" and back":""}</b><small>${t}</small></span></div>`;}catch(_){return '';}}
 
@@ -3462,15 +3512,15 @@ function fs43(on){const Q=$('#qd');if(!Q)return;let x=Q.querySelector('.fs43-x')
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&Q.classList.contains('fs43')&&!document.querySelector('dialog[open]')){e.preventDefault();e.stopImmediatePropagation();fs43(false);}},true);}
   if(on===Q.classList.contains('fs43'))return;Q.classList.toggle('fs43',on);if(on){Q.scrollTop=0;const QW=Q.querySelector('.qd-wrap');if(QW)QW.scrollTop=0;x.focus();}else{const b=$('#stFs');if(b)b.focus();}}
 function jpLive42(on){if(on)fs43(false);const Q=$('#qd');if(!Q)return;let p=$('#jpLvP');
-  if(!on){if(!Q.classList.contains('jp-live'))return;Q.classList.remove('jp-live');if(p)p.hidden=true;if(qdQ&&!Q.hidden)sc8Build(qdQ);const b=$('#qdJp [data-jpw]');if(b)b.focus();return;}
+  if(!on){if(!Q.classList.contains('jp-live'))return;Q.classList.remove('jp-live');if(p)p.hidden=true;const dv=DUV;DUV=null;if(qdQ&&!Q.hidden)sc8Build(qdQ);const b=dv?$('#qdDu [data-duw="'+dv.r+'"]'):$('#qdJp [data-jpw]');if(b)b.focus();return;}
   if(!qdQ||!jpCur42(qdQ))return;
   if(!p){p=document.createElement('aside');p.id='jpLvP';p.className='jp-lv-p';p.setAttribute('aria-label','Live journey');Q.appendChild(p);
     p.innerHTML='<div class="jp-lv-h"><div class="pk-k">Live journey</div><button type="button" class="pk-x jp-lv-x" aria-label="Close live view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="jpLvB"></div><section class="jp-now" aria-label="This ride"><div class="jp-now-h"><b id="jpNr"></b><button type="button" class="rcr" id="jpNt">Timetable</button></div><small id="jpNd"></small><p id="jpNx" aria-live="polite"></p><div class="jp-nm"><div><b id="jpNv">0</b><small>km/h</small></div><div><b id="jpNa">0</b><small>km done</small></div><div><b id="jpNb">0</b><small>km left</small></div></div></section>';
     p.querySelector('#jpNt').addEventListener('click',()=>{try{tt14Open();}catch(_){}});
     p.querySelector('.jp-lv-x').addEventListener('click',()=>jpLive42(false));
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&Q.classList.contains('jp-live')){e.preventDefault();e.stopImmediatePropagation();jpLive42(false);}},true);}
-  p.hidden=false;Q.classList.add('jp-live');sc8Build(qdQ);p.querySelector('.jp-lv-x').focus();jpLvPaint42();}
-function jpLvPaint42(){const Q=$('#qd');if(!Q||!Q.classList.contains('jp-live')||!qdQ)return;const C=jpCur42(qdQ);if(!C){jpLive42(false);return;}const J=C.J,s=C.s,now=Date.now(),B=$('#jpLvB');
+  p.hidden=false;p.querySelector('.pk-k').textContent=DUV?DU5[DUV.r].n+', live':'Live journey';Q.classList.add('jp-live');sc8Build(qdQ);p.querySelector('.jp-lv-x').focus();jpLvPaint42();}
+function jpLvPaint42(){const Q=$('#qd');if(!Q||!Q.classList.contains('jp-live')||!qdQ)return;const C=jpCur42(qdQ);if(!C){jpLive42(false);return;}const J=C.J,s=C.s,now=Date.now(),B=$('#jpLvB');if(J.du){const h=duLive();if(B.dataset.h!==h){const a=document.activeElement,f=a&&B.contains(a)?a.dataset.f:null;B.dataset.h=h;B.innerHTML=h;const x=f&&B.querySelector(`[data-f="${f}"]`);if(x)x.focus({preventScroll:true});}jpNow42();return;}
   const k=J.L.map((g,i)=>i<s.i||(i===s.i&&s.st==='done')?'d':i===s.i?(s.st==='ride'?'r':'w'):'n');
   const D=dl42(qdQ.id,J.L[0].t0),cy=qAt42(qdQ.id,now);
   const h=`<h2>${esc42(J.a.n)} → ${esc42(J.z.n)}${J.rt?' and back':''}</h2>
@@ -3483,7 +3533,7 @@ function jpNow42(){const H=$('#j9Hud'),t=id=>{const e=document.getElementById(id
 setInterval(()=>{if(!document.hidden&&jpOn42())jpNow42();},400);
 /* every second: keep the scene on the right ride, file finished journeys when their cycle ends, refresh the card and live view */
 function jpTick42(){try{const now=Date.now();JPQ42.forEach(id=>{const J=jpGet42(id);if(J&&now>=J.arc){jpFile42(id,J,'done');if(qdQ&&qdQ.id===id){jpLive42(false);qdBuild(qdQ);}renderQuests();}});
-  {const Q=$('#qd');if(Q&&Q.hidden&&Q.classList.contains('jp-live'))jpLive42(false);}if(qdQ&&jpOk42(qdQ)&&S8.q&&S8.q.id===qdQ.id){const C=jpCur42(qdQ),want=jpOn42()&&C?(r=>TR10[r]?r:null)(vw43(C.J,now).g.r):null;if(want&&!(S8.s&&S8.s.jp42&&S8.s.id===want))sc8Build(qdQ);else if(!want&&S8.s&&S8.s.jp42)sc8Build(qdQ);jpPaint42(qdQ);jpLvPaint42();}
+  {const Q=$('#qd');if(Q&&Q.hidden&&Q.classList.contains('jp-live'))jpLive42(false);}if(qdQ&&(DUV||jpOk42(qdQ))&&S8.q&&S8.q.id===qdQ.id){const C=jpCur42(qdQ),want=jpOn42()&&C?(r=>TR10[r]?r:null)(vw43(C.J,now).g.r):null;if(want&&!(S8.s&&S8.s.jp42&&S8.s.id===want))sc8Build(qdQ);else if(!want&&S8.s&&S8.s.jp42)sc8Build(qdQ);jpPaint42(qdQ);jpLvPaint42();}
   const qv=questView();JPQ42.forEach(id=>{const q=qv.find(x=>x.id===id),el=document.querySelector('#qList [data-q="'+id+'"]');if(!q||!el)return;const h=jpCard42(q),c=el.querySelector('.q-jp');if(!h){if(c)c.remove();}else if(!c)el.insertAdjacentHTML('beforeend',h);else if(c.outerHTML!==h)c.outerHTML=h;});}catch(e){console.error('jp42',e);}}
 setInterval(jpTick42,1000);
 document.addEventListener('click',e=>{const b=e.target.closest('#qdJp [data-jpn],#qdJp [data-jpw],#qdJp [data-jpx],#qdJp [data-jpa],#qdJp [data-jpr]');if(!b||!qdQ)return;const q=qdQ;
@@ -3491,6 +3541,127 @@ document.addEventListener('click',e=>{const b=e.target.closest('#qdJp [data-jpn]
   else if(b.dataset.jpx!=null){const J=jpGet42(q.id);if(J&&(js42(J,Date.now()).st==='done'||confirm('End this journey now? It moves to your recent journeys.'))){jpFile42(q.id,J,'ended');A20.t=0;qdBuild(q);renderQuests();}}
   else if(b.dataset.jpr==='c'){const J=jpGet42(q.id);if(J)jpOpen42(q,{a:J.z,z:J.a,rt:false,rx:J.rx,rb:J.rb,so:J.so});}
   else{const x=jpArc42(q.id)[+(b.dataset.jpa||b.dataset.jpr)];if(x){const rv=b.dataset.jpr!=null;jpOpen42(q,{a:rv?x.z:x.a,z:rv?x.a:x.z,rt:x.rt,rx:x.rx,rb:x.rb,so:x.so});}}});
+/* ---------- v84: duty roles. In every quest you can sign on for up to six jobs at the same time. Each job hands out one ride after another, day and night:
+   the next ride starts in the town where the last one ended. The roster is made a day and a half ahead and kept with the quest in mq:duty:<quest>. ---------- */
+const DU5=[
+  {n:'Indian Railways',d:'Locals, MEMU and DEMU, express, goods, up to Vande Bharat',i:'rail'},
+  {n:'India high speed',d:'Bullet and semi-high-speed trains inside India',i:'rail'},
+  {n:'International trains',d:'Bullet, high-speed and Vande Bharat trains to other countries',i:'rail'},
+  {n:'Highway buses and trucks',d:'ST, sleeper and private buses, container and tanker trucks',i:'truck'},
+  {n:'City buses',d:'BEST, PMPML and TMT buses, and shared vans',i:'bus'},
+  {n:'Metro',d:'Mumbai, Pune and other metro lines, with the concept metros',i:'rail'}];
+/* every ride belongs to exactly one role */
+function duRole(id){const c=cat16(id);if(c[0]>=8)return 2;if(c[0]===7)return 1;if(c[0]===0||c[0]===5||c[0]===1&&c[1]<2)return 0;if(c[0]===1)return 5;if(c[0]===3||c[0]===4&&/^s_/.test(id))return 4;return TR10[id].m==='rail'?0:3;}
+const DUJ={
+  loco:[['Loco pilot','You drive the train'],['Assistant loco pilot','You call the signals and watch the track'],['Ticket checker','You check tickets coach by coach'],['Coach cleaner','You keep the coaches and toilets clean']],
+  emu:[['Motorman','You drive the train'],['Train guard','You watch the doors and give the start bell'],['Ticket checker','You check tickets on board'],['Coach cleaner','You keep the coaches clean']],
+  metro:[['Train operator','You drive the train'],['Assistant operator','You watch the doors and platforms'],['Ticket checker','You check tickets on board'],['Coach cleaner','You keep the coaches clean']],
+  fast:[['Train driver','You drive the train'],['Assistant driver','You help in the cab and watch the systems'],['Ticket checker','You check tickets coach by coach'],['Coach cleaner','You keep the coaches spotless']],
+  goods:[['Loco pilot','You drive the goods train'],['Assistant loco pilot','You call the signals and watch the load']],
+  truck:[['Truck driver','You drive the truck'],['Driver’s assistant','You guide the driver and look after the load']],
+  van:[['Van driver','You drive the van'],['Driver’s assistant','You call out the stops and collect the fares']],
+  bus:[['Bus driver','You drive the bus'],['Conductor','You sell tickets and ring the bell'],['Ticket checker','You check tickets on board']]};
+function duKind(id){const T=TR10[id],c=cat16(id);return T.v==='truck'?'truck':T.m!=='rail'&&/\b(van|minibus|tempo)/i.test(T.name)?'van':T.m!=='rail'?'bus':c[0]===5?'goods':c[0]>=7?'fast':c[0]===1?c[1]>1?'metro':'emu':'loco';}
+let DUX=null;
+/* all rides of the six roles, both ways, listed by the town they leave from */
+function duIdx(){if(DUX)return DUX;DUX=DU5.map(()=>({}));for(const id in TR10){const T=TR10[id];if(!RT10[T.r]||!(T.rh>0)||T.m==='sea')continue;const R=route10(T);
+    for(const b of[0,1]){if(b&&T.lp!=='shuttle')continue;const st=(b?R.b:R.f).st,a=st[0][0],z=st[st.length-1][0],c=duTown(a,T);(DUX[duRole(id)][c]=DUX[duRole(id)][c]||[]).push({id,b,a,z,c,e:duTown(z,T),n:st.length-1,km:R.f.tot,h:T.rh});}}return DUX;}
+function duTown(n,T){return ck42(city77(n,T));}
+function duRnd(s,n,k){let h=2166136261^n*374761393^k*668265263;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);h=Math.imul(h^h>>>15,2246822519);h=Math.imul(h^h>>>13,3266489917);return ((h^h>>>16)>>>0)/4294967296;}
+/* the next trip after p. You are never made to sit out a break: at the end of a trip you go back on the same train (sv), or take another ride that leaves from the same station
+   before it, or within 15 minutes (6 for city buses and metros). Every departure is a real one of the core timetable. Away from Mumbai, Pune and Thane the train you came with is the usual choice */
+function duNext(D,s,r,w){const X=duIdx()[r],L=D.L,p=L[L.length-1],n=D.n+L.length,home=/^(mumbai|pune|thane)$/,t9=Math.max(p?p.t1:D.t0,D.mg||0),tw=(r>3?25:40)*6e4;let A=[],D5=[],W=[];
+  /* never stranded: a trip that ends away from home where nothing goes back within the hour (the quest's day is over) is only taken when there is no other */
+  const stuck=(g,d)=>{if(home.test(g.e))return false;return !(X[g.e]||[]).some(q=>{if(q.id!==g.id||q.a!==g.z)return false;const x=duDep(w,q,d.t1);return !!x&&x.t0-d.t1<=36e5;});};
+  if(p){A=(X[p.e]||[]).filter(g=>g.a===p.z);D5=A.map(g=>duDep(w,g,t9));if(!D5.some(Boolean)){/* nothing starts at this station: cross to another one of the same town */A=(X[p.e]||[]).filter(g=>g.a!==p.z);D5=A.map(g=>duDep(w,g,t9+tw));}const same=g=>g.id===p.r,bk=A.findIndex((g,i)=>D5[i]&&same(g)),lim=Math.max((r>3?6:15)*6e4,bk<0?0:D5[bk].t0-t9),ok=A.map((g,i)=>!!D5[i]&&(i===bk||D5[i].t0-t9<=lim));
+    if(!ok.some(Boolean)){/* the train we came with has made its last trip: the next one out */let m=-1;D5.forEach((d,i)=>{if(d&&(m<0||d.t0<D5[m].t0))m=i;});if(m>=0)ok[m]=true;}
+    const rc=L.slice(-8).map(g=>g.r);W=A.map((g,i)=>!ok[i]?0:(same(g)?home.test(p.e)?.35:3:rc.includes(g.id)?.3:1)*duLong(g)*(stuck(g,D5[i])?1e-6:1));
+    if(home.test(p.e)&&!W.some(x=>x>1e-5)){/* every way out now would leave us there for days: rest at home and take the first one that also comes back */let m=-1;A.forEach((g,i)=>{if(!D5[i])return;let d=D5[i];for(let k=0;k<6&&d&&stuck(g,d);k++)d=duDep(w,g,d.t0+6e4);if(!d||stuck(g,d))return;D5[i]=d;if(m<0||d.t0<D5[m].t0)m=i;});if(m>=0)W=A.map((g,i)=>i===m?1:0);}}
+  if(!W.some(x=>x>0)){if(p)return null;A=Object.values(X).flat();const h=A.filter(g=>home.test(g.c));if(h.length)A=h;D5=A.map(g=>duDep(w,g,t9));/* the first trip too: if everything leaving now would strand us, start with the first departures that also come back */if(!A.some((g,i)=>D5[i]&&!stuck(g,D5[i])))D5=A.map((g,i)=>{let d=D5[i];for(let k=0;k<6&&d&&stuck(g,d);k++)d=duDep(w,g,d.t0+6e4)||0;return d&&!stuck(g,d)?d:D5[i];});/* soon rather than late */W=A.map((g,i)=>D5[i]?duLong(g)*Math.exp(-Math.max(0,D5[i].t0-t9)/36e5/(r>3?.25:1))*(stuck(g,D5[i])?1e-6:1)+(stuck(g,D5[i])?1e-18:1e-12):0);if(!W.some(x=>x>0))return null;}
+  let u=duRnd(s,n,1)*W.reduce((a,b)=>a+b,0),i=0;while(i<A.length-1&&((u-=W[i])>0||!W[i]))i++;if(!W[i])i=W.indexOf(Math.max(...W));const g=A[i],t5=D5[i],sv=!!p&&g.id===p.r&&Math.abs(p.ts+p.tl-t5.ts)<6e4,J=DUJ[duKind(g.id)];
+  let j=sv?p.j:Math.floor(duRnd(s,n,2)*J.length);if(p&&!sv&&J[j][0]===DUJ[duKind(p.r)][p.j][0])j=(j+1)%J.length;
+  return {r:g.id,b:g.b,i0:0,i1:g.n,a:g.a,z:g.z,c:g.c,e:g.e,km0:0,km1:g.km,...t5,j,...(sv?{sv:1}:{})};}
+/* very long trips come up now and then, not all the time */
+const duLong=g=>g.h>500?.01:g.h>150?.08:g.h>30?.15:g.h>16?.3:g.h>9?.65:1;
+/* between two trips on the same train we stay on it. What to do in that time is up to the person on duty: the game does not ask */
+const duStay=g=>!!g&&!!g.sv,duVeh=g=>/^(bus|truck|van)$/.test(duKind(g.r))?duKind(g.r):'train';
+/* the first departure of one ride in one direction at or after t, from the core timetable */
+function duDep(w,g,t){const st=(g.b?route10(TR10[g.id]).b:route10(TR10[g.id]).f).st,x=nd43(w,{id:g.id,b:g.b,st:[{i:0}]},0,t,Infinity);return x?{ts:x.ts,tl:x.tl,t0:x.ts+x.O.d[0]*36e5,t1:x.ts+x.O.a[st.length-1]*36e5}:null;}
+const DUC={};
+function duAll(qid){const k='mq:duty:'+qid;let r=null;try{r=localStorage.getItem(k);}catch(_){}const c=DUC[qid];if(c&&c.r===r)return c.D;let D={};try{D=r?JSON.parse(r)||{}:{};}catch(_){}DUC[qid]={r,D};return D;}
+function duPut(qid,D){const k='mq:duty:'+qid,r=Object.keys(D).length?JSON.stringify(D):null;try{r?localStorage.setItem(k,r):localStorage.removeItem(k);}catch(_){}DUC[qid]={r,D};}
+/* the clock of a role stops when the quest is done */
+const duNow=q=>q.done?Math.min(Date.now(),q.t):Date.now(),day0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return +d;};
+/* is this trip in the timetable? Rosters made before v84 had times of their own; those trips are made again */
+function duReal(w,g){if(g.ts==null)return false;const C=core51(w,g.r,g.ts+1000);return !!C&&Math.abs(C.ts-g.ts)<6e4&&C.b===(g.b?1:0);}
+/* one role of a quest, with its roster made far enough ahead; trips from before yesterday are only counted */
+const DUR=new WeakSet(),DUZ=new Map();/* trips already checked; rosters that cannot go further for now */
+function duGet(q,r){const A=duAll(q.id),D=A[r];if(!D)return null;const now=duNow(q),s=q.id+'/'+r+'/'+D.t0;let ch=0;
+  D.L=D.L.filter(g=>TR10[g.r]);
+  /* a trip that now belongs to another role: finished ones and the one under way stay, the roster after them is made again */
+  const x0=D.L.findIndex(g=>g.t0>now&&duRole(g.r)!==r||g.t1>now&&!DUR.has(g)&&!(duReal(q.id,g)&&DUR.add(g)));if(x0>=0){D.L.length=x0;D.mg=now;ch=1;}/* rosters made before the same train took us back: what has not started yet is made again */if(D.v!==2){const x=D.L.findIndex(g=>g.t0>now);if(x>=0){D.L.length=x;D.mg=now;}D.v=2;ch=1;}
+  const h9=duNd(now,3);/* made up to the end of the day after tomorrow */while((D.L.length<4||D.L[D.L.length-1].t1<h9||D.L[D.L.length-3].t0<now)&&!(DUZ.get(s+D.L.length)>now)){let g9=duNext(D,s,r,q.id);if(!g9&&D.L.length){/* nothing runs from here in this quest: take up the next trip in Mumbai, Pune or Thane */const l=D.L[D.L.length-1];g9=duNext({...D,n:D.n+D.L.length,L:[],t0:l.t1},s,r,q.id);}if(!g9){DUZ.set(s+D.L.length,now+6e5);break;}D.L.push(g9);ch=1;if(D.L.length>60){const g=D.L[0];if(g.t1<day0(now)-864e5){D.L.shift();D.n++;D.km+=g.km1;D.ms+=g.t1-g.t0;}else if(D.L.length>400)break;}}
+  while(D.L.length>4&&D.L[0].t1<day0(now)-864e5){const g=D.L.shift();D.n++;D.km+=g.km1;D.ms+=g.t1-g.t0;ch=1;}
+  if(ch)duPut(q.id,A);if(!D.L.length)return null;
+  let i=D.L.findIndex(g=>now<=g.t1);if(i<0)i=D.L.length-1;const g=D.L[i],on=now>=g.t0,dn=D.L.filter(x=>x.t1<=now),d0=day0(now),td=D.L.filter(x=>x.t1>d0&&x.t0<duNd(now,1));
+  return {D,i,g,on,now,fr:Math.min(1,Math.max(0,(now-g.t0)/(g.t1-g.t0))),nx:D.L[i+1],td:td.length,tn:td.filter(x=>x.t1<=now).length,n:D.n+dn.length,km:D.km+dn.reduce((a,x)=>a+x.km1,0),ms:D.ms+dn.reduce((a,x)=>a+x.t1-x.t0,0)+(on?now-g.t0:0)};}
+const duJob=g=>DUJ[duKind(g.r)][g.j]||DUJ[duKind(g.r)][0],duOn=q=>Object.keys(duAll(q.id)).map(Number).filter(r=>DU5[r]).sort();
+/* the live window can follow a role instead of a planned journey */
+let DUV=null;
+function duCur(q){if(!DUV||!q||DUV.q!==q.id)return null;const S1=duGet(q,DUV.r);if(!S1)return null;const k=S1.g.r+S1.g.t0;if(DUV.k!==k){const L=S1.D.L.slice(Math.max(0,S1.i-1),S1.i+2).map(g=>({...g}));DUV.k=k;DUV.J={L,a:{n:S1.g.a},z:{n:S1.g.z},end:L[L.length-1].t1,arc:Infinity,rt:false,du:1};}
+  const s=js42(DUV.J,S1.now);return {J:DUV.J,s,g:DUV.J.L[s.i]};}
+function duRow(g,now,d0){const at=t=>hm(new Date(t))+(d0==null||day0(t)===d0?'':' '+new Date(t).toLocaleDateString('en-GB',{weekday:'short'}));return `<li class="${g.t1<=now?'d':g.t0<=now?'r':'n'}"><time>${at(g.t0)} to ${at(g.t1)}</time><span><b>${esc(g.a)} → ${esc(g.z)}</b><small>${g.t1<=now?'Done · ':g.t0<=now?'Now · ':''}${g.sv?`Same ${duVeh(g)} back · `:''}${esc(duJob(g)[0])} · ${esc(TR10[g.r].name)} · ${dur42(g.t1-g.t0)}</small></span></li>`;}
+/* the roster: today, tomorrow and the day after, one button for each day. A trip that runs over midnight is in both days. lim: how many rows before "Show all" */
+const DUY={},duNd=(t,n)=>{const d=new Date(day0(t));d.setDate(d.getDate()+n);return +d;};
+function duDays(q,S1,r,lim){const now=S1.now,Y=DUY[q.id+'/'+r]||(DUY[q.id+'/'+r]={d:0,all:false}),D=[0,1,2].map(n=>{const a=duNd(now,n),b=duNd(now,n+1);return {a,b,L:S1.D.L.filter(g=>g.t0<b&&g.t1>a)};}),x=D[Y.d];
+  const nm=n=>n===0?'Today':n===1?'Tomorrow':new Date(D[n].a).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),tr=n=>n+(n===1?' trip':' trips');
+  const fin=Y.d?0:x.L.filter(g=>g.t1<=now).length,all=lim===Infinity||Y.all,L=all&&lim!==Infinity?x.L:x.L.slice(fin,all?undefined:fin+lim),pr=S1.D.L.filter(g=>g.t1<=x.a).pop(),rest=x.L.length-L.length;
+  return `<div class="du-dy" role="group" aria-label="Roster by day">${D.map((d,n)=>`<button type="button" data-dud="${r}" data-f="d${n}" data-n="${n}" aria-pressed="${n===Y.d}"><b>${nm(n)}</b><small>${tr(d.L.length)}</small></button>`).join('')}</div>${fin?`<p class="du-d du-fn">${tr(fin)} done today.</p>`:''}${L.length?`<ol class="du-l">${L.map(g=>duRow(g,now,x.a)).join('')}</ol>`:`<p class="du-d du-fn">${x.L.length?'All of today’s trips are done.':q.t<=x.a?'The quest is over by this day.':'No trip on this day.'+(pr?` You are at ${esc(pr.z)}.`:'')}</p>`}${lim!==Infinity&&(rest||Y.all)&&x.L.length>lim?`<button type="button" class="du-al" data-dua="${r}" data-f="a" aria-expanded="${Y.all}">${Y.all?'Show fewer':`Show all ${tr(x.L.length)}`}</button>`:''}`;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dud],[data-dua],[data-dus]');if(!b||!qdQ)return;const d=b.dataset;
+  if(d.dus!=null)DUT.r=+d.dus;else{const Y=DUY[qdQ.id+'/'+(d.dud!=null?d.dud:d.dua)];if(!Y)return;if(d.dud!=null){Y.d=+d.n;Y.all=false;const p=document.querySelector('.du-pn');if(p)p.scrollTop=0;}else Y.all=!Y.all;}
+  A20.t=0;duTick();duBadge();});
+const DUO={},duEnd=(t,now)=>day0(t)===day0(now)?hm(new Date(t)):hm(new Date(t))+', '+new Date(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+function duCard(q,r){const S1=duGet(q,r);if(!S1)return `<article class="du-c" aria-label="${esc(DU5[r].n)}"><div class="du-h"><i class="w"></i>${esc(DU5[r].n)}</div><p class="du-d">No ride of this role runs in a quest this short.</p><div class="du-a"><button type="button" class="rcr" data-dux="${r}">Leave role</button></div></article>`;const {g,on,now,nx}=S1,J=duJob(g),end=q.done,o=DUO[q.id+'/'+r]!==false&&!end;
+  const nj=nx&&duJob(nx),nt=on?nx:g,ntj=on?nj:J;
+  return `<article class="du-c" aria-label="${esc(DU5[r].n)}"><div class="du-h"><i class="${on&&!end?'':'w'}"></i>${esc(DU5[r].n)}<span>${end?'Quest finished':on?'On a trip':duStay(g)?'On board':'Between trips'}</span></div>
+    ${end?'':on?`<div class="du-m"><b>${esc(J[0])}, ${esc(g.a)} → ${esc(g.z)}</b><p>${esc(TR10[g.r].name)}. ${esc(J[1])}.</p></div><div><div class="du-b" role="img" aria-label="${Math.round(S1.fr*100)}% of this trip done"><u style="width:${(S1.fr*100).toFixed(1)}%"></u></div><div class="du-t"><span>Left ${duEnd(g.t0,now)}</span><span>Ends <b>${duEnd(g.t1,now)}</b>, ${g.t1-now<6e4?'less than a minute left':'in '+dur42(g.t1-now)}</span></div></div>`
+      :`<div class="du-m"><b>${duStay(g)?`On board at ${esc(g.a)}`:`Waiting at ${esc(g.a)}`}</b><p>${g.sv?`Your ${duVeh(g)} goes back`:'Your next trip leaves'} in ${dur42(g.t0-now)}.</p></div>`}
+    ${end||!nt?'':`<div class="du-n">Next trip <b>${duEnd(nt.t0,now)}</b>: <b>${esc(nt.a)} → ${esc(nt.z)}</b>. ${nt.sv?`Same ${duVeh(nt)} back. `:''}${esc(ntj[0])}, ${esc(TR10[nt.r].name)}, ${dur42(nt.t1-nt.t0)}.</div>`}
+    <p class="du-d">${end?'':`Today <b>${S1.tn} of ${S1.td}</b> ${S1.td===1?'trip':'trips'} finished.${S1.td?'':' This trip runs into another day.'}`}${!S1.n&&!on?'':`${end?'':'<br>'}Since ${new Date(S1.D.t0).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}: ${S1.n} ${S1.n===1?'trip':'trips'}, ${fD9(S1.km,0)} km, ${dur42(S1.ms)} on trips.`}</p>
+    <div class="du-a">${end?'':`<button type="button" class="btn mini" data-duw="${r}">Watch live</button>`}<button type="button" class="btn mini ghost" data-duo="${r}" aria-expanded="${!!o}">${o?'Hide roster':'Show roster'}</button>${end?'':`<button type="button" class="rcr" data-dux="${r}">Leave role</button>`}</div>${o?duDays(q,S1,r,6):''}</article>`;}
+function duPaint(q){const el=$('#qdDu');if(!el||!q)return;const on=duOn(q);if(q.done&&!on.length){el.hidden=true;return;}el.hidden=false;
+  if(!el.dataset.k){el.dataset.k=1;el.innerHTML=`<div class="qd-rec-hd"><div><h2 id="qdDuH"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18M12 11.5v2"/></svg>Duty roles</h2><p>Pick one or more. Each role gives you trip after trip, and every one is a real departure of this quest. At the end you go back on the same train or bus, or take the next one out from there.</p></div></div><div class="du-rs"></div><div class="du-cs"></div>`;}
+  const h=q.done?'':DU5.map((d,r)=>{const a=on.includes(r);return `<button type="button" class="du-r" data-dur="${r}" aria-pressed="${a}"><svg viewBox="0 0 24 24" aria-hidden="true">${VI41[d.i]}</svg><b>${d.n}</b><small>${d.d}</small><em>${a?'On duty':'Start'}</em></button>`;}).join(''),c=on.map(r=>duCard(q,r)).join(''),A=el.querySelector('.du-rs'),B=el.querySelector('.du-cs');
+  const fc=document.activeElement,at=fc&&el.contains(fc)?['dur','duw','duo','dux','dud','dua'].map(k=>fc.dataset[k]!=null&&`[data-${k}="${fc.dataset[k]}"]${k==='dud'?`[data-f="${fc.dataset.f}"]`:''}`).find(Boolean):null;let ch=0;
+  if(A.dataset.h!==h){A.dataset.h=h;A.innerHTML=h;ch=1;}if(B.dataset.h!==c){B.dataset.h=c;B.innerHTML=c;ch=1;}if(ch&&at){const e=el.querySelector(at);if(e&&e!==document.activeElement)e.focus({preventScroll:true});}}
+function duLine(q){try{const on=duOn(q);if(!on.length||q.done)return '';const A=on.map(r=>duGet(q,r)).filter(Boolean);if(!A.length)return '';const e=A.filter(s=>s.on).sort((a,b)=>a.g.t1-b.g.t1)[0]||A[0];
+  return `<div class="q-du"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18"/></svg><span><b>${on.length} ${on.length===1?'role':'roles'} on duty</b><small>${esc(duJob(e.g)[0])}: ${esc(e.g.a)} → ${esc(e.g.z)}, ${e.on?'ends '+duEnd(e.g.t1,e.now):'leaves '+duEnd(e.g.t0,e.now)}</small></span></div>`;}catch(_){return '';}}
+function duLive(){const S1=duGet(qdQ,DUV.r);if(!S1)return '';const{g,on,now,nx}=S1,J=duJob(g);
+  return `<h2>${esc(g.a)} → ${esc(g.z)}</h2><div class="jp-st du-st"><div><small>Your job</small><b title="${esc(J[0])}">${esc(J[0])}</b></div><div><small>${on?'Trip ends':'Leaves'}</small><b>${tm42(on?g.t1:g.t0)}</b></div><div><small>Today</small><b>${S1.tn} of ${S1.td} done</b></div></div>
+    <p class="jp-fit in">${on?esc(J[1])+'. '+(g.t1-now<6e4?'Less than a minute':dur42(g.t1-now))+' left on this trip.':(duStay(g)?'On board at '+esc(g.a)+'. Your '+duVeh(g)+' goes back in ':'Waiting at '+esc(g.a)+'. Your trip leaves in ')+dur42(g.t0-now)+'.'}${on&&nx?` Next: ${esc(nx.a)} → ${esc(nx.z)} at ${duEnd(nx.t0,now)}${nx.sv?`, on the same ${duVeh(nx)}`:''}.`:''}</p>${duDays(qdQ,S1,DUV.r,6)}`;}
+function duTick(){try{const Q=$('#qd');if(qdQ&&Q&&!Q.hidden)duPaint(qdQ);const qv=questView();for(const q of qv){const el=document.querySelector('#qList [data-q="'+q.id+'"]');if(!el)continue;const h=duLine(q),c=el.querySelector('.q-du');if(!h){if(c)c.remove();}else if(!c)el.insertAdjacentHTML('beforeend',h);else if(c.dataset.h!==h){c.outerHTML=h;const e=el.querySelector('.q-du');if(e)e.dataset.h=h;}}}catch(e){console.error('duty',e);}}
+/* the badge in the corner of the train view, flat and 3D: you are on duty on this very train, and what comes after it */
+/* v84: what the duty card says: now, next, and (in 3D) the roster of three days behind the "Roster" button. In 3D it is there on every ride; when the duty is on another one it says so */
+function duTag(id,r3){if(!qdQ||qdQ.done||!id)return '';const rs=duOn(qdQ);let A=rs.map(r=>({r,S:duGet(qdQ,r)})).filter(x=>x.S);const V=DUV&&DUV.q===qdQ.id?DUV.r:-1;
+  const sc=x=>(x.S.g.r===id?8:0)+(x.S.on||duStay(x.S.g)?4:0)+(x.r===V?2:0);A.sort((a,b)=>sc(b)-sc(a));if(!r3)A=A.filter(x=>x.S.g.r===id);if(!A.length)return '';
+  const X=r3&&DUT.open&&A.find(x=>x.r===DUT.r)||A[0],S1=X.S,r=X.r,{g,on,now}=S1,here=g.r===id,st=!on&&duStay(g),v=duVeh(g),nx=on?S1.nx:g,dn=t=>t-now<6e4?'less than a minute':dur42(t-now),J=x=>esc(duJob(x)[0]);
+  const l=here?(on||st?'On duty on this '+v:'Next duty: this '+v):on||st?'On duty on another ride':'Off duty for now';
+  const a=st?`On board at ${esc(g.a)}, leaves in ${dn(g.t0)}`:on?`<b>${J(g)}</b>${here?'':` on ${esc(TR10[g.r].name)}`} to ${esc(g.z)}, ends ${duEnd(g.t1,now)}`:`Waiting at ${esc(g.a)}, ${dn(g.t0)} left`;
+  const n=nx?`<b>${duEnd(nx.t0,now)}</b> ${on&&nx.sv?`Same ${duVeh(nx)} back to ${esc(nx.z)}`:`${J(nx)} on ${nx.r===id&&here?'this '+duVeh(nx):esc(TR10[nx.r].name)}, ${esc(nx.a)} → ${esc(nx.z)}`}`:'';
+  const h=`<i class="${here&&(on||st)?'':'w'}"></i><b>${l}</b>`,rows=`<dl><div><dt>Now</dt><dd>${a}</dd></div>${n?`<div class="nx"><dt>Next</dt><dd>${n}</dd></div>`:''}</dl>`;
+  if(!r3)return `<div class="du-th">${h}</div>${rows}`;const op=!!DUT.open;
+  return `<button type="button" class="du-th" data-dut data-f="t" aria-expanded="${op}">${h}<span class="du-ro">Roster<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${op?'M6 15l6-6 6 6':'M6 9l6 6 6-6'}"/></svg></span></button>${rows}${op?`<div class="du-pn">${A.length>1?`<div class="du-rl" role="group" aria-label="Your roles">${rs.filter(k=>A.some(x=>x.r===k)).map(k=>`<button type="button" data-dus="${k}" data-f="s${k}" aria-pressed="${k===r}">${esc(DU5[k].n)}</button>`).join('')}</div>`:''}${duDays(qdQ,S1,r,Infinity)}</div>`:''}`;}
+const DUT={open:false,r:-1};document.addEventListener('click',e=>{if(!e.target.closest('[data-dut]'))return;DUT.open=!DUT.open;DUT.r=-1;duBadge();const b=document.querySelector('[data-dut]');if(b)b.focus({preventScroll:true});});
+function duBadge(){const id=S8.s&&S8.s.id,h=PW51.r3?document.querySelector('.r3'):$(innerWidth>760?'#qd .qd-stage':'#qd .qd-stage .st-scene');document.querySelectorAll('.du-tag').forEach(e=>{if(e.parentNode!==h)e.remove();});if(!h||!qdQ||$('#qd').hidden)return;
+  const t=duTag(id,!!PW51.r3);let e=h.querySelector(':scope>.du-tag');if(!t){if(e)e.remove();return;}if(!e){e=document.createElement('div');e.className='du-tag';e.setAttribute('role','group');e.setAttribute('aria-label','Your duty');h.appendChild(e);}
+  if(e.dataset.h!==t){const a=document.activeElement,f=a&&e.contains(a)?a.dataset.f:null,p0=e.querySelector('.du-pn'),y0=p0?p0.scrollTop:0;e.dataset.h=t;e.innerHTML=t;const p1=e.querySelector('.du-pn');if(p1)p1.scrollTop=y0;if(f){const x=e.querySelector(`[data-f="${f}"]`);if(x)x.focus({preventScroll:true});}}}
+setInterval(()=>{if(!document.hidden){duTick();try{duBadge();}catch(e){console.error('duty badge',e);}}},1000);
+document.addEventListener('click',e=>{const b=e.target.closest('#qdDu button');if(!b||!qdQ)return;const q=qdQ,d=b.dataset;
+  if(d.dur!=null){const r=+d.dur,A=duAll(q.id);if(A[r]){const c=document.querySelector(`#qdDu [data-duo="${r}"]`);if(c)c.closest('.du-c').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return;}A[r]={t0:Date.now(),n:0,km:0,ms:0,v:2,L:[]};duPut(q.id,A);}
+  else if(d.duo!=null)DUO[q.id+'/'+d.duo]=DUO[q.id+'/'+d.duo]===false;
+  else if(d.duw!=null){DUV={q:q.id,r:+d.duw};jpLive42(true);return;}
+  else if(d.dux!=null){if(!confirm('Leave the role “'+DU5[+d.dux].n+'”? Its trips and totals in this quest are deleted.'))return;const A=duAll(q.id);delete A[+d.dux];duPut(q.id,A);}
+  duTick();});
 const SEGS=[['y','yrs'],['mo','mos'],['d','days'],['h','hrs'],['mi','min'],['s','sec']];
 function renderQuests(){
   const qs=questView();
@@ -3506,7 +3677,7 @@ function renderQuests(){
       <div class="q-prog"><span class="q-from"></span><span class="q-pct"></span></div>
       <div class="q-more" aria-hidden="true">Tap for details ${icon('right')}</div>
       <div class="q-sub"><span class="q-when"></span><div class="q-earn"></div></div>
-      ${rcCard41(q)}${jpCard42(q)}
+      ${rcCard41(q)}${jpCard42(q)}${duLine(q)}
     </div>`).join('');
   try{SC8;rcD41=iso(new Date());}catch(_){}
   $('#qCount').textContent=`${qs.filter(q=>!q.done).length} active`;
@@ -4165,7 +4336,7 @@ function qdBuild(q){
   $('#qdEdit').hidden=!!q.kind;document.title=q.name+' · Money Quest';
   const st=$('#qdStage'),k=qKey(q);st.dataset.k=k;st.classList.toggle('is-done',!!q.done);st.style.background='';
   $('#stA').textContent=fE(q.created);$('#stB').textContent=fE(q.t);$('#stCd').dataset.s='';
-  stBuild(q);rcDet41(q);jpDet42(q);
+  stBuild(q);rcDet41(q);jpDet42(q);duPaint(q);
   const f=qdFacts(q,Date.now());$('#qdFacts').innerHTML=f.map((x,i)=>`<div class="qx"><small id="fL${i}"></small><b id="fV${i}"></b></div>`).join('');
   $('#qdCash').innerHTML=[['Earned so far','cS'],['Still to earn','cT'],['Kept after costs so far','cK'],['Net worth at the end','cE']].map(([l,id])=>`<div class="qx"><small>${l}</small><b id="${id}"></b></div>`).join('');
   const qs=questView(),i=qs.findIndex(x=>x.id===q.id);$('#qdPos').textContent=(i+1)+' / '+qs.length;
@@ -4657,7 +4828,7 @@ const rgba9=(h,a)=>{const v=hx(h);return `rgba(${v[0]},${v[1]},${v[2]},${a})`;};
 /* real local daylight: dl 0 night .. 1 day, gw golden hour, fr fraction of the day */
 function tod9(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,mo=d.getMonth()+d.getDate()/31,sr=6.65+.55*Math.cos((mo-.3)/12*2*Math.PI),ss=18.62-.6*Math.cos((mo+.4)/12*2*Math.PI);
   const dl=clamp01((h-(sr-.5))/1.1)*clamp01(((ss+.5)-h)/1.1),gw=clamp01(Math.max(1-Math.abs(h-sr-.3)/1.2,1-Math.abs(h-ss+.2)/1.2));
-  return {dl,gw,fr:clamp01((h-sr)/(ss-sr)),h};}
+  return {dl,gw,fr:clamp01((h-sr)/(ss-sr)),h,sl:h>=22||h<6?1:0/* coach lights are dimmed for sleeping from 10 pm to 6 am */};}
 const C9=h=>{const T=J9.T;let c=mixH('#0B1030',h,.16+.84*T.dl);if(T.gw>0)c=mixH(c,'#FF9A60',T.gw*.26);return c;};
 /* sky with sun/moon, stars and drifting clouds */
 function sky9(c,W,hz,o={}){const T=J9.T,top=mixH(mixH('#060A24',o.top||'#3F86D6',T.dl),'#5B5FA8',T.gw*.45),bot=mixH(mixH('#1A2456',o.bot||'#BFE2F6',T.dl),'#FFB07A',T.gw*.75);
@@ -4840,7 +5011,7 @@ function cfg16(T){if(!T)return null;const v=T.v,sv=T.sv||'',sk=T.sk||'';
     if(v==='vb'||v==='vbo')return {...c,tr:'vb',win:.12,horn:'vb'};
     if(v==='raj'||v==='shat'||v==='dq'||v==='ody')return {...c,win:.18};
     if(v==='lhb'){const gn=sk==='garib'||sk==='antyo'||sk==='abh';return {...c,win:gn?.6:.3,fan:gn?1:0,crowd:gn?.4:0};}
-    if(v==='icf'){if(sk==='rack')return {...c,L:20.8,jt:1,win:.8,squeal:1.8,horn:'toy'};if(sk==='demu')return {...c,tr:'demu',L:21,jt:1,win:1,fan:1,crowd:.6,horn:'demu'};return {...c,L:22.3,jt:1,win:1,fan:1,crowd:.3};}
+    if(v==='icf'){if(sk==='demu')return {...c,tr:'demu',L:21,jt:1,win:1,fan:1,crowd:.6,horn:'demu'};return {...c,L:22.3,jt:1,win:1,fan:1,crowd:.3};}
     if(v==='mail')return {...c,L:22.3,jt:1,win:1,fan:1,crowd:.3};
     if(v==='goods')return {...c,tr:'diesel',L:10.7,jt:1,win:0,squeal:1,horn:'diesel',heavy:1};
     if(v==='frt')return {...c,L:15,win:0,heavy:1,horn:'frt'};
@@ -5319,7 +5490,7 @@ function car10(c,x,y,L,h,S,i,nose){J9.bl45=L*1.95/23;J9.bx45=x+L*.06;const r=h*.
   else{c.moveTo(x,bt+h*.12);c.quadraticCurveTo(x,bt,x+h*.18,bt);c.lineTo(x+L-h*.18,bt);c.quadraticCurveTo(x+L,bt,x+L,bt+h*.12);c.lineTo(x+L,bb);c.lineTo(x,bb);}
   c.closePath();const DR=S.see?[L*.27,L*.73].map(d=>[x+d-h*.2,bt+h*.17,h*.4,h*.79]):[];DR.forEach(([a,b2,w2,h2])=>c.rect(a,b2,w2,h2));const g=c.createLinearGradient(0,bt,0,bb);S.g.forEach(([p,col])=>g.addColorStop(p,C9(col)));c.fillStyle=g;c.fill('evenodd');c.save();c.clip('evenodd');
   (S.bands||[]).forEach(([p,hh,col])=>{c.fillStyle=C9(col);c.fillRect(x,bt+h*p,L,h*hh);});
-  const wy=bt+h*(S.wy||.28),wh=h*(S.wh||.26),wl=k=>lit>.25&&hs9(i*31+k)<.88;
+  const wy=bt+h*(S.wy||.28),wh=h*(S.wh||.26),wl=k=>lit>.25;
   const sd=!!(S.doors||S.see),DC=sd?[x+L*.27,x+L*.73]:nose?[x+h*.42]:[x+h*.42,x+L-h*.42],dz=(sd?h*.2:h*.16)+h*.1,IV=S.van===2?[]:free46(x+(S.van?h*2.3:h*.15),x+L-(nose===1?FL:nose===2?h*.6:h*.15),DC.map(d=>[d-dz,d+dz])),XS=[];IV.forEach(([a,b])=>slots46(a,b,h*.34,h*.62).forEach(v=>XS.push(v)));let kk=0;
   if(S.vista){const gy=bt+h*.04,gh=h*.5;IV.forEach(([a,b])=>{c.fillStyle=C9('#16243A');c.fillRect(a,gy,b-a,gh);slots46(a+h*.05,b-h*.05,h*.95,h*1.1).forEach(wx=>pax45(c,wx,gy+h*.04,h*.95,gh-h*.08,i*31+kk++,lit>.25));c.fillStyle='rgba(255,255,255,.28)';c.fillRect(a,gy,b-a,h*.05);});}
   else if(S.win==='strip'){IV.forEach(([a,b])=>{c.fillStyle=C9('#1C2433');c.fillRect(a,wy,b-a,wh);slots46(a+h*.06,b-h*.06,h*.55,h*.7).forEach(wx=>{const k=kk++;pax45(c,wx,wy+wh*.15,h*.55,wh*.7,i*31+k,wl(k));});});}
@@ -5400,7 +5571,7 @@ function pt72(c,S,lead,XR,D,dw,C){const f=(k,d)=>{c.fillStyle=C(k);c.fill(P72(d)
   else r(S.line,-5,S.saf?166:165,XR+10,S.saf?12:6);
   if(!S.saf)D.forEach(d=>r(S.edge,d-dw/2-5,60,5,146));}
 /* one car of the 2D train, front to the right */
-function car72(c,x,L,h,S,i,nose,bt,lit){const k=h/146,lead=nose===1,x0=lead?22:0,XR=x0+L/k,X=u=>x+L-(u-x0)*k,Y=v=>bt+(v-60)*k,D=lead?[313,XR-57]:[35,XR-57],wl=q=>lit>.25&&hs9(i*31+q)<.88;
+function car72(c,x,L,h,S,i,nose,bt,lit){const k=h/146,lead=nose===1,x0=lead?22:0,XR=x0+L/k,X=u=>x+L-(u-x0)*k,Y=v=>bt+(v-60)*k,D=lead?[313,XR-57]:[35,XR-57],wl=q=>lit>.25;
   c.save();c.translate(x+L,bt);c.scale(-k,k);c.translate(-x0,-60);
   c.fillStyle=C9('#9aa3ab');(lead?[[270,70],[380,110],[XR-200,120]]:[[60,80],[XR/2+60,110],[XR-140,80]]).forEach(([a,w])=>c.fillRect(a,51,w,10));
   if(lead){c.fillStyle=C9('#3b4148');c.fill(P72('M34 205H100L93 224H50z'));}
@@ -5468,7 +5639,7 @@ function car52(c,x,y,L,h,S,i,cab){const r=h*.17,bb=y-r*1.9,bt=bb-h,X=x+L,lit=lit
   const fr=dw/2+h*.035,ww=h*.33,wh=h*.28,wy=bt+h*.245,W=[];
   even52(x+h*.02,DC[0]-fr,2,ww).forEach(v=>W.push(v));even52(DC[0]+fr,DC[1]-fr,3,ww).forEach(v=>W.push(v));
   if(!cab)even52(DC[1]+fr,X-h*.02,2,ww).forEach(v=>W.push(v));
-  const bar=Math.max(.6,h*.016);W.forEach((wx,k)=>{c.fillStyle=C9('#26303C');c.fillRect(wx-h*.018,wy-h*.018,ww+h*.036,wh+h*.036);pax45(c,wx,wy,ww,wh,i*31+k,lit>.25&&hs9(i*31+k)<.88);
+  const bar=Math.max(.6,h*.016);W.forEach((wx,k)=>{c.fillStyle=C9('#26303C');c.fillRect(wx-h*.018,wy-h*.018,ww+h*.036,wh+h*.036);pax45(c,wx,wy,ww,wh,i*31+k,lit>.25);
     c.fillStyle=lit>.25?'rgba(40,44,52,.55)':'rgba(226,232,238,.6)';
     if(S.ac)c.fillRect(wx+ww/2-bar/2,wy,bar,wh);
     else if(fine){c.fillRect(wx,wy+wh*.34-bar/2,ww,bar);c.fillRect(wx,wy+wh*.67-bar/2,ww,bar);c.fillRect(wx+ww/2-bar/2,wy,bar,wh);}});
@@ -5500,6 +5671,12 @@ function bog53(c,bx,y,r,sp){const R=w=>{const wx=bx+w*r,wy=y-r,a=(J9.cam+(J9.vdx
   c.fillStyle=C9(sp||'#A8382E');c.fillRect(bx-r*.38,y-r*1.3,r*.3,r*.62);c.fillRect(bx+r*.08,y-r*1.3,r*.3,r*.62);
   c.fillStyle=C9('#9AA0A8');[-1.3,1.3].forEach(w=>{c.beginPath();c.arc(bx+w*r,y-r,r*.24,0,7);c.fill();});}
 const lou53=(c,x,y,w,h,n,bg,ln)=>{c.fillStyle=C9(bg);c.fillRect(x,y,w,h);c.fillStyle=ln;for(let k=1;k<n;k++)c.fillRect(x,y+h*k/n-h/n*.2,w,h/n*.42);};
+/* one bay of an AC berth coach seen through its window: curtains, two facing blue berths with their backs, upper berths on steel trays, ladder; no people */
+function bth54(c,x,y,w,h,k,on,cu){if(J9.T.sl)on=0;/* sleeping hours: only the night lamps */if(w<3||h<3)return;const m=c.getTransform(),dx=m.a*x+m.e;if(dx>c.canvas.width+40||dx+m.a*w<-40)return;const lit=1-J9.T.dl,bg=on?'rgb(255,236,196)':lit>.25?'#2A3444':'#C6CBCB',bl=on?'#3F6CA8':lit>.25?'#1D2F4C':'#3F72B0',bd=on?'#2F5283':lit>.25?'#152339':'#2E5788',st=on?'#D9D2C0':lit>.25?'#4A5566':'#E1E4E4',ck=on?cu[0]:lit>.25?cu[2]:cu[0],cd=on?cu[1]:lit>.25?'#121A28':cu[1];
+  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=bg;c.fillRect(x,y,w,h);if(!on&&lit<=.25){c.fillStyle='#A9C4D2';c.fillRect(x+w*.4,y+h*.24,w*.2,h*.5);}
+  [0,1].forEach(e=>{const R=(a,b,p,q,f)=>{c.fillStyle=f;c.fillRect(e?x+w*(1-b):x+w*a,y+h*p,w*(b-a),h*(q-p));};R(.1,.3,.4,.86,bl);R(.3,.325,.42,.86,bd);R(.1,.43,.86,1,bd);R(.1,.36,.08,.13,st);R(.1,.34,0,.08,bl);R(0,.15,0,1,ck);for(const f of[.03,.08,.125])R(f,f+.018,0,1,cd);});
+  if(w>9){c.fillStyle=st;const u=x+w*(.35+.26*hs9(k));for(const d of[0,.07])c.fillRect(u+w*d,y+h*.1,Math.max(.5,w*.012),h*.8);for(let q=1;q<5;q++)c.fillRect(u,y+h*(.1+q*.16),w*.07,Math.max(.4,h*.02));}
+  c.restore();if(J9.me45!=null){const dd=Math.abs(dx+m.a*w/2-J9.me45);if(J9.mb45==null||dd<J9.mb45){J9.mb45=dd;J9.mw45={m,x,y,w,h,n:1,bg,D:dn45()};}}}
 function coach53(c,x,y,L,h,S,i){J9.bl45=L*1.95/23;J9.bx45=x+L*.06;const r=h*.17,bb=y-r*1.9,dd=S.k==='dd',H=dd?h*1.14:h,bt=bb-H,X=x+L,lit=lit10(),sw=J9.v>1?Math.sin(J9.t*7+i*1.7)*.45:0,fine=h>=24,ry=bt+h*.15,px=Math.max(.6,h*.015);
   c.save();c.translate(0,sw);
   /* underframe: boxes and tank between the bogies */
@@ -5525,7 +5702,7 @@ function coach53(c,x,y,L,h,S,i){J9.bl45=L*1.95/23;J9.bx45=x+L*.06;const r=h*.17,
   const dc=h*.52,dw=h*.3,ed=dw/2+h*.07;let kk=0;
   const win=(a,wy,w,wh,bar)=>{const k=kk++;c.fillStyle=C9(bar?'#22303F':'#191E26');if(bar)c.fillRect(a-px,wy-px,w+2*px,wh+2*px);else{rr28(c,a-h*.022,wy-h*.022,w+h*.044,wh+h*.044,h*.045);c.fill();}
     if(bar&&hs9(i*13+k*3.1)<.1){lou53(c,a,wy,w,wh,5,'#A4CFDD','rgba(20,50,70,.4)');return;}
-    pax45(c,a,wy,w,wh,i*31+k,lit>.25&&hs9(i*31+k)<.88);
+    if(S.ac&&S.k==='lhb')bth54(c,a,wy,w,wh,i*31+k,lit>.25,S.n===6?['#A08A66','#7C6A4C','#3A3428']:['#5B88B6','#40658C','#22344C']);else pax45(c,a,wy,w,wh,i*31+k,lit>.25);
     if(bar){c.fillStyle=lit>.25?'rgba(30,36,46,.7)':'rgba(28,38,50,.75)';for(let q=1;q<(fine?5:3);q++)c.fillRect(a,wy+wh*q/(fine?5:3)-px/2,w,px);}
     else if(lit<=.25){c.fillStyle='rgba(16,44,48,.26)';c.fillRect(a,wy,w,wh);}};
   const iy=bt+h*.36,ih=h*.25;
@@ -6635,20 +6812,18 @@ Object.assign(TR10,{
   ashta:{name:'Ashtavinayak Metro, eight Ganpati temples from Pune (concept)',m:'rail',v:'emu',sv:'metro',cm:1,u:'km',r:'ashta',vr:[1,2],lp:'circuit',sp:240,dw:2,cap:120,amb:['city'],tx:'chime',md:{c:['#E8611C','#F4B82E'],s:'band',b:['#FFF8EA','#F3E4C6','#D8C39A'],f:'#7A1F16',nm:'Ashtavinayak'}}
 });
 Object.assign(RHX,{demu_ph:3.6,odyssey:46,k_coast:5,ashta:8.2});
-/* v68: Three Capitals Metro, Sahyadri rack train, Maharajas' Express */
+/* v68: Three Capitals Metro, Maharajas' Express */
 Object.assign(RT10,{
   cap3:{st:[['Raigad Fort','रायगड किल्ला',0],['Mahad','महाड',25],['Varandha Ghat','वरंधा घाट',52],['Bhor','भोर',86],['Sinhagad Road','सिंहगड रोड',122],['Swargate','स्वारगेट',136],['Shirwal','शिरवळ',184],['Wai Phata','वाई फाटा',216],['Satara','सातारा',246],['Karad','कराड',298],['Peth Naka','पेठ नाका',322],['Kolhapur','कोल्हापूर',368]],
     rg:[[0,'raja'],[11,'maval'],[40,'bhorghat'],[66,'fort'],[118,'city'],[144,'deccan'],[176,'fort'],[238,'raja'],[254,'cane'],[290,'deccan'],[306,'cane'],[354,'raja']]},
-  rack:{st:[['Pune','पुणे',0],['Shirwal','शिरवळ',48],['Surur','सुरूर',72],['Wai','वाई',82],['Pasarni Ghat','पसरणी घाट',91],['Panchgani','पाचगणी',101],['Bhilar','भिलार',108],['Mahabaleshwar','महाबळेश्वर',120]],rg:[[0,'city'],[10,'deccan'],[26,'fort'],[60,'cane'],[79,'tirth'],[86,'bhorghat'],[97,'kaas'],[105,'straw']]},
   maharaja:{st:[['Mumbai CSMT','मुंबई सीएसएमटी',0],['Vadodara','वडोदरा',392],['Ahmedabad','अहमदाबाद',492],['Udaipur','उदयपूर',790],['Jodhpur','जोधपूर',1100],['Bikaner','बीकानेर',1375],['Jaipur','जयपुर',1750],['Sawai Madhopur','सवाई माधोपुर',1882],['Agra Cantt','आग्रा कॅन्ट',2110],['New Delhi','नई दिल्ली',2305]],
     rg:[[0,'city'],[35,'coast'],[130,'plains'],[484,'city'],[500,'plains'],[640,'hills'],[745,'rajwada'],[840,'desert'],[1060,'rajwada'],[1130,'desert'],[1345,'rajwada'],[1400,'desert'],[1705,'rajwada'],[1780,'plains'],[1840,'tiger'],[1930,'plains'],[2290,'city']]}
 });
 Object.assign(TR10,{
   cap3:{name:'Three Capitals Metro, Raigad to Kolhapur (concept)',m:'rail',v:'emu',sv:'metro',cm:1,u:'km',r:'cap3',vr:[1,2],lp:'shuttle',sp:240,dw:.5,amb:['city'],tx:'chime',md:{c:['#F26A1B','#7A1F16'],s:'twin',b:['#F7EFE0','#E6D8BC','#C9B68F'],f:'#4A1812',nm:'Three Capitals',ft:1}},
-  rack:{name:'Sahyadri rack train, Pune to Mahabaleshwar (concept)',m:'rail',v:'icf',sk:'rack',u:'km',r:'rack',vr:[1,2],lp:'shuttle',sp:200,dw:1,amb:['forest','ghat'],tx:'whistle'},
   maharaja:{name:"Maharajas' Express, Mumbai to Delhi through Rajasthan",m:'rail',v:'ody',sk:'mjx',u:'km',r:'maharaja',vr:[1,2],lp:'shuttle',sp:300,amb:['bridge'],tx:'chime'}
 });
-Object.assign(RHX,{cap3:5.8,rack:3.5,maharaja:44});
+Object.assign(RHX,{cap3:5.8,maharaja:44});
 /* v16 phase 4: meal halts on long bus routes, the Food Mall on the expressway, non-stop Shivneri */
 {const tag=(r,nm,t)=>{const R=RT10[r];if(!R)return;const x=R.st.find(q=>q[0]===nm);if(x)x[3]=t||'meal';},ins=(r,q)=>{const R=RT10[r];if(!R||R.st.some(x=>x[0]===q[0]))return;const k=R.st.findIndex(x=>x[2]>q[2]);R.st.splice(k,0,q);};
   ins('pune',['Food Mall, Khalapur','फूड मॉल, खालापूर',66,'mall']);ins('m_esh',['Food Mall, Khalapur','फूड मॉल, खालापूर',57,'mall']);
@@ -7335,11 +7510,11 @@ const rk60=T=>{const k=T.sk||T.v;return HK60[k]||k in HS60()?k:'';};
 /* v63: goods trains: which wagon stands where, its number and colours come from the same sums as rake55 and wag53 */
 function rake63(T){const g=T.v==='frt'?'frt':'goods',N=n55(1),wg=g==='frt'?['ds']:T.wg||['bcn','tank','boxn'],cars=[];for(let i=1;i<=N;i++){const t=i===N?'brk':wg[Math.floor((i-1)*wg.length/(N-1))],h=hs9(i*9.7+3),o={id:'w'+i,i,t,no:'IR '+(20000+Math.floor(h*79999)),hz:h<.5?'1203':'1202',ore:hs9(i*2.3)<.25&&wg.length>1};
     if(t==='ds'){const CS=[['#2B6FB5','#EDB72B'],['#2B6FB5','#2B6FB5'],['#B8382E','#2B6FB5'],['#EDB72B','#3C8A57'],['#E2702A','#8C949E']][Math.floor(h*5)],q2=[0,1];o.cs=q2.map(q=>q2.map(v=>CS[v?(hs9(i*3+q)<.75?q:1-q):q]));o.nm=q2.map(q=>q2.map(v=>hs9(i*3+q*5+v)<.45?['INDIA LINES','SAHYADRI','DECCAN BOX','WESTLINE'][Math.floor(hs9(i*7+q+v*3)*4)]:''));o.dk=o.cs.map(r=>r.map(c=>lum29(c)>.6));}cars.push(o);}
-  return {name:T.name,eng:LC54[el54(g)],cars,goods:true,dual:g==='frt'};}
+  return {name:T.name,ek:el54(g),eng:LC54[el54(g)],cars,goods:true,dual:g==='frt'};}
 function rake60(T){if(T.v==='goods'||T.v==='frt')return rake63(T);const k=rk60(T);if(!k)return null;const N=n55(),X=HS60()[k],cars=[];for(let i=1;i<=N;i++){const v=van55(i,N);if(X)cars.push({...X[0],id:k+v,van:v});else{const q=v?LV55[k]+v:RK53[k](i);cars.push({...CH53[q],id:q});}}
-  return {name:T.name.split(/,| on the | from | via | with | to | in | round | \(/)[0],eng:LC54[X?X[1]:el54(k)],cars,rear:k==='abh'};}
+  return {name:T.name.split(/,| on the | from | via | with | to | in | round | \(/)[0],ek:X?X[1]:el54(k),eng:LC54[X?X[1]:el54(k)],cars,rear:k==='abh'};}
 /* v61: local trains and metros. unit60 hands over the livery the 2D drawing uses: LV52 for locals, mcol13 / md for metros */
-function unit60(T){if(T.sk==='rack')return {kind:'mu',n:4,S:SRACK,rack:1};if(T.sk==='demu'||T.sk==='memu')return {kind:'mu',n:12,S:T.sk==='demu'?SDEMU:SMEMU,diesel:T.sk==='demu'};if(T.v!=='emu')return null;if(T.sv==='metro'){const m=T.md||{};return {kind:'metro',n:6,ft:m.ft,c:mcol13(),s:m.s,f:m.f,b:m.b};}
+function unit60(T){if(T.sk==='demu'||T.sk==='memu')return {kind:'mu',n:12,S:T.sk==='demu'?SDEMU:SMEMU,diesel:T.sk==='demu'};if(T.v!=='emu')return null;if(T.sv==='metro'){const m=T.md||{};return {kind:'metro',n:6,ft:m.ft,c:mcol13(),s:m.s,f:m.f,b:m.b};}
   if(T.sv||T.sk&&T.sk!=='acl')return null;return {kind:'emu',n:15,S:LV52[T.sk==='acl'?'ac':LOC52[T.r]||'cl']};}
 /* v62: bullet and semi-high-speed trains. hsr62 turns the colours hsr17 paints with (lv over HD18) into a livery, and names the nose */
 function hsr62(T){if(T.sv==='smh'){const S=T.cs||SSMH;return {semi:1,nose:S.nz||'dome',line:S.cab||S.bands[0][2],livery:S};}if(T.v!=='hsr')return null;
@@ -7370,27 +7545,43 @@ const wx64=T=>{const w=(T.amb||[]).includes('rain')?'rain':(w=>w==='rain'||w==='
 function jam65(){const P=J9.Pf,o=J9.o;if(!P||!P.jm20||!o||o.t20==null||J9.done)return null;const t=o.t20,h=3600,e=P.jm20.find(e=>t>=e.tB-60/h&&t<=e.tJ1+14/h);if(!e)return null;const a=Math.max(0,t-e.tJ1),b=Math.max(0,e.tB-t);
   return {id:Math.round(e.n*7+e.s*100),a:e.s,b:e.s+e.vj*(e.tJ1-e.tJ0),x:a?4.5*h*a*a:Math.max(0,e.s+e.vj*(t-e.tJ0)-J9.km),y:b?7*h*b*b:1.5*h*a*a};}
 let gl57=null,tr57=0,lv57=false,kd57=[];
-function can57(id){const T=TR10[id],rd=T&&T.m==='road'&&/^(truck|bus|lux)$/.test(T.v);if(!T||!rd&&(T.m!=='rail'||T.fut&&!hsr62(T)||!(T.fut||T.sk==='demu'||T.sk==='memu'||T.sk==='rack'||(T.v==='emu'?T.sv==='metro'||!T.sv&&(!T.sk||T.sk==='acl'):!T.sv&&((T.v==='vb'||T.v==='vbo')&&!T.sk||T.v==='goods'||T.v==='frt'||rk60(T))))))return false;
+function can57(id){const T=TR10[id],rd=T&&T.m==='road'&&/^(truck|bus|lux)$/.test(T.v);if(!T||!rd&&(T.m!=='rail'||T.fut&&!hsr62(T)||!(T.fut||T.sk==='demu'||T.sk==='memu'||(T.v==='emu'?T.sv==='metro'||!T.sv&&(!T.sk||T.sk==='acl'):!T.sv&&((T.v==='vb'||T.v==='vbo')&&!T.sk||T.v==='goods'||T.v==='frt'||rk60(T))))))return false;
   if(gl57===null)try{const g=document.createElement('canvas').getContext('webgl2');gl57=!!g;const x=g&&g.getExtension('WEBGL_lose_context');if(x)x.loseContext();}catch(e){gl57=false;}return gl57;}
-function btn57(q){const b=$('#st3d');if(b)b.hidden=!(S8.s&&S8.s.jr&&qKey(q)!=='nw'&&can57(S8.s.jr));}
+function btn57(q){const b=$('#st3d');if(b){b.hidden=!(S8.s&&S8.s.jr&&qKey(q)!=='nw'&&can57(S8.s.jr));const w=J9.X42&&J9.X42.cam!=null?'See it in 3D':'Ride in 3D',i=b.querySelector('i');if(b.title!==w){b.title=w;b.setAttribute('aria-label',w);if(i)i.textContent=w.slice(0,-2);}}}
 /* v80: the real stations a train runs through without stopping: those between two stops (stations.js) and the stops of the route this train skips, each at its true distance */
 let ST80=null;function pass80(T,R){const B=RT10[T.r].st,L=B[B.length-1][2],V=ST80&&!T.fut&&T.sv!=='metro'&&ST80.V[T.r]||[],on=new Set(R.st.map(x=>x[0])),o=[];
   for(let i=1;i<B.length;i++){const a=B[i-1][2],b=B[i][2],v=V[i-1],p=v&&ST80.P[Math.abs(v)-1];
     if(p){const f=(b-a)/p[0],m=[];for(let j=1;j<p.length;j+=2){const s=ST80.S[p[j]];m.push([s[0],s[1],v>0?a+p[j+1]*f:b-p[j+1]*f]);}if(v<0)m.reverse();o.push(...m);}
     if(i<B.length-1&&!on.has(B[i][0]))o.push([B[i][0],B[i][1],b]);}
   return R===route10(T).b?o.map(x=>[x[0],x[1],L-x[2]]).reverse():o;}
-function get57(id){const T=J9.E,R=J9.Rd,q=qdQ;if(!qdId||!q||!T||!R||TR10[id]!==T||!J9.cv||!J9.cv.isConnected)return null;const o=J9.o,hl=!J9.done&&o&&o.halt>=0?o.halt:-1;
-  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,rv:!!J9.rv,lp:T.lp==='shuttle',wl:J9.Pf?J9.Pf.wl:0,fin:J9.lap>=J9.N-1,pass:T.m==='rail'?(R.p80&&R.p80.t===T?R.p80:(R.p80=Object.assign(pass80(T,R),{t:T}))):[],sub:sub81(T,R),...(T.m==='road'?roads64():{}),xo:far78(),sg:J9.Pf&&J9.Pf.sg20?J9.Pf.sg20.map(x=>x.km):[],red:!!o&&!J9.done&&(o.sig>=0||o.tr==='sig'),jam:jam65(),sea:sea76(),wx:wx64(T),br:J9.F?J9.F.br:[],tn:J9.F?J9.F.tn:[],gt:J9.F?J9.F.g:[],land:tn30(J9.rg),halt:hl,left:hl>=0?o.left:0,wait:hl>=0?(o.wt!=null?o.wt:J9.Pf?J9.Pf.w:0):0,stops:J9.ST?J9.ST.map(x=>x!=='pass'):null,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,info:info57(T),
+/* v84: on a planned journey or a duty the 3D view is given the vehicle's own place in the timetable, whether we ride in it or stand at a stop waiting for it.
+   me: ph wait, in (walking there), out (just got off), ride or done; b, e: the stops of this trip where we get on and off (-1: this is not our trip yet); d km from our stop */
+function get57(id){const X=J9.X42;if(!X||!qdQ||TR10[id]!==J9.E||!J9.Rd){const r=get57b(id);if(r)r.me={ph:'ride',b:0,e:r.st.length-1,...meLk51(null)};return r;}
+  const now=Date.now(),F=far51(X,now);if(!F||X.cam==null&&!F.own)return get57b(id);const{C,o}=F,T=J9.E,RR=route10(T);if(!C.ty){C.ty=stys16(T,C.R);C.F=feat13(T,RR,!!C.b);C.RF=T.m==='road'?rf41(T,C.R):null;}
+  const h=o.halt>=0,n={Rd:C.R,rv:!!C.b,ST:C.ty,Pf:C.P,F:C.F,RF:C.RF,lap:C.k,N:C.k+2,km:o.km,o,Lh:C.Lh,done:false,rg:C.R.rg.filter(r=>r[0]<=o.km+1e-9).pop()[1],vs:h?0:C.P&&o.vk?o.vk*(o.spf||0):C.R.tot/C.Lh,dopen:0},sv={};
+  if(h&&C.P){const ti=((o.wt!=null?o.wt:C.P.w)-o.left)*3600,tl=o.left*3600;n.dopen=clamp01((ti-2)/1.5)*clamp01((tl-4)/1.5);}
+  let r=null;for(const k in n){sv[k]=J9[k];J9[k]=n[k];}try{r=get57b(id);}finally{for(const k in sv)J9[k]=sv[k];}if(!r)return null;
+  /* did this train stand here long enough before our trip? Then we got in while it stood */
+  if(C.bd==null){const K=qdQ.id+'|'+X.g.r,q=core51(qdQ.id,X.g.r,C.ts-1000);CR51.set(K,C);C.bd=!!(q&&q.P&&Math.abs(q.te-C.ts)<6e4&&q.P.wl*3600>=40);}
+  r.key+='|'+C.c0;const g=X.g,s=X.s,w=X.C.J.L[s.i],ph=X.cam==null?'ride':s.st==='done'&&!(X.tv&&X.tv.ph==='out')?'done':X.tv?X.tv.ph:'wait';if(ph!=='ride'){r.info.done=r.info.left='';}
+  r.me={ph,bd:F.own&&g.i0===0&&C.bd,w:!F.own&&g.i0===0&&ph!=='ride'&&Math.abs(C.te-g.ts)<6e4,b:F.own&&!duStay(g)?g.i0:-1,e:F.own&&!duStay(X.C.J.L[X.C.J.L.indexOf(g)+1])?g.i1:-1,d:F.d,a:ph==='out'||ph==='done'?g.z:w.a,z:g.z,t0:w.t0,t1:g.t1,...meLk51(X.C.J.me)};return r;}
+const meLk51=m=>{m=m||ME43();return {f:!!m.f,col:m.col};};
+function get57b(id){const T=J9.E,R=J9.Rd,q=qdQ;if(!qdId||!q||!T||!R||TR10[id]!==T||!J9.cv||!J9.cv.isConnected)return null;const o=J9.o,hl=!J9.done&&o&&o.halt>=0?o.halt:-1;
+  return {key:id+'|'+J9.lap+'|'+J9.rv+'|'+R.tot,name:T.name,km:J9.km||0,kmh:J9.done||hl>=0?0:J9.vs||0,tot:R.tot,Lh:J9.Lh,st:R.st,rg:R.rg,rv:!!J9.rv,lp:T.lp==='shuttle',wl:J9.Pf?J9.Pf.wl:0,slp:T.m==='rail'?sl45():/sleeper/i.test(T.name)?1:0,fin:J9.lap>=J9.N-1,pass:T.m==='rail'?(R.p80&&R.p80.t===T?R.p80:(R.p80=Object.assign(pass80(T,R),{t:T}))):[],sub:sub81(T,R),...(T.m==='road'?roads64():{}),xo:far78(),sg:J9.Pf&&J9.Pf.sg20?J9.Pf.sg20.map(x=>x.km):[],red:!!o&&!J9.done&&(o.sig>=0||o.tr==='sig'),jam:jam65(),sea:sea76(),wx:wx64(T),br:J9.F?J9.F.br:[],tn:J9.F?J9.F.tn:[],gt:J9.F?J9.F.g:[],land:tn30(J9.rg),halt:hl,left:hl>=0?o.left:0,wait:hl>=0?(o.wt!=null?o.wt:J9.Pf?J9.Pf.w:0):0,stops:J9.ST?J9.ST.map(x=>x!=='pass'):null,doors:J9.dopen||0,done:J9.done,T:J9.T,nx:jStop9(R,J9.km||0).nx,info:info57(T),
     pct:q.done?1:clamp01((Date.now()-q.created)/Math.max(1,q.t-q.created))};}
 /* v81: the kilometres of this trip that lie on Mumbai's suburban lines, where most trains you meet are locals: CSMT to Karjat, Kasara, Khopoli or Panvel, and Churchgate to Virar */
 const SUB81=new Set(('Mumbai CSMT|Mumbai LTT|Dadar|Kurla|Ghatkopar|Vikhroli|Mulund|Thane|Diva|Diva Junction|Dombivli|Kalyan|Ulhasnagar|Ambarnath|Badlapur|Neral|Karjat|Titwala|Asangaon|Kasara|Khopoli|Panvel|Vashi|Belapur|Churchgate|Mumbai Central|Bandra|Bandra Terminus|Andheri|Borivali|Bhayandar|Vasai Road|Nallasopara|Nalla Sopara|Virar').split('|'));
 function sub81(T,R){if(T.m!=='rail'||T.sv==='metro'||T.v==='hsr')return [];if(R.s81&&R.s8p===R.p80)return R.s81;const o=[];R.st.concat(R.p80||[]).filter(s=>SUB81.has(s[0])).map(s=>s[2]).sort((a,b)=>a-b).forEach(k=>{const l=o[o.length-1];if(l&&k-l[1]<60)l[1]=k;else o.push([k,k]);});R.s8p=R.p80;return R.s81=o.filter(q=>q[1]>q[0]);}
 /* v58: the trip panel's own figures, word for word, for the details in the 3D view */
-function info57(T){const x=k=>{const e=document.getElementById(k);return e?e.textContent:'';},l=$('#j9Hud .j9-l');return {done:x('j9A'),left:x('j9B'),all:x('j9T'),trip:l&&l.id!=='j9T'?l.textContent:'',status:x('j9X'),max:T.vmx||VMAX15[T.sv||T.v]||120};}
-async function open57(){const b=$('#st3d'),id=S8.s&&S8.s.jr;if(PW51.r3||!b||b.getAttribute('aria-busy')==='true'||!can57(id))return;const qid=qdId;b.setAttribute('aria-busy','true');
-  try{const[m]=await Promise.all([import('./ride3d.js?v='+MQV+(tr57?'&r='+tr57:'')),TR10[id].m==='rail'&&!ST80?import('./stations.js?v='+MQV).then(x=>{ST80=x;},()=>{}):0]);if(qdId!==qid||!S8.s||S8.s.jr!==id)return;
+/* v84: how many of the quest's trips of this ride are done, from the core timetable */
+function trp57(id){const q=qdQ,C=q&&!q.done&&core51(q.id,id,Date.now()),n=C?C.n:J9.N||1;return {dn:q&&q.done||J9.done&&!C?n:C?C.k:J9.lap||0,n,w:(J9.word||'Trip').toLowerCase()};}
+function info57(T){const x=k=>{const e=document.getElementById(k);return e?e.textContent:'';},l=$('#j9Hud .j9-l');return {tp:trp57(Object.keys(TR10).find(k=>TR10[k]===T)),done:x('j9A'),left:x('j9B'),all:x('j9T'),trip:l&&l.id!=='j9T'?l.textContent:'',status:x('j9X'),max:T.vmx||VMAX15[T.sv||T.v]||120};}
+/* v84: what the 3D view is told about the ride: the train, unit or bus, the others it meets, and its two ends */
+function ride84(){const E=J9.E,R=J9.Rd.st,H=hsr62(E),e=s=>String(s[1]&&!/[\u0900-\u097F]/.test(s[1])?s[1]:s[0]);return {nm:E.name,sk:E.v,a:e(R[0]),z:e(R[R.length-1]),hsr:H,livery:H?H.livery:E.cs||(E.v==='vbo'?SVBO:SVB),rake:rake60(E),unit:unit60(E),road:road64(E),oth:oth77(E)};}
+async function open57(){let V3=null;const b=$('#st3d'),id=S8.s&&S8.s.jr;if(PW51.r3||!b||b.getAttribute('aria-busy')==='true'||!can57(id))return;const qid=qdId;b.setAttribute('aria-busy','true');
+  try{const[m]=await Promise.all([import('./ride3d.js?v='+MQV+(tr57?'&r='+tr57:'')).then(async m=>{if(!PW51.saver&&get57(id))await m.ready(V3=ride84(),MQV,PH51);return m;}),TR10[id].m==='rail'&&!ST80?import('./stations.js?v='+MQV).then(x=>{ST80=x;},()=>{}):0]);if(qdId!==qid||!S8.s||S8.s.jr!==id)return;
     if(!get57(id))throw Error('no ride');fs43(false);lv57=false;
-    const H=hsr62(J9.E);PW51.r3=m.open({get:()=>get57(id),hsr:H,livery:H?H.livery:J9.E.cs||(J9.E.v==='vbo'?SVBO:SVB),rake:rake60(J9.E),unit:unit60(J9.E),road:road64(J9.E),oth:oth77(J9.E),cam:cam64,met:()=>met78(1),metro:J9.E.sv==='metro',close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:(v=>v==null?null:v==='1')(localStorage.getItem('mq:r3dt')),onDetails:v=>{try{localStorage.setItem('mq:r3dt',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
+    PW51.r3=m.open({get:()=>get57(id),m0:re51&&re51.m,...(V3||ride84()),cam:cam64,met:()=>met78(1),metro:J9.E.sv==='metro',close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:(v=>v==null?null:v==='1')(localStorage.getItem('mq:r3det')),onDetails:v=>{try{localStorage.setItem('mq:r3det',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
     kd57=[...document.body.children].filter(e=>e!==PW51.r3.el&&!e.inert);kd57.forEach(e=>{e.inert=true;});history.pushState({qd:qid,r3:1},'',location.href);
   }catch(e){tr57++;console.error('3d',e);if(!PW51.r3)document.querySelectorAll('.r3').forEach(x=>x.remove());toast('x','3D could not open',navigator.onLine===false?'It needs the internet the first time. After that it works offline.':'Please try again. The 2D ride is still running.');}
   finally{b.removeAttribute('aria-busy');}}
@@ -7415,9 +7606,11 @@ addEventListener('popstate',e=>{if(LM82.skip){LM82.skip=0;e.stopImmediatePropaga
   if(LM82.m.back(true))history.pushState({...(history.state||{}),lm:1},'');else{LM82.v.close();LM82.v=null;$('#qdMap').focus({preventScroll:true});}},true);
 $('#qdMap').onclick=open82;
 /* the 3D camera sets how the ride sounds: muffled indoors, faint from the air, rising and falling as it passes */
-function cam64(c){const f=1/(1+c.away*c.away/5200),m=[[1,1,1],[.85,.5,.45],[.9,.9,1],[.4,.45,.6],[1,1,1],[.55,.3,.4],[1.1*f,.25+.75*f,1],[1.2,1.2,.6],[.8,.8,.7]][c.mode]||[1,1,1];SN9.cg=m[0];SN9.cf=m[1]*(1-.35*c.fog);SN9.ca=m[2];SN9.rn=c.rain*(c.mode===1||c.mode===5||c.mode===8?.6:1);}
+function cam64(c){const f=1/(1+c.away*c.away/5200),m=[[1,1,1],[.85,.5,.45],[.9,.9,1],[.4,.45,.6],[1,1,1],[.55,.3,.4],[1.1*f,.25+.75*f,1],[1.2,1.2,.6],[.8,.8,.7],[1.05*f,.3+.7*f,1]][c.mode]||[1,1,1];SN9.cg=m[0];SN9.cf=m[1]*(1-.35*c.fog);SN9.ca=m[2];SN9.rn=c.rain*(c.mode===1||c.mode===5||c.mode===8?.6:1);}
 function end57(){const v=PW51.r3;if(!v)return;PW51.r3=null;SN9.cg=SN9.cf=SN9.ca=null;SN9.rn=0;v.close();if(TT14.el&&TT14.el.open)TT14.el.close();kd57.forEach(e=>{e.inert=false;});kd57=[];const b=$('#st3d');if(b&&qdId)b.focus({preventScroll:true});}
-function shut57(why){if(!PW51.r3||lv57)return;lv57=true;if(why==='lost')toast('x','3D stopped','The device ran out of graphics memory. The 2D ride is still running.');if(history.state&&history.state.r3)history.back();else end57();}
+/* when the journey or duty moves on to its next vehicle, 3D closes on the old one and opens again on the new one */
+let re51=null;function again51(){const q=qdId,t0=Date.now(),w=()=>{const id=S8.s&&S8.s.jr;if(!re51||qdId!==q||PW51.r3||!jpOn42()||Date.now()-t0>9000){re51=null;return;}if(can57(id)&&J9.E===TR10[id]&&J9.cv&&J9.cv.isConnected&&J9.Rd&&J9.lap>=0&&get57(id))open57().finally(()=>{re51=null;});else setTimeout(w,120);};setTimeout(w,200);}
+function shut57(why){if(!PW51.r3||lv57)return;if(!why&&jpOn42()&&J9.E&&S8.s&&!get57(PW51.r3.id)){re51={m:PW51.r3.mode()};again51();}lv57=true;if(why==='lost')toast('x','3D stopped','The device ran out of graphics memory. The 2D ride is still running.');if(history.state&&history.state.r3)history.back();else end57();}
 addEventListener('popstate',e=>{if(!PW51.r3){if(e.state&&e.state.r3){e.stopImmediatePropagation();history.back();}return;} // Forward does not reopen 3D
   end57();if(e.state&&e.state.qd===qdId)e.stopImmediatePropagation();},true);
 function J10S(id,p){const T=TR10[id],RR=route10(T),len=RR.f.tot;return {id,name:T.name,jr:id,gnd:'#0B1026',
@@ -7478,7 +7671,26 @@ const NP16={halt:[2,0,1,1],small:[5,0,1,0],ghat:[6,0,1,0],mid:[16,1,1,0],jn:[20,
 function plat16(c,x0,x1,ty,h,u,low){c.fillStyle=C9(low?'#A39A88':'#B4AC9C');c.fillRect(x0,ty-h*(low?.3:.55),x1-x0,h*(low?.3:.55));c.fillStyle=low?'#E8E4DA':'#E9C23A';c.fillRect(x0,ty-h*(low?.3:.55),x1-x0,2*u);}
 function posts16(c,cx,y,u){c.fillStyle='#333';c.fillRect(cx-24*u,y-4*u,1.5*u,30*u);c.fillRect(cx+22*u,y-4*u,1.5*u,30*u);}
 /* far side of a rail station. Returns true when this type is drawn here, false to fall through to the standard station */
-function stF16(c,W,H,ty,h,fx,s,i,A,t){const u=J9.u,lit=1-J9.T.dl,[a,b]=XF16[t]||XF16.mid,x0=A-W*a,x1=A+W*b,cy=ty-h*2.25,top=ty-h*3.25,py=ty-h*.55,pp=(n,k0)=>{n=Math.round(n*(t==='halt'?1:1.8));for(let k=0;k<n;k++){const wk=hs9(k*4.3+i)<.35;let px=x0+(x1-x0)*hs9(i*13.1+k*1.7+k0);if(wk)px=x0+((px-x0+J9.t*8*u*(k%2?1:-1))%(x1-x0)+(x1-x0))%(x1-x0);if(px>-10&&px<W+10)person13(c,px,py+(k%3)*.8*u,u*.62,i*20+k,wk);}};
+/* v84: goods trains stop in goods yards, not at passenger stations. The same kinds as in the 3D view (cgk73 there) */
+const CGN16={box:['Container Depot','कंटेनर डेपो'],oil:['Oil Terminal','तेल टर्मिनल'],coal:['Coal Siding','कोळसा साइडिंग'],shed:['Goods Shed','माल गोदाम'],silo:['Cement Siding','सिमेंट साइडिंग'],crate:['Parcel Depot','पार्सल डेपो'],car:['Auto Terminal','ऑटो टर्मिनल']};
+function cgk16(s){const T=J9.E;if(!T||T.v!=='goods'&&T.v!=='frt')return '';const K=[...new Set((T.v==='frt'?['ds']:T.wg||['bcn','tank','boxn']).map(x=>({ds:'box',tank:'oil',boxn:'coal',bcfc:'silo',vpu:'crate',acr:'car'}[x]||'shed')))];if(/Trombay|Manmad|Panewadi|refinery/i.test(s[0])&&K.includes('oil'))return'oil';if(/JNPT|Dadri|Nhava/i.test(s[0])&&K.length>1)return'box';return K[Math.floor(hs9(s[2]*.7+3)*K.length)]||'shed';}
+const crew16=(c,x,y,s,k)=>{const o={f:false,col:k%2?'#F07A1C':'#CFD62A',c2:'#2B3240',sk:'#8D5A3B'};person13(c,x,y,s,k,k%3===0,o);};
+function cg16(c,W,H,ty,h,s,i,A,t,k){const u=J9.u,lit=1-J9.T.dl,x0=A-W*1.45,x1=A+W*.4,py=ty-h*.3,R=n=>hs9(i*17.3+n*3.1),bx=(x,y,w,hh,k)=>{c.fillStyle=C9(k);c.fillRect(x,y,w,hh);},CC=['#2B6FB5','#B8382E','#EDB72B','#3C8A57','#E2702A','#8C949E'];
+  bx(x0,py,x1-x0,ty-py,'#A9A498');bx(x0,ty-h*1.05,x1-x0,h*.75,'#BDB7A9');for(let x=x0,n=0;x<x1;x+=9*u,n++)if(n%2===0)bx(x,py,9*u,2*u,'#E0A526');
+  const gy=ty-h*.45,each=(d,f)=>{let n=0;for(let x=x0+d*.5;x<x1-d*.3;x+=d,n++)if(x>-d&&x<W+d)f(x,n);};
+  if(k==='box'){each(50*u,(x,n)=>{const m=1+Math.floor(R(n)*3.6);for(let y=0;y<m;y++){const w=47*u,hh=h*.42,yy=gy-(y+1)*hh,cl=CC[Math.floor(R(n*7+y)*6)];bx(x-w/2,yy,w,hh-1,cl);c.fillStyle='rgba(0,0,0,.14)';for(let q=3*u;q<w;q+=4*u)c.fillRect(x-w/2+q,yy+1.5*u,1.6*u,hh-4*u);}});
+    const gx=A-W*.62;bx(gx-60*u,ty-h*3.3,120*u,h*.24,'#D6452E');for(const q of[-54,46])bx(gx+q*u,ty-h*3.1,7*u,h*2.65,'#D6452E');bx(gx-14*u,ty-h*3.5,24*u,h*.24,'#E8E6DF');for(const q of[-12,10])bx(gx+q*u,ty-h*3.05,1*u,h*.55,'#333');bx(gx-24*u,ty-h*2.5,47*u,h*.42,'#2B6FB5');}
+  else if(k==='oil'){each(104*u,(x,n)=>{const w=(74+R(n)*18)*u,hh=h*(1.7+R(n+9)*.7),k1=R(n+4)<.7?'#E7E5DE':'#C9D2D6';bx(x-w/2,gy-hh,w,hh,k1);c.fillStyle='rgba(0,0,0,.09)';c.fillRect(x+w*.18,gy-hh,w*.32,hh);bx(x-w/2,gy-hh*.72,w,h*.12,'#E8731F');bx(x-w/2-1.5*u,gy-hh,w+3*u,2*u,'#8E9196');c.strokeStyle=C9('#6F7780');c.lineWidth=1.4*u;c.beginPath();c.moveTo(x-w*.42,gy);c.lineTo(x+w*.3,gy-hh);c.stroke();});
+    bx(x0+W*.1,ty-h*1.75,W*1.3,h*.1,'#8FA3AD');for(const[q,k1]of[[0,'#C0392B'],[3.4,'#E0A526'],[6.8,'#3C8A57']])bx(x0+W*.1,ty-h*1.62+q*u,W*1.3,2*u,k1);each(46*u,(x,n)=>{if(x<x0+W*.1||x>x0+W*1.4)return;bx(x,ty-h*1.7,2.4*u,h*1.4,'#6F7780');if(n%2){bx(x+12*u,ty-h*1.5,1.6*u,h*.55,'#8E9196');}});}
+  else if(k==='coal'){each(72*u,(x,n)=>{const w=(48+R(n)*16)*u,hh=h*(.75+R(n+3)*.6);c.fillStyle=C9(n%2?'#26282C':'#2F3136');c.beginPath();c.moveTo(x-w,gy);c.lineTo(x-w*.25,gy-hh*.86);c.lineTo(x+w*.05,gy-hh);c.lineTo(x+w*.35,gy-hh*.78);c.lineTo(x+w,gy);c.fill();});
+    const gx=A-W*.7;c.strokeStyle=C9('#7F8D99');c.lineWidth=7*u;c.beginPath();c.moveTo(gx-90*u,gy-h*.3);c.lineTo(gx+6*u,gy-h*2.2);c.stroke();bx(gx,gy-h*2.6,34*u,h*.9,'#7F8D99');for(const q of[3,28])bx(gx+q*u,gy-h*1.7,3*u,h*1.7,'#6F7780');}
+  else if(k==='car'){each(30*u,(x,n)=>{const k1=['#F2F2F0','#C9CCD0','#8A1F24','#1F3F6F','#2B2D31','#B9512B'][Math.floor(R(n)*6)];for(const[y,z]of[[-10,.85],[0,1]]){const X=x+(y?14*u:0),Y=gy+y*u;c.fillStyle=C9(k1);rr28(c,X-12*u*z,Y-7*u*z,24*u*z,6*u*z,2*u);c.fill();c.fillStyle=C9('#22303A');rr28(c,X-6.5*u*z,Y-11.5*u*z,13*u*z,5.5*u*z,2.2*u);c.fill();c.fillStyle='#17191C';for(const q of[-7,7]){c.beginPath();c.arc(X+q*u*z,Y-1.4*u*z,2.3*u*z,0,7);c.fill();}}});}
+  else if(k==='silo'){each(120*u,(x,n)=>{for(const q of[-22,14]){bx(x+q*u,gy-h*2.7,30*u,h*2.2,'#D9D8D2');c.fillStyle='rgba(0,0,0,.08)';c.fillRect(x+(q+19)*u,gy-h*2.7,11*u,h*2.2);bx(x+(q+3)*u,gy-h*.5,3*u,h*.5,'#8E9196');bx(x+(q+24)*u,gy-h*.5,3*u,h*.5,'#8E9196');}bx(x-26*u,gy-h*2.95,74*u,h*.27,'#7F8D99');});}
+  else{const b0=x0+W*.12,b1=A-W*.02,bh=h*1.5;bx(b0,gy-bh,b1-b0,bh,'#D8CFBA');c.fillStyle=C9('#7F8D99');c.beginPath();c.moveTo(b0-10*u,gy-bh);c.lineTo(b0+8*u,gy-bh-h*.6);c.lineTo(b1-8*u,gy-bh-h*.6);c.lineTo(b1+10*u,gy-bh);c.fill();for(let x=b0+12*u,n=0;x<b1-40*u;x+=52*u,n++){c.fillStyle=lit>.3?'rgba(255,214,140,.5)':C9('#4A4438');c.fillRect(x,gy-bh*.78,40*u,bh*.78);for(let y=0;y<2+Math.floor(R(n)*3);y++)for(let q=0;q<4;q++)bx(x+(3+q*8.6)*u,gy-(y+1)*5*u,8*u,4.6*u,k==='crate'?CC[Math.floor(R(n+q+y*5)*5)]:y%2?'#E3D9BD':'#D6CAA8');}}
+  each(W*.42,(x,n)=>{bx(x,ty-h*3.6,2*u,h*3.2,'#8E9196');bx(x-9*u,ty-h*3.65,20*u,2.4*u,'#8E9196');if(lit>.3){c.fillStyle=`rgba(255,240,200,${.8*lit})`;c.fillRect(x-8*u,ty-h*3.57,18*u,1.8*u);}});
+  for(let q=0;q<7;q++){const x=x0+(x1-x0)*R(q+40);if(x>-12&&x<W+12)crew16(c,x,py+(q%3)*.8*u,u*.62,i*7+q);}
+  const N=i===0||i===J9.Rd.st.length-1?CGN16[k]:['Goods Yard','माल यार्ड'],nx=A-W*.16;posts16(c,nx,ty-h*2.1,u);board13(c,nx,ty-h*2.1,u,[s[0]+' '+N[0],(s[1]||s[0])+' '+N[1]],'rail');}
+function stF16(c,W,H,ty,h,fx,s,i,A,t){{const k=cgk16(s);if(k){cg16(c,W,H,ty,h,s,i,A,t,k);return true;}}const u=J9.u,lit=1-J9.T.dl,[a,b]=XF16[t]||XF16.mid,x0=A-W*a,x1=A+W*b,cy=ty-h*2.25,top=ty-h*3.25,py=ty-h*.55,pp=(n,k0)=>{n=Math.round(n*(t==='halt'?1:1.8));for(let k=0;k<n;k++){const wk=hs9(k*4.3+i)<.35;let px=x0+(x1-x0)*hs9(i*13.1+k*1.7+k0);if(wk)px=x0+((px-x0+J9.t*8*u*(k%2?1:-1))%(x1-x0)+(x1-x0))%(x1-x0);if(px>-10&&px<W+10)person13(c,px,py+(k%3)*.8*u,u*.62,i*20+k,wk);}};
   pf45(c,W,ty,h,A,x0,x1,i,t,s);
   const win=(x,y,w,hh)=>{c.fillStyle=lit>.3?`rgba(255,214,140,${.55+.4*lit})`:C9('#4A4E58');c.fillRect(x,y,w,hh);};
   if(t==='jn'){const gx=A-W*1.08;c.fillStyle=C9('#1E6B3A');c.fillRect(gx-34*u,cy-30*u,68*u,18*u);c.fillStyle='#fff';c.font=`700 ${6*u}px 'IBM Plex Sans',sans-serif`;c.textAlign='center';const P=R16(i);c.fillText('← '+P[0]+'   '+P[1]+' →',gx,cy-18*u,64*u);c.fillStyle=C9('#4E5864');c.fillRect(gx-1*u,cy-12*u,2*u,py-cy+12*u);return false;}
@@ -7559,6 +7771,7 @@ function R16(i){const st=J9.Rd.st,n=st.length;return [st[Math.max(0,i-1)][0],st[
 function stN16(c,W,H,ty,h,fx,s,i,A,t){const u=J9.u,o=J9.o,[a,b]=XF16[t]||XF16.mid,x0=A-W*a,x1=A+W*b,top=ty-h*3.25,[np,fob,stall,low]=NP16[t]||NP16.mid,py=ty+h*(low?.3:.12);
   c.fillStyle=C9(low?'#A89E8A':'#C6C0B2');c.beginPath();c.moveTo(x0-30*u,H);c.lineTo(x0,py);c.lineTo(x1,py);c.lineTo(x1+30*u,H);c.fill();c.fillStyle=low?'#E8E4DA':'#E9C23A';c.fillRect(x0,py,x1-x0,2.4*u);c.fillStyle=C9('#A8A194');c.fillRect(x0,py+2.4*u,x1-x0,2*u);
   c.fillStyle='rgba(0,0,0,.07)';for(let p=x0;p<x1;p+=22*u)c.fillRect(p,py+5*u,1,H-py);
+  if(cgk16(s)){for(let q=0;q<4;q++){const x=x0+(x1-x0)*hs9(i*9.7+q*5.3);if(x>-20&&x<W+20)crew16(c,x,py+h*.25+(q%2)*h*.12,u*.95,i*11+q);}return;}/* a goods yard: only people at work */
   const halted=o&&o.halt===i;
   for(let k=0;k<np;k++){const r=hs9(i*31.7+k*2.3),wk=hs9(k*5.9+i)<(t==='sub'?.45:.3);let px=x0+(x1-x0)*r;if(wk)px+=((J9.t*14*u*(k%2?1:-1)+r*900)%(W*.5));if(halted&&!wk&&k%3===0)px+=Math.sin(J9.t*.3+k)*6*u;if(px<-20||px>W+20)continue;person13(c,px,py+h*.22+(k%3)*h*.1,u*.95,i*40+k,wk);}
   if(t!=='halt'){for(let j=0;j<2;j++){const r=hs9(i*5.7+j*2.9),hx=x0+((r*(x1-x0)+J9.t*11*u*(j%2?-1:1))%(x1-x0)+(x1-x0))%(x1-x0);if(hx>-20&&hx<W+20)hawk45(c,hx,py+h*.26+j*h*.08,u*.95,i*11+j+1,1);}
@@ -7652,8 +7865,8 @@ function hsr17(c,x,y,L,h,i,lead){J9.bl45=h*5*1.95/25;J9.bx45=x+h*.3;const D=Obje
   const sk=dd?.8:.66;c.fillStyle=C9(D.b);c.fillRect(x,T+hh*sk,L,hh*.4);c.fillStyle=C9(D.s);c.fillRect(x,T+hh*(sk-.06),L,hh*.035);
   if(D.s2){c.fillStyle=C9(D.s2);c.fillRect(x,T+hh*(sk-.11),L,hh*.02);}
   const we=lead?L-N-h*.1:L-h*.5,rows=dd?[.16,.48]:[.26],wh=hh*(dd?.17:.2),DC=lead?[x+h*.42]:[x+h*.42,x+L-h*.42],dz=h*.15+h*.1,IV=free46(x+h*.15,x+we,DC.map(d=>[d-dz,d+dz]));
-  rows.forEach((ry,ri)=>{const wy=T+hh*ry;let kk=0;IV.forEach(([a,b])=>{if(D.w==='box')slots46(a,b,h*.36,h*.55).forEach(wx=>{const k=kk++;pax45(c,wx,wy,h*.36,wh,i*29+k+ri*50,lit>.25&&hs9(i*29+k+ri*50)<.9);});
-    else{c.fillStyle=C9('#1A2332');c.fillRect(a,wy,b-a,wh);slots46(a+h*.06,b-h*.06,h*.5,h*.62).forEach(wx=>{const k=kk++;pax45(c,wx,wy+wh*.1,h*.5,wh*.8,i*29+k+ri*50,lit>.25&&hs9(i*29+k+ri*50)<.9);});}});});
+  rows.forEach((ry,ri)=>{const wy=T+hh*ry;let kk=0;IV.forEach(([a,b])=>{if(D.w==='box')slots46(a,b,h*.36,h*.55).forEach(wx=>{const k=kk++;pax45(c,wx,wy,h*.36,wh,i*29+k+ri*50,lit>.25);});
+    else{c.fillStyle=C9('#1A2332');c.fillRect(a,wy,b-a,wh);slots46(a+h*.06,b-h*.06,h*.5,h*.62).forEach(wx=>{const k=kk++;pax45(c,wx,wy+wh*.1,h*.5,wh*.8,i*29+k+ri*50,lit>.25);});}});});
   DC.forEach((d,k)=>door46(c,d,T,B,hh,h*.3,J9.ds46||0,lit,C9(D.g[1]),i*7+k));
   if(lead){const cx=X-N*(D.n==='bullet'?.55:D.n==='wedge'?.5:D.n==='shovel'?.78:D.n==='orca'?.6:.66),cy=T+hh*(D.n==='swan'?.3:D.n==='wedge'?.3:D.n==='shovel'?.13:D.n==='needle'?.16:D.n==='orca'?.2:.22);c.fillStyle=C9('#111A28');c.beginPath();c.ellipse(cx,cy,N*(D.n==='bullet'?.42:D.n==='needle'?.2:D.n==='shovel'?.16:.3),hh*.13,D.n==='arrow'?.12:.2,0,7);c.fill();
     c.fillStyle='rgba(255,255,255,.3)';c.fillRect(cx-N*.18,cy-hh*.07,h*.35,hh*.04);
@@ -8130,7 +8343,7 @@ const STEJL={g:[[0,'#F0C35A'],[.6,'#E0A63E'],[.61,'#6E3A1E'],[1,'#4E2A14']],win:
 const SABH={g:[[0,'#B8BEC6'],[.5,'#A8AEB6'],[.51,'#E8742A'],[1,'#C25A1A']],win:'box',bands:[[.47,.03,'#2A2E36']]};
 const SABL={g:[[0,'#E8742A'],[.55,'#E8742A'],[.56,'#3A3E46'],[1,'#2A2E36']],win:'strip',wy:.2,wh:.22,bands:[[.53,.03,'#F4F6F8']],panto:1};
 const SANT={g:[[0,'#2A3F8E'],[1,'#1C2E6E']],win:'box',bands:[[.56,.05,'#F28C28'],[.62,.04,'#F2C230']]};
-const SMJX={g:[[0,'#5A1230'],[1,'#3A0A1E']],win:'box',bands:[[.16,.03,'#E3C06A'],[.6,.09,'#EFE4CC'],[.71,.02,'#E3C06A']]},SRACK={g:[[0,'#D8302B'],[1,'#A31B1E']],win:'box',doors:1,cab:'#F4F0E6',bands:[[.47,.04,'#F4F0E6'],[.9,.04,'#2C2F36']]};
+const SMJX={g:[[0,'#5A1230'],[1,'#3A0A1E']],win:'box',bands:[[.16,.03,'#E3C06A'],[.6,.09,'#EFE4CC'],[.71,.02,'#E3C06A']]};
 const SDEMU={g:[[0,'#F2EEE2'],[.5,'#F2EEE2'],[.51,'#2F7D4B'],[1,'#1E5E36']],win:'box',doors:1,cab:'#F2C230',bands:[[.47,.03,'#E8742A']]};
 const SMEMU={g:[[0,'#F4F6F8'],[.52,'#F4F6F8'],[.53,'#2A5AA8'],[1,'#1C3E7E']],win:'box',doors:1,panto:1,cab:'#F2C230',bands:[[.5,.03,'#C0392B']]};
 const hauled16=(S,e)=>(c,fx,ty,h)=>chain10(c,fx,ty,h,x=>loco54(c,x,ty,h*4.9,h,LC54[e||'wap7']),h*4.9,h*4.7,h*GP55,(x,i)=>car55(c,x,ty,h,S,i),n55());
@@ -8143,8 +8356,8 @@ Object.assign(RAIL10,{
   jan:haul53('jan',eng54('jan'),4.9),vista:haul53('vista',eng54('vista'),4.9),
   dd:haul53('dd',eng54('dd'),4.9),
   tejas:hauled16(STEJ),abh:abh62,mjx:hauled16(SMJX,'mjx'),
-  /* four red cars, and on the climb a toothed rail between the running rails */
-  rack:(c,fx,ty,h)=>{if(/^(bhorghat|kaas|straw)$/.test(J9.rg)){const g=h*.09,o=((J9.cam%g)+g)%g;c.fillStyle=C9('#5E646C');c.fillRect(0,ty-h*.02,J9.W,h*.03);for(let x=-o;x<J9.W;x+=g)c.fillRect(x,ty-h*.05,g*.5,h*.04);}chain10(c,fx,ty,h,x=>car10(c,x,ty,h*4.4,h,SRACK,0,2),h*4.4,h*4.4,h*.08,(x,i)=>car10(c,x,ty,h*4.4,h,SRACK,i,0),3);},demu:set16(SDEMU),memu:set16(SMEMU)
+
+  demu:set16(SDEMU),memu:set16(SMEMU)
 });
 const SODY={g:[[0,'#6E1A2A'],[1,'#4E1220']],win:'box',bands:[[.16,.04,'#D4AF37'],[.66,.05,'#D4AF37'],[.74,.02,'#D4AF37']]};
 
