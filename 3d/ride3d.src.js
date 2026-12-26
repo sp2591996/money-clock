@@ -2659,7 +2659,7 @@ export function open(o){
   /* ---- each frame ---- */
   let up78=0;const pl78=new Mesh(bin(new CircleGeometry(1300,40).rotateX(-Math.PI/2)),bin(new MeshLambertMaterial({color:'#7d8264'})));pl78.visible=false;sc.add(pl78); // the plain beyond the last built street
   function tick(t){if(dead)return;raf=requestAnimationFrame(tick);const fps=Q.fps();if(!fps||t-last<1000/fps-3)return;const rt=last?Math.min(.5,(t-last)/1000):0,dt=Math.min(.1,rt);last=t;tm+=dt;
-    const n=o.get();if(!n){o.close();return;}G=n;if(M3)M3.begin(dt);if(G.key!==key){route();first=true;}
+    const n=o.get();if(!n){o.close('moved');return;}G=n;if(M3)M3.begin(dt);if(G.key!==key){route();first=true;}
     /* follow the app's position: its speed moves us, small errors are eased away, big jumps are taken at once */
     const goal=K78?go78(G.km*M):G.km*M;v+=(G.kmh/3.6*(M/1000)*V78-v)*Math.min(1,dt*4);
     if(first||Math.abs(goal-s)>400){if(first)for(const c of[...chunks.values()])drop(c);s=goal;keep(s,99);$('.r3-l').classList.add('x');first=false;}
