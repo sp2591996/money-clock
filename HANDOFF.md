@@ -296,6 +296,12 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - `tun25` draws rock over hill tunnels; water and fish only under the sea.
 - No published end-to-end time was found for the Nagpur metro lines (pace of the game's other metros) and Kolkata Green Line (scaled from Sealdah to Sector V).
 
+### 3D and 2D agree, roster history, yourself at the station (v93)
+- **3D showed a train km away from where 2D had stopped it.** Opening a quest link directly ran the ride engine before the bus record `BS66` existed, so 3D fell back to a wrong position. It is now defined before the engine starts. When testing rides, also test by reloading straight on a quest link.
+- **Roster:** past days can be opened, showing what was done.
+- **Between two duties in 3D:** a choice between the next train or bus and yourself at the station (eating, talking and so on), with people drawn in `ride3d.src.js`.
+- **Pimpri to Pune:** the stations in between are drawn in 3D. Stops and times are unchanged. The Pune-Lonavala local (`m_pl`) still passes Kasarwadi and Dapodi, though real locals stop there: changing it would move the timetable.
+
 ### Wheel sound and underside (v92)
 - `rail16` in `index.html`: wheel beats come from metres travelled (one beat per rail length: 13 m jointed, 18 m metro, 26 m others), never from a timer or chance. Nothing below 2 km/h or in a halt. Do not add ticking sounds that ignore the speed.
 - `under3` in `ride3d.src.js` closes the space between the two sides under the floor of every `.glb` rail vehicle; `under4` does the same for vehicles drawn by code. New rail vehicles get it from `bogie_at`, `axles_in_bogie` and `floor` in the file. Check the Wheels camera: no land may show through.
