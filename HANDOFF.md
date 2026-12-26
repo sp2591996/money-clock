@@ -1,6 +1,6 @@
 # Money Quest: project handoff
 
-This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 26 Dec 2026 for **v84**.
+This document is for whoever continues this project (a person or another AI assistant). It describes what the app is, where everything is, how the code is organised, how changes have been made and shipped, and what is still open. It was written on 14 Dec 2026 at **v50** and last updated on 26 Dec 2026 for **v85**.
 
 ---
 
@@ -47,7 +47,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v84. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v85. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -405,6 +405,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v82** | Live map on every quest: all its trains, metros, buses and trucks as moving icons on real tracks and roads, names that appear as you zoom, search, ride card with next stop and times, and buttons to go to the ride or open it in 3D. |
 | **v83** | Steady cameras (no jumps near tunnels and hills, gentle zoom, zoom buttons, your view stays put), a coach choice in every view, buses board on the other side of the road after the U-turn, and big bus stations where the bus turns back inside. |
 | **v84** | New 3D vehicle models (engines, coaches, train sets, buses, vans) with rolling wheels, opening doors and passengers in the doors. Six duty roles on every quest with a three-day roster from the core timetable, live in 2D and 3D. New 3D dashboard with trips done and a live quest percentage. Coach lights follow the hour. The rack train ride is removed. |
+| **v85** | Ten new lands in 2D and 3D (orange, dhan, coal, chambal, rann, delta, brahma, saffron, ujani, mirchi). The older land list is kept as `rg.rgS`, which still sets the speeds, so no trip time changed. Better stations: benches, fans, water booths, platform numbers, tactile strips, covered footbridges. New models: two bullet trains, container and tanker wagons, container and tanker trucks. The red AC coach has its doors in the right place. |
 
 `git log --oneline` in the repo has all commits.
 

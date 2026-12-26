@@ -44,8 +44,8 @@ export function insides({B,ID,col,shade,mix3,rrc}){
     face(b,[[-W,F,-E],[W,F,-E],[W,F,E],[-W,F,E]],flr,[0,1,0]);for(const s of[1,-1])face(b,[[s*W,H3,-E],[s*W,H3,E],[s*1.12,CE,E],[s*1.12,CE,-E]],wl,[0,-1,0],[1.05,1.05,1.2,1.2]);face(b,[[-1.12,CE,-E],[1.12,CE,-E],[1.12,CE,E],[-1.12,CE,E]],wl,[0,-1,0],[1.25,1.25,1.25,1.25]);
     bx(-.74,-.6,CE-F-.03,CE-F-.01,-E,E,gr);
     for(const e of[-1,1]){const z=e*E,n=[0,0,-e];face(b,[[-W,F,z],[W,F,z],[W,CE,z],[-W,CE,z]],pt,n);const x=-s1*.68;face(b,[[x-.33,F,z-e*.01],[x+.33,F,z-e*.01],[x+.33,F+1.95,z-e*.01],[x-.33,F+1.95,z-e*.01]],gr,n);face(b,[[x-.16,F+1.0,z-e*.02],[x+.16,F+1.0,z-e*.02],[x+.16,F+1.75,z-e*.02],[x-.16,F+1.75,z-e*.02]],col('#4c5a60'),n);
-      /* frosted lavatory windows at both ends: a black louvre above, milky glass below */
-      for(const s of[1,-1]){const X=s*1.6,q=(a,c,k)=>face(b,[[X,a,e*9.32],[X,a,e*9.78],[X,c,e*9.78],[X,c,e*9.32]],k,[s,0,0]);q(2.17,2.42,col('#c3cdca'));q(2.42,2.63,col('#1b1f22'));for(let i=0;i<4;i++)b.box(ID,Math.min(X,X+s*.012),Math.max(X,X+s*.012),2.445+i*.05,2.462+i*.05,e*9.55-.2,e*9.55+.2,col('#5b6266'));}}
+      /* frosted lavatory windows, beyond the doors */
+      for(const s of[1,-1]){const X=s*1.6,q=(a,c,k)=>face(b,[[X,a,e*10.8],[X,a,e*11.48],[X,c,e*11.48],[X,c,e*10.8]],k,[s,0,0]);q(1.88,2.75,col('#c3cdca'));}}
     for(let k=-4;k<=4;k++){const zc=k*P,near=fine!=null&&Math.abs(zc-fine)<2.2,N=near?4:1,h=P/2,win=[zc-.6,zc+.6,1.93,2.64];
       for(const s of[1,-1]){wall(b,s,W,zc-h,zc+h,F,H3,win,wl,fr,near);for(const e of[-1,1]){const a=zc+e*.7,c=zc+e*(near?.5:.44);folds(b,'z',s>0?W-.075:-W+.04,a,c,1.8,2.74,cu,near?10:4);}
         rod(b,[s*(W-.05),2.76,zc-.76],[s*(W-.05),2.76,zc+.76],.009,ste,4);}
@@ -70,17 +70,18 @@ export function insides({B,ID,col,shade,mix3,rrc}){
       /* ladder up to the berths at the aisle end, and the small table under the window with what people leave on it */
       {const zp=zc+h,x=A-.045;if(!one){for(const u of[.16,.44])bar([x,.5,zp-u],[x,U+.22,zp-u],.014,ste,near?8:4);for(let y=.62;y<U;y+=.27)bar([x,y,zp-.16],[x,y,zp-.44],.011,ste,near?6:4);}
         pd(W-.36,W-.01,.63,.655,zc-.19,zc+.19,col('#c5d2dc'),.01,1);bar([W-.05,.63,zc],[W-.05,.36,zc],.014,ste,4);const q=rnd(k*3+9);if(q<.75){const z=zc+(q-.4)*.3,X=W-.13;bar([X,.655,z],[X,.83,z],.034,col('#a9cbdd'),near?10:5);bar([X,.83,z],[X,.875,z],.016,col('#a9cbdd'),near?8:4);bar([X,.875,z],[X,.895,z],.018,col('#2c6fb0'),near?8:4);}if(near){bar([W-.24,.655,zc+.1],[W-.24,.735,zc+.1],.027,col('#f2efe6'),10);pd(W-.33,W-.2,.656,.672,zc-.14,zc-.02,col('#c4543c'),.004,1);}}}
+    for(let i=0;i<b.p.length;i+=3)if(b.p[i+1]>3.3)b.p[i]=Math.max(-1.36,Math.min(1.36,b.p[i])); // the tops of the berth walls stay under the curved roof
     return{b:fine==null?trim(lit(b,F,1.5,W),1.66):lit(b,F,1.5,W),ST,F,s1,wy:[1.93,2.64],X:W};}
 
   /* the space behind the coach doors, right across the coach: steel floor, white panels, lamps, and the way round the corner to the berths. e: end */
-  function porch(b,e){const F=1.232,T=3.2,A=10.2,E=10.995,z=v=>e*v,k=col('#dfe2df'),st=col('#a9b0b3'),q=(p,c,n,f)=>face(b,p,c,n,f),bx=(x0,x1,y0,y1,z0,z1,c)=>b.box(ID,x0,x1,y0,y1,...[z(z0),z(z1)].sort((a,c)=>a-c),c);
+  function porch(b,e){const F=1.232,T=3.2,A=9.35,E=10.145,z=v=>e*v,k=col('#dfe2df'),st=col('#a9b0b3'),q=(p,c,n,f)=>face(b,p,c,n,f),bx=(x0,x1,y0,y1,z0,z1,c)=>b.box(ID,x0,x1,y0,y1,...[z(z0),z(z1)].sort((a,c)=>a-c),c);
     /* floor with ribs and a yellow edge at both doors, ceiling with a lamp */
     q([[-1.6,F,z(A)],[1.6,F,z(A)],[1.6,F,z(E)],[-1.6,F,z(E)]],col('#777f83'),[0,1,0]);for(let i=-5;i<=5;i++)bx(i*.28-.012,i*.28+.012,F,F+.006,A+.03,E-.03,col('#9aa2a6'));for(const s of[1,-1]){const X=[s*1.5,s*1.6].sort((a,c)=>a-c);bx(...X,F,F+.012,A+.02,E-.01,col('#d9a81e'));q([[s*1.6,2.95,z(A)],[s*1.6,2.95,z(E)],[s*1.42,T,z(E)],[s*1.42,T,z(A)]],k,[-s,0,0],[.7,.7,.85,.85]);}
-    q([[-1.42,T,z(A)],[1.42,T,z(A)],[1.42,T,z(E)],[-1.42,T,z(E)]],k,[0,-1,0],[.92,.92,.92,.92]);for(const s of[1,-1])bx(s*.8-.17,s*.8+.17,T-.03,T-.004,10.5,10.7,[1.6,1.56,1.4]);
+    q([[-1.42,T,z(A)],[1.42,T,z(A)],[1.42,T,z(E)],[-1.42,T,z(E)]],k,[0,-1,0],[.92,.92,.92,.92]);for(const s of[1,-1])bx(s*.8-.17,s*.8+.17,T-.03,T-.004,9.65,9.85,[1.6,1.56,1.4]);
     /* the wall towards the next coach, with its steel door */
     q([[-1.6,F,z(E)],[1.6,F,z(E)],[1.6,T,z(E)],[-1.6,T,z(E)]],k,[0,0,-e],[.72,.72,.95,.95]);bx(-.42,.42,F,3.0,E-.02,E-.004,st);bx(-.16,.16,2.05,2.72,E-.026,E-.02,col('#39474d'));bx(.24,.28,2.0,2.25,E-.05,E-.02,ste);
     /* the wall towards the berths: open in the middle, a short passage, and the glass door at its end */
-    const w=.4,H=3.05,B0=9.25;for(const s of[1,-1]){q([[s*w,F,z(A)],[s*1.6,F,z(A)],[s*1.6,T,z(A)],[s*w,T,z(A)]],k,[0,0,e],[.72,.75,.95,.95]);q([[s*w,F,z(B0)],[s*w,F,z(A)],[s*w,H,z(A)],[s*w,H,z(B0)]],k,[-s,0,0],[.5,.68,.88,.65]);bx(...[s*w,s*(w+.035)].sort((a,c)=>a-c),F,H,A,A+.012,st);}
+    const w=.4,H=3.05,B0=8.755;for(const s of[1,-1]){q([[s*w,F,z(A)],[s*1.6,F,z(A)],[s*1.6,T,z(A)],[s*w,T,z(A)]],k,[0,0,e],[.72,.75,.95,.95]);q([[s*w,F,z(B0)],[s*w,F,z(A)],[s*w,H,z(A)],[s*w,H,z(B0)]],k,[-s,0,0],[.5,.68,.88,.65]);bx(...[s*w,s*(w+.035)].sort((a,c)=>a-c),F,H,A,A+.012,st);}
     q([[-w,H,z(A)],[w,H,z(A)],[w,T,z(A)],[-w,T,z(A)]],k,[0,0,e]);q([[-w,F,z(B0)],[w,F,z(B0)],[w,F,z(A)],[-w,F,z(A)]],col('#777f83'),[0,1,0],[.6,.6,.9,.9]);q([[-w,H,z(B0)],[w,H,z(B0)],[w,H,z(A)],[-w,H,z(A)]],k,[0,-1,0],[.6,.6,.8,.8]);q([[-w,F,z(B0)],[w,F,z(B0)],[w,H,z(B0)],[-w,H,z(B0)]],st,[0,0,e],[.7,.7,.8,.8]);bx(-.27,.27,1.9,2.9,B0+.004,B0+.01,col('#4a5c62'));
     /* grab bars, a notice, the red alarm handle */
     for(const s of[1,-1]){rod(b,[s*1.45,1.6,z(E-.05)],[s*1.45,2.6,z(E-.05)],.016,ste,6);bx(...[s*.75,s*1.0].sort((a,c)=>a-c),2.25,2.43,E-.012,E-.004,col('#2458a0'));bx(...[s*.62,s*.72].sort((a,c)=>a-c),2.5,2.56,A+.004,A+.03,col('#c0281e'));}}
