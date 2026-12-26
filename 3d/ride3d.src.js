@@ -1281,7 +1281,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
    close(why) → the view asks to be closed, q → {fps(),dpr(),saver,phone,reduced}. Returns {el,close(),info()}. */
 /* ---------- light vehicles made in Blender (steps 10 to 13 of the plan) ----------
    vehicles/<name>.glb: a detailed "near" version, a very simple "far" one and one paint picture each. Front towards -z, metres.
-   ready() decides which vehicle every ride uses (dress) and reads only those files; if one is missing or slow, the drawn vehicle is used as before. Battery saver always uses the drawn ones.
+   ready() decides which vehicle every ride uses (dress) and reads only those files; if one is missing or slow, the drawn vehicle is used as before. Battery saver uses the models too, with pictures of half the size, no shadows and fewer pictures a second.
    A name may carry a repaint after '#': the same vehicle with other colours, words and destination, painted on a copy of its picture. */
 const hsv3=h=>{const c=new Color(h),a=Math.max(c.r,c.g,c.b),d=a-Math.min(c.r,c.g,c.b);let q=0;if(d)q=a===c.r?((c.g-c.b)/d+6)%6:a===c.g?(c.b-c.r)/d+2:(c.r-c.g)/d+4;return[+(q/6).toFixed(4),+(a?d/a:0).toFixed(4),+a.toFixed(4)];};
 const GLB={},base3=n=>n.split('#')[0],ROAD3=/^(st_bus|bus_|van_|truck_)/;
@@ -1362,7 +1362,7 @@ async function glb(key,ver,px){const n=base3(key),skin=key.length>n.length?JSON.
 /* ---------- houses, town buildings and trees made in Blender (step 18 of the plan) ----------
    scenery/houses.glb, town_buildings.glb, trees.glb: ten houses, six town buildings and ten trees, one paint picture for each file. Fronts look towards -z, metres.
    Trees have a "far" version of two crossed pictures; buildings get one here from their large faces only.
-   Indian lands use them (LOOK3 says which ones where). The world journeys and battery saver keep the drawn ones. */
+   Indian lands use them (LOOK3 says which ones where). The world journeys keep the drawn ones. */
 const SCN={};
 /* up to what height an item has windows that light up at night (nothing on the roof may glow) */
 const WIN3={konkan:3.2,thatch:2.4,deccan:3.4,farm:3,village:3.5,bungalow:6.7,wada:6,kerala:3.2,hill:5.2,quarters:3.9,shops:10.2,walkup:12.6,stilt:25,tower:51.5,office:23,school:7.6};
@@ -1379,8 +1379,8 @@ async function scenery(set,ver,px){const r=await fetch('./scenery/'+set+'.glb?v=
         const J=(T,a,b)=>{const q=new T(a.length+b.length);q.set(a);q.set(b,a.length);return q;};d.far={p:J(Float32Array,X,p),n:J(Float32Array,F.n,n),u:J(Uint16Array,F.u,u),i:J(Uint16Array,F.i,I)};}else console.warn('scenery','no crown '+g.name);}
     const P=d.near.p,e=[1e9,-1e9,1e9,-1e9];for(let i=0;i<P.length;i+=3){e[0]=Math.min(e[0],P[i]);e[1]=Math.max(e[1],P[i]);e[2]=Math.min(e[2],P[i+2]);e[3]=Math.max(e[3],P[i+2]);}D[g.name]={...d,e,h:g.extras.size[2]};}
   const im=V[j.images[0].bufferView],pic=await createImageBitmap(new Blob([new Uint8Array(a,b0+(im.byteOffset||0),im.byteLength)],{type:j.images[0].mimeType}),{colorSpaceConversion:'none',premultiplyAlpha:'none',resizeWidth:px,resizeHeight:px,resizeQuality:'high'});return{D,pic};}
-let scn3=null;
-const ready3=(ver,ph)=>scn3||(scn3=Promise.all(['houses','town_buildings','trees'].map(async n=>{SCN[n]=await scenery(n,ver,ph?1024:2048);})).catch(e=>{console.warn('scenery',e);scn3=null;}));
+let scn3=null,sp3=0;
+const ready3=(ver,ph)=>scn3&&sp3>=(ph?1024:2048)?scn3:(sp3=ph?1024:2048,scn3=Promise.all(['houses','town_buildings','trees'].map(async n=>{SCN[n]=await scenery(n,ver,ph?1024:2048);})).catch(e=>{console.warn('scenery',e);scn3=null;}));
 /* what grows and stands where: names of lands, houses, trees (a name twice comes twice as often) */
 const LOOK3={};for(const[N,h,t]of[
   ['city mumbai creek works','bungalow quarters village village','neem gulmohar gulmohar mango ashoka banyan'],
@@ -1411,7 +1411,7 @@ const COAT3=['#ffffff','#fff0dc','#e4f0ff','#ffe4d8','#eaffe6','#fff6c8','#f2e6f
 /* half the width a tree needs, and how thick the painted bands on a roadside tree are */
 const TW3={mango:5,banyan:7.6,neem:4.7,gulmohar:5.9,babul:3.4,ashoka:1.7,teak:3.8,coconut:5,banana:2.7,bamboo:4.4},BAND3={neem:.42,teak:.26,gulmohar:.43,coconut:.39};
 /* draws every house, building and tree of the land. Each chunk keeps a list c.it of [name, place, colour]; near ones get the full model, the rest the light one */
-function land3(sc,Q,aniso){const g=new Group(),trash=[],keep=q=>(trash.push(q),q),nt={value:0},M={},K={},RN=Q.phone?60:110,RB=Q.phone?110:190,MAX=Q.phone?55:170,m=new Matrix4(),v=new Vector3(),old=new Vector3(1e9,0,0),p0=new Vector3();let ref=null,sig='',cnt=0;g.userData.ch71=1;sc.add(g);
+function land3(sc,Q,aniso){const g=new Group(),trash=[],keep=q=>(trash.push(q),q),nt={value:0},M={},K={},LT=Q.phone||Q.saver,RN=LT?60:110,RB=LT?110:190,MAX=LT?55:170,m=new Matrix4(),v=new Vector3(),old=new Vector3(1e9,0,0),p0=new Vector3();let ref=null,sig='',cnt=0;g.userData.ch71=1;sc.add(g);
   for(const s in SCN){const t=keep(new Texture(SCN[s].pic));t.flipY=false;t.colorSpace=SRGBColorSpace;t.anisotropy=aniso;t.needsUpdate=true;const tr=s==='trees',mt=M[s]=keep(new MeshLambertMaterial({map:t,alphaTest:tr?.4:.45}));
     if(!tr){/* at night some windows are lit: the dark glass in the paint glows, room by room */const blue=s==='houses'?0:1;mt.customProgramCacheKey=()=>'win3'+blue;mt.onBeforeCompile=q=>{q.uniforms.nt3=nt;
       q.vertexShader='attribute float aW;varying vec4 vW3;varying float vN3;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvW3=vec4(position,aW);vN3=abs(normal.y);\n#ifdef USE_INSTANCING\nvW3.w=aW+1000.*floor(fract(sin(dot(instanceMatrix[0].xz,vec2(91.7,37.3)))*4373.5)*90.);\n#endif');
@@ -1435,7 +1435,7 @@ export async function ready(o,ver,ph){const[own,oth]=dress(o,ph),all=[...own,...
   const get=async(n,px)=>{if(!GLB[n]||GLB[n].px<(px||4096))try{GLB[n]=await glb(n,ver,px);}catch(e){console.warn('vehicle',e);}},wait=ms=>new Promise(f=>setTimeout(f,ms)),a=Promise.all(own.map(n=>get(n,ph&&!o.road?2048:0))),b=Promise.all(oth.map(n=>get(n,2048)));const z=ready3(ver,ph);await Promise.race([a,wait(9000)]);await Promise.race([Promise.all([b,z]),wait(3500)]);}
 const v3=S=>S&&S.v3&&GLB[S.v3]?S.v3:null,len3=n=>GLB[n].x.length;
 /* draws every model vehicle of a ride, ours and the others: each part once, in as many places as needed. begin() - put() for each vehicle - end(), every frame */
-function fleet3(sc,Q,env,cam,aniso){const D={},trash=[],keep=q=>(trash.push(q),q),NEAR=Q.phone?14:24,FAR=90,m=new Matrix4(),r=new Matrix4(),RNG=Q.phone?60:95,BL3=hsv3('#123c95'),TAN=Math.tan(24*Math.PI/180),dir=new Vector3();let warm=4,kF=1,dT=.016;
+function fleet3(sc,Q,env,cam,aniso){const D={},trash=[],keep=q=>(trash.push(q),q),LT=Q.phone||Q.saver,NEAR=LT?14:24,FAR=90,m=new Matrix4(),r=new Matrix4(),RNG=LT?60:95,BL3=hsv3('#123c95'),TAN=Math.tan(24*Math.PI/180),dir=new Vector3();let warm=4,kF=1,dT=.016;
   const kit=key=>D[key]||(D[key]=(()=>{const G=GLB[key],n=G.n,t=keep(new Texture(G.pic));t.flipY=false;t.colorSpace=SRGBColorSpace;t.anisotropy=aniso;t.needsUpdate=true;
     const S=(o)=>keep(new MeshStandardMaterial({map:t,metalness:.05,envMap:env,color:new Color().setScalar(1.28),...o})),M={body:S({roughness:.5}),cut:S({roughness:.75,alphaTest:.45,side:DoubleSide}),glass:S({roughness:.08,metalness:.3,emissive:'#ffcf8c',emissiveIntensity:0}),wheel:S({roughness:.5}),room:keep(new MeshBasicMaterial({vertexColors:true,side:DoubleSide})),paint:keep(new MeshStandardMaterial({vertexColors:true,side:DoubleSide,roughness:.42,metalness:.05,envMap:env})),
       /* clear glass with a green tint: what is behind it is really there */pane:keep(new MeshStandardMaterial({color:n==='st_bus'?'#16211d':'#10201d',transparent:true,opacity:n==='st_bus'?.2:.3,roughness:.06,metalness:.2,envMap:env,depthWrite:false})),off:S({roughness:.2}),h:keep(new MeshBasicMaterial({color:'#ffffff'})),t:keep(new MeshBasicMaterial({color:'#e02a20'})),b:keep(new MeshBasicMaterial({color:'#ff4a38'}))};
@@ -1498,8 +1498,8 @@ export function open(o){
    <div class="r3-l" role="status">${o.road?'Building the road…':'Building the line…'}</div>`;
   document.body.appendChild(root);const $=s=>root.querySelector(s),cv=$('canvas');
   let R;try{R=new WebGLRenderer({canvas:cv,antialias:!Q.saver,powerPreference:Q.saver?'low-power':'default'});}catch(e){root.remove();throw e;}
-  const US0=o.unit?ulook(o.unit):o.vd3&&!Q.saver&&GLB[o.vd3.f3]&&GLB[o.vd3.m3]?{vd:1,me:false,n:16,L:24,DH:.92}:null,hsr=o.hsr||null,RD=o.road||null,EV=o.metro||hsr?10.4:0,TL0=RD?0:US0?US0.n*(US0.L+HG):o.rake?(o.rake.cars.length+1)*(HL+HG)+LL:16*(CL+CG),GB=RD?-.3:-.9-EV,GX=RD?XSR:XS,US=US0;let PLH=RD?45:Math.max(o.metro?62:130,Math.min(o.rake&&o.rake.goods?170:300,TL0/2+9));const PLW=PLH;if(US){US.c=o.unit&&o.unit.c;const q=o.unit||o.vd3;if(!Q.saver&&q.f3&&GLB[q.f3]&&GLB[q.m3]){US.f3=q.f3;US.m3=q.m3;US.L=GLB[q.m3].x.length;US.ex=GLB[q.f3].x.front_at-US.L/2;US.op=/^(local|memu)/.test(q.f3);}}const dens=Q.saver?.35:Q.phone?.65:1,AH0=Q.saver?720:1200,BH0=Q.saver?360:600;let AH=AH0,BH=BH0;
-  if(RD){RD.K=V64[RD.kind]||V64.ord;if(!Q.saver&&v3(RD)){const x=GLB[RD.v3].x,w=dw3(RD.v3),n=base3(RD.v3);RD.K={...RD.K,L:x.length,W:w[0],H:x.height||RD.K.H,r:x.wheel_radius,fl:x.floor||RD.K.fl,ax:x.axles.map(a=>x.length/2-a),wy:{bus_electric_city:[1.2,2.35],van_tourist:[1.25,2],van_minibus:[1.35,2.1]}[n]||RD.K.wy};}RD.truck=!!RD.K.truck;RD.city=/city/.test(RD.kind);}
+  const US0=o.unit?ulook(o.unit):o.vd3&&GLB[o.vd3.f3]&&GLB[o.vd3.m3]?{vd:1,me:false,n:16,L:24,DH:.92}:null,hsr=o.hsr||null,RD=o.road||null,EV=o.metro||hsr?10.4:0,TL0=RD?0:US0?US0.n*(US0.L+HG):o.rake?(o.rake.cars.length+1)*(HL+HG)+LL:16*(CL+CG),GB=RD?-.3:-.9-EV,GX=RD?XSR:XS,US=US0;let PLH=RD?45:Math.max(o.metro?62:130,Math.min(o.rake&&o.rake.goods?170:300,TL0/2+9));const PLW=PLH;if(US){US.c=o.unit&&o.unit.c;const q=o.unit||o.vd3;if(q.f3&&GLB[q.f3]&&GLB[q.m3]){US.f3=q.f3;US.m3=q.m3;US.L=GLB[q.m3].x.length;US.ex=GLB[q.f3].x.front_at-US.L/2;US.op=/^(local|memu)/.test(q.f3);}}const dens=Q.saver?.35:Q.phone?.65:1,AH0=Q.saver?720:1200,BH0=Q.saver?360:600;let AH=AH0,BH=BH0;
+  if(RD){RD.K=V64[RD.kind]||V64.ord;if(v3(RD)){const x=GLB[RD.v3].x,w=dw3(RD.v3),n=base3(RD.v3);RD.K={...RD.K,L:x.length,W:w[0],H:x.height||RD.K.H,r:x.wheel_radius,fl:x.floor||RD.K.fl,ax:x.axles.map(a=>x.length/2-a),wy:{bus_electric_city:[1.2,2.35],van_tourist:[1.25,2],van_minibus:[1.35,2.1]}[n]||RD.K.wy};}RD.truck=!!RD.K.truck;RD.city=/city/.test(RD.kind);}
   shape(o.livery&&o.livery.vb&&!o.rake&&!o.unit?'vb':hsr&&hsr.nose,hsr&&!hsr.semi,hsr&&hsr.dd);R.outputColorSpace=SRGBColorSpace;R.shadowMap.enabled=!Q.saver;R.shadowMap.type=PCFShadowMap;
   const sc=new Scene(),cam=new PerspectiveCamera(50,1,.3,4200);sc.fog=new Fog('#bcd3e6',220,Q.saver?680:1080);
 
@@ -1539,7 +1539,7 @@ export function open(o){
     mSpill=new MeshBasicMaterial({color:'#ffca7a',transparent:true,opacity:0,blending:AdditiveBlending,depthWrite:false}),lampF=new MeshBasicMaterial({color:'#ffffff'}),mTun=new MeshBasicMaterial({vertexColors:true,side:DoubleSide}),lampR=new MeshBasicMaterial({color:'#ff3333'}),mTail=new MeshBasicMaterial({color:'#ff3333'}),mAmb=new MeshBasicMaterial({color:'#b0641c'}),mSign=[];
   btx.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());
 
-  if(!Q.saver){const e=envTex();mTrain.envMap=mGlass.envMap=e;mTrain.roughness=.34;}
+  {const e=envTex();mTrain.envMap=mGlass.envMap=e;mTrain.roughness=.34;}
 
   /* ---- route ---- */
   let rbs=[[-1e9,'nh2']],mSide=null,rtT='',key='',M=1000,stS=[],OVX=0,OVT=0,OVV=0,OVS=0,psS=[],LNS=null,MR=0,SW73=[],rg=[],br=[],tn=[],gt=[],marks=[],seed=0;
@@ -1778,7 +1778,7 @@ export function open(o){
 
   /* ---- chunks of land ---- */
   const chunks=new Map();let gRot=null,ids3=0;
-  const S3=Q.saver||!SCN.houses||!SCN.town_buildings||!SCN.trees?null:land3(sc,Q,Math.min(8,R.capabilities.getMaxAnisotropy()));
+  const S3=!SCN.houses||!SCN.town_buildings||!SCN.trees?null:land3(sc,Q,Math.min(8,R.capabilities.getMaxAnisotropy()));
   function P(c,s,x,y){if(K78){pth(s);return[pX+x*pC-c.cx,y,pZ+x*pS-c.cz];}const d=Cd(s),n=Math.hypot(1,d);return[Cx(s)-c.cx+x/n,y,-(s-c.s0)+x*d/n];}
   /* v77: the height of the land as it is drawn (flat facets between grid points), so things far from the line stand on it and never hang above it */
   function Hd(s,x,T){if(K78)return H(s,x);const X=GX;let j=0;while(j<X.length-2&&X[j+1]<x)j++;const q=CH/ST,k=Math.floor(s/q),u=clamp((x-X[j])/(X[j+1]-X[j])),w=s/q-k,h=(m,n)=>{const e=m*64+n;if(T&&T.has(e))return T.get(e);const y=H(m*q,X[n]);if(T)T.set(e,y);return y;},a=h(k,j),e=h(k+1,j+1);if(w<=u){const d=h(k,j+1);return a+u*(d-a)+w*(e-d);}const f=h(k+1,j);return a+w*(f-a)+u*(e-f);}
@@ -2187,7 +2187,7 @@ export function open(o){
     for(let d=0,n=0;d<=e-m&&n<max;d++)for(const i of d?[m+d,m-d]:[m])if(i>=a&&i<=e&&!chunks.has(i)&&n<max){build(i);n++;}}
 
   /* ---- train: eight cars, or an engine and the coaches of o.rake ---- */
-  const M3=Q.saver?null:fleet3(sc,Q,mTrain.envMap||null,cam,Math.min(8,R.capabilities.getMaxAnisotropy())),m3=S=>M3?v3(S):null,c3=S=>m3(S)==='coach_3ac',lc3=S=>m3(S)?len3(S.v3):HL,b3=S=>m3(S)==='st_bus';let hid81=0,roll3=0,ds3=0;const sd3=[];const PK3=new Matrix4(),QK3=new Matrix4();
+  const M3=fleet3(sc,Q,mTrain.envMap||null,cam,Math.min(8,R.capabilities.getMaxAnisotropy())),m3=S=>M3?v3(S):null,c3=S=>m3(S)==='coach_3ac',lc3=S=>m3(S)?len3(S.v3):HL,b3=S=>m3(S)==='st_bus';let hid81=0,roll3=0,ds3=0;const sd3=[];const PK3=new Matrix4(),QK3=new Matrix4();
   const RK=o.rake||null,UL=US?US.L:0,NC=US?US.n:RK?RK.cars.length+1:16,lg3=S=>m3(S)?len3(S.v3)-GG:GL,KL=RK&&RK.goods?lg3(RK.cars[0]):HL,KG=RK&&RK.goods?GG:HG,KE=RK&&RK.goods?.64:EG,E3=RK&&!RK.rear?m3(RK.eng):null,LE=RK&&RK.dual?E3?len3(E3)*2:LL*2+.02:E3?len3(E3):LL,HI=RK&&RK.dual,CW=HI?7.03:5.53,MW=HI?8.2:7.1,TL=RD?RD.K.L:US?NC*UL+(NC-1)*HG+2*(US.ex||0):RK?LE+KE-KG+RK.cars.reduce((a,S)=>a+(RK.goods?lg3(S):m3(S)?len3(S.v3):KL)+KG,0)+(RK.rear?EG+LL:0):NC*CL+(NC-1)*CG,FY=RD?RD.K.fl:RK||US?FLR:1.1,LY=o.livery&&o.livery.vb&&!RK&&!US&&!RD?2.2:RD?.85:US?US.vd?2.2:1.9:RK?{hood:3.5,dual:2.25}[RK.eng.k]||2.45:NS?Y0+HB*.2:1.7,cars=[],trash=[],bin=q=>(trash.push(q),q);trash.push(...mS78);let MKS=null,iT=null,wls=[],rolled=0;
   const fine=!Q.saver,bgs=[],gates=[],mBog=new MeshStandardMaterial({vertexColors:true,roughness:.6,metalness:.2}),L0=RK||US||RD?[1,1,1]:livery(o.livery)(1-.285),lum=L0[0]*.3+L0[1]*.59+L0[2]*.11,hasName=!(o.livery&&o.livery.vb)&&!RK&&!US&&!RD&&(hsr?!!hsr.text:o.livery.wy2==null&&1-o.livery.wy-o.livery.wh>.36),
     mName=new MeshStandardMaterial({map:RK?bin(RK.goods?(MKS=marks63(RK.cars)).t:boardTex(RK.name)):hasName?bin(nameTex(lum>.35?'#10204a':'#f6f8fb',hsr&&hsr.text)):null,transparent:true,depthWrite:false,roughness:.5});

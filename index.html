@@ -2407,7 +2407,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v87';
+const MQV='v88';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -7586,7 +7586,7 @@ function info57(T){const x=k=>{const e=document.getElementById(k);return e?e.tex
 /* v84: what the 3D view is told about the ride: the train, unit or bus, the others it meets, and its two ends */
 function ride84(){const E=J9.E,R=J9.Rd.st,H=hsr62(E),e=s=>String(s[1]&&!/[\u0900-\u097F]/.test(s[1])?s[1]:s[0]);return {nm:E.name,sk:E.v,a:e(R[0]),z:e(R[R.length-1]),hsr:H,livery:H?H.livery:E.cs||(E.v==='vbo'?SVBO:SVB),rake:rake60(E),unit:unit60(E),road:road64(E),oth:oth77(E)};}
 async function open57(){let V3=null;const b=$('#st3d'),id=S8.s&&S8.s.jr;if(PW51.r3||!b||b.getAttribute('aria-busy')==='true'||!can57(id))return;const qid=qdId;b.setAttribute('aria-busy','true');
-  try{const[m]=await Promise.all([import('./ride3d.js?v='+MQV+(tr57?'&r='+tr57:'')).then(async m=>{if(!PW51.saver&&get57(id))await m.ready(V3=ride84(),MQV,PH51);return m;}),TR10[id].m==='rail'&&!ST80?import('./stations.js?v='+MQV).then(x=>{ST80=x;},()=>{}):0]);if(qdId!==qid||!S8.s||S8.s.jr!==id)return;
+  try{const[m]=await Promise.all([import('./ride3d.js?v='+MQV+(tr57?'&r='+tr57:'')).then(async m=>{if(get57(id))await m.ready(V3=ride84(),MQV,PH51||PW51.saver);return m;}),TR10[id].m==='rail'&&!ST80?import('./stations.js?v='+MQV).then(x=>{ST80=x;},()=>{}):0]);if(qdId!==qid||!S8.s||S8.s.jr!==id)return;
     if(!get57(id))throw Error('no ride');fs43(false);lv57=false;
     PW51.r3=m.open({get:()=>get57(id),m0:re51&&re51.m,...(V3||ride84()),cam:cam64,met:()=>met78(1),metro:J9.E.sv==='metro',close:shut57,timetable:()=>{tt14Open();if(TT14.el)TT14.el.inert=false;},details:(v=>v==null?null:v==='1')(localStorage.getItem('mq:r3det')),onDetails:v=>{try{localStorage.setItem('mq:r3det',v?'1':'0');}catch(e){}},q:{fps:()=>document.hidden?0:PW51.saver?20:PH51?30:60,dpr:pwDpr51,saver:PW51.saver,phone:PH51,reduced}});
     kd57=[...document.body.children].filter(e=>e!==PW51.r3.el&&!e.inert);kd57.forEach(e=>{e.inert=true;});history.pushState({qd:qid,r3:1},'',location.href);
