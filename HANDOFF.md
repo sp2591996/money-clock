@@ -287,6 +287,15 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - End of a bus route: `BIG83` names the big bus stations. There (`yt83`) the bus turns inside the yard round an island platform. City buses and roadside stops (`op83`) have a stop on both sides: down on this side, U-turn, board on the other. Path `path81`, times `tl83`, boarding spot `load83`.
 - Other vehicles never go faster than they can brake from (`over74`).
 
+### 24 new routes (v91)
+
+- Data and script: `4_Source_Data/5_new_routes` (outside the app folder). New `RT10` routes carry `n91:1`; `RHX` holds the published end-to-end hours, and `pos12` makes everything else, as for older rides.
+- **Station-name lists `B91`/`C91` and points `GEO91` are only for `n91` routes** (`new91(T)`, `geo40`). Merging them into the shared lists moved the times of about 100 older rides. After any change to those lists, compare the times of all older rides.
+- `LAND91` swaps the general hills of a new route for the real kind (Aravalli, ghat, tea hills, Beas valley). Scenery only: `rgS` keeps the older list for the times.
+- 3D: underground stations with glass platform doors that follow the train's doors, a tunnel under the river, ramps, Howrah and Chennai fronts, Nagpur, Kashmir and Namo Bharat stations. `ORG91` picks the bus owner's name from the number plate's state.
+- `tun25` draws rock over hill tunnels; water and fish only under the sea.
+- No published end-to-end time was found for the Nagpur metro lines (pace of the game's other metros) and Kolkata Green Line (scaled from Sealdah to Sector V).
+
 ### Live map (v82)
 - Button `#qdMap` on every quest; `open82` in `index.html` loads `livemap.js` and `map.js` and hands over the ride clockwork (`route10`, `prof12`, `pos12`, `dir39`), so the map and the ride view show the same place. The ride on screen uses `J9` directly.
 - `livemap.js`: `where(r, now)` gives a ride's place; `line(T)` joins `map.js` legs into one line with timetable kilometres; `labels` decides which names show at which zoom (`need`, `lim`); `drawTop` draws icons, number circles and ride names. The base picture is drawn 140 px larger than the screen and slid (`slide`) to stay smooth.
