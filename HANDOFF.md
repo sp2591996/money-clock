@@ -296,6 +296,10 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - `tun25` draws rock over hill tunnels; water and fish only under the sea.
 - No published end-to-end time was found for the Nagpur metro lines (pace of the game's other metros) and Kolkata Green Line (scaled from Sealdah to Sector V).
 
+### Wheel sound and underside (v92)
+- `rail16` in `index.html`: wheel beats come from metres travelled (one beat per rail length: 13 m jointed, 18 m metro, 26 m others), never from a timer or chance. Nothing below 2 km/h or in a halt. Do not add ticking sounds that ignore the speed.
+- `under3` in `ride3d.src.js` closes the space between the two sides under the floor of every `.glb` rail vehicle; `under4` does the same for vehicles drawn by code. New rail vehicles get it from `bogie_at`, `axles_in_bogie` and `floor` in the file. Check the Wheels camera: no land may show through.
+
 ### Live map (v82)
 - Button `#qdMap` on every quest; `open82` in `index.html` loads `livemap.js` and `map.js` and hands over the ride clockwork (`route10`, `prof12`, `pos12`, `dir39`), so the map and the ride view show the same place. The ride on screen uses `J9` directly.
 - `livemap.js`: `where(r, now)` gives a ride's place; `line(T)` joins `map.js` legs into one line with timetable kilometres; `labels` decides which names show at which zoom (`need`, `lim`); `drawTop` draws icons, number circles and ride names. The base picture is drawn 140 px larger than the screen and slid (`slide`) to stay smooth.

@@ -338,7 +338,7 @@ body.squad([d[0],d[1],tz(t1)],[c[0],c[1],tz(t1)],[b[0],b[1],tz(t0)],[a[0],a[1],t
   /* equipment under the floor */
   {const a=cz[0][1]+.4,b=cz[1][0]-.4,m=(a+b)/2;for(const[p,q,x,y]of[[a,m-1.4,1.22,.2],[m-1.1,m+.9,1.1,.28],[m+1.2,b,1.22,.18]])det.box(ID,-x,x,y,Y0+.04,p,q,un);if(fine)for(const g of[1,-1])cylX(det,g>0?.5:-1.16,g>0?1.16:-.5,.3,m+1.05,.12,10,col('#6c7682'));}
   for(const z of nose?[z1-1.1]:[z0+1.1,z1-1.1])det.box(ID,-.35,.35,.62,.95,z-.6,z+.6,un); // coupler pocket
-  return{body,det,gls,glow,doorR,doorL,lamp,tail,led,name,bg,dz,stk};
+  return under4({body,det,gls,glow,doorR,doorL,lamp,tail,led,name,bg,dz,stk},CL,1.2,{from:zn+.8});
 }
 /* between two coaches: folded gangway, coupler and cables */
 function gangway(fine){const b=new B(),k=col('#2b3138'),k2=col('#454e59'),n=fine?8:4,hs=[.1,.2,.5,.76,.8,.84,.88,.92,.96,1],z0=-CG/2-.04,z1=CG/2+.04,pt=(h,f)=>[prof(h)*f,1+(h*HB+Y0-1)*f];
@@ -438,7 +438,7 @@ function hcoach(S,fine,last,seed){
   if(last){det.box(ID,-.45,.45,FLR,3.2,z1+.05,z1+.1,shade(cAt(.9),.8));for(const x of[-1.2,1.2]){det.box(ID,x-.14,x+.14,1.6,1.92,z1,z1+.09,dark);tail.box(ID,x-.09,x+.09,1.67,1.85,z1+.09,z1+.11,[1,1,1]);}
     det.box(ID,-1.42,-.82,2.35,2.85,z1+.01,z1+.05,c('#F2C230'));for(const[x0,x1,y0,y1]of[[-1.34,-1.28,2.42,2.78],[-1.34,-1.16,2.42,2.48]])det.box(ID,x0,x1,y0,y1,z1+.05,z1+.06,dark);{const V=(x,h)=>[x,h,z1+.06];fq(det,[V(-1.1,2.78),V(-1.04,2.78),V(-.96,2.42),V(-1.0,2.42)],[0,0,1],dark);fq(det,[V(-.92,2.78),V(-.86,2.78),V(-.96,2.42),V(-1.0,2.42)],[0,0,1],dark);}}
   if(!S.van&&!dd&&K!=='vis')name.push([-1.7,1.7]);
-  return{body,det,gls,glow,name,leaf:leaf.empty?null:leaf,tail,DD,bg:[z0+1.12*UH,z1-1.12*UH],ny:[y(.268),y(.172)],dcol};
+  return under4({body,det,gls,glow,name,leaf:leaf.empty?null:leaf,tail,DD,bg:[z0+1.12*UH,z1-1.12*UH],ny:[y(.268),y(.172)],dcol},HL,yb+.15);
 }
 /* rubber bellows between two coaches: nearly as wide and as high as the coach, so no daylight shows through */
 /* ---------- v63: goods trains ----------
@@ -594,7 +594,7 @@ function ucar(S,e,fine,pan,seed){ // e: -1 the front cab, 1 the rear cab, 0 a ca
     if(S.dz&&e){det.box(ID,-.7,.7,t-.1,t+.22,-1.6,1.6,col('#5b6068'));for(const z of[-.8,.8])cylY(det,0,z,t+.2,t+.42,.2,fine?12:7,col('#3a3d43'),dark);} // engine exhausts
     const bg=S.me?[z0+3.9,z1-3.9]:[z0+3.3,z1-3.3];for(const[p,q,x,v,k]of[[bg[0]+2.3,-2.3,1.2,.42,'#4B5058'],[-1.9,1.1,1.25,.36,'#646A73'],[1.5,bg[1]-2.3,1.2,.45,'#4B5058']]){det.box(ID,-x,x,v,yb,p,q,col(k));if(fine)for(const sg of[1,-1])for(let z=p+.25;z<q-.4;z+=.5)rct(det,sg,x+.005,z,z+.3,v+.12,.94,shade(col(k),.72));}
     for(const x of[-.95,.95])det.box(ID,x-.06,x+.06,.9,yb,za+.1,zb-.1,un);for(const d of[-1,1])if(d!==e)det.box(ID,-.2,.2,.6,.92,...(d<0?[z0-.34,z0+.6]:[z1-.6,z1+.34]),un);
-    return{body,det,gls,glow,lA,lB,lamp,tail,bg,DC,ledP};}}
+    return under4({body,det,gls,glow,lA,lB,lamp,tail,bg,DC,ledP},L,yb+.15,{from:za+(e<0?.8:.45),to:zb-(e>0?.8:.45)});}}
 
 function bellows(fine){const b=new B(),k=col('#2B2D33'),k2=col('#43464e'),n=fine?8:4;for(let i=0;i<n;i++){const z0=lerp(-HG/2,HG/2,i/n),z1=lerp(-HG/2,HG/2,(i+1)/n),w=i%2?1.46:1.37;b.box(ID,-w,w,i%2?1.32:1.38,i%2?3.74:3.66,z0,z1,i%2?k:k2);}return b;}
 
@@ -669,7 +669,7 @@ function engine(S,fine){
       for(const x of[-1.46,1.46]){posts(x,ce+.1,HB2-.1,fine?9:6);posts(x,-HB2+.1,cz-.1,2);}for(const z of[-HB2+.08,HB2-.08])for(const g of[[-1.46,-.45],[.45,1.46]]){det.box(ID,g[0],g[1],yd+.91,yd+.95,z-.02,z+.02,rail);for(const x of g)det.box(ID,x-.02,x+.02,yd,yd+.95,z-.02,z+.02,rail);}
       for(const s of[1,-1]){slat(det,s,1.15,zr-3,zr-.4,.2,.7,fine?13:7,1);for(let i=0;i<=7;i++){const q=lerp(ce+.3,zr-3.4,i/7);rct(det,s,1.156,q-.012,q+.012,yd,y(.18),seam);if(i<7&&fine&&i%2===0)for(let j=0;j<6;j++)rct(det,s,1.157,q+.2,q+.85,y(.26+j*.045),y(.28+j*.045),shade(k1,.5));}}
       const t=y(.07);for(const q of[zr-1,zr-2.5])cylY(det,0,q,t-.02,t+.1,.6,fine?14:8,shade(k1,.75),dark);det.box(ID,-.2,.2,t,t+.32,.6,1.4,c('#3E4046'));det.box(ID,-.5,.5,t-.02,t+.12,-1.6,-.4,shade(k1,.7));}}
-  return{body,det,gls,lamp,tail,lampB,bg:[-HB2+3.75,HB2-3.75],elec:!hood&&!dual};
+  return under4({body,det,gls,lamp,tail,lampB,bg:[-HB2+3.75,HB2-3.75],elec:!hood&&!dual},HB2*2,HY+.15,{n:'wap',r:LR,ax:[-LB,0,LB]});
 }
 /* three-axle bogie; the axles are LB apart */
 const LB=1.75,LR=.54;
@@ -1339,6 +1339,25 @@ function paint3(mesh,parts,x,W,H,jobs,len){const tmp=document.createElement('can
     if(J.t){dx.fillStyle=J.c;dx.font=`700 ${J.s/.72*ppm}px "Nirmala UI","Noto Sans Devanagari",sans-serif`;dx.textAlign='center';dx.textBaseline='middle';dx.fillText(J.t,w/2,h*.53,w*.95);}
     for(const{v:[a,b,c]}of T){const p=[a,b,c].map(q=>[(q[0]-uA)*ppm,(yB-q[1])*ppm,q[3],q[4]]),[A,B2,C]=p,d=(B2[0]-A[0])*(C[1]-A[1])-(C[0]-A[0])*(B2[1]-A[1]);if(Math.abs(d)<1e-6)continue;const f=k=>{const e=B2[k]-A[k],g=C[k]-A[k],m=(e*(C[1]-A[1])-g*(B2[1]-A[1]))/d,n=(g*(B2[0]-A[0])-e*(C[0]-A[0]))/d;return[m,n,A[k]-m*A[0]-n*A[1]];},X=f(2),Y=f(3),cx=(A[2]+B2[2]+C[2])/3,cy=(A[3]+B2[3]+C[3])/3;
       x.save();x.beginPath();for(const q of p){const l=Math.hypot(q[2]-cx,q[3]-cy)||1;x.lineTo(q[2]+(q[2]-cx)/l*1.2,q[3]+(q[3]-cy)/l*1.2);}x.closePath();x.clip();x.setTransform(X[0],Y[0],X[1],Y[1],X[2],Y[2]);x.drawImage(dc,0,0);x.restore();}}}
+/* v92: what is between the two sides under the floor. The models have the running gear on each side only, so from the Wheels camera one saw straight through to the land behind.
+   Floor plate, centre beam, cross beams, bolsters and brake gear in the bogies, tanks, boxes and pipes. x: the numbers in the file */
+function under3(n,x,b=new B()){const bx=(x0,x1,y0,y1,z0,z1,k)=>b.box(ID,x0,x1,y0,y1,z0,z1,k),fr=col('#3d3f41'),dk=col('#292b2d'),bo=col('#34383b'),li=col('#55595c'),pp=col('#6b5a48'),
+    cz=(X,Y,r,z0,z1,k,m=10)=>{for(let i=0;i<m;i++){const a=i/m*6.2832,c=(i+1)/m*6.2832,p=[Math.cos(a)*r,Math.sin(a)*r],q=[Math.cos(c)*r,Math.sin(c)*r],h=Math.cos((a+c)/2),v=Math.sin((a+c)/2);b.quad([X+p[0],Y+p[1],z1],[X+p[0],Y+p[1],z0],[X+q[0],Y+q[1],z0],[X+q[0],Y+q[1],z1],k,[h,v,0]);for(const[z,s]of[[z0,-1],[z1,1]])b.tri([X,Y,z],[X+p[0],Y+p[1],z],[X+q[0],Y+q[1],z],shade(k,.8),[0,0,s]);}},
+    loco=/^(wap|wag|wdm|wdp|amrit_engine)/.test(n),good=/^goods/.test(n),fl=x.floor||(good?1.02:1.2),L=x.length,front=x.front_at||L/2,a=x.from!=null?x.from:-front+(x.front_at?/^hsr/.test(n)?3.3:2.6:.45),e=x.to!=null?x.to:L-front-.45,at=x.bogie_at,bg=x.bg||[-at,at],ax=x.axles_in_bogie||[-1.3,1.3],w=x.wheel_radius||.46,top=fl-.05,T=top-.1;
+  if(n!=='goods_tanker')bx(-1.4,1.4,T,top,a,e,dk);
+  const c0=Math.max(w+.2,.66);bx(-.3,.3,c0,T,a,e,fr);for(const s of[1,-1])bx(s*1.22-.06,s*1.22+.06,T-.12,T,a,e,fr);                     // centre beam, side beams
+  for(let z=a+.6,i=0;z<e-.3;z+=1.25,i++)bx(-1.28,1.28,T-.1,T,z-.05,z+.05,i%2?fr:bo);                                                 // cross beams
+  for(const s of[1,-1]){cz(s*.52,T-.13,.035,a,e,pp,6);cz(s*.68,T-.12,.024,a,e,li,6);}                                              // brake pipes
+  for(const g of[-1,1]){const z=bg[g<0?0:1],A=ax.map(v=>v*g).sort((p,q)=>p-q);bx(-1.02,1.02,.48,Math.min(.88,T),z-.3,z+.3,bo);bx(-.5,.5,.86,T,z-.42,z+.42,fr);        // bolster and centre pivot
+    for(const v of A){bx(-.62,.62,w-.13,w+.13,z+v-.11,z+v+.11,dk);const i=v<0?1:-1;if(Math.abs(v)>.3){bx(-.66,.18,w-.2,w+.3,z+v+i*(.36+.26)-.26,z+v+i*(.36+.26)+.26,dk);for(const s of[1,-1])cz(s*.4,w+.3,.09,z+v+i*.3,z+v+i*.85,li,8);}}   // axle, motor or brake block, brake cylinders
+    for(const s of[1,-1])bx(s*.86-.05,s*.86+.05,.62,.84,z+A[0]-.25,z+A[A.length-1]+.25,fr);}                                          // inner side of the bogie frame
+  const m0=ax[ax.length-1]+w+.15,ha=bg[0]+m0,h0=bg[1]-m0;                                                                    // clear length between the bogies
+  if(!good&&!loco){let z=ha;const R=[[1.9,bo,.4],[1.5,dk,.36],[2.3,bo,.4],[1.2,fr,.42]];for(let i=0;z<h0-.3;i++){const[l,k,y]=R[i%4],q=h0-z-l<1?h0:z+l;if(i%3===2){cz(-.62,.72,.22,z,q,li);cz(.62,.72,.22,z,q,li);}else{bx(-1.02,1.02,y,T,z,q,k);bx(-1.04,1.04,T-.2,T-.17,z+.04,q-.04,li);}z=q+.28;}}
+  else if(good){cz(-.7,.72,.17,-1.1,1.1,li);bx(.45,1,.55,T,-.7,.5,bo);}else bx(-1.1,1.1,.42,T,ha,h0,dk);
+  for(const[z0,z1]of[[a-.2,a+.9],[e-.9,e+.2]])bx(-.42,.42,.78,T,z0,z1,dk);                                                           // draw gear at the ends
+  return b;}
+/* the same for the vehicles drawn by code. fl: just above the lower edge of the body */
+function under4(Q,L,fl,o={}){const g=[...Q.bg].sort((a,b)=>a-b);under3(o.n||'drawn',{length:L,floor:fl,bogie_at:g[1],bg:g,wheel_radius:o.r||WR,axles_in_bogie:o.ax||[-WB,WB],from:o.from,to:o.to},Q.det);return Q;}
 async function glb(key,ver,px){const n=base3(key),skin=key.length>n.length?JSON.parse(key.slice(n.length+1)):null;
   const r=await fetch('./vehicles/'+n+'.glb?v='+ver);if(!r.ok)throw Error(n+' '+r.status);const a=await r.arrayBuffer(),v=new DataView(a);if(v.getUint32(0,true)!==0x46546C67)throw Error(n+' is not a glb');
   const jl=v.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(a,20,jl))),b0=28+jl,V=j.bufferViews,X=j.extras||{},X3=j.nodes[j.scenes[0].nodes[0]].extras;
@@ -1355,6 +1374,7 @@ async function glb(key,ver,px){const n=base3(key),skin=key.length>n.length?JSON.
   if(n==='coach_3ac'){const D0=X3.doors_at[1]-X3.door_width/2-.03,D1=X3.doors_at[1]+X3.door_width/2+.03;for(const p of parts)if(p.g==='near'&&!p.open&&!p.spin&&!p.lamp)for(const q of mesh[p.mesh]){const P=q.p.a,I=q.i.a,K=[];for(let i=0;i<I.length;i+=3){let ok=true,lo=9;for(let k=0;k<3;k++){const w=I[i+k]*3,x=Math.abs(P[w]),y=P[w+1],z=Math.abs(P[w+2]);lo=Math.min(lo,x);if(x>1.63||y<1.2||y>2.98||z<D0||z>D1)ok=false;}if(!(ok&&lo<.6))K.push(I[i],I[i+1],I[i+2]);}q.i.a=new I.constructor(K);}}
   const root3=j.nodes[j.scenes[0].nodes[0]].extras,own=(o,mt,p)=>{mesh.push([{mt,o}]);parts.push({g:'near',m:new Matrix4(),mesh:mesh.length-1,spin:0,open:0,left:false,lamp:'',...p});},Kd={'3a':1,'2a':1,'1a':1};
   if(n==='coach_3ac'){for(const p of parts)if(p.open){const e=p.m.elements,k='leaf'+e[12]+e[14];mesh.push([{mt:'paint',o:()=>IN.leafIn(e[14]>0?1:-1,e[12]>0?1:-1)}]);p.mesh=mesh.length-1;}for(const k in Kd)own(()=>IN.coachIn(k).b,'room',{kind:k});own(()=>{const b=new B();for(const e of[1,-1])IN.porch(b,e);return b;},'room',{});}
+  if(root3.bogie_at)own(()=>under3(n,root3),'paint',{});
   if(n==='st_bus')own(()=>IN.busIn().b,'room',{});
   /* the average colour of the wheel at each distance from its middle: what the eye sees when it turns fast */
   const lut=new Uint8Array(64*4);{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(pic,0,0,512,512);const D=x.getImageData(0,0,512,512).data,S=new Float64Array(64*4);for(const p of parts)if(p.spin)for(const q of mesh[p.mesh]){if(!q.p)continue;const P=q.p.a,U=q.u.a,k=q.u.n?1/65535:1;for(let i=0;i<q.i.a.length;i+=3)for(let j=0;j<40;j++){let a=hash(i,j),b=hash(i+7,j+91);if(a+b>1){a=1-a;b=1-b;}const w=[1-a-b,a,b],g=(A,s,o)=>w[0]*A[q.i.a[i]*s+o]+w[1]*A[q.i.a[i+1]*s+o]+w[2]*A[q.i.a[i+2]*s+o],r=Math.min(63,Math.hypot(g(P,3,1),g(P,3,2))/root3.wheel_radius*60|0),o=((g(U,2,1)*k*511|0)*512+(g(U,2,0)*k*511|0))*4;for(let h=0;h<3;h++)S[r*4+h]+=D[o+h];S[r*4+3]++;}}
