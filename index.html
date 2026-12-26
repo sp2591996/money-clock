@@ -2407,7 +2407,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const icon=id=>`<svg class="i"><use href="#i-${id}"/></svg>`;
 const DAY=864e5,YEAR=365.25*DAY;
 /* v51: app version. sw.js names its cache money-quest-<MQV>; the two must match (tools/check.js checks it) */
-const MQV='v89';
+const MQV='v90';
 const PW51={last:0,vis:true,saver:false,low:false},PH51=matchMedia('(pointer:coarse)').matches;
 
 /* ================= storage (also reads the old Money Clock + Chronos keys) ================= */
@@ -7520,7 +7520,7 @@ function rake63(T){const g=T.v==='frt'?'frt':'goods',N=n55(1),wg=g==='frt'?['ds'
 function rake60(T){if(T.v==='goods'||T.v==='frt')return rake63(T);const k=rk60(T);if(!k)return null;const N=n55(),X=HS60()[k],cars=[];for(let i=1;i<=N;i++){const v=van55(i,N);if(X)cars.push({...X[0],id:k+v,van:v});else{const q=v?LV55[k]+v:RK53[k](i);cars.push({...CH53[q],id:q});}}
   return {name:T.name.split(/,| on the | from | via | with | to | in | round | \(/)[0],ek:X?X[1]:el54(k),eng:LC54[X?X[1]:el54(k)],cars,rear:k==='abh'};}
 /* v61: local trains and metros. unit60 hands over the livery the 2D drawing uses: LV52 for locals, mcol13 / md for metros */
-function unit60(T){if(T.sk==='demu'||T.sk==='memu')return {kind:'mu',n:12,S:T.sk==='demu'?SDEMU:SMEMU,diesel:T.sk==='demu'};if(T.v!=='emu')return null;if(T.sv==='metro'){const m=T.md||{};return {kind:'metro',n:6,ft:m.ft,c:mcol13(),s:m.s,f:m.f,b:m.b};}
+function unit60(T){if(T.sk==='demu'||T.sk==='memu')return {kind:'mu',n:12,S:T.sk==='demu'?SDEMU:SMEMU,diesel:T.sk==='demu'};if(T.v!=='emu')return null;if(T.sv==='metro'){const m=T.md||{};return {kind:'metro',n:6,namo:m.namo,ft:m.ft,c:mcol13(),s:m.s,f:m.f,b:m.b};}
   if(T.sv||T.sk&&T.sk!=='acl')return null;return {kind:'emu',n:15,S:LV52[T.sk==='acl'?'ac':LOC52[T.r]||'cl']};}
 /* v62: bullet and semi-high-speed trains. hsr62 turns the colours hsr17 paints with (lv over HD18) into a livery, and names the nose */
 function hsr62(T){if(T.sv==='smh'){const S=T.cs||SSMH;return {semi:1,nose:S.nz||'dome',line:S.cab||S.bands[0][2],livery:S};}if(T.v!=='hsr')return null;

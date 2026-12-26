@@ -137,4 +137,4 @@ export function insides({B,ID,col,shade,mix3,rrc}){
       for(let i=0;i<70;i++){const u=z+(rnd(i+c*9)-.5)*w,v=y0+rnd(i*3.1+5)*(y1-y0),l=.012+rnd(i*7.7)*.05,e=.0028+rnd(i*1.9)*.003,k=.5+rnd(i*5.3)*.4;for(const o of[0,y1-y0])d.quad([x-.004,v+o,u],[x-.004,v+o,u+e],[x-.004,v+o+l,u+e+l*.5],[x-.004,v+o+l,u+l*.5],[k,k,k],[-1,0,0]);}}return{g,d};}
   /* the free seats next to the aisle of the bus, [x, z]: where new passengers sit down. The same order and the same chance as in busIn */
   const freeSeats=()=>{const o=[];let i=0;for(const z of[3.79,2.93,2.05,1.18,.32,-.56,-1.42,-2.29,-3.17])for(const x of[.545,.955,-.955,-.545]){if(rnd(i*1.7+4)>=.36&&Math.abs(x)<.6)o.push([x,z]);i++;}return o;};
-  return{coachIn,busIn,leafIn,porch,panes,freeSeats};}
+  return{coachIn,busIn,leafIn,porch,panes,freeSeats,kit:{face,ext,pad,rod,folds}};}

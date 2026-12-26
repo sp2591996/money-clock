@@ -33,7 +33,7 @@ for (const h of hooks) { const n = html.split(h).length - 1; if (n) fails.push(`
 const cw = path.join(root, '.checkwords');
 if (fs.existsSync(cw)) {
   const words = fs.readFileSync(cw, 'utf8').split(/\r?\n/).map(w => w.trim()).filter(w => w && !w.startsWith('#'));
-  const files = ['index.html', 'sw.js', 'manifest.webmanifest', 'HANDOFF.md', 'ride3d.js', 'stations.js', 'livemap.js', 'map.js', '3d/ride3d.src.js', '3d/insides.src.js', 'tools/build-3d.js'].filter(f => fs.existsSync(path.join(root, f)));
+  const files = ['index.html', 'sw.js', 'manifest.webmanifest', 'HANDOFF.md', 'ride3d.js', 'stations.js', 'livemap.js', 'map.js', '3d/ride3d.src.js', '3d/insides.src.js', '3d/cabs.src.js', 'tools/build-3d.js'].filter(f => fs.existsSync(path.join(root, f)));
   for (const f of files) { const t = read(f).toLowerCase(); for (const w of words) if (f === 'stations.js' || f === 'map.js' ? t.split(/[^\p{L}\p{M}\d]+/u).includes(w.toLowerCase()) /* place names can contain a word by chance: whole words only */ : t.includes(w.toLowerCase())) fails.push(`A word from .checkwords appears in ${f} (line ${t.slice(0, t.indexOf(w.toLowerCase())).split('\n').length})`); }
   notes.push(`Checked ${words.length} personal word(s) from .checkwords`);
 } else notes.push('No .checkwords file, so personal words were NOT checked. Create it (one word per line).');
@@ -47,7 +47,7 @@ else notes.push(`Version ${v1} in index.html and sw.js`);
 // 4b. the 3D view (ride3d.js) is built from its source
 if (!fs.existsSync(path.join(root, 'ride3d.js'))) fails.push('ride3d.js is missing: run tools/build-3d.js');
 else if (fs.existsSync(path.join(root, '3d/ride3d.src.js'))) {
-  const h = require('crypto').createHash('sha1').update((read('3d/ride3d.src.js') + read('3d/insides.src.js')).replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
+  const h = require('crypto').createHash('sha1').update((read('3d/ride3d.src.js') + read('3d/insides.src.js') + read('3d/cabs.src.js')).replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
   if (!read('ride3d.js').slice(0, 400).includes(h)) fails.push('ride3d.js is older than 3d/ride3d.src.js: run tools/build-3d.js'); else notes.push('ride3d.js matches its source');
 }
 

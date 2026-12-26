@@ -275,6 +275,12 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - `duGet(q, role)` keeps a roster filled to the end of the day after tomorrow. `duDays` draws the three days, `duTag` the Now / Next card in 2D and 3D, `duCard` the card on the quest page.
 - `trp57(id)` gives trips done and total for a ride on this quest; 3D shows it next to the quest percentage (4 decimals).
 
+### Four seats and a dashboard for each vehicle (v90)
+- Camera modes: 1 Driver front, 10 Driver back (leans out on the right), 11 Rear front (leans out at the back, looks ahead), 8 Rear back. Lorries: 8 = helper leaning out on the left, 11 = passenger seat. They cut straight to the seat, no glide.
+- `3d/cabs.src.js` draws the insides: tables `RAIL` and `ROAD` have one row per vehicle type (desk shape, colours, instruments). `cab9(m)` in `ride3d.src.js` picks the row. `lo9` places the leaning cameras, `in9` is how far the cab window is behind the tip.
+- Amrit Bharat (`K.rear`): `amrit_engine` at both ends (`last3` is the back one), `amrit_sleeper`, `amrit_guard`.
+- Namo Bharat: any metro ride with `md:{namo:1}` plus its flat colours uses `namo_front` / `namo_middle` and the `namo` desk. No ride uses it yet.
+
 ### Cameras and bus turnarounds (v83)
 - Cameras: `orb[m]` is where the user wants the view, `eye[m]` glides to it (`aim`), `held[m]` = the user set it, so nothing moves it until its button is pressed again. Ground clearance is `H83` and tunnels `deep83`: both start early, so the camera never jumps.
 - Every view takes a coach (`FOC`, `coach83`, `step83`, `ord83`; Front and Back lean out at that coach's door, `lean83`). The picker is hidden for road vehicles. Zoom buttons: `data-zm`.
