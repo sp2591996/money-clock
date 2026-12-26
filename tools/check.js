@@ -52,6 +52,7 @@ else if (fs.existsSync(path.join(root, '3d/ride3d.src.js'))) {
 }
 
 // 5. stray test pages
+if (/<title>[^<]*test copy/i.test(html)) fails.push('The tab title still says "test copy"');
 for (const f of fs.readdirSync(root)) if (/^zz-.*\.html$/i.test(f)) fails.push(`Remove the test page ${f}`);
 
 notes.forEach(n => console.log('  · ' + n));
