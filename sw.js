@@ -2,7 +2,7 @@
    The page is fetched fresh when online (so updates show up), and the cached copy is used offline. */
 // The version here must match MQV in index.html (tools/check.js checks it). Bump both for every release:
 // the page compares them to show its 'new version' bar, and a new name clears the old cache.
-const CACHE = 'money-quest-v85';
+const CACHE = 'money-quest-v86';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -41,7 +41,7 @@ self.addEventListener('fetch', e => {
   if (url.pathname.endsWith('/sw.js')) return;
 
   // The 3D view, its station list and the live map: the address carries the version, so a saved copy is always the right one.
-  if (/\/((ride3d|stations|livemap|map)\.js|vehicles\/\w+\.glb)$/.test(url.pathname) && url.searchParams.has('v') && url.hostname !== 'localhost') {
+  if (/\/((ride3d|stations|livemap|map)\.js|(vehicles|scenery)\/\w+\.glb)$/.test(url.pathname) && url.searchParams.has('v') && url.hostname !== 'localhost') {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;

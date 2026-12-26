@@ -33,6 +33,7 @@ Most of the work since v9 has gone into the journey simulator.
 | `livemap.js` | The live map screen (v82), hand-written, about 50 KB. Loaded only when someone opens the map. |
 | `map.js` | **Built data, do not edit.** Track, road, coast, border, lake and place data for the live map, about 425 KB (250 KB sent). OpenStreetMap, ODbL: the credit on the map must stay. |
 | `3d/ride3d.src.js` | Source of the 3D ride view. Edit this, then run `tools/build-3d.js`. |
+| `scenery/*.glb` | **Built models, do not edit.** v86: houses, town buildings and trees, made with Blender outside this repo. Loaded once by `ride3d.js` (`ready3`, `land3`); if loading fails, the older drawn ones are used. |
 | `vehicles/*.glb` | **Built models, do not edit.** v84: light 3D models of engines, coaches, train sets, buses and vans, each under 1 MB, made with Blender outside this repo. `ride3d.js` loads only the ones the open ride needs; `sw.js` keeps them for offline use. Battery saver uses the older drawn vehicles. |
 | `3d/insides.src.js` | v84: source of the coach and bus insides. Built into `ride3d.js` with `3d/ride3d.src.js`. |
 | `stations.js` | **Built data, do not edit.** v80: 4,048 real stations and their distance along the track for every pair of stops on the real rail routes, 238 KB (87 KB compressed). Loaded together with `ride3d.js` for trains only; `sw.js` keeps it for offline use. |
@@ -47,7 +48,7 @@ Most of the work since v9 has gone into the journey simulator.
 
 | File | What it is |
 |---|---|
-| `index.html` | The working copy. It is identical to the repo at v85. **Edit here first, then copy to the repo clone.** |
+| `index.html` | The working copy. It is identical to the repo at v86. **Edit here first, then copy to the repo clone.** |
 | `index.before-vNN.html` | Old backups from v13–v28. Not needed any more; safe to delete. |
 | `route-terrain-map.md` | Same as `docs/route-terrain-map.md` in the repo. |
 | `.claude/launch.json` | Preview server config: `python -m http.server 5173`, named `money-quest`. |
@@ -406,6 +407,7 @@ The owner reviews each version in the preview before saying "Push it".
 | **v83** | Steady cameras (no jumps near tunnels and hills, gentle zoom, zoom buttons, your view stays put), a coach choice in every view, buses board on the other side of the road after the U-turn, and big bus stations where the bus turns back inside. |
 | **v84** | New 3D vehicle models (engines, coaches, train sets, buses, vans) with rolling wheels, opening doors and passengers in the doors. Six duty roles on every quest with a three-day roster from the core timetable, live in 2D and 3D. New 3D dashboard with trips done and a live quest percentage. Coach lights follow the hour. The rack train ride is removed. |
 | **v85** | Ten new lands in 2D and 3D (orange, dhan, coal, chambal, rann, delta, brahma, saffron, ujani, mirchi). The older land list is kept as `rg.rgS`, which still sets the speeds, so no trip time changed. Better stations: benches, fans, water booths, platform numbers, tactile strips, covered footbridges. New models: two bullet trains, container and tanker wagons, container and tanker trucks. The red AC coach has its doors in the right place. |
+| **v86** | Model scenery: 10 houses, 6 town buildings and 10 trees (`scenery/houses.glb`, `town_buildings.glb`, `trees.glb`) in the Indian lands, light versions far away, lit windows at night, and no building or tree standing in another. World lands and battery saver keep the older drawn ones. Five new hill lands and 20 cities. No drops on the glass in any rain, heavier rain outside. The duty box no longer hides the menu, and the roster mixes the rides. |
 
 `git log --oneline` in the repo has all commits.
 
