@@ -296,6 +296,10 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - `tun25` draws rock over hill tunnels; water and fish only under the sea.
 - No published end-to-end time was found for the Nagpur metro lines (pace of the game's other metros) and Kolkata Green Line (scaled from Sealdah to Sector V).
 
+## Scenery that arrives late (v95)
+
+On a slow connection the ride starts before the scenery files are here. `make3()` in `3d/ride3d.src.js` is tried each frame until all five sets are loaded; land built after that uses them. Land already in view stays as it is (`n3` on each piece says which kind it is), and `old3` keeps new buildings and trees from reaching over the border into old land.
+
 ### 15 more buildings (v94)
 
 Two more scenery sets, `scenery/more_houses.glb` (7) and `scenery/more_town_buildings.glb` (8). `LOOK3` says which land gets which: `h` houses, `b` town buildings, `m` landmarks. `ROW3` puts old-town houses in the city rows (Jodhpur, Jaipur, Udaipur, Goa, Guwahati, Mumbai). `WD3` is half the room a wide building needs, `WIN3` the height up to which windows glow. Dhabas stand beside open roads with their front to the traffic. All go through `bld3`, so nothing overlaps. If one set fails to load, the game draws its simple houses as before. No times changed.
