@@ -296,6 +296,10 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - `tun25` draws rock over hill tunnels; water and fish only under the sea.
 - No published end-to-end time was found for the Nagpur metro lines (pace of the game's other metros) and Kolkata Green Line (scaled from Sealdah to Sector V).
 
+### 15 more buildings (v94)
+
+Two more scenery sets, `scenery/more_houses.glb` (7) and `scenery/more_town_buildings.glb` (8). `LOOK3` says which land gets which: `h` houses, `b` town buildings, `m` landmarks. `ROW3` puts old-town houses in the city rows (Jodhpur, Jaipur, Udaipur, Goa, Guwahati, Mumbai). `WD3` is half the room a wide building needs, `WIN3` the height up to which windows glow. Dhabas stand beside open roads with their front to the traffic. All go through `bld3`, so nothing overlaps. If one set fails to load, the game draws its simple houses as before. No times changed.
+
 ### 3D and 2D agree, roster history, yourself at the station (v93)
 - **3D showed a train km away from where 2D had stopped it.** Opening a quest link directly ran the ride engine before the bus record `BS66` existed, so 3D fell back to a wrong position. It is now defined before the engine starts. When testing rides, also test by reloading straight on a quest link.
 - **Roster:** past days can be opened, showing what was done.
