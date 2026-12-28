@@ -296,6 +296,26 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - `tun25` draws rock over hill tunnels; water and fish only under the sea.
 - No published end-to-end time was found for the Nagpur metro lines (pace of the game's other metros) and Kolkata Green Line (scaled from Sealdah to Sector V).
 
+### Platform 2 on the way back, and no trees on the line (v96)
+- **Turned stations.** `t.mir` (set in `route()`, 3D) marks a station on a return trip (`MR`). `PM73` is the mirrored layout; `pl73(t)` gives a station's platforms, `pf73(t)` ours, `our73` / `no73` which one is ours and its number. `yard77`, `SW73`, `bld73`, `bridge85`, the boards, stalls, crowds, standing trains and the station camera all go through these. Never read `PL73` or `LX73` directly for a station.
+- Our train then stays on the main line (`LN` = 0) with the platform on its left, so the doors did not change. No times changed.
+- The two ends of the line (`tp` `term`) and goods yards are not turned: the train leaves from the platform it came in on.
+- Metro boards say "Platform 1" or "Platform 2" (`ev96`).
+- 2D: `bk96(i)` in `index.html`; the far platform is number 2 with a low wall. The main building is on our side, so it is not drawn.
+- End stations pick the platform from the station's name, not its distance, so both directions get the same one.
+- The Namo Bharat board above the windscreen shows the last stop (`dress`, `namo_front`). It said MODIPURAM on every line. `dp` in a paint job says how far back from the nose to paint.
+- **Trees.** `free()` now keeps everything 4 m away from every side track (`yard77` + `at77`). Before, only the platform area was kept clear, but side tracks run on for hundreds of metres past it.
+
+### 20 Namo Bharat concept lines (step 21, v96)
+
+- Data and scripts: `4_Source_Data/6_namo_bharat_lines` (outside the app folder): `lines.js` (stops, places, colours), `measure.js` (path along the real highways, smoothed to railway curves), `add_lines.js` (writes the marked block in `index.html` and the tracks in `map.js`). Never edit the block by hand.
+- Ride ids `nb_*`: concept metros (`sv:'metro',cm:1`), so duty role Metro, finder tab Future. Hours are km / 90, the average of the real Delhi to Meerut line.
+- Coordinates come from `GEO96` through `st.g96` in `geo40`, only for these routes. Do not merge them into `GEO26` or `GEO91`: that would move older rides.
+- Lines that share stops share the same track on the map. The lines run on the ground (`grd:1`, no `psd`), on ordinary railway track with ordinary stations, level crossings and bridges. `works61` turns their `ug` stretches into railway tunnels named "Ghat tunnel". `cm` keeps their duty role (`cat16`: Metro) and gives every stop the same halt (`prof12`), so the change of station type moved no times. Delhi to Meerut (`r_rrts`) stays elevated and underground, as in real life.
+- Bridges: in 2D (`brg13`) and 3D a name that ends in "bridge" or "Barrage" now crosses water. Only viaducts and Anji Khad stand over a dry valley. This also changed older rides (Ganga, Narmada, Mahanadi, Godavari, Farakka and others), looks only.
+- `hd` (minutes) holds a train at the shared end, in `prof12`, so lines that share a track leave 4 minutes apart. Keep `pt:1` on all of them. Lines of different length still overtake each other on the live map now and then: within 2 km for 3 to 5% of the time they share a track. Each 3D ride shows its own train only.
+- `map.js` is rebuilt from `2_Old_Versions/v94/map.js`. If another step changes `map.js`, point `BASE` at that newer copy.
+
 ## Scenery that arrives late (v95)
 
 On a slow connection the ride starts before the scenery files are here. `make3()` in `3d/ride3d.src.js` is tried each frame until all five sets are loaded; land built after that uses them. Land already in view stays as it is (`n3` on each piece says which kind it is), and `old3` keeps new buildings and trees from reaching over the border into old land.
