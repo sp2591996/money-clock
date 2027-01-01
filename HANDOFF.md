@@ -296,10 +296,17 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - `tun25` draws rock over hill tunnels; water and fish only under the sea.
 - No published end-to-end time was found for the Nagpur metro lines (pace of the game's other metros) and Kolkata Green Line (scaled from Sealdah to Sector V).
 
+### Ride list, hideable duty box, turn-round at the last station (v97)
+- **Ride list** (`pk15Open`, `rf77Draw`, `RF77`, `TAB77`, `CLS97`, `SRT77`): kind, then class, then ride. Rows show start and end only, distance and average speed. Sort order is kept in `mq:rf97`.
+- **Duty box:** `DUT.off`, kept in `mq:r3du`. The cross hides it, a small Duty button brings it back.
+- **Turn-round, 3D:** the way back is the same place turned half a circle (x becomes 4.7 - x). `t.rp` marks an end station whose platform is on our right; `lazy73` puts the train there and `yard77` draws the crossover to the main line.
+- `rev81()` reverses the coaches when the direction changes (`RV81`): hauled trains and wagons are moved and turned, the tail lamp goes to the new last coach; train sets with a cab at both ends only swap coach numbers (`no81`). The goods brake van stays last. Goods yards are as before.
+- **Turn-round, 2D:** `rv55(i,N)` gives the coach at place i. Do not use it in `rake60`/`rake63`: 3D reverses by itself.
+
 ### Platform 2 on the way back, and no trees on the line (v96)
 - **Turned stations.** `t.mir` (set in `route()`, 3D) marks a station on a return trip (`MR`). `PM73` is the mirrored layout; `pl73(t)` gives a station's platforms, `pf73(t)` ours, `our73` / `no73` which one is ours and its number. `yard77`, `SW73`, `bld73`, `bridge85`, the boards, stalls, crowds, standing trains and the station camera all go through these. Never read `PL73` or `LX73` directly for a station.
 - Our train then stays on the main line (`LN` = 0) with the platform on its left, so the doors did not change. No times changed.
-- The two ends of the line (`tp` `term`) and goods yards are not turned: the train leaves from the platform it came in on.
+- Goods yards are not turned. The two ends of the line (`tp` `term`) are, see the section above.
 - Metro boards say "Platform 1" or "Platform 2" (`ev96`).
 - 2D: `bk96(i)` in `index.html`; the far platform is number 2 with a low wall. The main building is on our side, so it is not drawn.
 - End stations pick the platform from the station's name, not its distance, so both directions get the same one.
