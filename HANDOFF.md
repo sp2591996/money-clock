@@ -296,6 +296,13 @@ The picker currently holds **386 rides**: about 125 long-distance trains, 28 loc
 - `tun25` draws rock over hill tunnels; water and fish only under the sea.
 - No published end-to-end time was found for the Nagpur metro lines (pace of the game's other metros) and Kolkata Green Line (scaled from Sealdah to Sector V).
 
+### Night light only from windows (v98)
+
+- Before, each coach laid one full-length lit strip on the ground. Now `spill3` in `3d/ride3d.src.js` draws one soft patch per window, as one mesh per coach.
+- `WN3` lists the lit windows along each model (cm from the coach middle; two lists when the sides differ). `YN3` gives the glass heights. Update both when a vehicle model's windows change. Coaches drawn in code find their windows themselves (`winG`).
+- The same lists limit the glow on the painted far models, so near and far coaches light the same windows, toilets included.
+- `mSpillS` is the patch material for coaches where people sleep; it dims with `sT3`.
+
 ### Ride list, hideable duty box, turn-round at the last station (v97)
 - **Ride list** (`pk15Open`, `rf77Draw`, `RF77`, `TAB77`, `CLS97`, `SRT77`): kind, then class, then ride. Rows show start and end only, distance and average speed. Sort order is kept in `mq:rf97`.
 - **Duty box:** `DUT.off`, kept in `mq:r3du`. The cross hides it, a small Duty button brings it back.
